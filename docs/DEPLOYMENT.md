@@ -126,6 +126,8 @@ Database migrations run automatically on boot in production (`prodMigrations` in
 docker compose --profile tools run --rm tools npm run seed
 ```
 
+> **Order matters:** always start the app stack once (§2.2) **before** running the `tools` seed container. The app runs committed migrations (`prodMigrations`) and records them; the `tools` image runs in development mode (schema push) and, against a completely empty database, would push tables without a migration record — the next production boot would then stop at an interactive "migrations will cause data loss — proceed? (y/N)" prompt. If that happens on a fresh DB, reset it (`docker compose down -v` — wipes the database!) and start the app again before seeding.
+
 Log in at `https://gracewoodindustry.in/admin` and **change the admin password immediately** (Users → your account). Seeded projects, testimonials, media images and blog posts are **sample content** — replace with real Gracewood photos and stories before launch, or skip seeding and create content from scratch in the admin.
 
 ---
@@ -255,6 +257,7 @@ git add src/migrations && git commit
 |---|---|
 | App restarts / 502 | `docker compose logs app` — usually bad `DATABASE_URL` (must use host `postgres`, not `127.0.0.1`) or missing `PAYLOAD_SECRET` |
 | `relation "..." does not exist` | Migrations didn't run: check app logs for `prodMigrations`; `docker compose up -d` |
+| App boot hangs at "run migrations, data loss will occur? (y/N)" | Database was created by dev-mode push (e.g. seed run before first app boot). On a fresh DB: `docker compose down -v && docker compose up -d --build --wait` (wipes DB!), then run the seed afterwards. With real data: take a dump, answer `N`, then reconcile manually |
 | Build fails reaching DB | The site renders dynamically, so build should not need Postgres; verify `BUILD_DATABASE_URL` only matters for the `tools` seed container |
 | Media 404 after moving server | Restore the `media` volume from backup (see §4) |
 | Emails not arriving | Without `RESEND_API_KEY` emails are logged only (`docker compose logs app`); verify Resend domain + `LEADS_FROM_EMAIL` |
