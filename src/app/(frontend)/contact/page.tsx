@@ -57,7 +57,14 @@ export default async function ContactPage({ searchParams }: Props) {
       />
 
       <Section tone="canvas" id="enquiry" className="scroll-mt-24 py-12 md:py-16">
-        <Container className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+        <Container>
+          <div className="mb-9 text-center">
+            <h2 className="relative font-display text-[24px] font-normal leading-snug text-black md:text-[34px]">
+              <span className="absolute inset-x-0 top-1/2 h-px bg-[#e2e2e2]" aria-hidden="true" />
+              <span className="relative z-10 inline-block bg-white px-5">Contact Our Interior Design Team</span>
+            </h2>
+          </div>
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <LeadForm
             id="contact-form"
             source={pkg ? 'package_enquiry' : 'free_estimate'}
@@ -123,13 +130,14 @@ export default async function ContactPage({ searchParams }: Props) {
             </div>
 
             {showroom ? (
-              <div className="min-w-0 rounded-card border border-brass/40 bg-sand/70 p-6">
+              <div className="min-w-0 rounded-card border border-[#e2e2e2] bg-[#f8f0e7] p-6">
                 <p className="eyebrow mb-2">Visit us</p>
                 <h3 className="font-display text-xl text-ink">{showroom.name}</h3>
                 <p className="mt-2 text-sm text-body">{showroom.address}</p>
                 <p className="mt-3 whitespace-pre-line text-sm text-body">{showroom.hours}</p>
               </div>
             ) : null}
+          </div>
           </div>
         </Container>
       </Section>
@@ -139,7 +147,7 @@ export default async function ContactPage({ searchParams }: Props) {
           <SectionHeading eyebrow="Where we work" title="We serve these locations" action={<Link href="/locations" className="text-sm font-semibold text-evergreen link-underline">All locations →</Link>} />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {locations.map((l) => (
-              <a key={l.id} href={`/locations/${l.slug}`} className="group rounded-card border border-line bg-card p-5 transition-colors hover:border-brass/60">
+              <a key={l.id} href={`/locations/${l.slug}`} className="group rounded-card border border-line bg-card p-5 transition-colors hover:border-evergreen/50">
                 <p className="font-display text-lg text-ink group-hover:text-evergreen">{l.city}</p>
                 <p className="mt-0.5 text-xs text-muted">{l.isServiceArea === false ? 'Showroom & factory' : `Service area · ${l.state}`}</p>
               </a>

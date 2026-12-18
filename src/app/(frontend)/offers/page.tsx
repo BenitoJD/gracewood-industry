@@ -61,11 +61,15 @@ export default async function OffersPage() {
 
       <Section tone="canvas">
         <Container>
-          <SectionHeading
-            eyebrow="Choose your starting point"
-            title="Three packages, one factory-direct price"
-            description="Starting prices for the standard configuration. Every package can be tailored to your layout after a free site measurement."
-          />
+          <div className="mb-9 text-center">
+            <h2 className="relative font-display text-[24px] font-normal leading-snug text-black md:text-[34px]">
+              <span className="absolute inset-x-0 top-1/2 h-px bg-[#e2e2e2]" aria-hidden="true" />
+              <span className="relative z-10 inline-block bg-white px-5">Premium Package Offers for Interior Design</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4c4c4c]">
+              Starting prices for the standard configuration. Every package can be tailored to your layout after a free site measurement.
+            </p>
+          </div>
           {packages.length ? (
             <>
               <div className="snap-rail">

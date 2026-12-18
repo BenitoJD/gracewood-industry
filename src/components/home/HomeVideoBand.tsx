@@ -46,7 +46,7 @@ export function HomeVideoBand({
         {posterUrl ? (
           <Image src={posterUrl} alt="" fill sizes="100vw" className="object-cover" />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/25" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/35" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto flex h-full max-w-[1140px] flex-col items-center justify-center px-5 pb-8 pt-4 text-center">
           <button type="button" onClick={() => setOpen(true)} aria-label={`Play ${title}`} className="group/play flex flex-col items-center gap-4">

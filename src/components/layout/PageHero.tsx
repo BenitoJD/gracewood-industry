@@ -39,7 +39,7 @@ export async function PageHero({
   const banner = one(image) ?? pickBannerImage(pool, seed)
 
   return (
-    <section className="hero-under-header relative isolate flex min-h-[540px] flex-col justify-end overflow-hidden bg-[#2b172c] text-white md:min-h-[503px]">
+    <section className="hero-under-header relative isolate flex min-h-[600px] flex-col justify-end overflow-hidden bg-[#2b172c] text-white md:min-h-[503px]">
       <div className="absolute inset-0">
         <SmartImage
           media={banner}
@@ -56,9 +56,9 @@ export async function PageHero({
       <Container className="relative z-10 w-full pb-10 pt-[calc(var(--header-h)+34px)] md:pb-[70px] md:pt-[calc(var(--header-h)+64px)]">
         {crumbs?.length ? <Breadcrumbs items={crumbs} tone="dark" /> : null}
         {eyebrow ? (
-          <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#fcc524] md:mt-6 md:text-[12px]">{eyebrow}</p>
+          <p className="mt-5 text-[11px] font-normal uppercase tracking-[0.22em] text-white/80 md:mt-6 md:text-[12px]">{eyebrow}</p>
         ) : null}
-        <h1 className="dl-banner-title mt-2 max-w-4xl text-[34px] font-medium leading-[1.12] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] sm:text-[42px] lg:text-[52px] lg:leading-[1.08]">
+        <h1 className="dl-banner-title mt-2 max-w-5xl text-[30px] font-medium leading-[1.14] text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)] sm:text-[38px] lg:text-[52px] lg:leading-[1.1]">
           {title}
         </h1>
         {description ? (

@@ -386,11 +386,14 @@
     }
   }
 
-  /* D'LIFE inner banner headline treatment */
+  /* D'LIFE inner banner caption: bold first line + light second line, all white */
   .dl-banner-title em {
-    font-style: normal;
-    font-weight: 300;
-    color: #fff;
+    display: block;
+    margin-top: 0.04em;
+    font-style: normal !important;
+    font-weight: 300 !important;
+    color: #fff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   }
 
   /* D'LIFE drawer slide */

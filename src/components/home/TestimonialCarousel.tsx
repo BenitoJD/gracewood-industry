@@ -66,22 +66,30 @@ export function TestimonialCarousel({ items }: { items: TestimonialItem[] }) {
 
   const card = (t: TestimonialItem) => (
     <Link href={`/testimonials/${t.slug}`} className="group flex h-full flex-col items-center text-center">
-      <div className="flex size-[128px] items-center justify-center overflow-hidden rounded-full border-[7px] border-white bg-[#f3e7f3] shadow-[0_3px_20px_rgba(0,0,0,0.12)] sm:size-[140px] lg:size-[160px] xl:size-[170px]">
-        {t.photoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={t.photoUrl}
-            alt={t.name}
-            className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
-            loading="lazy"
-          />
-        ) : (
-          <span className="font-display text-[32px] font-medium text-[#814882] transition-transform duration-500 group-hover:scale-110">
-            {t.initials}
+      <div className="relative">
+        <div className="flex size-[128px] items-center justify-center overflow-hidden rounded-full border-[7px] border-white bg-[#f3e7f3] shadow-[0_3px_20px_rgba(0,0,0,0.12)] sm:size-[140px] lg:size-[160px] xl:size-[170px]">
+          {t.photoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={t.photoUrl}
+              alt={t.name}
+              className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
+              loading="lazy"
+            />
+          ) : (
+            <span className="font-display text-[32px] font-medium text-[#814882] transition-transform duration-500 group-hover:scale-110">
+              {t.initials}
+            </span>
+          )}
+        </div>
+        {/* D'LIFE-style purple quote badge on the photo ring */}
+        <span className="absolute bottom-1.5 right-1.5 grid size-[36px] place-items-center rounded-full border-[3px] border-white bg-[#814882] text-white shadow-[0_3px_10px_rgba(0,0,0,0.18)] lg:size-[40px]">
+          <span className="font-display text-[26px] font-bold leading-none" aria-hidden="true">
+            “
           </span>
-        )}
+        </span>
       </div>
-      <p className="mt-4 text-[15px] font-medium text-black lg:text-[16px]">{t.name}</p>
+      <p className="mt-4 text-[15px] font-medium text-[#814882] lg:text-[16px]">{t.name}</p>
       <p className="mt-1.5 line-clamp-2 max-w-[300px] text-[13.5px] leading-relaxed text-[#4c4c4c]">“{t.quote}”</p>
     </Link>
   )

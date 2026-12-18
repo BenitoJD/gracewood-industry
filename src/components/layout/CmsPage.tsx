@@ -34,7 +34,7 @@ export async function CmsPage({ slug, legal = false }: { slug: string; legal?: b
           </div>
           {!legal ? (
             <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
-              <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
+              <div className="rounded-card border border-[#e2e2e2] bg-[#f8f0e7] p-6">
                 <p className="eyebrow mb-2">Free estimate</p>
                 <h2 className="font-display text-xl text-ink">Know your budget in under a minute</h2>
                 <p className="mt-2 text-sm text-body">Pick a package, home size and city — see an indicative price with EMI instantly.</p>
