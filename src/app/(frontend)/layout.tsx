@@ -70,7 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <Footer />
         {/* spacer so the fixed mobile bottom nav never covers footer content */}
-        <div className="h-[68px] lg:hidden" aria-hidden="true" />
+        <div className="h-[74px] lg:hidden" aria-hidden="true" />
         <MobileBottomNav />
         <FixedRail
           whatsappHref={waLink(site.whatsappNumber, site.whatsappMessage)}

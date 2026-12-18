@@ -120,8 +120,8 @@ export async function Footer() {
   ].filter(Boolean) as { label: string; href: string; cls: string; icon: ReactNode }[]
 
   return (
-    <footer className="bg-[#efefef] text-[#4c4c4c]">
-      <div className="container-page grid gap-10 py-10 lg:grid-cols-12 lg:gap-8 lg:py-16">
+    <footer className="bg-[#ececec] text-[#4c4c4c]">
+      <div className="container-page grid gap-10 py-10 lg:grid-cols-12 lg:gap-8 lg:pb-[65px] lg:pt-[65px]">
         {/* Direct showrooms */}
         <div className="lg:col-span-6 lg:pr-10">
           <h2 className="font-display text-[21px] font-light uppercase leading-tight tracking-[0.02em] text-[#4c4c4c] md:text-[23px]">
@@ -190,7 +190,7 @@ export async function Footer() {
 
       {/* Dark bottom bar */}
       <div className="bg-[#4c4c4c] text-white">
-        <div className="container-page flex flex-col items-center justify-between gap-4 py-5 md:flex-row md:gap-6">
+        <div className="container-page flex flex-col items-center justify-between gap-4 py-4 md:min-h-[78px] md:flex-row md:gap-6">
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
             <Logo tone="white" size="sm" />
             <p className="text-center text-[12px] leading-relaxed text-white/85 md:text-[13px]">

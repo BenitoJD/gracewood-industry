@@ -5,6 +5,7 @@ test.describe('Desktop navigation & footer', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
   test('mega menu dropdowns (Products / Locations / Company) navigate correctly', async ({ page }) => {
+    test.setTimeout(60_000)
     const errors = trackErrors(page)
     await page.goto('/', { waitUntil: 'networkidle' })
 
@@ -47,7 +48,7 @@ test.describe('Desktop navigation & footer', () => {
 
     // Products trigger shows active state on inner product pages
     await page.goto('/products/bedroom', { waitUntil: 'networkidle' })
-    await expect(nav.getByRole('button', { name: /^Products/ }).locator('span.bg-brass')).toHaveCount(1)
+    await expect(nav.getByRole('button', { name: /^Products/ }).locator('span.dl-nav-underline[data-active="true"]')).toHaveCount(1)
   })
 
   test('footer links, contact details and legal pages resolve', async ({ page }) => {

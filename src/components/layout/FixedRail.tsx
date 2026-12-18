@@ -1,5 +1,9 @@
+'use client'
+
 import { Mail, Phone } from 'lucide-react'
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import { cn } from '@/lib/format'
 
 function WhatsAppGlyph({ className }: { className?: string }) {
   return (
@@ -11,8 +15,8 @@ function WhatsAppGlyph({ className }: { className?: string }) {
 
 /**
  * D'LIFE-style fixed action rails:
- * - Desktop: right-edge glass column with WhatsApp + Send Mail, plus a purple Free Estimate button.
- * - Mobile: vertical Free Estimate tab on the right edge + floating Call / WhatsApp buttons.
+ * - Desktop: right-edge glass column with Call Back + WhatsApp + Send Mail, plus a purple Free Estimate button.
+ * - Mobile: vertical purple Free Estimate tab stacked above a glass pill with Call + WhatsApp buttons.
  */
 export function FixedRail({
   whatsappHref,
@@ -25,64 +29,82 @@ export function FixedRail({
   phone: string
   phoneE164: string
 }) {
+  const [tinted, setTinted] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setTinted(window.scrollY > 10)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const railItemCls = 'group flex w-[56px] flex-col items-center gap-1.5'
+  const railLabelCls = cn('text-[10px] leading-none transition-colors duration-500', tinted ? 'text-white' : 'text-[#212529]')
+  const glassCls = cn('dl-rail-glass', tinted && 'is-scrolled')
+
   return (
     <>
       {/* Desktop rail */}
-      <div className="pointer-events-none fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 lg:flex">
-        <div className="dl-rail-glass pointer-events-auto flex flex-col items-center gap-2.5 px-2 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.16)]">
+      <div className="pointer-events-none fixed right-0 top-[55%] z-40 hidden -translate-y-1/2 flex-col items-end gap-3 lg:flex">
+        <div className={cn(glassCls, 'pointer-events-auto flex flex-col items-center gap-3 px-2 py-3.5 shadow-[0_4px_20px_rgba(0,0,0,0.16)]')}>
+          <Link href="/offers#callback" className={railItemCls} aria-label="Request a call back">
+            <span className="grid size-[42px] place-items-center rounded-full bg-white text-[#814882] shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-transform group-hover:scale-105">
+              <Phone className="size-[19px]" aria-hidden="true" />
+            </span>
+            <span className={railLabelCls}>Call Back</span>
+          </Link>
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex w-[52px] flex-col items-center gap-1.5"
+            className={railItemCls}
             aria-label="Chat with Gracewood on WhatsApp"
           >
             <span className="grid size-[42px] place-items-center rounded-full bg-[#25d366] text-white shadow-[0_3px_10px_rgba(0,0,0,0.18)] transition-transform group-hover:scale-105">
               <WhatsAppGlyph className="size-[22px]" />
             </span>
-            <span className="text-[9px] leading-none text-[#212529]">Whatsapp</span>
+            <span className={railLabelCls}>Whatsapp</span>
           </a>
-          <a href={`mailto:${email}`} className="group flex w-[52px] flex-col items-center gap-1.5" aria-label={`Send an email to ${email}`}>
+          <a href={`mailto:${email}`} className={railItemCls} aria-label={`Send an email to ${email}`}>
             <span className="grid size-[42px] place-items-center rounded-full bg-white text-[#814882] shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-transform group-hover:scale-105">
               <Mail className="size-[19px]" aria-hidden="true" />
             </span>
-            <span className="text-[9px] leading-none text-[#212529]">Send Mail</span>
+            <span className={railLabelCls}>Send Mail</span>
           </a>
         </div>
         <Link
           href="/estimate"
-          className="pointer-events-auto inline-flex h-[46px] min-w-[164px] items-center justify-center rounded-l-[8px] bg-[#814882] px-5 text-[14px] font-medium text-white shadow-[0_4px_18px_rgba(0,0,0,0.22)] transition-colors hover:bg-[#6c3a6d]"
+          className="pointer-events-auto inline-flex h-[46px] min-w-[165px] items-center justify-center rounded-l-[8px] bg-[#814882] px-5 text-[15px] font-bold text-white shadow-[0_4px_18px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#996c9a]"
         >
           Free Estimate
         </Link>
       </div>
 
-      {/* Mobile vertical Free Estimate tab */}
-      <Link
-        href="/estimate"
-        className="fixed right-0 top-1/2 z-40 -translate-y-1/2 rounded-l-[10px] bg-[#814882] px-2.5 py-6 text-[14px] font-medium tracking-[0.02em] text-white shadow-[0_4px_18px_rgba(0,0,0,0.28)] [writing-mode:vertical-rl] lg:hidden"
-      >
-        Free Estimate
-      </Link>
-
-      {/* Mobile floating call + WhatsApp */}
-      <div className="fixed bottom-[88px] right-3 z-40 flex flex-col gap-2 lg:hidden">
-        <a
-          href={`tel:${phoneE164}`}
-          aria-label={`Call ${phone}`}
-          className="grid size-11 place-items-center rounded-full bg-white text-[#814882] shadow-[0_4px_16px_rgba(0,0,0,0.2)] transition-transform active:scale-95"
+      {/* Mobile: vertical purple tab stacked above the glass call/WhatsApp pill (D'LIFE fixedRit) */}
+      <div className="pointer-events-none fixed right-0 top-1/2 z-40 flex -translate-y-1/2 flex-col items-end gap-2 lg:hidden">
+        <Link
+          href="/estimate"
+          className="pointer-events-auto block rounded-l-[8px] bg-[#814882] px-2.5 py-6 text-[13px] font-semibold tracking-[0.02em] text-white shadow-[0_4px_18px_rgba(0,0,0,0.28)] [writing-mode:vertical-rl]"
         >
-          <Phone className="size-[19px]" aria-hidden="true" />
-        </a>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Gracewood on WhatsApp"
-          className="grid size-11 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_4px_16px_rgba(0,0,0,0.2)] transition-transform active:scale-95"
-        >
-          <WhatsAppGlyph className="size-[22px]" />
-        </a>
+          Free Estimate
+        </Link>
+        <div className={cn(glassCls, 'pointer-events-auto flex flex-col gap-2 border-r-0 px-1.5 py-2 shadow-[0_4px_18px_rgba(0,0,0,0.18)]')}>
+          <a
+            href={`tel:${phoneE164}`}
+            aria-label={`Call ${phone}`}
+            className="grid size-[38px] place-items-center rounded-full bg-white text-[#814882] shadow-[0_3px_10px_rgba(0,0,0,0.16)] transition-transform active:scale-95"
+          >
+            <Phone className="size-[17px]" aria-hidden="true" />
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Gracewood on WhatsApp"
+            className="grid size-[38px] place-items-center rounded-full bg-[#25d366] text-white shadow-[0_3px_10px_rgba(0,0,0,0.16)] transition-transform active:scale-95"
+          >
+            <WhatsAppGlyph className="size-[20px]" />
+          </a>
+        </div>
       </div>
     </>
   )

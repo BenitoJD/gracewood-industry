@@ -35,6 +35,8 @@
 
   /* Breakpoints */
   --breakpoint-xs: 24rem;
+  --breakpoint-3xl: 90rem;
+  --breakpoint-4xl: 90.0625rem;
 }
 
 @theme inline {
@@ -50,6 +52,12 @@
   --dl-yellow: #fcc524;
 }
 
+@media (min-width: 380px) {
+  :root {
+    --header-h: 84px;
+  }
+}
+
 @media (min-width: 1024px) {
   :root {
     --header-h: 101px;
@@ -57,6 +65,10 @@
 }
 
 @layer base {
+  main {
+    padding-top: var(--header-h);
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -284,14 +296,106 @@
     }
   }
 
-  /* Fixed right rail glass card */
+  /* Fixed right rail glass card — D'LIFE: translucent glass with 30px blur */
   .dl-rail-glass {
-    background: rgba(255, 255, 255, 0.62);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-right: 0;
-    border-radius: 10px 0 0 10px;
+    border-radius: 8px 0 0 8px;
+    transition: background-color 0.5s ease;
+  }
+
+  .dl-rail-glass.is-scrolled {
+    background: rgba(154, 109, 155, 0.82);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* D'LIFE .hoveranim: background sweeps in from left over 0.6s ease */
+  .btn-sweep {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-sweep::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sweep-color, #996c9a);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.6s ease;
+  }
+
+  .btn-sweep:hover::before,
+  .btn-sweep:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* D'LIFE package card image shine on hover */
+  .pack-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -100%;
+    width: 50%;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    opacity: 0;
+  }
+
+  .group:hover .pack-shine::after {
+    opacity: 0.7;
+    animation: packShine 0.95s ease;
+  }
+
+  /* D'LIFE nav hover underline: 80% width, 2px purple, fades in 0.4s */
+  .dl-nav-underline {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 0;
+    height: 2px;
+    background: var(--dl-purple);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .group:hover > .dl-nav-underline,
+  .group:focus-within > .dl-nav-underline,
+  .dl-nav-underline[data-active='true'] {
+    opacity: 1;
+  }
+
+  /* Hero caption entrance */
+  .hero-content-in {
+    animation: heroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* D'LIFE sticky header entrance (desktop only — mobile header slides away on scroll) */
+  @media (min-width: 1024px) {
+    .header-sticky-in {
+      animation: fadeInDown 0.5s ease both;
+    }
+  }
+
+  /* D'LIFE inner banner headline treatment */
+  .dl-banner-title em {
+    font-style: normal;
+    font-weight: 300;
+    color: #fff;
+  }
+
+  /* D'LIFE drawer slide */
+  .dl-drawer-panel {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* Snap rail: horizontal swipe rail on phones, 3-col grid on desktop */
@@ -448,24 +552,73 @@
   background-size: 14px 14px;
 }
 
-/* Progressive scroll reveal — content is always visible in server HTML; JS only enhances below-fold items */
+/* Progressive scroll reveal — content is always visible in server HTML; JS only enhances below-fold items.
+   Mirrors D'LIFE's AOS fade-up/left/right (100px travel, 100px offsets, ease-out slide-in). */
 [data-reveal='armed'] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 100px), 0) scale(var(--reveal-scale, 1));
 }
 
 [data-reveal='shown'] {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity 0.6s var(--ease-out-soft),
-    transform 0.6s var(--ease-out-soft);
+    opacity var(--reveal-dur, 700ms) ease,
+    transform var(--reveal-dur, 700ms) ease;
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes packShine {
+  from {
+    left: -100%;
+  }
+  to {
+    left: 125%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .hero-content-in,
+  .header-sticky-in,
+  .btn-sweep::before,
+  .pack-shine::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

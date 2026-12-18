@@ -80,10 +80,6 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
       await page.goto('/', { waitUntil: 'load' })
       const menuBtn = page.getByRole('button', { name: 'Open menu' })
       const productsBtn = page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: /^Products/ })
-      const searchLink = page.locator('header a[href="/search"]:visible').first()
-      await expect(searchLink).toBeVisible()
-      const sBox = await searchLink.boundingBox()
-      expect(sBox!.x + sBox!.width, `search icon fits at ${w}px`).toBeLessThanOrEqual(w)
 
       if (mobileNav) {
         await expect(menuBtn, `menu button visible at ${w}px`).toBeVisible()
@@ -92,12 +88,27 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
         expect(box!.x + box!.width, `menu button fits at ${w}px`).toBeLessThanOrEqual(w)
         await expect(page.locator('nav[aria-label="Mobile quick links"]')).toBeVisible()
         await expect(page.locator('nav[aria-label="Mobile quick links"]').getByRole('link', { name: 'Offers' })).toBeVisible()
+        // D'LIFE mobile header shows only the logo block; search lives inside the slide-in menu drawer
+        await expect(page.locator('header a[href="/search"]:visible')).toHaveCount(0)
+        await menuBtn.click()
+        const drawer = page.getByRole('dialog', { name: 'Menu' })
+        await expect(drawer).toBeVisible()
+        const drawerSearch = drawer.locator('a[href="/search"]')
+        await expect(drawerSearch).toBeVisible()
+        const sBox = await drawerSearch.boundingBox()
+        expect(sBox!.x + sBox!.width, `drawer search fits at ${w}px`).toBeLessThanOrEqual(w)
+        await drawer.getByRole('button', { name: 'Close menu' }).click()
+        await expect(drawer).toBeHidden()
       } else {
         // D'LIFE-style desktop header keeps a hamburger / side-menu trigger on the right of the nav
         await expect(menuBtn, `desktop hamburger visible at ${w}px`).toBeVisible()
         await expect(productsBtn).toBeVisible()
         await expect(page.locator('nav[aria-label="Mobile quick links"]')).toBeHidden()
         await expect(page.getByRole('link', { name: 'Free Estimate', exact: true })).toBeVisible()
+        const searchLink = page.locator('header a[href="/search"]:visible').first()
+        await expect(searchLink).toBeVisible()
+        const sBox = await searchLink.boundingBox()
+        expect(sBox!.x + sBox!.width, `search icon fits at ${w}px`).toBeLessThanOrEqual(w)
       }
       await ctx.close()
     }

@@ -1,10 +1,14 @@
-import { ArrowRight, Check, Play } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AutoRail } from '@/components/home/AutoRail'
 import { CompletionSteps } from '@/components/home/CompletionSteps'
 import { HeroSlider, type HeroSlide } from '@/components/home/HeroSlider'
+import { StatCircles } from '@/components/home/StatCircles'
+import { TestimonialCarousel } from '@/components/home/TestimonialCarousel'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
+import { Reveal } from '@/components/ui/Reveal'
 import { SmartImage } from '@/components/ui/SmartImage'
 import {
   getBlogPosts,
@@ -44,7 +48,16 @@ export default async function HomePage() {
     getVideos(),
   ])
 
-  const featuredTestimonials = (testimonials.filter((t) => t.isFeatured).length ? testimonials.filter((t) => t.isFeatured) : testimonials).slice(0, 4)
+  const featuredTestimonials = (testimonials.filter((t) => t.isFeatured).length ? testimonials.filter((t) => t.isFeatured) : testimonials).slice(0, 6)
+  const testimonialItems = featuredTestimonials.map((t) => ({
+    id: t.id,
+    slug: t.slug,
+    name: t.authorName,
+    initials: initials(t.authorName),
+    photoUrl: normalizeMediaUrl(one(t.photo)?.url),
+    quote: t.quote,
+  }))
+
   const cheapest = [...packages].sort((a, b) => a.offerPrice - b.offerPrice)[0]
   const lowestLabel = formatLakh(cheapest?.offerPrice ?? 565000)
 
@@ -80,14 +93,14 @@ export default async function HomePage() {
     {
       image: site.heroImage ?? one(kitchen?.heroImage),
       title: 'Spaces that feel like you — designed, built and installed by one team.',
-      badge: 'Book a Free Design Consultation',
+      badge: 'Book a Free Consultation',
       note: 'Free site measurement across Kanyakumari, Tirunelveli & Thiruvananthapuram',
       href: '/contact',
     },
     {
       image: one(kitchen?.heroImage) ?? site.heroImage,
       title: 'Modular kitchens, wardrobes & complete home interiors. Honest, itemised pricing.',
-      badge: 'Get Your Free Estimate in Under a Minute',
+      badge: 'Get a Free Estimate',
       note: 'Transparent factory-direct pricing with EMI options',
       href: '/estimate',
     },
@@ -141,25 +154,15 @@ export default async function HomePage() {
       {/* ============================= STATS ============================== */}
       <section aria-labelledby="home-stats-heading" className="bg-white pb-4 pt-9 md:pb-5 md:pt-12">
         <div className="container-page">
-          <h2
-            id="home-stats-heading"
-            className="text-center font-display text-[21px] font-normal uppercase leading-tight text-black sm:text-[25px] lg:text-[28px]"
-          >
-            Professional Home Interior Design Company
-          </h2>
-          <ul className="mx-auto mt-6 grid max-w-[1180px] grid-cols-2 justify-items-center gap-x-3 gap-y-5 min-[480px]:grid-cols-3 lg:mt-9 lg:flex lg:flex-nowrap lg:items-center lg:justify-between lg:gap-2">
-            {stats.slice(0, 6).map((stat) => (
-              <li
-                key={`${stat.value}-${stat.label}`}
-                className="flex size-[108px] flex-col items-center justify-center rounded-full border border-[#e2e2e2] bg-white px-2 text-center transition-shadow hover:shadow-[0_4px_18px_rgba(0,0,0,0.08)] sm:size-[116px] lg:size-[116px] xl:size-[134px]"
-              >
-                <span className="text-[15px] font-medium uppercase leading-tight text-[#814882] sm:text-[17px] xl:text-[20px]">
-                  {stat.value}
-                </span>
-                <span className="mt-0.5 text-[11px] leading-tight text-black sm:text-[12px] xl:text-[13px]">{stat.label}</span>
-              </li>
-            ))}
-          </ul>
+          <Reveal direction="up" distance={40} duration={0.6}>
+            <h2
+              id="home-stats-heading"
+              className="text-center font-display text-[21px] font-normal uppercase leading-tight text-black sm:text-[25px] lg:text-[28px]"
+            >
+              Professional Home Interior Design Company
+            </h2>
+          </Reveal>
+          <StatCircles stats={stats.slice(0, 6)} />
         </div>
       </section>
 
@@ -167,61 +170,64 @@ export default async function HomePage() {
       {packages.length ? (
         <section id="offers" aria-labelledby="offers-heading" className="bg-white pb-8 pt-8 md:pb-11 md:pt-10">
           <div className="container-page">
-            <h2 id="offers-heading" className="dl-heading">
-              <span>Package Offers</span>
-            </h2>
-            <div className="snap-rail lg:gap-7">
-              {packages.slice(0, 3).map((pkg) => {
+            <Reveal direction="up" distance={50} duration={0.6}>
+              <h2 id="offers-heading" className="dl-heading">
+                <span>Package Offers</span>
+              </h2>
+            </Reveal>
+            <AutoRail className="lg:gap-7">
+              {packages.slice(0, 3).map((pkg, i) => {
                 const save = savingPercent(pkg.originalPrice, pkg.offerPrice)
                 return (
-                  <Link
-                    key={pkg.id}
-                    href={`/offers/${pkg.slug}`}
-                    className="group flex h-full flex-col bg-white shadow-[0_3px_25px_rgba(0,0,0,0.1)] transition-shadow duration-300 hover:shadow-[0_10px_36px_rgba(0,0,0,0.16)]"
-                  >
-                    <div className="relative aspect-[536/358] overflow-hidden bg-[#2b172c]">
-                      <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
-                        <SmartImage
-                          media={pkg.heroImage}
-                          label={pkg.title}
-                          seed={pkg.slug}
-                          sizes="(min-width: 1024px) 33vw, 84vw"
-                        />
+                  <Reveal key={pkg.id} direction="up" delay={i * 0.12} distance={70} duration={0.65} className="h-full">
+                    <Link
+                      href={`/offers/${pkg.slug}`}
+                      className="group flex h-full flex-col bg-white shadow-[0_3px_25px_rgba(0,0,0,0.1)] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.16)]"
+                    >
+                      <div className="pack-shine relative aspect-[536/358] overflow-hidden bg-[#2b172c]">
+                        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
+                          <SmartImage
+                            media={pkg.heroImage}
+                            label={pkg.title}
+                            seed={pkg.slug}
+                            sizes="(min-width: 1024px) 33vw, 84vw"
+                          />
+                        </div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
+                        <div className="absolute inset-x-0 bottom-0 z-10 mx-auto flex min-h-[84px] w-fit min-w-[210px] max-w-[84%] flex-col items-center justify-center bg-white/70 px-5 py-2.5 text-center uppercase text-black">
+                          {pkg.eyebrow ? <span className="text-[13px] font-light leading-snug sm:text-[15px]">{pkg.eyebrow}</span> : null}
+                          <h3 className="mt-0.5 text-[23px] font-medium leading-tight tracking-[0.01em] text-black sm:text-[27px]">{pkg.title}</h3>
+                        </div>
                       </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
-                      <div className="absolute inset-x-0 bottom-0 mx-auto flex min-h-[84px] w-fit min-w-[210px] max-w-[84%] flex-col items-center justify-center bg-white/70 px-5 py-2.5 text-center uppercase text-black">
-                        {pkg.eyebrow ? <span className="text-[13px] font-light leading-snug sm:text-[15px]">{pkg.eyebrow}</span> : null}
-                        <h3 className="mt-0.5 text-[23px] font-medium leading-tight tracking-[0.01em] text-black sm:text-[27px]">{pkg.title}</h3>
+                      <div className="flex flex-1 flex-col px-4 pb-6 pt-5 text-center">
+                        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                          <span className="text-[13px] uppercase tracking-[0.04em] text-[#4c4c4c] xl:text-[15px]">Offer</span>
+                          <span className="text-[18px] text-[#4c4c4c] line-through decoration-1 xl:text-[21px]">{formatLakh(pkg.originalPrice)}</span>
+                          <span className="text-[22px] font-semibold text-[#814882] xl:text-[25px]">{formatLakh(pkg.offerPrice)}*</span>
+                        </div>
+                        <p className="mt-2 text-[13.5px] leading-relaxed text-[#4c4c4c]">{pkg.tagline}</p>
+                        <p className="mt-1 text-[12px] text-[#818285]">
+                          {pkg.bhk}
+                          {pkg.people ? ` · ${pkg.people}` : ''}
+                          {save ? ` · Save ${save}%` : ''}
+                        </p>
+                        <span className="mt-4 inline-flex items-center justify-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-[#814882]">
+                          View Package <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                        </span>
                       </div>
-                    </div>
-                    <div className="flex flex-1 flex-col px-4 pb-6 pt-5 text-center">
-                      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                        <span className="text-[13px] uppercase tracking-[0.04em] text-[#4c4c4c] xl:text-[15px]">Offer</span>
-                        <span className="text-[18px] text-[#4c4c4c] line-through decoration-1 xl:text-[21px]">{formatLakh(pkg.originalPrice)}</span>
-                        <span className="text-[22px] font-semibold text-[#814882] xl:text-[25px]">{formatLakh(pkg.offerPrice)}*</span>
-                      </div>
-                      <p className="mt-2 text-[13.5px] leading-relaxed text-[#4c4c4c]">{pkg.tagline}</p>
-                      <p className="mt-1 text-[12px] text-[#818285]">
-                        {pkg.bhk}
-                        {pkg.people ? ` · ${pkg.people}` : ''}
-                        {save ? ` · Save ${save}%` : ''}
-                      </p>
-                      <span className="mt-4 inline-flex items-center justify-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-[#814882]">
-                        View Package <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </Link>
+                    </Link>
+                  </Reveal>
                 )
               })}
-            </div>
-            <div className="mt-7 flex justify-center">
+            </AutoRail>
+            <Reveal direction="up" delay={0.15} distance={40} duration={0.55} className="mt-7 flex justify-center">
               <Link
                 href="/offers"
-                className="inline-flex h-11 items-center justify-center rounded-[8px] border border-evergreen px-6 text-[13px] font-medium uppercase tracking-[0.06em] text-evergreen transition-colors hover:bg-evergreen hover:text-white"
+                className="inline-flex h-11 items-center justify-center rounded-[8px] border border-evergreen px-6 text-[13px] font-medium uppercase tracking-[0.06em] text-evergreen transition-all duration-300 hover:bg-evergreen hover:text-white"
               >
                 Compare All Packages
               </Link>
-            </div>
+            </Reveal>
           </div>
         </section>
       ) : null}
@@ -229,37 +235,47 @@ export default async function HomePage() {
       {/* ============================ WHAT WE DO ============================ */}
       <section id="what-we-do" aria-labelledby="what-we-do-heading" className="bg-white pb-10 pt-6 md:pb-14 md:pt-8">
         <div className="container-page">
-          <h2 id="what-we-do-heading" className="dl-heading">
-            <span>What We Do</span>
-          </h2>
+          <Reveal direction="up" distance={50} duration={0.6}>
+            <h2 id="what-we-do-heading" className="dl-heading">
+              <span>What We Do</span>
+            </h2>
+          </Reveal>
           <div className="grid grid-cols-2 gap-[6px] lg:h-[640px] lg:grid-cols-3 lg:grid-rows-2 xl:h-[700px]">
-            {mosaic.map((tile) => (
-              <Link
+            {mosaic.map((tile, i) => (
+              <Reveal
                 key={tile.slug}
-                href={`/products/${tile.slug}`}
-                className={cn('group relative block overflow-hidden bg-[#2b172c]', tile.cls)}
+                direction="up"
+                delay={i * 0.1}
+                distance={70}
+                duration={0.65}
+                className={cn('group relative overflow-hidden bg-white', tile.cls)}
               >
-                <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]">
-                  <SmartImage
-                    media={tile.room?.heroImage}
-                    label={tile.room?.name ?? tile.label}
-                    seed={tile.slug}
-                    sizes="(min-width: 1024px) 55vw, 100vw"
+                <Link href={`/products/${tile.slug}`} className="relative block h-full w-full">
+                  <span className="absolute inset-0 transition-all duration-500 ease-out group-hover:scale-110 group-hover:opacity-20">
+                    <SmartImage
+                      media={tile.room?.heroImage}
+                      label={tile.room?.name ?? tile.label}
+                      seed={tile.slug}
+                      sizes="(min-width: 1024px) 55vw, 100vw"
+                    />
+                  </span>
+                  <span
+                    className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent transition-opacity duration-500 group-hover:opacity-0"
+                    aria-hidden="true"
                   />
-                </span>
-                <span className="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-[#814882]/45" aria-hidden="true" />
-                <span
-                  className={cn(
-                    'absolute inset-0 flex items-center justify-center px-3 text-center font-display font-black uppercase tracking-[0.03em] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.45)]',
-                    tile.titleCls,
-                  )}
-                >
-                  {tile.label}
-                </span>
-              </Link>
+                  <span
+                    className={cn(
+                      'absolute inset-0 flex items-center justify-center px-3 text-center font-display font-black uppercase tracking-[0.03em] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.45)] transition-all duration-500 group-hover:text-[#814882] group-hover:drop-shadow-none',
+                      tile.titleCls,
+                    )}
+                  >
+                    {tile.label}
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
-          <div className="mt-7 flex justify-center md:mt-8">
+          <Reveal direction="up" delay={0.1} distance={40} duration={0.55} className="mt-7 flex justify-center md:mt-8">
             <ButtonLink
               href="/contact"
               variant="primary"
@@ -267,22 +283,28 @@ export default async function HomePage() {
             >
               Talk to Our Design Consultant
             </ButtonLink>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ======================== PROCESS / COMPLETION ======================== */}
       <section aria-labelledby="completion-heading" className="bg-white pb-10 pt-6 md:pb-14 md:pt-8">
         <div className="container-page">
-          <h2 id="completion-heading" className="dl-heading dl-heading-lg">
-            <span>
-              Project Completion in <span className="accent">40 Working Days*</span>
-            </span>
-          </h2>
-          <CompletionSteps />
-          <p className="mt-6 text-center text-[11px] text-[#818285]">
-            *Indicative timeline for standard 2BHK &amp; 3BHK packages; final schedule depends on scope, site readiness and material selection.
-          </p>
+          <Reveal direction="up" distance={50} duration={0.6}>
+            <h2 id="completion-heading" className="dl-heading dl-heading-lg">
+              <span>
+                Project Completion in <span className="accent">40 Working Days*</span>
+              </span>
+            </h2>
+          </Reveal>
+          <Reveal direction="up" distance={60} duration={0.65}>
+            <CompletionSteps />
+          </Reveal>
+          <Reveal direction="up" delay={0.1} distance={30} duration={0.5}>
+            <p className="mt-6 text-center text-[11px] text-[#818285]">
+              *Indicative timeline for standard 2BHK &amp; 3BHK packages; final schedule depends on scope, site readiness and material selection.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -290,7 +312,7 @@ export default async function HomePage() {
       <section aria-label="About Gracewood Industry" className="bg-white py-8 md:py-12">
         <div className="container-page space-y-10 md:space-y-16">
           <div className="grid items-center gap-7 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14">
-            <div>
+            <Reveal direction="up" distance={80} duration={0.7}>
               <h2 className="dl-heading-left">Contemporary Home Interior Designers and Contractors in Nagercoil</h2>
               <div className="mt-4 space-y-4 text-[14.5px] leading-[1.78] text-[#4c4c4c] md:text-[15px]">
                 <p>
@@ -306,31 +328,35 @@ export default async function HomePage() {
               <ButtonLink href="/contact" variant="primary" className="mt-6 h-[42px] px-6 text-[13px]">
                 Book a Free Consultation
               </ButtonLink>
-            </div>
-            <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-              <SmartImage
-                media={interiorImage}
-                label="Gracewood kitchen interior"
-                seed="editorial-interiors"
-                sizes="(min-width: 1024px) 55vw, 100vw"
-              />
-            </div>
+            </Reveal>
+            <Reveal direction="up" delay={0.12} distance={90} duration={0.75} className="group relative aspect-[4/3] overflow-hidden bg-sand">
+              <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                <SmartImage
+                  media={interiorImage}
+                  label="Gracewood kitchen interior"
+                  seed="editorial-interiors"
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                />
+              </div>
+            </Reveal>
           </div>
 
           <div className="grid items-center gap-7 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#2b172c]">
-              <SmartImage
-                media={editorialFactoryImage}
-                label="Gracewood factory team"
-                seed="editorial-factory"
-                sizes="(min-width: 1024px) 55vw, 100vw"
-              />
+            <Reveal direction="up" delay={0.05} distance={90} duration={0.75} className="group relative aspect-[4/3] overflow-hidden bg-[#2b172c]">
+              <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                <SmartImage
+                  media={editorialFactoryImage}
+                  label="Gracewood factory team"
+                  seed="editorial-factory"
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" aria-hidden="true" />
               <p className="absolute inset-x-0 bottom-5 px-5 text-center text-[20px] font-semibold uppercase tracking-[0.03em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] md:bottom-7 md:text-[27px]">
                 Own Factory. Own Team.
               </p>
-            </div>
-            <div>
+            </Reveal>
+            <Reveal direction="up" delay={0.15} distance={80} duration={0.7}>
               <h2 className="dl-heading-left">Custom-made Home Interiors</h2>
               <div className="mt-4 space-y-4 text-[14.5px] leading-[1.78] text-[#4c4c4c] md:text-[15px]">
                 <p>
@@ -345,7 +371,7 @@ export default async function HomePage() {
               <ButtonLink href="/contact" variant="primary" className="mt-6 h-[42px] px-6 text-[13px]">
                 Book a Free Consultation
               </ButtonLink>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -354,37 +380,15 @@ export default async function HomePage() {
       {featuredTestimonials.length ? (
         <section aria-labelledby="customers-heading" className="bg-white py-8 md:py-14">
           <div className="container-page">
-            <h2
-              id="customers-heading"
-              className="text-center font-display text-[24px] font-normal uppercase leading-tight text-black sm:text-[28px] lg:text-[31px]"
-            >
-              <span className="font-medium text-[#814882]">{projectsStat}</span> Satisfied Customers
-            </h2>
-            <div
-              className={cn(
-                'mx-auto mt-8 grid max-w-[1180px] gap-x-6 gap-y-9 sm:grid-cols-2 lg:mt-11',
-                featuredTestimonials.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
-              )}
-            >
-              {featuredTestimonials.map((t) => {
-                const photo = one(t.photo)
-                const photoUrl = normalizeMediaUrl(photo?.url)
-                return (
-                  <Link key={t.id} href={`/testimonials/${t.slug}`} className="group flex flex-col items-center text-center">
-                    <div className="flex size-[132px] items-center justify-center overflow-hidden rounded-full border-[6px] border-white bg-[#f3e7f3] shadow-[0_3px_20px_rgba(0,0,0,0.12)] transition-transform duration-300 group-hover:scale-[1.03] lg:size-[158px]">
-                      {photoUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={photoUrl} alt={t.authorName} className="size-full object-cover" loading="lazy" />
-                      ) : (
-                        <span className="font-display text-[34px] font-medium text-[#814882]">{initials(t.authorName)}</span>
-                      )}
-                    </div>
-                    <p className="mt-4 text-[15px] font-medium text-black lg:text-[16px]">{t.authorName}</p>
-                    <p className="mt-1.5 line-clamp-2 max-w-[300px] text-[13.5px] leading-relaxed text-[#4c4c4c]">“{t.quote}”</p>
-                  </Link>
-                )
-              })}
-            </div>
+            <Reveal direction="up" distance={50} duration={0.6}>
+              <h2
+                id="customers-heading"
+                className="text-center font-display text-[24px] font-normal uppercase leading-tight text-black sm:text-[28px] lg:text-[31px]"
+              >
+                <span className="font-medium text-[#814882]">{projectsStat}</span> Satisfied Customers
+              </h2>
+            </Reveal>
+            <TestimonialCarousel items={testimonialItems} />
           </div>
         </section>
       ) : null}
@@ -403,7 +407,7 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
           <Link href="/videos" className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-white">
             <span className="grid size-[74px] place-items-center rounded-full bg-white/95 text-[#814882] shadow-[0_8px_30px_rgba(0,0,0,0.3)] transition-transform hover:scale-105">
-              <Play className="ml-1 size-7 fill-[#814882]" aria-hidden="true" />
+              <span className="ml-1 block size-0 border-y-[10px] border-l-[16px] border-y-transparent border-l-[#814882]" aria-hidden="true" />
             </span>
             <span className="text-[13px] font-medium uppercase tracking-[0.22em]">Watch Our Story</span>
           </Link>
@@ -413,7 +417,7 @@ export default async function HomePage() {
       {/* ============================= FACTORY ============================= */}
       <section aria-labelledby="factory-heading" className="bg-[#f8f8f8] py-11 md:py-20">
         <div className="container-page grid items-center gap-9 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
+          <Reveal direction="up" distance={80} duration={0.7} className="lg:col-span-5">
             <h2 id="factory-heading" className="dl-heading-left">
               Large Modular Furniture Factories
             </h2>
@@ -443,28 +447,34 @@ export default async function HomePage() {
             >
               Contact for Customized Home Interiors
             </ButtonLink>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:col-span-7">
             {[factoryImages[0] ?? one(kitchen?.heroImage), factoryImages[1] ?? one(bedroom?.heroImage)].map((img, i) => (
-              <div
+              <Reveal
                 key={i}
+                direction="up"
+                delay={0.12 + i * 0.12}
+                distance={90}
+                duration={0.75}
                 className={cn(
-                  'relative aspect-square overflow-hidden bg-white shadow-[0_6px_24px_rgba(0,0,0,0.08)]',
+                  'group relative aspect-square overflow-hidden bg-white shadow-[0_6px_24px_rgba(0,0,0,0.08)]',
                   i === 1 && 'mt-6 lg:mt-10',
                 )}
               >
-                <SmartImage
-                  media={img}
-                  label={i === 0 ? 'CNC production unit' : 'Assembly and finishing unit'}
-                  seed={`factory-unit-${i}`}
-                  sizes="(min-width: 1024px) 28vw, 50vw"
-                />
+                <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]">
+                  <SmartImage
+                    media={img}
+                    label={i === 0 ? 'CNC production unit' : 'Assembly and finishing unit'}
+                    seed={`factory-unit-${i}`}
+                    sizes="(min-width: 1024px) 28vw, 50vw"
+                  />
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" aria-hidden="true" />
                 <p className="absolute bottom-3 right-4 text-[10px] font-medium uppercase tracking-[0.16em] text-white md:text-[12px]">
                   {i === 0 ? 'Unit 1 · CNC' : 'Unit 2 · Assembly'}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -474,42 +484,43 @@ export default async function HomePage() {
       {blog.docs.length ? (
         <section aria-labelledby="blogs-heading" className="bg-white py-11 md:py-20">
           <div className="container-page">
-            <div className="mb-7 flex flex-wrap items-center justify-between gap-4 md:mb-9">
-              <h2 id="blogs-heading" className="dl-heading-left">
-                Latest Blogs
-              </h2>
-              <Link href="/blog" className="dl-outline-btn">
-                View All Blog
-              </Link>
-            </div>
-            <div
-              className={cn(
-                'grid gap-x-6 gap-y-8 sm:grid-cols-2',
-                blog.docs.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
-              )}
-            >
-              {blog.docs.slice(0, blog.docs.length >= 4 ? 4 : 3).map((post) => (
-                <Link key={post.id} href={`/blog/${post.slug}`} className="group block">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-sand">
-                    <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.05]">
-                      <SmartImage
-                        media={post.heroImage}
-                        label={post.title}
-                        seed={post.slug}
-                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      />
-                    </div>
-                  </div>
-                  <h3 className="mt-4 text-[16px] font-normal leading-snug text-[#1c1c1c] transition-colors group-hover:text-[#814882] lg:text-[19px]">
-                    {post.title}
-                  </h3>
-                  <div className="mt-3 flex items-center justify-between border-t border-[#e6e6e6] pt-3 text-[12.5px] text-[#4c4c4c]">
-                    <span>{formatDate(post.publishedAt)}</span>
-                    {post.readTimeMinutes ? <span>{post.readTimeMinutes} min read</span> : null}
-                  </div>
+            <div className="mb-7 flex flex-wrap items-center justify-between gap-4 overflow-x-clip md:mb-9">
+              <Reveal direction="right" distance={80} duration={0.65}>
+                <h2 id="blogs-heading" className="dl-heading-left">
+                  Latest Blogs
+                </h2>
+              </Reveal>
+              <Reveal direction="left" distance={80} duration={0.65}>
+                <Link href="/blog" className="dl-outline-btn">
+                  View All Blog
                 </Link>
-              ))}
+              </Reveal>
             </div>
+            <AutoRail>
+              {blog.docs.slice(0, 3).map((post, i) => (
+                <Reveal key={post.id} direction="up" delay={i * 0.12} distance={70} duration={0.65} className="h-full">
+                  <Link href={`/blog/${post.slug}`} className="group block h-full">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+                      <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.08]">
+                        <SmartImage
+                          media={post.heroImage}
+                          label={post.title}
+                          seed={post.slug}
+                          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        />
+                      </div>
+                    </div>
+                    <h3 className="mt-4 text-[16px] font-normal leading-snug text-[#1c1c1c] transition-colors duration-300 group-hover:text-[#814882] lg:text-[19px]">
+                      {post.title}
+                    </h3>
+                    <div className="mt-3 flex items-center justify-between border-t border-[#e6e6e6] pt-3 text-[12.5px] text-[#4c4c4c]">
+                      <span>{formatDate(post.publishedAt)}</span>
+                      {post.readTimeMinutes ? <span>{post.readTimeMinutes} min read</span> : null}
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </AutoRail>
           </div>
         </section>
       ) : null}

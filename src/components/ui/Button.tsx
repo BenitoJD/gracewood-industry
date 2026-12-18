@@ -6,13 +6,13 @@ export type ButtonVariant = 'primary' | 'brass' | 'outline' | 'ghost' | 'light' 
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-evergreen text-white hover:bg-[#6c3a6d] shadow-[0_2px_10px_rgba(129,72,130,0.25)]',
-  brass: 'bg-brass text-[#211321] hover:bg-[#ffd449] font-medium',
+  primary: 'btn-sweep bg-evergreen text-white shadow-[0_2px_10px_rgba(129,72,130,0.25)] [--sweep-color:#996c9a]',
+  brass: 'btn-sweep bg-brass text-[#211321] font-medium [--sweep-color:#ffd449]',
   outline: 'border border-evergreen text-evergreen hover:bg-evergreen hover:text-white',
   ghost: 'text-evergreen hover:bg-[#f7eff7]',
   light: 'bg-white text-evergreen hover:bg-[#f7eff7]',
   whatsapp: 'bg-whatsapp text-white hover:brightness-95',
-  dark: 'bg-[#2b172c] text-white hover:bg-[#452a46]',
+  dark: 'btn-sweep bg-[#2b172c] text-white [--sweep-color:#814882]',
 }
 
 const SIZES: Record<ButtonSize, string> = {

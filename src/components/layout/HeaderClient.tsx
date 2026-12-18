@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDown, Menu, Phone, Search, X } from 'lucide-react'
+import { ChevronDown, Phone, Search, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -46,6 +46,9 @@ const WHAT_WE_DO_LINKS = [
   { label: 'Our Services', href: '/services' },
 ]
 
+/** Routes that start with a plain white header instead of an image banner. Everything else starts with PageHero or the home hero. */
+const NO_HERO_RE = /^\/thank-you$|^\/blog\/(?!category(?:\/|$))[^/]+$/
+
 function prettyPhone(raw: string | null | undefined, fallback: string) {
   if (!raw) return fallback
   const d = raw.replace(/\D/g, '')
@@ -59,19 +62,32 @@ function telHref(raw: string | null | undefined, fallback: string) {
   const d = raw.replace(/\D/g, '')
   if (d.length === 10) return `+91${d}`
   if (d.length >= 11) return `+${d}`
-  return fallback.replace(/^\+/, '+')
+  return fallback
 }
 
 export function HeaderClient(props: HeaderProps) {
   const { phone, phoneE164, whatsappHref, rooms, packages, locations } = props
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const pathname = usePathname()
+  const pathname = usePathname() || '/'
   const closeDrawer = () => setOpen(false)
-  const isHome = pathname === '/'
+  // D'LIFE shows a transparent header over the banner, then swaps to a white sticky header on scroll.
+  const [hasHero, setHasHero] = useState(() => !NO_HERO_RE.test(pathname))
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    // Confirm from the rendered DOM (PageHero renders `.hero-under-header`) so CMS/fallback routes stay accurate.
+    const id = window.requestAnimationFrame(() => setHasHero(Boolean(document.querySelector('main .hero-under-header'))))
+    return () => window.cancelAnimationFrame(id)
+  }, [pathname])
+
+  const onHero = !scrolled && hasHero
+  const lightText = onHero
+  const isHome = pathname === '/'
+  const navText = lightText ? 'text-white' : scrolled ? 'text-[#212529]' : 'text-[#4c4c4c]'
+
+  useEffect(() => {
+    // D'LIFE swaps to the sticky header once pageYOffset >= 400.
+    const onScroll = () => setScrolled(window.scrollY >= 400)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -85,19 +101,24 @@ export function HeaderClient(props: HeaderProps) {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
     }
   }, [open])
 
   const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href + '/'))
+  const whatWeDoActive = ['/design-and-build', '/factory', '/services'].some((p) => pathname === p || pathname.startsWith(p + '/'))
   const companyActive =
     ['/about', '/factory', '/services', '/design-and-build', '/videos', '/testimonials', '/blog', '/careers', '/faq', '/contact', '/referrals'].some(
       (p) => pathname === p || pathname.startsWith(p + '/'),
     ) || pathname.startsWith('/projects')
   const productsActive = pathname.startsWith('/products')
   const locationsActive = pathname.startsWith('/locations') || pathname.startsWith('/showrooms')
-  const whatWeDoActive = ['/design-and-build', '/factory', '/services'].some((p) => pathname === p || pathname.startsWith(p + '/'))
   const citiesText = locations.length
     ? locations.map((l) => l.city.toUpperCase()).join(' - ')
     : 'NAGERCOIL - KANYAKUMARI - TIRUNELVELI - THIRUVANANTHAPURAM'
@@ -109,97 +130,130 @@ export function HeaderClient(props: HeaderProps) {
     return acc
   }, {})
 
-  const navLinkCls = (active: boolean) =>
-    cn(
-      'relative inline-flex h-full items-center whitespace-nowrap transition-colors hover:text-brass',
-      active ? 'text-brass' : 'text-white',
-    )
-  const triggerCls = (active: boolean) =>
-    cn(
-      'relative inline-flex h-full items-center gap-1 whitespace-nowrap uppercase transition-colors hover:text-brass',
-      active ? 'text-brass' : 'text-white',
-    )
-  const activeBar = <span className="absolute inset-x-0 bottom-[17px] h-[2px] bg-brass" aria-hidden="true" />
-
-  const panelWrap = 'invisible absolute top-full z-50 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100'
-  const panelCls = 'rounded-[8px] border border-[#e5e5e5] bg-white p-2 normal-case tracking-normal text-[#212529] shadow-xl'
-  const dropLinkCls = 'block rounded-[4px] px-3 py-2 text-[14px] leading-snug text-[#212529] transition-colors hover:bg-[#f7eff7] hover:text-[#814882]'
+  const triggerCls = 'group relative flex h-full shrink-0 items-center px-1.5 xl:px-2.5 3xl:px-3'
+  const triggerBtnCls = cn(
+    'relative inline-flex h-full items-center gap-1 whitespace-nowrap uppercase transition-colors duration-300',
+    navText,
+  )
+  const linkCls = triggerBtnCls
+  const panelCls =
+    'invisible absolute top-full z-50 translate-y-[13px] border border-[#e6e6e6] bg-white normal-case tracking-normal text-[#212529] opacity-0 shadow-[0_10px_30px_rgba(0,0,0,0.14)] transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100'
+  const dropLinkCls =
+    'block border-b border-[#e3e3e3] px-5 py-[15px] text-[14px] font-medium uppercase leading-snug text-black transition-colors duration-300 last:border-b-0 hover:bg-[#814882] hover:text-white'
 
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-[60] w-full text-white transition-[background-color,box-shadow] duration-300',
-        isHome && !scrolled
-          ? 'bg-gradient-to-b from-black/75 via-black/35 to-transparent'
-          : 'bg-[#2b172c] shadow-[0_2px_18px_rgba(0,0,0,0.22)]',
-      )}
-    >
-      <div className="flex w-full items-stretch lg:px-10">
-        {/* Logo block */}
-        <div className="flex h-[68px] w-[132px] shrink-0 items-center justify-center bg-white lg:h-[101px] lg:w-[160px] lg:bg-[#814882]">
-          <Logo tone="purple" size="sm" className="lg:hidden" />
-          <Logo tone="white" className="hidden lg:inline-flex" />
-        </div>
+    <>
+      <header
+        className={cn(
+          'inset-x-0 top-0 z-[60] w-full transition-[background-color,box-shadow,color,transform] duration-300',
+          scrolled ? 'fixed' : 'absolute',
+          onHero ? 'bg-transparent text-white' : 'bg-white text-[#212529]',
+          !onHero && scrolled && 'shadow-[0_0_25px_rgba(0,0,0,0.1)]',
+          scrolled && 'header-sticky-in max-lg:-translate-y-full',
+        )}
+      >
+        {/* D'LIFE #Header::before: 234px soft black fade over the hero when the header is transparent */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            'pointer-events-none absolute inset-x-0 top-0 h-[234px] bg-gradient-to-b from-black/60 via-black/25 to-transparent transition-opacity duration-300',
+            onHero ? 'opacity-100' : 'opacity-0',
+          )}
+        />
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          {/* Top utility strip (desktop) */}
-          <div className="hidden h-[32px] items-center justify-end gap-4 border-b border-white/20 px-3 text-white lg:flex xl:gap-5 xl:px-5">
-            <p className="min-w-0 flex-1 truncate text-[11px] uppercase tracking-[0.03em] text-white/95 xl:text-[13px]">{citiesText}</p>
-            <div className="group relative shrink-0">
-              <button type="button" className="flex items-center gap-2.5 text-white" aria-haspopup="true">
-                <span className="grid size-[25px] place-items-center rounded-full bg-[#814882]">
-                  <Phone className="size-3 fill-white text-white" aria-hidden="true" />
-                </span>
-                <span className="text-[12px] uppercase leading-none tracking-[0.04em] xl:text-[14px]">Call Now</span>
-                <ChevronDown className="size-3 opacity-80 transition-transform group-hover:rotate-180" aria-hidden="true" />
-              </button>
-              <div className={cn(panelWrap, 'right-0 w-64')}>
-                <div className={panelCls}>
-                  {locations.length ? (
-                    locations.map((l) => (
-                      <a
-                        key={l.slug}
-                        href={`tel:${telHref(l.phone, phoneE164)}`}
-                        className="flex items-center justify-between gap-3 rounded-[4px] px-3 py-2 text-[13px] transition-colors hover:bg-[#f7eff7]"
-                      >
-                        <span className="font-medium uppercase text-[#814882]">{l.city}</span>
-                        <span className="text-[#4c4c4c]">{prettyPhone(l.phone, phone)}</span>
-                      </a>
-                    ))
-                  ) : (
-                    <a href={`tel:${phoneE164}`} className="block rounded-[4px] px-3 py-2 text-[13px] text-[#4c4c4c]">
-                      {phone}
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-            <Link
-              href="/search"
-              aria-label="Search the website"
-              className="grid size-7 shrink-0 place-items-center rounded-full text-white transition-colors hover:text-brass"
-            >
-              <Search className="size-4" aria-hidden="true" />
-            </Link>
+        <div className="relative z-10 flex w-full items-stretch pl-[22px] lg:px-10">
+          {/* Logo block — white card with purple wordmark on mobile, purple block with white logo on desktop (D'LIFE) */}
+          <div
+            className={cn(
+              'flex shrink-0 items-center justify-center bg-white transition-[height] duration-300 lg:w-[160px] lg:bg-[#814882]',
+              'w-[152px]',
+              scrolled
+                ? 'h-[68px] min-[380px]:h-[84px] lg:h-[60px]'
+                : 'h-[68px] min-[380px]:h-[84px] lg:h-[101px]',
+            )}
+          >
+            <Logo tone="purple" size="sm" className="lg:hidden" />
+            <Logo tone="white" size="sm" className="hidden lg:inline-flex xl:hidden" />
+            <Logo tone="white" className="hidden xl:inline-flex" />
           </div>
 
-          {/* Desktop navigation */}
-          <nav
-            aria-label="Primary"
-            className="hidden h-[69px] items-center gap-x-2 whitespace-nowrap px-3 text-[12px] uppercase tracking-[0.015em] text-white lg:flex xl:gap-x-6 xl:px-5 xl:text-[16px]"
-          >
-            <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className={navLinkCls(pathname === '/')}>
-              Home
-            </Link>
+          <div className="flex min-w-0 flex-1 flex-col">
+            {/* Top utility strip (.TopMenu) — 41px, hidden when scrolled, like D'LIFE #TopHeader */}
+            {!scrolled ? (
+              <div
+                className={cn(
+                  'hidden h-[41px] items-center justify-end gap-5 border-b px-0 text-[13px] lg:flex xl:text-[14px]',
+                  lightText ? 'border-white/20 text-white' : 'border-[#e5e5e5] text-[#4c4c4c]',
+                )}
+              >
+                <p className="ml-auto min-w-0 truncate uppercase leading-none tracking-[0.02em]">{citiesText}</p>
+                <div className="group relative shrink-0">
+                  <button
+                    type="button"
+                    className={cn(
+                      'flex h-[25px] items-center gap-2.5 transition-colors duration-300',
+                      lightText ? 'text-white' : 'text-[#4c4c4c] hover:text-[#814882]',
+                    )}
+                    aria-haspopup="true"
+                  >
+                    <span className="grid size-[25px] place-items-center rounded-full bg-[#814882]">
+                      <Phone className="size-[11px] fill-white text-white" aria-hidden="true" />
+                    </span>
+                    <span className="text-[14px] uppercase leading-none tracking-[0.02em] xl:text-[15px]">Call Now</span>
+                    <ChevronDown className="size-3 opacity-70 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
+                  </button>
+                  <div className={cn(panelCls, 'right-0 w-[260px]')}>
+                    {locations.length ? (
+                      locations.map((l) => (
+                        <a
+                          key={l.slug}
+                          href={`tel:${telHref(l.phone, phoneE164)}`}
+                          className="flex items-center justify-between gap-3 px-5 py-2.5 text-[13px] transition-colors duration-200 hover:bg-[#814882] hover:text-white"
+                        >
+                          <span className="font-medium uppercase">{l.city}</span>
+                          <span>{prettyPhone(l.phone, phone)}</span>
+                        </a>
+                      ))
+                    ) : (
+                      <a href={`tel:${phoneE164}`} className="block px-5 py-2.5 text-[13px] text-[#4c4c4c]">
+                        {phone}
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <Link
+                  href="/search"
+                  aria-label="Search the website"
+                  className={cn(
+                    'grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300',
+                    lightText ? 'text-white' : 'text-[#4c4c4c] hover:text-[#814882]',
+                  )}
+                >
+                  <Search className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            ) : null}
 
-            <div className="group relative flex h-full items-center">
-              <button type="button" className={triggerCls(companyActive)} aria-haspopup="true">
-                Company
-                <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
-                {companyActive ? activeBar : null}
-              </button>
-              <div className={cn(panelWrap, 'left-0 w-56')}>
-                <div className={panelCls}>
+            {/* Desktop navigation — 60px row, 17px uppercase links at 1440px with 12px horizontal padding (D'LIFE) */}
+            <nav
+              aria-label="Primary"
+              className={cn(
+                'hidden h-[60px] items-center whitespace-nowrap pl-2 pr-0 text-[12px] uppercase tracking-[0.015em] transition-[color] duration-300 lg:flex lg:text-[12.5px] xl:pl-3 xl:text-[15px] 3xl:pl-5 3xl:text-[17px]',
+                navText,
+              )}
+            >
+              <Link href="/" aria-current={pathname === '/' ? 'page' : undefined} className={cn(triggerCls, linkCls)}>
+                Home
+                <span className="dl-nav-underline" data-active={pathname === '/' ? 'true' : 'false'} aria-hidden="true" />
+              </Link>
+
+              <div className={triggerCls}>
+                <button type="button" className={triggerBtnCls} aria-haspopup="true">
+                  Company
+                  <ChevronDown className="size-3.5 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
+                  <span className="dl-nav-underline" data-active={companyActive ? 'true' : 'false'} aria-hidden="true" />
+                </button>
+                <div className={cn(panelCls, 'left-0 w-[225px]')}>
                   {COMPANY_LINKS.map((l) => (
                     <Link key={l.label} href={l.href} className={dropLinkCls}>
                       {l.label}
@@ -207,16 +261,14 @@ export function HeaderClient(props: HeaderProps) {
                   ))}
                 </div>
               </div>
-            </div>
 
-            <div className="group relative flex h-full items-center">
-              <button type="button" className={triggerCls(whatWeDoActive)} aria-haspopup="true">
-                What We Do
-                <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
-                {whatWeDoActive ? activeBar : null}
-              </button>
-              <div className={cn(panelWrap, 'left-0 w-60')}>
-                <div className={panelCls}>
+              <div className={triggerCls}>
+                <button type="button" className={triggerBtnCls} aria-haspopup="true">
+                  What We Do
+                  <ChevronDown className="size-3.5 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
+                  <span className="dl-nav-underline" data-active={whatWeDoActive ? 'true' : 'false'} aria-hidden="true" />
+                </button>
+                <div className={cn(panelCls, 'left-0 w-[225px]')}>
                   {WHAT_WE_DO_LINKS.map((l) => (
                     <Link key={l.href} href={l.href} className={dropLinkCls}>
                       {l.label}
@@ -224,19 +276,17 @@ export function HeaderClient(props: HeaderProps) {
                   ))}
                 </div>
               </div>
-            </div>
 
-            <div className="group relative flex h-full items-center">
-              <button type="button" className={triggerCls(productsActive)} aria-haspopup="true">
-                Products
-                <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
-                {productsActive ? activeBar : null}
-              </button>
-              <div className={cn(panelWrap, 'left-1/2 w-[560px] -translate-x-1/2')}>
-                <div className={cn(panelCls, 'p-4')}>
+              <div className={triggerCls}>
+                <button type="button" className={triggerBtnCls} aria-haspopup="true">
+                  Products
+                  <ChevronDown className="size-3.5 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
+                  <span className="dl-nav-underline" data-active={productsActive ? 'true' : 'false'} aria-hidden="true" />
+                </button>
+                <div className={cn(panelCls, 'left-1/2 w-[560px] -translate-x-1/2 p-4 group-hover:-translate-x-1/2 group-focus-within:-translate-x-1/2')}>
                   <div className="grid grid-cols-2 gap-1">
                     {rooms.slice(0, 8).map((r) => (
-                      <Link key={r.slug} href={`/products/${r.slug}`} className="rounded-[4px] px-3 py-2.5 transition-colors hover:bg-[#f7eff7]">
+                      <Link key={r.slug} href={`/products/${r.slug}`} className="px-3 py-2.5 transition-colors duration-200 hover:bg-[#f7eff7]">
                         <span className="block text-[15px] font-medium uppercase text-[#814882]">{r.name}</span>
                         {r.tagline ? <span className="mt-0.5 line-clamp-1 block text-[12px] text-[#818285]">{r.tagline}</span> : null}
                       </Link>
@@ -252,33 +302,35 @@ export function HeaderClient(props: HeaderProps) {
                   </div>
                 </div>
               </div>
-            </div>
 
-            <Link href="/offers" aria-current={isActive('/offers') ? 'page' : undefined} className={navLinkCls(isActive('/offers'))}>
-              Offers
-              {isActive('/offers') ? activeBar : null}
-            </Link>
+              <Link href="/offers" aria-current={isActive('/offers') ? 'page' : undefined} className={cn(triggerCls, linkCls)}>
+                Offers
+                <span className="dl-nav-underline" data-active={isActive('/offers') ? 'true' : 'false'} aria-hidden="true" />
+              </Link>
 
-            <Link href="/gallery" aria-current={isActive('/gallery') ? 'page' : undefined} className={navLinkCls(isActive('/gallery'))}>
-              Gallery
-              {isActive('/gallery') ? activeBar : null}
-            </Link>
+              <Link href="/gallery" aria-current={isActive('/gallery') ? 'page' : undefined} className={cn(triggerCls, linkCls)}>
+                Gallery
+                <span className="dl-nav-underline" data-active={isActive('/gallery') ? 'true' : 'false'} aria-hidden="true" />
+              </Link>
 
-            <div className="group relative flex h-full items-center">
-              <button type="button" className={triggerCls(locationsActive)} aria-haspopup="true">
-                Locations
-                <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
-                {locationsActive ? activeBar : null}
-              </button>
-              <div className={cn(panelWrap, 'left-1/2 w-[440px] -translate-x-1/2')}>
-                <div className={cn(panelCls, 'p-4')}>
+              <div className={triggerCls}>
+                <button type="button" className={triggerBtnCls} aria-haspopup="true">
+                  Locations
+                  <ChevronDown className="size-3.5 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
+                  <span className="dl-nav-underline" data-active={locationsActive ? 'true' : 'false'} aria-hidden="true" />
+                </button>
+                <div className={cn(panelCls, 'left-auto right-0 w-[600px] p-4')}>
                   <div className="grid gap-4 sm:grid-cols-2">
                     {Object.entries(groupedLocations).map(([state, list]) => (
                       <div key={state}>
-                        <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#814882]">{state}</p>
+                        <p className="px-2 text-[16px] font-bold uppercase leading-none text-[#555]">{state}</p>
                         <div className="mt-1">
                           {list.map((l) => (
-                            <Link key={l.slug} href={`/locations/${l.slug}`} className={dropLinkCls}>
+                            <Link
+                              key={l.slug}
+                              href={`/locations/${l.slug}`}
+                              className="block px-2 py-[6px] text-[13px] font-normal leading-snug text-black transition-colors duration-300 hover:text-[#814882]"
+                            >
                               Interiors in {l.city}
                             </Link>
                           ))}
@@ -300,135 +352,139 @@ export function HeaderClient(props: HeaderProps) {
                   </div>
                 </div>
               </div>
-            </div>
 
-            <Link href="/blog" aria-current={isActive('/blog') ? 'page' : undefined} className={navLinkCls(isActive('/blog'))}>
-              Blogs
-              {isActive('/blog') ? activeBar : null}
-            </Link>
+              <Link href="/blog" aria-current={isActive('/blog') ? 'page' : undefined} className={cn(triggerCls, linkCls)}>
+                Blogs
+                <span className="dl-nav-underline" data-active={isActive('/blog') ? 'true' : 'false'} aria-hidden="true" />
+              </Link>
 
-            <Link href="/contact" aria-current={isActive('/contact') ? 'page' : undefined} className={navLinkCls(isActive('/contact'))}>
-              Contact
-              {isActive('/contact') ? activeBar : null}
-            </Link>
+              <Link href="/contact" aria-current={isActive('/contact') ? 'page' : undefined} className={cn(triggerCls, linkCls)}>
+                Contact
+                <span className="dl-nav-underline" data-active={isActive('/contact') ? 'true' : 'false'} aria-hidden="true" />
+              </Link>
 
+              {/* D'LIFE hamburger: 22px wide, 2px lines, short middle bar that expands on hover */}
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={open}
+                className={cn(
+                  'group/ml ml-auto flex h-full w-[44px] shrink-0 items-center justify-center transition-colors duration-300 3xl:w-[52px]',
+                  lightText ? 'text-white' : scrolled ? 'text-[#000]' : 'text-[#4c4c4c]',
+                )}
+              >
+                <span className="flex w-[22px] flex-col items-start gap-[4px]" aria-hidden="true">
+                  <span className="block h-[2px] w-full bg-current transition-all duration-300" />
+                  <span className="block h-[2px] w-1/2 bg-current transition-all duration-300 group-hover/ml:w-full" />
+                  <span className="block h-[2px] w-full bg-current transition-all duration-300" />
+                </span>
+              </button>
+            </nav>
+
+            {/* Mobile: transparent header shows only the logo card, then hides on scroll (D'LIFE) */}
+            <div className="h-[68px] min-[380px]:h-[84px] lg:hidden" aria-hidden="true" />
+          </div>
+        </div>
+      </header>
+
+      {/* Left-sliding purple side drawer (D'LIFE #HeaderMenu), always mounted for smooth transitions */}
+      <div className={cn('fixed inset-0 z-[80]', open ? 'visible' : 'invisible')} aria-hidden={!open}>
+        <div
+          onClick={closeDrawer}
+          className={cn('absolute inset-0 bg-black/55 transition-opacity duration-300', open ? 'opacity-100' : 'opacity-0')}
+        />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className={cn(
+            'dl-drawer-panel absolute inset-y-0 left-0 flex w-[min(88vw,390px)] flex-col bg-[#814882] text-white shadow-2xl',
+            open ? 'translate-x-0' : '-translate-x-full',
+          )}
+        >
+          <div className="flex h-[84px] shrink-0 items-center justify-between border-b border-white/15 px-5">
+            <Logo tone="white" size="sm" href="/" />
             <button
               type="button"
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
-              aria-expanded={open}
-              className="ml-auto hidden size-9 shrink-0 items-center justify-center text-white transition-colors hover:text-brass lg:inline-flex"
+              onClick={() => setOpen(false)}
+              className="grid size-10 place-items-center rounded-full text-white transition-colors hover:bg-white/15"
+              aria-label="Close menu"
             >
-              <Menu className="size-7" strokeWidth={1.35} aria-hidden="true" />
+              <X className="size-5" aria-hidden="true" />
             </button>
-          </nav>
+          </div>
 
-          {/* Mobile header controls */}
-          <div className="flex h-[68px] items-center justify-end gap-1 px-2 lg:hidden">
+          <div className="flex-1 overflow-y-auto px-5 py-5">
             <Link
               href="/search"
-              aria-label="Search the website"
-              className="grid size-10 place-items-center text-white transition-colors hover:text-brass"
+              onClick={closeDrawer}
+              className="mb-5 flex h-12 items-center gap-2.5 border border-white/25 bg-white/10 px-4 text-[14px] text-white/85 transition-colors hover:border-white/60 hover:bg-white/15"
             >
-              <Search className="size-[19px]" aria-hidden="true" />
+              <Search className="size-4 text-white" aria-hidden="true" /> Search packages, products, guides…
             </Link>
-            <a
+
+            <MobileLink href="/" onNavigate={closeDrawer}>
+              Home
+            </MobileLink>
+            <MobileGroup
+              title="Offers"
+              href="/offers"
+              onNavigate={closeDrawer}
+              links={packages.slice(0, 4).map((p) => ({ label: `${p.title} · ${p.bhk}`, href: `/offers/${p.slug}` }))}
+            />
+            <MobileGroup
+              title="Products"
+              href="/products"
+              onNavigate={closeDrawer}
+              links={rooms.map((r) => ({ label: r.name, href: `/products/${r.slug}` }))}
+            />
+            <MobileLink href="/gallery" onNavigate={closeDrawer}>
+              Gallery
+            </MobileLink>
+            <MobileGroup
+              title="Locations"
+              href="/locations"
+              onNavigate={closeDrawer}
+              links={locations.map((l) => ({ label: `Interiors in ${l.city}`, href: `/locations/${l.slug}` }))}
+            />
+            <MobileGroup title="What We Do" href="/design-and-build" onNavigate={closeDrawer} links={WHAT_WE_DO_LINKS} />
+            <MobileGroup title="Company" href="/about" onNavigate={closeDrawer} links={COMPANY_LINKS} />
+            <MobileLink href="/blog" onNavigate={closeDrawer}>
+              Blogs
+            </MobileLink>
+            <MobileLink href="/contact" onNavigate={closeDrawer}>
+              Contact
+            </MobileLink>
+
+            <div className="mt-7 border border-white/20 bg-white/10 p-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#fcc524]">Free Estimate</p>
+              <p className="mt-1 text-[19px] font-medium text-white">Know your budget before you talk to anyone.</p>
+              <p className="mt-1 text-[13px] text-white/75">Takes under a minute. No phone number needed until you are ready.</p>
+              <ButtonLink href="/estimate" variant="brass" className="mt-4 w-full" onClick={closeDrawer}>
+                Start Free Estimate
+              </ButtonLink>
+            </div>
+          </div>
+
+          <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-white/15 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <ButtonLink
               href={`tel:${phoneE164}`}
-              aria-label={`Call ${phone}`}
-              className="grid size-10 place-items-center text-white transition-colors hover:text-brass"
+              variant="outline"
+              size="md"
+              external
+              onClick={closeDrawer}
+              className="border-white/60 text-white hover:bg-white hover:text-[#814882]"
             >
-              <Phone className="size-[18px]" aria-hidden="true" />
-            </a>
+              <Phone className="size-4" aria-hidden="true" /> Call now
+            </ButtonLink>
+            <ButtonLink href={whatsappHref} variant="whatsapp" size="md" external onClick={closeDrawer}>
+              WhatsApp
+            </ButtonLink>
           </div>
         </div>
       </div>
-
-      {/* Side drawer (desktop hamburger + mobile MENU button) */}
-      {open ? (
-        <div className="fixed inset-0 z-[80] flex justify-end bg-black/55 backdrop-blur-[2px]" onClick={closeDrawer}>
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            className="relative flex h-full w-full max-w-[390px] flex-col bg-white text-[#212529] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex h-[68px] shrink-0 items-center justify-between bg-[#814882] px-5 text-white">
-              <Logo tone="white" size="sm" href="/" />
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="grid size-10 place-items-center rounded-full text-white transition-colors hover:bg-white/15"
-                aria-label="Close menu"
-              >
-                <X className="size-5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-5 py-5">
-              <Link
-                href="/search"
-                onClick={closeDrawer}
-                className="mb-5 flex h-11 items-center gap-2.5 border border-[#e0e0e0] bg-[#fafafa] px-3.5 text-[14px] text-[#818285] transition-colors hover:border-[#814882]"
-              >
-                <Search className="size-4 text-[#814882]" aria-hidden="true" /> Search packages, products, guides…
-              </Link>
-
-              <MobileLink href="/" onNavigate={closeDrawer}>
-                Home
-              </MobileLink>
-              <MobileGroup
-                title="Offers"
-                href="/offers"
-                onNavigate={closeDrawer}
-                links={packages.slice(0, 4).map((p) => ({ label: `${p.title} · ${p.bhk}`, href: `/offers/${p.slug}` }))}
-              />
-              <MobileGroup
-                title="Products"
-                href="/products"
-                onNavigate={closeDrawer}
-                links={rooms.map((r) => ({ label: r.name, href: `/products/${r.slug}` }))}
-              />
-              <MobileLink href="/gallery" onNavigate={closeDrawer}>
-                Gallery
-              </MobileLink>
-              <MobileGroup
-                title="Locations"
-                href="/locations"
-                onNavigate={closeDrawer}
-                links={locations.map((l) => ({ label: `Interiors in ${l.city}`, href: `/locations/${l.slug}` }))}
-              />
-              <MobileGroup title="What We Do" href="/design-and-build" onNavigate={closeDrawer} links={WHAT_WE_DO_LINKS} />
-              <MobileGroup title="Company" href="/about" onNavigate={closeDrawer} links={COMPANY_LINKS} />
-              <MobileLink href="/blog" onNavigate={closeDrawer}>
-                Blogs
-              </MobileLink>
-              <MobileLink href="/contact" onNavigate={closeDrawer}>
-                Contact
-              </MobileLink>
-
-              <div className="mt-7 bg-[#f7eff7] p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#814882]">Free Estimate</p>
-                <p className="mt-1 text-[19px] font-medium text-[#212529]">Know your budget before you talk to anyone.</p>
-                <p className="mt-1 text-[13px] text-[#4c4c4c]">Takes under a minute. No phone number needed until you are ready.</p>
-                <ButtonLink href="/estimate" variant="primary" className="mt-4 w-full" onClick={closeDrawer}>
-                  Start Free Estimate
-                </ButtonLink>
-              </div>
-            </div>
-
-            <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-[#e8e8e8] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <ButtonLink href={`tel:${phoneE164}`} variant="outline" size="md" external onClick={closeDrawer}>
-                <Phone className="size-4" aria-hidden="true" /> Call now
-              </ButtonLink>
-              <ButtonLink href={whatsappHref} variant="whatsapp" size="md" external onClick={closeDrawer}>
-                WhatsApp
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
-      ) : null}
-    </header>
+    </>
   )
 }
 
@@ -445,10 +501,10 @@ function MobileLink({
     <Link
       href={href}
       onClick={onNavigate}
-      className="flex items-center justify-between border-b border-[#ececec] py-3.5 text-[16px] font-normal uppercase tracking-[0.02em] text-[#212529] transition-colors hover:text-[#814882]"
+      className="group/ml flex items-center justify-between border-b border-white/15 py-3.5 text-[18px] font-normal uppercase tracking-[0.02em] text-white transition-colors duration-200 hover:text-[#fcc524]"
     >
       {children}
-      <span aria-hidden="true" className="text-[#814882]">
+      <span aria-hidden="true" className="text-white/70 transition-transform duration-200 group-hover/ml:translate-x-1">
         →
       </span>
     </Link>
@@ -473,17 +529,17 @@ function MobileGroup({
       </MobileLink>
     )
   return (
-    <details className="group border-b border-[#ececec]">
-      <summary className="flex cursor-pointer items-center justify-between py-3.5 text-[16px] font-normal uppercase tracking-[0.02em] text-[#212529]">
+    <details className="group border-b border-white/15">
+      <summary className="flex cursor-pointer items-center justify-between py-3.5 text-[18px] font-normal uppercase tracking-[0.02em] text-white">
         {title}
-        <ChevronDown className="size-4 text-[#814882] transition-transform group-open:rotate-180" aria-hidden="true" />
+        <ChevronDown className="size-4 text-white/80 transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
       </summary>
       <div className="pb-3 pl-3">
-        <Link href={href} onClick={onNavigate} className="block py-2 text-[14px] font-medium text-[#814882]">
+        <Link href={href} onClick={onNavigate} className="block py-2 text-[14px] font-medium text-[#fcc524]">
           View all {title.toLowerCase()} →
         </Link>
         {links.map((l) => (
-          <Link key={l.href} href={l.href} onClick={onNavigate} className="block py-2 text-[15px] text-[#4c4c4c] hover:text-[#814882]">
+          <Link key={l.href} href={l.href} onClick={onNavigate} className="block py-2 text-[15px] text-white/85 hover:text-white">
             {l.label}
           </Link>
         ))}

@@ -15,65 +15,67 @@ export function PackageCard({ pkg, featured = false }: { pkg: PackageDoc; featur
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-card border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-overlay',
-        featured ? 'border-brass/60 ring-1 ring-brass/30' : 'border-line',
+        'group relative flex h-full flex-col bg-white shadow-[0_3px_25px_rgba(0,0,0,0.1)] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.16)]',
+        featured && 'ring-1 ring-brass/50',
       )}
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
-        <SmartImage
-          media={pkg.heroImage}
-          label={pkg.title}
-          seed={pkg.slug}
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-        />
-        <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+      <Link href={`/offers/${pkg.slug}`} className="pack-shine relative block aspect-[536/358] overflow-hidden bg-[#2b172c]" aria-label={`View ${pkg.title} package`}>
+        <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
+          <SmartImage
+            media={pkg.heroImage}
+            label={pkg.title}
+            seed={pkg.slug}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          />
+        </span>
+        <span className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
+        <span className="absolute left-4 top-4 z-10 flex flex-wrap gap-2">
           <Badge tone="brass">Offer</Badge>
           {pkg.badge ? <Badge tone="evergreen">{pkg.badge}</Badge> : null}
-        </div>
+        </span>
         {save ? (
-          <span className="absolute right-4 top-4 rounded-full bg-card px-2.5 py-1 text-xs font-bold text-evergreen shadow-soft">
+          <span className="absolute right-4 top-4 z-10 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#814882] shadow-soft">
             Save {save}%
           </span>
         ) : null}
-      </div>
-      <div className="flex flex-1 flex-col p-5 md:p-6">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-brass-dark">
-          {pkg.eyebrow ? <span>{pkg.eyebrow}</span> : null}
-          <span className="text-muted/60">·</span>
-          <span className="text-muted">{pkg.bhk}</span>
+        <span className="absolute inset-x-0 bottom-0 z-10 mx-auto flex min-h-[84px] w-fit min-w-[210px] max-w-[84%] flex-col items-center justify-center bg-white/70 px-5 py-2.5 text-center uppercase text-black">
+          {pkg.eyebrow ? <span className="text-[13px] font-light leading-snug sm:text-[15px]">{pkg.eyebrow}</span> : null}
+          <h3 className="mt-0.5 text-[23px] font-medium leading-tight tracking-[0.01em] text-black sm:text-[27px]">{pkg.title}</h3>
+        </span>
+      </Link>
+      <div className="flex flex-1 flex-col px-5 pb-6 pt-5 text-center">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span className="text-[13px] uppercase tracking-[0.04em] text-[#4c4c4c]">Offer</span>
+          <span className="text-[18px] text-[#4c4c4c] line-through decoration-1">{formatLakh(pkg.originalPrice)}</span>
+          <span className="text-[22px] font-semibold text-[#814882]">{formatLakh(pkg.offerPrice)}*</span>
         </div>
-        <h3 className="mt-1.5 font-display text-2xl text-ink">{pkg.title}</h3>
-        <p className="mt-1.5 text-sm text-body">{pkg.tagline}</p>
-
-        <div className="mt-5 flex items-end gap-3">
-          <span className="font-display text-[2rem] leading-none text-evergreen" style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}>
-            {formatLakh(pkg.offerPrice)}
-          </span>
-          <span className="pb-1 text-sm text-muted line-through decoration-brass/70">{formatLakh(pkg.originalPrice)}</span>
-        </div>
-        <p className="mt-1 text-xs text-muted">Starting package price · {itemCount}+ inclusions across {pkg.rooms?.length || 0} rooms</p>
+        <p className="mt-2 text-[13.5px] leading-relaxed text-[#4c4c4c]">{pkg.tagline}</p>
+        <p className="mt-1 text-[12px] text-[#818285]">
+          {pkg.bhk}
+          {pkg.people ? ` · ${pkg.people}` : ''} · {itemCount}+ inclusions across {pkg.rooms?.length || 0} rooms
+        </p>
 
         {pkg.highlights?.length ? (
-          <ul className="mt-4 space-y-1.5 text-sm text-body">
+          <ul className="mx-auto mt-4 space-y-1.5 text-left text-[13px] text-[#4c4c4c]">
             {pkg.highlights.slice(0, 3).map((h) => (
               <li key={h} className="flex items-start gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-brass-dark" aria-hidden="true" />
+                <Check className="mt-0.5 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
                 <span>{h}</span>
               </li>
             ))}
           </ul>
         ) : null}
 
-        <div className="mt-auto flex items-center gap-3 pt-6">
+        <div className="mt-auto flex flex-wrap items-center justify-center gap-3 pt-6">
           <Link
             href={`/offers/${pkg.slug}`}
-            className="inline-flex h-11 flex-1 items-center justify-center rounded-control bg-evergreen px-4 text-sm font-medium text-canvas transition-colors hover:bg-evergreen-soft"
+            className="inline-flex min-h-10 items-center justify-center border border-[#814882] px-5 py-2 text-[13px] font-medium text-[#814882] transition-colors duration-300 hover:bg-[#814882] hover:text-white"
           >
             View details
           </Link>
           <Link
             href={`/contact?package=${pkg.slug}#enquiry`}
-            className="inline-flex h-11 items-center justify-center rounded-control border border-evergreen/20 px-4 text-sm font-medium text-evergreen transition-colors hover:bg-sand"
+            className="btn-sweep inline-flex min-h-10 items-center justify-center bg-[#814882] px-5 py-2 text-[13px] font-medium text-white [--sweep-color:#996c9a]"
           >
             Get quote
           </Link>

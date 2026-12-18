@@ -18,7 +18,7 @@ export type HeroSlide = {
 const FALLBACK_SLIDE: HeroSlide = {
   image: null,
   title: 'Factory-made interiors, built to fit your home.',
-  badge: 'Free Estimate in Under a Minute',
+  badge: 'Get a Free Estimate',
   note: 'Own CNC factory in Nagercoil',
   href: '/estimate',
 }
@@ -46,7 +46,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
   useEffect(() => {
     if (!playing || items.length < 2) return
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % items.length), 5200)
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % items.length), 2500)
     return () => window.clearInterval(id)
   }, [playing, items.length])
 
@@ -57,32 +57,36 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       id="MainSlider"
       aria-roledescription="carousel"
       aria-label="Featured Gracewood interiors"
-      className="hero-under-header relative isolate h-[90svh] min-h-[500px] max-h-[760px] w-full overflow-hidden bg-[#2b172c] text-white lg:h-[78vh] lg:min-h-[560px] lg:max-h-[720px]"
+      className="hero-under-header relative isolate h-[728px] max-h-[88svh] min-h-[500px] w-full overflow-hidden bg-[#2b172c] text-white lg:h-[78vh] lg:max-h-[760px] lg:min-h-[560px]"
     >
       {items.map((s, i) => (
         <div
           key={i}
           className={cn(
-            'absolute inset-0 transition-opacity duration-[1200ms] ease-out',
-            i === index ? 'opacity-100' : 'opacity-0',
+            'absolute inset-0 transition-opacity duration-[600ms] ease',
+            i === index ? 'z-[1] opacity-100' : 'z-0 opacity-0',
           )}
           aria-hidden={i !== index}
         >
-          <SmartImage
-            media={s.image}
-            alt=""
-            seed={`hero-slide-${i}`}
-            sizes="100vw"
-            priority={i === 0}
-            className="object-cover"
-          />
+          <div className="absolute inset-0">
+            <SmartImage
+              media={s.image}
+              alt=""
+              seed={`hero-slide-${i}`}
+              sizes="100vw"
+              priority={i === 0}
+              className="object-cover"
+            />
+          </div>
         </div>
       ))}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/10" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/65 via-black/10 to-transparent" aria-hidden="true" />
+
+      {/* D'LIFE hero: light directional scrim (60% black fading to transparent) */}
+      <div className="absolute inset-0 z-[2] bg-gradient-to-r from-black/65 via-black/25 to-black/5" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 z-[2] h-1/2 bg-gradient-to-t from-black/55 via-black/10 to-transparent" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto flex h-full w-full max-w-[1140px] items-end px-5 pb-[86px] sm:pb-[100px] lg:items-center lg:px-0 lg:pb-0">
-        <div className="w-full max-w-[800px] lg:-mt-6">
+        <div key={index} className="hero-content-in w-full max-w-[800px] lg:-mt-6">
           <h1 className="text-[34px] font-bold leading-[1.12] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] sm:text-[44px] lg:text-[56px] lg:leading-[1.14] xl:text-[60px] xl:leading-[1.16]">
             {active.title}
           </h1>
@@ -90,7 +94,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             <div className="mt-5">
               <Link
                 href={active.href}
-                className="inline-flex max-w-full items-center justify-center rounded-[8px] bg-[#fcc524] px-4 py-2 text-[17px] font-medium leading-tight text-black shadow-[0_4px_16px_rgba(0,0,0,0.18)] transition-colors hover:bg-[#ffd449] sm:px-5 sm:py-2.5 sm:text-[21px] lg:text-[24px]"
+                className="inline-flex max-w-full items-center justify-center rounded-[8px] bg-[#fcc524] px-4 py-2 text-center text-[17px] font-medium leading-tight text-black shadow-[0_4px_16px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffd449] sm:px-5 sm:py-2.5 sm:text-[21px] lg:text-[24px]"
               >
                 {active.badge}
               </Link>
@@ -101,8 +105,8 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       {items.length > 1 ? (
-        <div className="absolute inset-x-0 bottom-[34px] z-20 flex items-center justify-center gap-4 sm:bottom-[46px]">
-          <div className="flex items-center gap-[18px]">
+        <>
+          <div className="absolute inset-x-0 bottom-[50px] z-20 hidden items-center justify-center gap-[22px] min-[576px]:flex">
             {items.map((_, i) => (
               <button
                 key={i}
@@ -111,7 +115,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={i === index ? 'true' : undefined}
                 className={cn(
-                  'size-[10px] rounded-full border-0 p-0 transition-colors',
+                  'size-[10px] rounded-full border-0 p-0 transition-colors duration-300',
                   i === index ? 'bg-[#814882]' : 'bg-white hover:bg-white/80',
                 )}
               />
@@ -121,11 +125,11 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
-            className="grid size-8 place-items-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-colors hover:bg-black/55"
+            className="absolute bottom-[42px] right-5 z-20 grid size-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/55"
           >
             {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
           </button>
-        </div>
+        </>
       ) : null}
     </section>
   )
