@@ -1,111 +1,193 @@
+# Gracewood Industry — production stack for a single VPS.
+#
+#   caddy        → edge proxy (automatic HTTPS) with blue/green load balancing + active health checks
+#   app_blue / app_green → two identical app slots; deploy.sh rolls one at a time (zero downtime)
+#   minio        → S3-compatible object storage for images/videos (private bucket, streamed via /media/<key>)
+#   postgres     → PostgreSQL 18 (internal network only)
+#   caddy_test   → optional plain-HTTP verification proxy on 127.0.0.1:8080 (profile: test)
+#   tools        → one-off maintenance container built from the local checkout (profile: tools)
+#
+# Images are built & pushed to GHCR by GitHub Actions (`ci.yml`) and rolled out by `deploy.yml` → `deploy/deploy.sh`.
+# App slots use fixed IPs on the `edge` network (10.88.0.10 / 10.88.0.11) so Caddy can reach them via
+# active health checks even when the other slot is stopped — keep the IPs in sync with `Caddyfile`.
+
 name: gracewood
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+x-app-base: &app-base
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    NODE_ENV: production
+    PORT: '3000'
+    HOSTNAME: 0.0.0.0
+    SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://gracewoodindustry.in}
+    # Caddy uses /api/ready, which returns 503 while this gate file exists (slot not yet promoted)
+    PROMOTION_GATE_FILE: /app/gate/draining
+  depends_on:
+    postgres:
+      condition: service_healthy
+    minio:
+      condition: service_healthy
+  logging: *default-logging
+  healthcheck:
+    # /api/health verifies Payload + Postgres (and returns 503 while draining before a deploy switch)
+    test:
+      [
+        'CMD',
+        'node',
+        '-e',
+        "fetch('http://127.0.0.1:3000/api/health',{signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+      ]
+    interval: 10s
+    timeout: 10s
+    retries: 6
+    start_period: 25s
 
 services:
   caddy:
     image: caddy:2.11.9-alpine
     restart: unless-stopped
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:
       - edge
-    depends_on:
-      app:
-        condition: service_healthy
+    logging: *default-logging
 
-  app:
-    image: gracewood-app:local
-    build:
-      context: .
-      target: runner
-      args:
-        DATABASE_URL: ${DATABASE_URL}
-        PAYLOAD_SECRET: ${PAYLOAD_SECRET}
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://gracewoodindustry.in}
-    restart: unless-stopped
-    env_file: .env
-    environment:
-      NODE_ENV: production
-      PORT: "3000"
-      HOSTNAME: 0.0.0.0
+  # --- blue/green application slots (image tags managed by deploy/deploy.sh + .deploy-state) ---
+  app_blue:
+    <<: *app-base
+    image: ghcr.io/benitojd/gracewood-industry:${BLUE_TAG:-latest}
     volumes:
-      - media:/app/media
       - private_files:/app/private-files
+      - gate_blue:/app/gate
+    networks:
+      edge:
+        ipv4_address: 10.88.0.10
+      internal: {}
+
+  app_green:
+    <<: *app-base
+    image: ghcr.io/benitojd/gracewood-industry:${GREEN_TAG:-latest}
+    volumes:
+      - private_files:/app/private-files
+      - gate_green:/app/gate
+    networks:
+      edge:
+        ipv4_address: 10.88.0.11
+      internal: {}
+
+  # Plain-HTTP verification proxy mirroring Caddy's production load balancing (127.0.0.1 only).
+  #   docker compose --profile test up -d caddy_test
+  caddy_test:
+    image: caddy:2.11.9-alpine
+    profiles: ['test']
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8080:8080'
+    volumes:
+      - ./deploy/Caddyfile.test:/etc/caddy/Caddyfile:ro
+      - caddy_test_config:/config
+    networks:
+      - edge
+    logging: *default-logging
+
+  # --- object storage (MinIO community build compatible with older KVM CPUs; bundles mc) ---
+  minio:
+    image: bitnamilegacy/minio:2025.7.23-debian-12-r5
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER missing in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD missing in .env}
+      MINIO_DEFAULT_BUCKETS: ${S3_BUCKET:-gracewood-media}
+      MINIO_BROWSER: 'on'
+      S3_BUCKET: ${S3_BUCKET:-gracewood-media}
+    volumes:
+      - minio_data:/bitnami/minio/data
+    ports:
+      # MinIO Console — loopback only; reach it with: ssh -L 9001:127.0.0.1:9001 deploy@VPS
+      - '127.0.0.1:9001:9001'
     networks:
       - edge
       - internal
-    depends_on:
-      postgres:
-        condition: service_healthy
+    logging: *default-logging
     healthcheck:
-      test:
-        [
-          "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
-        ]
-      interval: 30s
+      test: ['CMD-SHELL', 'curl -fsS http://127.0.0.1:9000/minio/health/live || exit 1']
+      interval: 10s
       timeout: 5s
-      retries: 5
-      start_period: 60s
+      retries: 10
+      start_period: 10s
 
+  # --- PostgreSQL (internal only; daily logical backups via deploy/backup.sh + cron) ---
   postgres:
     image: postgres:18.7-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: gracewood
-      POSTGRES_USER: gracewood
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-gracewood}
+      POSTGRES_USER: ${POSTGRES_USER:-gracewood}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD missing in .env}
       PGDATA: /var/lib/postgresql/data
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
       - internal
+    logging: *default-logging
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U gracewood -d gracewood"]
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-gracewood} -d ${POSTGRES_DB:-gracewood}']
       interval: 10s
       timeout: 5s
       retries: 10
 
-  # One-off maintenance container: `docker compose --profile tools run --rm tools <cmd>`
+  # --- one-off maintenance container (seed, CLI, etc.), built from the local git checkout on the VPS ---
+  #   docker compose --profile tools run --rm tools npm run seed
+  #   docker compose --profile tools run --rm tools npm run seed:art
   tools:
-    image: gracewood-tools:local
-    profiles: ["tools"]
+    profiles: ['tools']
     build:
       context: .
       target: builder
       args:
-        DATABASE_URL: ${DATABASE_URL}
-        PAYLOAD_SECRET: ${PAYLOAD_SECRET}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://gracewoodindustry.in}
+    image: gracewood-tools:local
     env_file: .env
     environment:
-      # Production keeps schema push off; committed migrations run idempotently.
       NODE_ENV: production
       DATABASE_URL: ${DATABASE_URL}
     networks:
       - internal
     volumes:
-      - media:/app/media
       - private_files:/app/private-files
     depends_on:
       postgres:
         condition: service_healthy
+      minio:
+        condition: service_healthy
 
 volumes:
   pgdata:
-  media:
+  minio_data:
   private_files:
   caddy_data:
   caddy_config:
+  caddy_test_config:
+  gate_blue:
+  gate_green:
 
 networks:
   edge:
+    ipam:
+      config:
+        - subnet: 10.88.0.0/24
   internal:
     internal: true

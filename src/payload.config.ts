@@ -42,21 +42,29 @@ const serverURL = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'h
 
 const plugins: Plugin[] = []
 
-// Cloudflare R2 / S3-compatible storage. Enabled only when credentials are provided.
-// Local development stores uploads in /media on disk.
+// S3-compatible object storage (MinIO on the VPS, Cloudflare R2 in the cloud).
+// Enabled only when credentials are provided; local development falls back to /media on disk.
+// Public URLs are generated as `/media/<key>` and served by the Next.js route `src/app/media/[...path]`.
 if (
   process.env.S3_BUCKET &&
   process.env.S3_ENDPOINT &&
   process.env.S3_ACCESS_KEY_ID &&
   process.env.S3_SECRET_ACCESS_KEY
 ) {
+  const publicBase = (process.env.S3_PUBLIC_URL || '/media').replace(/\/$/, '')
   plugins.push(
     s3Storage({
-      collections: { media: true },
+      collections: {
+        media: {
+          // Files are public website media; they are streamed through /media/<key> → MinIO, not via Payload's access layer.
+          disablePayloadAccessControl: true,
+          generateFileURL: ({ filename, prefix }) => `${publicBase}${prefix ? `/${prefix}` : ''}/${filename}`,
+        },
+      },
       bucket: process.env.S3_BUCKET,
       config: {
         endpoint: process.env.S3_ENDPOINT,
-        region: process.env.S3_REGION || 'auto',
+        region: process.env.S3_REGION || 'us-east-1',
         forcePathStyle: true,
         credentials: {
           accessKeyId: process.env.S3_ACCESS_KEY_ID,

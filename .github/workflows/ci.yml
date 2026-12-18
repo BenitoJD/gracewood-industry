@@ -136,5 +136,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: |
-            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://gracewoodindustry.example' }}
+            DATABASE_URL=postgres://build:build@127.0.0.1:5432/build
+            PAYLOAD_SECRET=ci-build-secret-not-used-at-runtime
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL || 'https://gracewoodindustry.in' }}
             NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}

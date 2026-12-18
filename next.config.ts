@@ -11,14 +11,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
+      // Payload local disk uploads (development)
+      { pathname: '/api/media/file/**' },
+      // Object storage (MinIO / R2) served through the /media route
+      { pathname: '/media/**' },
     ],
     remotePatterns: [
       // YouTube thumbnails for the video gallery
       { protocol: 'https', hostname: 'i.ytimg.com' },
-      ...(process.env.S3_PUBLIC_URL ? [{ protocol: 'https' as const, hostname: new URL(process.env.S3_PUBLIC_URL).hostname }] : []),
+      ...(process.env.S3_PUBLIC_URL && /^https?:\/\//.test(process.env.S3_PUBLIC_URL)
+        ? [{ protocol: 'https' as const, hostname: new URL(process.env.S3_PUBLIC_URL).hostname }]
+        : []),
     ],
   },
   async headers() {

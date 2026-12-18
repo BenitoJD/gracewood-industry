@@ -1,3 +1,5 @@
+# Gracewood Industry — production edge proxy (automatic HTTPS via Let's Encrypt / ZeroSSL).
+# DNS: gracewoodindustry.in and www.gracewoodindustry.in must point (A records) to the VPS IP.
 {
 	email info.gracewoodindustry@gmail.com
 }
@@ -18,5 +20,20 @@ gracewoodindustry.in {
 		-Server
 	}
 
-	reverse_proxy app:3000
+	# Blue/green load balancing: traffic only goes to slots whose /api/ready is 200.
+	# Slot IPs are pinned in docker-compose.yml (app_blue 10.88.0.10, app_green 10.88.0.11).
+	# deploy/deploy.sh starts the idle slot gated (ready → 503), smoke-tests it, promotes it,
+	# reloads Caddy, then drains the old slot (ready → 503) before stopping it — zero downtime.
+	reverse_proxy 10.88.0.10:3000 10.88.0.11:3000 {
+		lb_policy round_robin
+		lb_retries 2
+		lb_try_duration 8s
+		lb_try_interval 250ms
+		health_uri /api/ready
+		health_interval 2s
+		health_timeout 3s
+		health_status 200
+		health_fails 1
+		health_passes 1
+	}
 }

@@ -47,6 +47,7 @@ next-env.d.ts
 /data
 /backups
 /deploy/certs
+/.deploy-state
 
 # playwright
 /test-results/
