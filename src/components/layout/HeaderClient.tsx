@@ -370,7 +370,7 @@ export function HeaderClient(props: HeaderProps) {
                 aria-label="Open menu"
                 aria-expanded={open}
                 className={cn(
-                  'group/ml ml-auto flex h-full w-[44px] shrink-0 items-center justify-center transition-colors duration-300 3xl:w-[52px]',
+                  'group/ml flex h-full w-[60px] shrink-0 items-center justify-center transition-colors duration-300',
                   lightText ? 'text-white' : scrolled ? 'text-[#000]' : 'text-[#4c4c4c]',
                 )}
               >

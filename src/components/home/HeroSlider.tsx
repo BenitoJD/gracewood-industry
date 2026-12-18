@@ -85,9 +85,9 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       <div className="absolute inset-0 z-[2] bg-gradient-to-r from-black/65 via-black/25 to-black/5" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 z-[2] h-1/2 bg-gradient-to-t from-black/55 via-black/10 to-transparent" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1140px] items-end px-5 pb-[86px] sm:pb-[100px] lg:items-center lg:px-0 lg:pb-0">
-        <div key={index} className="hero-content-in w-full max-w-[800px] lg:-mt-6">
-          <h1 className="text-[34px] font-bold leading-[1.12] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] sm:text-[44px] lg:text-[56px] lg:leading-[1.14] xl:text-[60px] xl:leading-[1.16]">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1140px] items-start px-5 pb-0 pt-[205px] sm:pt-[220px] lg:items-end lg:px-0 lg:pb-[145px] lg:pt-0">
+        <div key={index} className="hero-content-in w-full max-w-[800px]">
+          <h1 className="text-[34px] font-semibold leading-[1.12] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] sm:text-[44px] lg:text-[56px] lg:leading-[1.14] xl:text-[60px] xl:leading-[1.16]">
             {active.title}
           </h1>
           {active.badge ? (
@@ -125,7 +125,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
-            className="absolute bottom-[42px] right-5 z-20 grid size-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/55"
+            className="absolute bottom-[42px] right-5 z-20 hidden size-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/55 min-[576px]:grid"
           >
             {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
           </button>
