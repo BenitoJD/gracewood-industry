@@ -9,8 +9,8 @@
 #   2. Docker waits until the new slot's /api/health is OK (Payload + Postgres ready, migrations applied).
 #   3. A full SSR smoke test runs against the new slot; on failure it is stopped and the live slot stays live.
 #   4. Caddy is gracefully reloaded (or started) with both slots healthy, so traffic moves to the new slot.
-#   5. The old slot is drained: /tmp/draining makes its /api/health return 503, Caddy's active health check
-#      removes it from rotation, and only then is the container stopped.
+#   5. The old slot is drained: /tmp/draining makes its /api/ready return 503, Caddy's active health check
+#      removes it from rotation, and only then is the container stopped (/api/health stays 200 for monitors).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

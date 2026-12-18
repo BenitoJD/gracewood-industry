@@ -36,7 +36,7 @@ x-app-base: &app-base
       condition: service_healthy
   logging: *default-logging
   healthcheck:
-    # /api/health verifies Payload + Postgres (and returns 503 while draining before a deploy switch)
+    # /api/health verifies Payload + Postgres (Caddy's /api/ready additionally honours drain/gate markers)
     test:
       [
         'CMD',

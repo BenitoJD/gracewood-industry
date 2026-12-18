@@ -184,7 +184,7 @@ Log in at `https://gracewoodindustry.in/admin` and **change the admin password i
 
 - **Two slots**: `app_blue` (10.88.0.10) and `app_green` (10.88.0.11) are identical services with fixed IPs on the `edge` Docker network, so Caddy's static upstreams never depend on slot DNS — a VPS reboot or Caddy restart works even with one slot stopped.
 - **Active health checks**: Caddy load-balances across both slots and only routes to slots whose `GET /api/ready` returns **200**.
-  - `/api/health` — app + Postgres liveness (`503` while draining); used by Docker healthcheck, deploy smoke test and uptime monitors.
+  - `/api/health` — app + Postgres liveness; used by Docker healthcheck, deploy smoke test and uptime monitors (stays `200` while a slot drains, so monitors never see a deploy blip).
   - `/api/ready` — Caddy readiness: `503` while draining (`/tmp/draining`), `503` while a new slot is **gated** (`/app/gate/draining`, host file `./data/gates/<slot>/draining`), `503` when Postgres is unavailable; otherwise `200`.
 - **Rollout sequence** (`deploy/deploy.sh`):
   1. Pull the new image; ensure Postgres + MinIO are running (untouched unless their compose config changed) and the media bucket exists.
