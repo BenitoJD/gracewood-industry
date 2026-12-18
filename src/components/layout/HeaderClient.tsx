@@ -174,10 +174,10 @@ export function HeaderClient(props: HeaderProps) {
         />
 
         <div className="relative z-10 flex w-full items-stretch pl-[22px] lg:px-10">
-          {/* Logo block: white card with the official GW logo on mobile, purple block with the transparent mark on desktop (D'LIFE) */}
+          {/* Logo block: white card with the official GW logo on mobile, bare transparent mark over the page on desktop */}
           <div
             className={cn(
-              'flex shrink-0 items-center justify-center bg-white transition-[height] duration-300 lg:w-[160px] lg:bg-[#814882]',
+              'flex shrink-0 items-center justify-center bg-white transition-[height] duration-300 lg:w-[160px] lg:bg-transparent',
               'w-[152px]',
               scrolled
                 ? 'h-[68px] min-[380px]:h-[84px] lg:h-[60px]'
