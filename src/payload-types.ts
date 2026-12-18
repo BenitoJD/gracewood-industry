@@ -130,11 +130,13 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'home-page': HomePage;
     'site-settings': SiteSetting;
     'lead-settings': LeadSetting;
     'estimator-settings': EstimatorSetting;
   };
   globalsSelect: {
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'lead-settings': LeadSettingsSelect<false> | LeadSettingsSelect<true>;
     'estimator-settings': EstimatorSettingsSelect<false> | EstimatorSettingsSelect<true>;
@@ -913,6 +915,9 @@ export interface Video {
    * Used in the page URL. Auto-generated from the title if left blank.
    */
   slug: string;
+  /**
+   * Choose YouTube or MP4 / self-hosted reel (e.g. an Instagram reel uploaded to /media).
+   */
   source?: ('youtube' | 'mp4') | null;
   /**
    * e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX or https://youtu.be/XXXXXXXXXXX
@@ -2305,6 +2310,175 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Build the public homepage block by block. Drag blocks to reorder sections, edit any text or photo, or remove a section entirely. Changes go live on the next page load.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: number;
+  /**
+   * Add, edit, drag to reorder, or remove homepage sections.
+   */
+  sections?:
+    | (
+        | {
+            /**
+             * Each slide appears as a full-bleed hero banner. If no image is chosen a suitable real project photo is used automatically.
+             */
+            slides?:
+              | {
+                  image?: (number | null) | Media;
+                  title: string;
+                  /**
+                   * Leave blank to hide the yellow call-to-action button. Use {lowestPrice} to insert the current lowest package price.
+                   */
+                  badge?: string | null;
+                  note?: string | null;
+                  href?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            autoplay?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'hero';
+          }
+        | {
+            heading: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'stats';
+          }
+        | {
+            heading: string;
+            intro?: string | null;
+            limit?: number | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'packages';
+          }
+        | {
+            heading: string;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'rooms';
+          }
+        | {
+            headingPrefix?: string | null;
+            headingAccent?: string | null;
+            /**
+             * Steps activate one by one every 3 seconds on the live site.
+             */
+            steps?:
+              | {
+                  title: string;
+                  icon?: ('design' | 'drawing' | 'factory' | 'delivery' | 'handover') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            note?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'process';
+          }
+        | {
+            /**
+             * Rows alternate text-left / image-right and image-left / text-right automatically.
+             */
+            rows?:
+              | {
+                  heading: string;
+                  /**
+                   * Separate paragraphs with a blank line.
+                   */
+                  body: string;
+                  image?: (number | null) | Media;
+                  /**
+                   * Optional. Leave blank for a clean photo.
+                   */
+                  imageCaption?: string | null;
+                  ctaLabel?: string | null;
+                  ctaHref?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'editorial';
+          }
+        | {
+            /**
+             * Shown in purple before the title, e.g. 500+
+             */
+            countLabel?: string | null;
+            title: string;
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'testimonials';
+          }
+        | {
+            enabled?: boolean | null;
+            /**
+             * Pick a landscape MP4 reel from Videos. Leave empty to use the latest landscape MP4 video automatically.
+             */
+            video?: (number | null) | Video;
+            /**
+             * Shown in the player popup under the video title.
+             */
+            description?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'video';
+          }
+        | {
+            heading: string;
+            /**
+             * Separate paragraphs with a blank line.
+             */
+            body: string;
+            checklist?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            ctaLabel?: string | null;
+            ctaHref?: string | null;
+            /**
+             * Leave empty to use photos from the Factory gallery album.
+             */
+            images?:
+              | {
+                  image: number | Media;
+                  caption?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'factory';
+          }
+        | {
+            heading: string;
+            buttonLabel?: string | null;
+            buttonHref?: string | null;
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'blogs';
+          }
+      )[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -2319,6 +2493,17 @@ export interface SiteSetting {
      */
     heroImage?: (number | null) | Media;
     defaultDescription?: string | null;
+  };
+  header?: {
+    /**
+     * Shown in the header top bar, separated by hyphens. Keep it to the areas you serve (e.g. Nagercoil, Kanyakumari).
+     */
+    tickerCities?:
+      | {
+          city: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   contact: {
     primaryPhone: string;
@@ -2444,6 +2629,147 @@ export interface EstimatorSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  sections?:
+    | T
+    | {
+        hero?:
+          | T
+          | {
+              slides?:
+                | T
+                | {
+                    image?: T;
+                    title?: T;
+                    badge?: T;
+                    note?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              autoplay?: T;
+              id?: T;
+              blockName?: T;
+            };
+        stats?:
+          | T
+          | {
+              heading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        packages?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              limit?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+        rooms?:
+          | T
+          | {
+              heading?: T;
+              ctaLabel?: T;
+              ctaHref?: T;
+              id?: T;
+              blockName?: T;
+            };
+        process?:
+          | T
+          | {
+              headingPrefix?: T;
+              headingAccent?: T;
+              steps?:
+                | T
+                | {
+                    title?: T;
+                    icon?: T;
+                    id?: T;
+                  };
+              note?: T;
+              id?: T;
+              blockName?: T;
+            };
+        editorial?:
+          | T
+          | {
+              rows?:
+                | T
+                | {
+                    heading?: T;
+                    body?: T;
+                    image?: T;
+                    imageCaption?: T;
+                    ctaLabel?: T;
+                    ctaHref?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        testimonials?:
+          | T
+          | {
+              countLabel?: T;
+              title?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+        video?:
+          | T
+          | {
+              enabled?: T;
+              video?: T;
+              description?: T;
+              id?: T;
+              blockName?: T;
+            };
+        factory?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              checklist?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              ctaLabel?: T;
+              ctaHref?: T;
+              images?:
+                | T
+                | {
+                    image?: T;
+                    caption?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        blogs?:
+          | T
+          | {
+              heading?: T;
+              buttonLabel?: T;
+              buttonHref?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -2455,6 +2781,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         logo?: T;
         heroImage?: T;
         defaultDescription?: T;
+      };
+  header?:
+    | T
+    | {
+        tickerCities?:
+          | T
+          | {
+              city?: T;
+              id?: T;
+            };
       };
   contact?:
     | T

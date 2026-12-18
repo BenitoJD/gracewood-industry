@@ -1,0 +1,226 @@
+import type { Block, Field, GlobalConfig } from 'payload'
+import { anyone, isAdminOrEditor } from '../access'
+import { revalidateGlobalAll } from '../lib/revalidate'
+
+const text = (name: string, label: string, extra: Partial<Field> = {}): Field =>
+  ({ name, type: 'text', label, ...extra }) as Field
+
+const textarea = (name: string, label: string, extra: Partial<Field> = {}): Field =>
+  ({ name, type: 'textarea', label, ...extra }) as Field
+
+const ctaFields: Field[] = [
+  text('ctaLabel', 'Button label', { defaultValue: 'Talk to Our Design Consultant' }),
+  text('ctaHref', 'Button link', { defaultValue: '/contact' }),
+]
+
+const heroBlock: Block = {
+  slug: 'hero',
+  labels: { singular: 'Hero slider', plural: 'Hero sliders' },
+  fields: [
+    {
+      name: 'slides',
+      type: 'array',
+      label: 'Slides',
+      minRows: 1,
+      maxRows: 6,
+      admin: { description: 'Each slide appears as a full-bleed hero banner. If no image is chosen a suitable real project photo is used automatically.' },
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media', label: 'Background photo (landscape)' },
+        text('title', 'Headline', { required: true }),
+        text('badge', 'Button label', { admin: { description: 'Leave blank to hide the yellow call-to-action button. Use {lowestPrice} to insert the current lowest package price.' } }),
+        text('note', 'Small note under button'),
+        text('href', 'Button link', { defaultValue: '/offers' }),
+      ],
+    },
+    { name: 'autoplay', type: 'checkbox', label: 'Auto-rotate slides every few seconds', defaultValue: true },
+  ],
+}
+
+const statsBlock: Block = {
+  slug: 'stats',
+  labels: { singular: 'Trust stats strip', plural: 'Trust stats strips' },
+  fields: [
+    text('heading', 'Heading', { defaultValue: 'Professional Home Interior Design Company', required: true }),
+  ],
+}
+
+const packagesBlock: Block = {
+  slug: 'packages',
+  labels: { singular: 'Package offers', plural: 'Package offers' },
+  fields: [
+    text('heading', 'Heading', { defaultValue: 'Package Offers', required: true }),
+    text('intro', 'Optional intro line'),
+    { name: 'limit', type: 'number', label: 'Number of packages to show', defaultValue: 3, min: 1, max: 6 },
+    text('ctaLabel', 'Button label', { defaultValue: 'Compare All Packages' }),
+    text('ctaHref', 'Button link', { defaultValue: '/offers' }),
+  ],
+}
+
+const roomsBlock: Block = {
+  slug: 'rooms',
+  labels: { singular: 'What we do (room mosaic)', plural: 'Room mosaics' },
+  fields: [
+    text('heading', 'Heading', { defaultValue: 'What We Do', required: true }),
+    ...ctaFields,
+  ],
+}
+
+const processBlock: Block = {
+  slug: 'process',
+  labels: { singular: 'Process timeline', plural: 'Process timelines' },
+  fields: [
+    text('headingPrefix', 'Heading — first part', { defaultValue: 'Project Completion in' }),
+    text('headingAccent', 'Heading — highlighted part', { defaultValue: '40 Working Days*' }),
+    {
+      name: 'steps',
+      type: 'array',
+      label: 'Steps',
+      minRows: 2,
+      maxRows: 6,
+      admin: { description: 'Steps activate one by one every 3 seconds on the live site.' },
+      fields: [
+        text('title', 'Step title', { required: true }),
+        {
+          name: 'icon',
+          type: 'select',
+          label: 'Icon',
+          defaultValue: 'design',
+          options: [
+            { label: 'Design consultation', value: 'design' },
+            { label: 'Drawings & approval', value: 'drawing' },
+            { label: 'Factory production', value: 'factory' },
+            { label: 'Delivery & execution', value: 'delivery' },
+            { label: 'Handover', value: 'handover' },
+          ],
+        },
+      ],
+    },
+    textarea('note', 'Small footnote', {
+      defaultValue:
+        '*Indicative timeline for standard 2BHK & 3BHK packages; final schedule depends on scope, site readiness and material selection.',
+    }),
+  ],
+}
+
+const editorialBlock: Block = {
+  slug: 'editorial',
+  labels: { singular: 'Editorial feature rows', plural: 'Editorial feature rows' },
+  fields: [
+    {
+      name: 'rows',
+      type: 'array',
+      label: 'Rows',
+      minRows: 1,
+      maxRows: 6,
+      admin: { description: 'Rows alternate text-left / image-right and image-left / text-right automatically.' },
+      fields: [
+        text('heading', 'Heading', { required: true }),
+        textarea('body', 'Body text', { required: true, admin: { description: 'Separate paragraphs with a blank line.' } }),
+        { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo (4:3 works best)' },
+        text('imageCaption', 'Caption over photo', { admin: { description: 'Optional. Leave blank for a clean photo.' } }),
+        text('ctaLabel', 'Button label', { defaultValue: 'Book a Free Consultation' }),
+        text('ctaHref', 'Button link', { defaultValue: '/contact' }),
+      ],
+    },
+  ],
+}
+
+const testimonialsBlock: Block = {
+  slug: 'testimonials',
+  labels: { singular: 'Customer testimonials', plural: 'Customer testimonials' },
+  fields: [
+    text('countLabel', 'Highlighted prefix', { defaultValue: '500+', admin: { description: 'Shown in purple before the title, e.g. 500+' } }),
+    text('title', 'Title', { defaultValue: 'Satisfied Customers', required: true }),
+    { name: 'limit', type: 'number', label: 'Maximum testimonials', defaultValue: 6, min: 1, max: 12 },
+  ],
+}
+
+const videoBlock: Block = {
+  slug: 'video',
+  labels: { singular: 'Video story band', plural: 'Video story bands' },
+  fields: [
+    { name: 'enabled', type: 'checkbox', label: 'Show this section', defaultValue: true },
+    {
+      name: 'video',
+      type: 'relationship',
+      relationTo: 'videos',
+      label: 'Featured video (optional)',
+      admin: {
+        description: 'Pick a landscape MP4 reel from Videos. Leave empty to use the latest landscape MP4 video automatically.',
+      },
+    },
+    textarea('description', 'Caption (optional)', { admin: { description: 'Shown in the player popup under the video title.' } }),
+  ],
+}
+
+const factoryBlock: Block = {
+  slug: 'factory',
+  labels: { singular: 'Factory section', plural: 'Factory sections' },
+  fields: [
+    text('heading', 'Heading', { defaultValue: 'Large Modular Furniture Factories', required: true }),
+    textarea('body', 'Body text', { required: true, admin: { description: 'Separate paragraphs with a blank line.' } }),
+    {
+      name: 'checklist',
+      type: 'array',
+      label: 'Checklist points',
+      fields: [text('text', 'Point', { required: true })],
+    },
+    text('ctaLabel', 'Button label', { defaultValue: 'Contact for Customized Home Interiors' }),
+    text('ctaHref', 'Button link', { defaultValue: '/contact' }),
+    {
+      name: 'images',
+      type: 'array',
+      label: 'Photos (up to 2)',
+      maxRows: 2,
+      admin: { description: 'Leave empty to use photos from the Factory gallery album.' },
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo', required: true },
+        text('caption', 'Small caption (bottom-right)'),
+      ],
+    },
+  ],
+}
+
+const blogsBlock: Block = {
+  slug: 'blogs',
+  labels: { singular: 'Latest blogs', plural: 'Latest blogs' },
+  fields: [
+    text('heading', 'Heading', { defaultValue: 'Latest Blogs', required: true }),
+    text('buttonLabel', 'Button label', { defaultValue: 'View All Blog' }),
+    text('buttonHref', 'Button link', { defaultValue: '/blog' }),
+    { name: 'limit', type: 'number', label: 'Number of posts', defaultValue: 3, min: 1, max: 6 },
+  ],
+}
+
+/**
+ * Home page builder — every section of the public homepage is a block that editors can add,
+ * edit, delete and reorder from the admin without touching code. The frontend falls back to
+ * the current default layout if no blocks have been saved yet.
+ */
+export const HomePage: GlobalConfig = {
+  slug: 'home-page',
+  label: 'Home Page',
+  admin: {
+    group: 'Content',
+    description:
+      'Build the public homepage block by block. Drag blocks to reorder sections, edit any text or photo, or remove a section entirely. Changes go live on the next page load.',
+  },
+  access: {
+    read: anyone,
+    update: isAdminOrEditor,
+  },
+  hooks: revalidateGlobalAll(),
+  fields: [
+    {
+      name: 'sections',
+      type: 'blocks',
+      label: 'Homepage sections',
+      minRows: 1,
+      admin: {
+        description: 'Add, edit, drag to reorder, or remove homepage sections.',
+        initCollapsed: false,
+      },
+      blocks: [heroBlock, statsBlock, packagesBlock, roomsBlock, processBlock, editorialBlock, testimonialsBlock, videoBlock, factoryBlock, blogsBlock],
+    },
+  ],
+}

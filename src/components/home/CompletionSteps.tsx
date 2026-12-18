@@ -1,38 +1,41 @@
 'use client'
 
-import { Factory, FileCheck2, KeyRound, MessagesSquare, Truck } from 'lucide-react'
+import { Factory, FileCheck2, KeyRound, MessagesSquare, Truck, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { DEFAULT_PROCESS_STEPS, type HomeStepIcon } from '@/lib/home'
 import { cn } from '@/lib/format'
 
-const STEPS = [
-  { title: 'Talk to our Interior Designer & Get an Estimate', icon: MessagesSquare },
-  { title: 'Detailed Drawings & Approval', icon: FileCheck2 },
-  { title: 'Production at Our Own Factory', icon: Factory },
-  { title: 'Material Delivery & Execution', icon: Truck },
-  { title: 'On-Time Project Handover', icon: KeyRound },
-]
+const STEP_ICONS: Record<HomeStepIcon, LucideIcon> = {
+  design: MessagesSquare,
+  drawing: FileCheck2,
+  factory: Factory,
+  delivery: Truck,
+  handover: KeyRound,
+}
 
 /**
  * D'LIFE CompletionSteps: every 3s one more step turns active (steps stay purple cumulatively),
  * its connector line fills over 3s and the arrow flips purple after the 3s delay. After the last
  * step the whole row clears for 3s and the cycle restarts from step 0 (18s cycle).
  */
-export function CompletionSteps() {
-  // count = number of active steps (0 = all cleared, 1..5 = steps 0..count-1 active)
+export function CompletionSteps({ steps = DEFAULT_PROCESS_STEPS }: { steps?: { title: string; icon: HomeStepIcon }[] }) {
+  const items = steps.length ? steps : DEFAULT_PROCESS_STEPS
+  // count = number of active steps (0 = all cleared, 1..N = steps 0..count-1 active)
   const [count, setCount] = useState(1)
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = window.setInterval(() => setCount((c) => (c >= STEPS.length ? 0 : c + 1)), 3000)
+    const id = window.setInterval(() => setCount((c) => (c >= items.length ? 0 : c + 1)), 3000)
     return () => window.clearInterval(id)
-  }, [])
+  }, [items.length])
 
   return (
     <div className="relative mx-auto mt-9 max-w-[1280px] lg:mt-12">
       <ol className="relative grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:flex lg:items-start lg:gap-0">
-        {STEPS.map((step, i) => {
+        {items.map((step, i) => {
           const isActive = i < count
-          const isLast = i === STEPS.length - 1
+          const isLast = i === items.length - 1
+          const Icon = STEP_ICONS[step.icon] || MessagesSquare
           return (
             <li key={step.title} className={cn('group/step relative flex flex-1 flex-col items-center text-center', isLast && 'col-span-2 sm:col-span-1')}>
               {!isLast ? (
@@ -61,7 +64,7 @@ export function CompletionSteps() {
                   isActive ? 'border-[#814882] bg-[#814882] text-white' : 'border-[#707070] bg-white text-[#212529]',
                 )}
               >
-                <step.icon className="size-7 lg:size-8 xl:size-9" strokeWidth={1.3} aria-hidden="true" />
+                <Icon className="size-7 lg:size-8 xl:size-9" strokeWidth={1.3} aria-hidden="true" />
               </div>
               <p
                 className={cn(

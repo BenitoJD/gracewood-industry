@@ -23,10 +23,11 @@ const FALLBACK_SLIDE: HeroSlide = {
   href: '/estimate',
 }
 
-export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
+export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; autoplay?: boolean }) {
   const items = slides.length ? slides : [FALLBACK_SLIDE]
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(true)
+  const activePlaying = autoplay && playing
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -45,10 +46,10 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   }, [])
 
   useEffect(() => {
-    if (!playing || items.length < 2) return
+    if (!activePlaying || items.length < 2) return
     const id = window.setInterval(() => setIndex((i) => (i + 1) % items.length), 2500)
     return () => window.clearInterval(id)
-  }, [playing, items.length])
+  }, [activePlaying, items.length])
 
   const active = items[index] ?? items[0]
 
@@ -124,10 +125,10 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
+            aria-label={activePlaying ? 'Pause slideshow' : 'Play slideshow'}
             className="absolute bottom-[42px] right-5 z-20 hidden size-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/55 min-[576px]:grid"
           >
-            {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
+            {activePlaying ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
           </button>
         </>
       ) : null}

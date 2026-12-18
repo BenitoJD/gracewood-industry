@@ -33,6 +33,7 @@ import { Videos } from './collections/Videos'
 import { EstimatorSettings } from './globals/EstimatorSettings'
 import { LeadSettings } from './globals/LeadSettings'
 import { SiteSettings } from './globals/SiteSettings'
+import { HomePage } from './globals/HomePage'
 import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
@@ -116,7 +117,7 @@ export default buildConfig({
     Redirects,
     Users,
   ],
-  globals: [SiteSettings, LeadSettings, EstimatorSettings],
+  globals: [HomePage, SiteSettings, LeadSettings, EstimatorSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL,

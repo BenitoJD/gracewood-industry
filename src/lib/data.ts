@@ -8,6 +8,7 @@ import type {
   EstimatorSetting,
   Faq,
   GalleryAlbum,
+  HomePage,
   Job,
   LeadSetting,
   Location,
@@ -59,6 +60,7 @@ export type SiteSettingsView = {
   facebook?: string
   youtube?: string
   linkedin?: string
+  tickerCities?: string[]
   trustStats: { value: string; label: string; note?: string | null }[]
   analytics: { ga4Id?: string | null; gtmId?: string | null; metaPixelId?: string | null }
   seo: {
@@ -92,6 +94,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
     mapsUrl: SITE_FALLBACK.mapsUrl,
     hours: SITE_FALLBACK.hours,
     instagram: SITE_FALLBACK.instagram,
+    tickerCities: ['Nagercoil', 'Kanyakumari'],
     trustStats: FALLBACK_STATS,
     analytics: {},
     seo: {
@@ -123,6 +126,9 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
       facebook: s.socials?.facebook || undefined,
       youtube: s.socials?.youtube || undefined,
       linkedin: s.socials?.linkedin || undefined,
+      tickerCities: s.header?.tickerCities?.length
+        ? s.header.tickerCities.map((c) => c.city).filter(Boolean)
+        : fallback.tickerCities,
       trustStats: s.trustStats?.length
         ? s.trustStats.map((t) => ({ value: t.value, label: t.label, note: t.note }))
         : fallback.trustStats,
@@ -141,6 +147,16 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
   } catch (err) {
     console.error('[data] getSiteSettings failed, using fallback', err)
     return fallback
+  }
+})
+
+export const getHomePage = cache(async (): Promise<HomePage | null> => {
+  try {
+    const payload = await db()
+    return await payload.findGlobal({ slug: 'home-page', depth: 1 })
+  } catch (err) {
+    console.error('[data] getHomePage failed, using default layout', err)
+    return null
   }
 })
 

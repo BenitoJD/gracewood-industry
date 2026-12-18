@@ -18,6 +18,7 @@ export async function Header() {
       whatsappHref={waLink(site.whatsappNumber, site.whatsappMessage)}
       email={site.email}
       hours={site.hours}
+      tickerCities={site.tickerCities || []}
       rooms={rooms.map((r) => ({ name: r.name, slug: r.slug, tagline: r.tagline }))}
       packages={packages.map((p) => ({ title: p.title, slug: p.slug, bhk: p.bhk, offerPrice: p.offerPrice }))}
       locations={locations.map((l) => ({

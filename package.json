@@ -2,7 +2,7 @@
   "name": "gracewood-industry",
   "version": "0.1.0",
   "private": true,
-  "description": "Gracewood Industry — premium home interior design & custom wood fabrication platform",
+  "description": "Gracewood Industry \u2014 premium home interior design & custom wood fabrication platform",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
@@ -21,7 +21,8 @@
     "test": "npm run test:int && npm run test:e2e",
     "test:unit": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts tests/unit",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
-    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
+    "seed:home": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed-home-page.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1193.0",

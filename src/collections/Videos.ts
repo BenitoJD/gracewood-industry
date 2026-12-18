@@ -9,7 +9,7 @@ export const Videos: CollectionConfig = {
   slug: 'videos',
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'isFeatured', 'isActive', 'sortOrder'],
+    defaultColumns: ['title', 'source', 'orientation', 'category', 'isActive', 'sortOrder'],
     group: 'Content',
     description: 'Videos shown on /videos and the homepage video band: YouTube links or self-hosted MP4 reels (e.g. from Instagram).',
   },
@@ -28,11 +28,11 @@ export const Videos: CollectionConfig = {
       type: 'select',
       defaultValue: 'youtube',
       label: 'Source',
+      admin: { position: 'sidebar', description: 'Choose YouTube or MP4 / self-hosted reel (e.g. an Instagram reel uploaded to /media).' },
       options: [
         { label: 'YouTube', value: 'youtube' },
         { label: 'MP4 / self-hosted reel', value: 'mp4' },
       ],
-      admin: { position: 'sidebar' },
     },
     {
       name: 'youtubeUrl',

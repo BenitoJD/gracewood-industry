@@ -32,6 +32,23 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: 'header',
+      type: 'group',
+      label: 'Header & service area',
+      fields: [
+        {
+          name: 'tickerCities',
+          type: 'array',
+          label: 'Top-bar service area cities',
+          defaultValue: [{ city: 'Nagercoil' }, { city: 'Kanyakumari' }],
+          admin: {
+            description: 'Shown in the header top bar, separated by hyphens. Keep it to the areas you serve (e.g. Nagercoil, Kanyakumari).',
+          },
+          fields: [{ name: 'city', type: 'text', required: true }],
+        },
+      ],
+    },
+    {
       name: 'contact',
       type: 'group',
       label: 'Contact',

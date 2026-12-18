@@ -19,6 +19,7 @@ export type HeaderProps = {
   whatsappHref: string
   email: string
   hours: string
+  tickerCities: string[]
   rooms: HeaderRoom[]
   packages: HeaderPackage[]
   locations: HeaderLocation[]
@@ -66,7 +67,7 @@ function telHref(raw: string | null | undefined, fallback: string) {
 }
 
 export function HeaderClient(props: HeaderProps) {
-  const { phone, phoneE164, whatsappHref, rooms, packages, locations } = props
+  const { phone, phoneE164, whatsappHref, rooms, packages, locations, tickerCities } = props
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname() || '/'
@@ -119,10 +120,10 @@ export function HeaderClient(props: HeaderProps) {
     ) || pathname.startsWith('/projects')
   const productsActive = pathname.startsWith('/products')
   const locationsActive = pathname.startsWith('/locations') || pathname.startsWith('/showrooms')
-  // Service area shown in the top utility bar: Nagercoil & Kanyakumari district only.
-  const tickerLocations = locations.filter((l) => /nagercoil|kanyakumari/i.test(l.city))
-  const citiesText = tickerLocations.length
-    ? tickerLocations.map((l) => l.city.toUpperCase()).join(' - ')
+  // Service area shown in the top utility bar — editable in Admin → Site Settings → Header & service area.
+  const tickerLocations = locations.filter((l) => tickerCities.some((c) => c.toLowerCase() === l.city.toLowerCase()))
+  const citiesText = tickerCities.length
+    ? tickerCities.map((c) => c.toUpperCase()).join(' - ')
     : 'NAGERCOIL - KANYAKUMARI'
 
   const groupedLocations = locations.reduce<Record<string, HeaderLocation[]>>((acc, l) => {
