@@ -187,7 +187,7 @@ export async function Footer() {
       <div className="bg-[#4c4c4c] text-white">
         <div className="container-page flex flex-col items-center justify-between gap-4 py-4 md:min-h-[78px] md:flex-row md:gap-6">
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
-            <Logo size="sm" className="size-[44px] rounded-full bg-white" priority={false} />
+            <Logo size="sm" className="size-[44px]" priority={false} />
             <p className="text-center text-[12px] leading-relaxed text-white/85 md:text-[13px]">
               © {new Date().getFullYear()} Gracewood Industry. All Rights Reserved.
             </p>

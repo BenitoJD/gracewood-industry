@@ -165,7 +165,7 @@ export function HeaderClient(props: HeaderProps) {
         />
 
         <div className="relative z-10 flex w-full items-stretch pl-[22px] lg:px-10">
-          {/* Logo block: white card with the official GW logo on mobile, purple block with white badge on desktop (D'LIFE) */}
+          {/* Logo block: white card with the official GW logo on mobile, purple block with the transparent mark on desktop (D'LIFE) */}
           <div
             className={cn(
               'flex shrink-0 items-center justify-center bg-white transition-[height] duration-300 lg:w-[160px] lg:bg-[#814882]',
@@ -178,7 +178,7 @@ export function HeaderClient(props: HeaderProps) {
             <Logo className="size-[62px] min-[380px]:size-[70px] lg:hidden" priority />
             <Logo
               className={cn(
-                'hidden rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-all duration-300 lg:inline-flex',
+                'hidden transition-all duration-300 lg:inline-flex',
                 scrolled ? 'size-[50px]' : 'size-[72px]',
               )}
               priority
@@ -413,7 +413,7 @@ export function HeaderClient(props: HeaderProps) {
         >
           <div className="flex h-[84px] shrink-0 items-center justify-between border-b border-white/15 px-5">
             <div className="flex items-center gap-3">
-              <Logo className="size-[52px] rounded-full bg-white" priority={false} />
+              <Logo className="size-[52px]" priority={false} />
               <span className="font-display text-[17px] font-normal uppercase leading-none tracking-[0.06em] text-white">
                 Gracewood <span className="font-light">Industry</span>
               </span>

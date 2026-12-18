@@ -5,8 +5,8 @@ import { cn } from '@/lib/format'
 const LOGO_SRC = '/logo/gracewood-logo.png'
 
 /**
- * Gracewood Industry brand mark: the official GW wood-grain logo, cropped to a clean square on white.
- * Use a white-backed circular clip (`rounded-full bg-white`) when placing it on purple/dark surfaces.
+ * Gracewood Industry brand mark: the official GW wood-grain logo on a transparent background,
+ * so the mark sits cleanly on whatever surface it is placed on (white cards, purple header block, dark footer).
  */
 export function Logo({
   size = 'md',
