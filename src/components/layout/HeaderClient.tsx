@@ -327,17 +327,17 @@ export function HeaderClient(props: HeaderProps) {
                   <ChevronDown className="size-3.5 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
                   <span className="dl-nav-underline" data-active={locationsActive ? 'true' : 'false'} aria-hidden="true" />
                 </button>
-                <div className={cn(panelCls, 'left-auto right-0 w-[600px] p-4')}>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                <div className={cn(panelCls, 'left-auto right-0 w-[600px] max-w-[calc(100vw-24px)] p-5')}>
+                  <div className="grid grid-cols-2 items-start gap-x-8 gap-y-4">
                     {Object.entries(groupedLocations).map(([state, list]) => (
-                      <div key={state}>
-                        <p className="px-2 text-[16px] font-bold uppercase leading-none text-[#555]">{state}</p>
-                        <div className="mt-1">
+                      <div key={state} className="min-w-0">
+                        <p className="text-[16px] font-bold uppercase leading-none text-[#555]">{state}</p>
+                        <div className="mt-1.5">
                           {list.map((l) => (
                             <Link
                               key={l.slug}
                               href={`/locations/${l.slug}`}
-                              className="block px-2 py-[6px] text-[13px] font-normal leading-snug text-black transition-colors duration-300 hover:text-[#814882]"
+                              className="block py-[6px] text-[13px] font-normal leading-snug text-black transition-colors duration-300 hover:text-[#814882]"
                             >
                               Interiors in {l.city}
                             </Link>
@@ -346,14 +346,14 @@ export function HeaderClient(props: HeaderProps) {
                       </div>
                     ))}
                     {locations.length === 0 ? (
-                      <div>
+                      <div className="min-w-0">
                         <Link href="/locations" className={dropLinkCls}>
                           All locations
                         </Link>
                       </div>
                     ) : null}
                   </div>
-                  <div className="mt-3 border-t border-[#e8e8e8] px-3 pt-3 text-[13px]">
+                  <div className="mt-4 border-t border-[#e8e8e8] pt-3 text-[13px]">
                     <Link href="/locations" className="font-medium text-[#814882] hover:underline">
                       All locations &amp; showroom
                     </Link>
