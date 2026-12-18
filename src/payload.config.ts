@@ -29,6 +29,7 @@ import { Services } from './collections/Services'
 import { Showrooms } from './collections/Showrooms'
 import { Testimonials } from './collections/Testimonials'
 import { Users } from './collections/Users'
+import { Videos } from './collections/Videos'
 import { EstimatorSettings } from './globals/EstimatorSettings'
 import { LeadSettings } from './globals/LeadSettings'
 import { SiteSettings } from './globals/SiteSettings'
@@ -85,6 +86,7 @@ export default buildConfig({
     Projects,
     GalleryAlbums,
     Testimonials,
+    Videos,
     FAQs,
     Media,
     // Catalog

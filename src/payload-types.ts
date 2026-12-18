@@ -74,6 +74,7 @@ export interface Config {
     projects: Project;
     'gallery-albums': GalleryAlbum;
     testimonials: Testimonial;
+    videos: Video;
     faqs: Faq;
     media: Media;
     packages: Package;
@@ -103,6 +104,7 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'gallery-albums': GalleryAlbumsSelect<false> | GalleryAlbumsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    videos: VideosSelect<false> | VideosSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     packages: PackagesSelect<false> | PackagesSelect<true>;
@@ -899,6 +901,54 @@ export interface GalleryAlbum {
   createdAt: string;
 }
 /**
+ * YouTube videos shown on /videos. Paste any YouTube link (watch, youtu.be or shorts).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  title: string;
+  /**
+   * Used in the page URL. Auto-generated from the title if left blank.
+   */
+  slug: string;
+  /**
+   * e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX or https://youtu.be/XXXXXXXXXXX
+   */
+  youtubeUrl: string;
+  category?: ('walkthrough' | 'project-tour' | 'factory' | 'testimonial' | 'tips') | null;
+  description?: string | null;
+  project?: (number | null) | Project;
+  packageRef?: (number | null) | Package;
+  isFeatured?: boolean | null;
+  sortOrder?: number | null;
+  isActive?: boolean | null;
+  /**
+   * Optional overrides. Defaults are generated from the page content.
+   */
+  seo?: {
+    /**
+     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     */
+    title?: string | null;
+    /**
+     * Meta description (aim for 140–155 characters).
+     */
+    description?: string | null;
+    /**
+     * Open Graph image (1200×630 recommended).
+     */
+    image?: (number | null) | Media;
+    /**
+     * Hide this page from search engines.
+     */
+    noIndex?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Factory / fabrication services (CNC Cutting, Panel Processing …).
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1407,6 +1457,10 @@ export interface PayloadLockedDocument {
         value: number | Testimonial;
       } | null)
     | ({
+        relationTo: 'videos';
+        value: number | Video;
+      } | null)
+    | ({
         relationTo: 'faqs';
         value: number | Faq;
       } | null)
@@ -1684,6 +1738,32 @@ export interface TestimonialsSelect<T extends boolean = true> {
   verifiedMethod?: T;
   isApproved?: T;
   isFeatured?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        noIndex?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos_select".
+ */
+export interface VideosSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  youtubeUrl?: T;
+  category?: T;
+  description?: T;
+  project?: T;
+  packageRef?: T;
+  isFeatured?: T;
+  sortOrder?: T;
+  isActive?: T;
   seo?:
     | T
     | {

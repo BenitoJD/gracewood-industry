@@ -79,10 +79,8 @@ nano .env
 Required values in `.env` on the VPS:
 
 ```env
-# Runtime (inside the compose network — hostname "postgres")
+# Used by the app, the build and the tools container — all on the compose network (hostname "postgres")
 DATABASE_URL=postgres://gracewood:<POSTGRES_PASSWORD>@postgres:5432/gracewood
-# Build + one-off tools (host network — reaches the loopback-published Postgres on 127.0.0.1)
-BUILD_DATABASE_URL=postgres://gracewood:<POSTGRES_PASSWORD>@127.0.0.1:5432/gracewood
 POSTGRES_DB=gracewood
 POSTGRES_USER=gracewood
 POSTGRES_PASSWORD=<strong password>
@@ -126,7 +124,7 @@ Database migrations run automatically on boot in production (`prodMigrations` in
 docker compose --profile tools run --rm tools npm run seed
 ```
 
-> **Order matters:** always start the app stack once (§2.2) **before** running the `tools` seed container. The app runs committed migrations (`prodMigrations`) and records them; the `tools` image runs in development mode (schema push) and, against a completely empty database, would push tables without a migration record — the next production boot would then stop at an interactive "migrations will cause data loss — proceed? (y/N)" prompt. If that happens on a fresh DB, reset it (`docker compose down -v` — wipes the database!) and start the app again before seeding.
+> **Order matters:** start the app stack once (§2.2) before running the `tools` seed container so the database is up and migrations are applied. The `tools` image runs in production mode on the internal compose network — it runs the same committed migrations (`prodMigrations`, idempotent) and never pushes schema, so there is no migration prompt. (If you ever downgrade the tools service to development mode, migrations vs push can conflict — keep `NODE_ENV: production`.)
 
 Log in at `https://gracewoodindustry.in/admin` and **change the admin password immediately** (Users → your account). Seeded projects, testimonials, media images and blog posts are **sample content** — replace with real Gracewood photos and stories before launch, or skip seeding and create content from scratch in the admin.
 
@@ -256,9 +254,9 @@ git add src/migrations && git commit
 | Symptom | Fix |
 |---|---|
 | App restarts / 502 | `docker compose logs app` — usually bad `DATABASE_URL` (must use host `postgres`, not `127.0.0.1`) or missing `PAYLOAD_SECRET` |
+| `next build` cannot reach DB | Not required — pages render dynamically at request time. If a future change reintroduces build-time data fetching, run the build as a compose service on the `internal` network |
 | `relation "..." does not exist` | Migrations didn't run: check app logs for `prodMigrations`; `docker compose up -d` |
-| App boot hangs at "run migrations, data loss will occur? (y/N)" | Database was created by dev-mode push (e.g. seed run before first app boot). On a fresh DB: `docker compose down -v && docker compose up -d --build --wait` (wipes DB!), then run the seed afterwards. With real data: take a dump, answer `N`, then reconcile manually |
-| Build fails reaching DB | The site renders dynamically, so build should not need Postgres; verify `BUILD_DATABASE_URL` only matters for the `tools` seed container |
+| App boot hangs at "run migrations, data loss will occur? (y/N)" | Only happens if the database schema was created by Payload's dev-mode push (e.g. running the app with `NODE_ENV=development` against the same DB). On a fresh DB: `docker compose down -v && docker compose up -d --build --wait` (wipes DB!), then seed afterwards. With real data: take a dump, answer `N`, then reconcile manually |
 | Media 404 after moving server | Restore the `media` volume from backup (see §4) |
 | Emails not arriving | Without `RESEND_API_KEY` emails are logged only (`docker compose logs app`); verify Resend domain + `LEADS_FROM_EMAIL` |
 | Leads rejected as spam | Check Turnstile site/secret keys match; submissions faster than 1.2 s after form render are rejected |

@@ -1168,6 +1168,26 @@ export const PAGES = [
       { p: 'Questions about these terms? Write to info.gracewoodindustry@gmail.com or call +91 63740 43346.' },
     ]),
   },
+  {
+    title: 'Refer a Friend',
+    slug: 'referrals',
+    eyebrow: 'Referral & partner programme',
+    heroHeading: 'Know someone planning their home? Send them our way.',
+    heroSubheading:
+      'Most of Gracewood’s work comes from happy clients telling their friends and family. If someone you know is planning interiors, introduce us — we’ll take great care of them, and thank you for it.',
+    content: lexicalDoc([
+      { p: 'Great homes are built on trust. When you refer a friend, relative or colleague who is planning home interiors, you’re vouching for our work — and we treat that trust seriously from the very first call.' },
+      { h: 2, text: 'How the referral programme works' },
+      { ol: ['Share your referral’s name and phone number with us on WhatsApp or by phone — with their consent.', 'Our design consultant contacts them within 5 minutes during business hours, and arranges a free consultation and site measurement at their convenience.', 'Once their project is confirmed and booked, we arrange a thank-you reward for you and a welcome benefit for your referral.', 'We keep you posted at handover so you know your referral was looked after properly.'] },
+      { h: 2, text: 'For architects, builders & interior partners' },
+      { p: 'We work with architects, builders, apartment developers and interior designers who want a reliable, factory-direct fabrication partner for kitchens, wardrobes and custom furniture. Partner projects get dedicated coordination, trade pricing and priority production slots.' },
+      { ul: ['Factory-direct pricing for your client projects', 'CAD/CAM drawing support and sample boxes', 'Dedicated project coordinator from design to installation', 'White-labelled delivery and installation on request'] },
+      { h: 2, text: 'The fine print' },
+      { ul: ['Reward amounts and partner terms are confirmed in writing at the time of referral — ask us for current terms.', 'The referral must be a new enquiry introduced before their first consultation with us.', 'Rewards are processed after the referred project is confirmed and the advance is received.', 'Referrals are always contacted only with the person’s consent.'] },
+      { h: 2, text: 'How to send a referral' },
+      { p: 'WhatsApp us at +91 63740 43346 with your name, your referral’s name and phone number (after checking they’re happy to be contacted), and the rooms they’re planning. That’s it — we handle the rest.' },
+    ]),
+  },
 ]
 
 export const REDIRECTS = [

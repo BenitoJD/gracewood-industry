@@ -11,6 +11,7 @@ import {
   getRooms,
   getServices,
   getShowrooms,
+  getTestimonials,
   one,
 } from '@/lib/data'
 import { SITE_URL } from '@/lib/seo'
@@ -18,7 +19,7 @@ import { SITE_URL } from '@/lib/seo'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [packages, rooms, allCats, products, services, projects, posts, categories, locations, showrooms, jobs] = await Promise.all([
+  const [packages, rooms, allCats, products, services, projects, posts, categories, locations, showrooms, jobs, testimonials] = await Promise.all([
     getPackages(),
     getRooms(),
     getAllCategories(),
@@ -30,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getLocations(),
     getShowrooms(),
     getJobs(),
+    getTestimonials(),
   ])
 
   const now = new Date()
@@ -64,6 +66,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add('/faq', { priority: 0.6 })
   add('/careers', { priority: 0.5 })
   add('/style-quiz', { priority: 0.7 })
+  add('/design-and-build', { priority: 0.7 })
+  add('/videos', { priority: 0.6 })
+  add('/referrals', { priority: 0.4 })
 
   // Catalog
   packages.forEach((p) => add(`/offers/${p.slug}`, { lastmod: p.updatedAt, priority: 0.9 }))
@@ -91,6 +96,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   posts.docs.forEach((p) => add(`/blog/${p.slug}`, { lastmod: p.updatedAt || p.publishedAt, priority: 0.7 }))
   categories.forEach((c) => add(`/blog/category/${c.slug}`, { priority: 0.5 }))
   for (let i = 2; i <= posts.totalPages; i++) add(`/blog/page/${i}`, { priority: 0.4 })
+
+  // Client stories (detail pages)
+  testimonials.forEach((t) => add(`/testimonials/${t.slug}`, { lastmod: t.updatedAt, priority: 0.5 }))
 
   // Local (city hubs + city × service landing pages + showrooms)
   locations.forEach((l) => add(`/locations/${l.slug}`, { lastmod: l.updatedAt, priority: 0.8 }))

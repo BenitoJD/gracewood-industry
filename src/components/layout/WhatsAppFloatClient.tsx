@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 
 /** Pages that already show their own prominent WhatsApp / quote CTAs don't need the floating button. */
-const HIDE_ON = [/^\/estimate/, /^\/contact/, /^\/style-quiz/, /^\/offers\/.+/, /^\/products\/[^/]+\/[^/]+\/[^/]+/, /^\/style-quiz/]
+const HIDE_ON = [/^\/estimate/, /^\/contact/, /^\/style-quiz/, /^\/offers\/.+/, /^\/products\/[^/]+\/[^/]+\/[^/]+/, /^\/testimonials\/.+/]
 
 export function WhatsAppFloatClient({ href }: { href: string }) {
   const pathname = usePathname()

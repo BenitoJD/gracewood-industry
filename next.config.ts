@@ -15,9 +15,11 @@ const nextConfig: NextConfig = {
         pathname: '/api/media/file/**',
       },
     ],
-    remotePatterns: process.env.S3_PUBLIC_URL
-      ? [{ protocol: 'https', hostname: new URL(process.env.S3_PUBLIC_URL).hostname }]
-      : [],
+    remotePatterns: [
+      // YouTube thumbnails for the video gallery
+      { protocol: 'https', hostname: 'i.ytimg.com' },
+      ...(process.env.S3_PUBLIC_URL ? [{ protocol: 'https' as const, hostname: new URL(process.env.S3_PUBLIC_URL).hostname }] : []),
+    ],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

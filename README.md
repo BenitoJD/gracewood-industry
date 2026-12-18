@@ -6,7 +6,7 @@ Premium home interior design & custom wood fabrication platform — matching eve
 
 ## What's inside
 
-- **Public website** — home, package offers + room-by-room detail pages, 3-level product catalog (rooms → types → models), projects with before/after case studies, faceted gallery, testimonials, blog with categories, city/location pages + showroom page, factory/quality page, services, about, careers with CV applications, contact, FAQ, HTML sitemap
+- **Public website** — home, package offers + room-by-room detail pages, 3-level product catalog (rooms → types → models), projects with before/after case studies, faceted gallery, **video gallery (YouTube, lazy player)**, testimonials listing + **detail pages**, blog with categories + **site-wide search**, city/location pages + **city × service landing pages** + showroom page, **Design ’N’ Build** page, factory/quality page, services, about, **referral & partner programme**, careers with CV applications, contact, FAQ, HTML sitemap, RSS feed — all fully responsive from 360 px phones to wide desktops
 - **7 upgrades over D'LIFE**
   1. **Instant Estimate + Build-My-Package + EMI** (`/estimate`) — pick a package, home size and city, add/remove items live, copy a shareable estimate link, WhatsApp handoff
   2. **WhatsApp-first lead engine** — contextual prefilled messages, tracked CTA clicks, reply-time promise, spam protection (Turnstile + honeypot + rate limit)

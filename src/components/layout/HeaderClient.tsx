@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDown, Clock, Mail, Menu, Phone, X } from 'lucide-react'
+import { ChevronDown, Clock, Mail, Menu, Phone, Search, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -27,10 +27,14 @@ export type HeaderProps = {
 
 const COMPANY_LINKS = [
   { label: 'About us', href: '/about' },
+  { label: 'Design ’N’ Build', href: '/design-and-build' },
   { label: 'Our factory & quality', href: '/factory' },
   { label: 'Services', href: '/services' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Video gallery', href: '/videos' },
   { label: 'Testimonials', href: '/testimonials' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Refer a friend', href: '/referrals' },
   { label: 'Careers', href: '/careers' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
@@ -168,6 +172,13 @@ export function HeaderClient(props: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <Link
+              href="/search"
+              aria-label="Search the website"
+              className="grid size-10 place-items-center rounded-full text-evergreen transition-colors hover:bg-sand"
+            >
+              <Search className="size-[18px]" aria-hidden="true" />
+            </Link>
             <a
               href={`tel:${phoneE164}`}
               className="hidden items-center gap-2 text-sm font-semibold text-evergreen transition-colors hover:text-brass-dark xl:inline-flex"
@@ -209,6 +220,13 @@ export function HeaderClient(props: HeaderProps) {
             </button>
           </div>
           <div className="flex-1 overflow-y-auto px-5 py-6">
+            <Link
+              href="/search"
+              onClick={closeDrawer}
+              className="mb-4 flex h-12 items-center gap-2.5 rounded-control border border-line bg-card px-4 text-sm text-muted"
+            >
+              <Search className="size-4 text-evergreen" aria-hidden="true" /> Search packages, products, guides…
+            </Link>
             <MobileGroup
               title="Rooms"
               href="/products"

@@ -20,6 +20,7 @@ import type {
   Service,
   Showroom,
   Testimonial,
+  Video,
 } from '@/payload-types'
 import { normalizeMediaUrl } from './format'
 import { DEFAULT_WHATSAPP_MESSAGE, SITE_FALLBACK } from './site'
@@ -654,6 +655,70 @@ export const getJobBySlug = cache(async (slug: string): Promise<Job | null> => {
     return null
   }
 })
+
+export const getVideos = cache(async (): Promise<Video[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'videos',
+      where: { isActive: { equals: true } },
+      sort: 'sortOrder',
+      limit: 100,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export type SearchResults = {
+  query: string
+  total: number
+  packages: PackageDoc[]
+  products: Product[]
+  projects: Project[]
+  posts: BlogPost[]
+  services: Service[]
+  locations: Location[]
+  pages: PageDoc[]
+}
+
+/** Lightweight site-wide search across the main content collections (title-level LIKE match). */
+export async function searchSite(query: string): Promise<SearchResults> {
+  const q = query.trim().slice(0, 80)
+  const empty: SearchResults = { query: q, total: 0, packages: [], products: [], projects: [], posts: [], services: [], locations: [], pages: [] }
+  if (q.length < 2) return empty
+  try {
+    const payload = await db()
+    const like = { like: q }
+    const [packages, products, projects, posts, services, locations, pages] = await Promise.all([
+      payload.find({ collection: 'packages', where: { isActive: { equals: true }, or: [{ title: like }, { tagline: like }, { description: like }] }, limit: 6, depth: 0 }),
+      payload.find({ collection: 'products', where: { isActive: { equals: true }, or: [{ name: like }, { shortDescription: like }] }, limit: 8, depth: 2 }),
+      // Note: `style` is a Postgres enum column — ILIKE is not supported on enums, so only text columns are matched.
+      payload.find({ collection: 'projects', where: { isActive: { equals: true }, or: [{ title: like }, { city: like }, { challenge: like }, { outcome: like }] }, limit: 6, depth: 1 }),
+      payload.find({ collection: 'blog-posts', where: { _status: { equals: 'published' }, or: [{ title: like }, { excerpt: like }, { quickAnswer: like }] }, limit: 6, depth: 1 }),
+      payload.find({ collection: 'services', where: { isActive: { equals: true }, or: [{ name: like }, { tagline: like }] }, limit: 6, depth: 0 }),
+      payload.find({ collection: 'locations', where: { isActive: { equals: true }, or: [{ city: like }, { tagline: like }] }, limit: 6, depth: 0 }),
+      payload.find({ collection: 'pages', where: { isActive: { equals: true }, _status: { equals: 'published' }, or: [{ title: like }, { heroSubheading: like }] }, limit: 5, depth: 0 }),
+    ])
+    const results: SearchResults = {
+      query: q,
+      total: packages.totalDocs + products.totalDocs + projects.totalDocs + posts.totalDocs + services.totalDocs + locations.totalDocs + pages.totalDocs,
+      packages: packages.docs,
+      products: products.docs,
+      projects: projects.docs,
+      posts: posts.docs,
+      services: services.docs,
+      locations: locations.docs,
+      pages: pages.docs,
+    }
+    return results
+  } catch (err) {
+    console.error('[data] searchSite failed', err)
+    return empty
+  }
+}
 
 export const getRedirectFor = cache(async (from: string): Promise<{ to: string; type: string } | null> => {
   try {

@@ -44,4 +44,22 @@ test.describe('Frontend', () => {
     await expect(page.locator('body')).toContainText('Quick answer')
     await expect(page.locator('body')).toContainText('Key takeaways')
   })
+
+  test('D’LIFE-parity pages: search, testimonials detail, Design ’N’ Build, videos & referrals', async ({ page }) => {
+    await page.goto('http://localhost:3000/search?q=kitchen')
+    await expect(page.locator('body')).toContainText('results for')
+    await expect(page.locator('body')).toContainText('Signature')
+
+    await page.goto('http://localhost:3000/testimonials/priya-karthik')
+    await expect(page.locator('h1').first()).toContainText('Priya')
+
+    await page.goto('http://localhost:3000/design-and-build')
+    await expect(page.locator('h1').first()).toContainText('One team from first sketch')
+
+    await page.goto('http://localhost:3000/videos')
+    await expect(page.locator('h1').first()).toContainText('in motion')
+
+    await page.goto('http://localhost:3000/referrals')
+    await expect(page.locator('h1').first()).toContainText('Know someone planning their home')
+  })
 })

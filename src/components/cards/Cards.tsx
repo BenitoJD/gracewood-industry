@@ -218,10 +218,10 @@ export function Stars({ rating, className }: { rating: number; className?: strin
   )
 }
 
-export function TestimonialCard({ t, compact = false }: { t: Testimonial; compact?: boolean }) {
+export function TestimonialCard({ t, compact = false, link = true }: { t: Testimonial; compact?: boolean; link?: boolean }) {
   const photo = one(t.photo)
   return (
-    <figure className="flex h-full flex-col rounded-card border border-line bg-card p-6">
+    <figure className="flex h-full flex-col rounded-card border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft">
       <div className="flex items-center justify-between">
         <Stars rating={t.rating} />
         {t.verified ? (
@@ -241,12 +241,21 @@ export function TestimonialCard({ t, compact = false }: { t: Testimonial; compac
         ) : (
           <span className="grid size-10 place-items-center rounded-full bg-sand text-sm font-semibold text-evergreen">{initials(t.authorName)}</span>
         )}
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-ink">{t.authorName}</p>
           <p className="truncate text-xs text-muted">
             {[t.homeType, t.city].filter(Boolean).join(' · ') || 'Gracewood client'}
           </p>
         </div>
+        {link && t.slug && !compact ? (
+          <Link
+            href={`/testimonials/${t.slug}`}
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brass-dark transition-colors hover:text-evergreen"
+            aria-label={`Read the full review from ${t.authorName}`}
+          >
+            Read <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        ) : null}
       </figcaption>
     </figure>
   )

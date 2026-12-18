@@ -34,19 +34,19 @@ export async function Footer() {
               {site.hours}
             </p>
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-2.5">
             {site.instagram ? (
-              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="rounded-full border border-canvas/20 px-4 py-1.5 text-xs font-medium transition-colors hover:border-brass-light hover:text-brass-light">
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full border border-canvas/20 px-4 text-xs font-medium transition-colors hover:border-brass-light hover:text-brass-light">
                 Instagram
               </a>
             ) : null}
             {site.facebook ? (
-              <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="rounded-full border border-canvas/20 px-4 py-1.5 text-xs font-medium transition-colors hover:border-brass-light hover:text-brass-light">
+              <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full border border-canvas/20 px-4 text-xs font-medium transition-colors hover:border-brass-light hover:text-brass-light">
                 Facebook
               </a>
             ) : null}
             {site.youtube ? (
-              <a href={site.youtube} target="_blank" rel="noopener noreferrer" className="rounded-full border border-canvas/20 px-4 py-1.5 text-xs font-medium transition-colors hover:border-brass-light hover:text-brass-light">
+              <a href={site.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-full border border-canvas/20 px-4 text-xs font-medium transition-colors hover:border-brass-light hover:text-brass-light">
                 YouTube
               </a>
             ) : null}
@@ -74,8 +74,11 @@ export async function Footer() {
 
         <FooterCol title="Company">
           <FooterLink href="/about">About us</FooterLink>
+          <FooterLink href="/design-and-build">Design ’N’ Build</FooterLink>
           <FooterLink href="/factory">Factory & quality</FooterLink>
           <FooterLink href="/services">Services</FooterLink>
+          <FooterLink href="/videos">Video gallery</FooterLink>
+          <FooterLink href="/referrals">Refer a friend</FooterLink>
           <FooterLink href="/careers">Careers</FooterLink>
           <FooterLink href="/faq">FAQ</FooterLink>
           <FooterLink href="/contact">Contact</FooterLink>
@@ -95,15 +98,18 @@ export async function Footer() {
       <div className="border-t border-canvas/10">
         <div className="container-page flex flex-col gap-3 py-6 text-xs md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Gracewood Industry. All rights reserved.</p>
-          <div className="flex flex-wrap gap-5">
-            <Link href="/privacy-policy" className="hover:text-brass-light">
+          <div className="flex flex-wrap items-center gap-x-5">
+            <Link href="/privacy-policy" className="inline-flex h-9 items-center hover:text-brass-light">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-brass-light">
+            <Link href="/terms" className="inline-flex h-9 items-center hover:text-brass-light">
               Terms of Service
             </Link>
-            <Link href="/sitemap" className="hover:text-brass-light">
+            <Link href="/sitemap" className="inline-flex h-9 items-center hover:text-brass-light">
               Sitemap
+            </Link>
+            <Link href="/feed.xml" className="inline-flex h-9 items-center hover:text-brass-light">
+              RSS
             </Link>
           </div>
         </div>

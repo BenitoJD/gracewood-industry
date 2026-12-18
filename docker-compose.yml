@@ -23,11 +23,8 @@ services:
     build:
       context: .
       target: runner
-      # Host network lets `next build` reach the loopback-published Postgres
-      # while prerendering pages from real content.
-      network: host
       args:
-        DATABASE_URL: ${BUILD_DATABASE_URL}
+        DATABASE_URL: ${DATABASE_URL}
         PAYLOAD_SECRET: ${PAYLOAD_SECRET}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://gracewoodindustry.in}
     restart: unless-stopped
@@ -70,9 +67,6 @@ services:
       - pgdata:/var/lib/postgresql/data
     networks:
       - internal
-    # Loopback only: used by host-network builds and one-off admin tasks.
-    ports:
-      - "127.0.0.1:5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U gracewood -d gracewood"]
       interval: 10s
@@ -86,17 +80,17 @@ services:
     build:
       context: .
       target: builder
-      network: host
       args:
-        DATABASE_URL: ${BUILD_DATABASE_URL}
+        DATABASE_URL: ${DATABASE_URL}
         PAYLOAD_SECRET: ${PAYLOAD_SECRET}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://gracewoodindustry.in}
     env_file: .env
     environment:
       # Production keeps schema push off; committed migrations run idempotently.
       NODE_ENV: production
-      DATABASE_URL: ${BUILD_DATABASE_URL}
-    network_mode: host
+      DATABASE_URL: ${DATABASE_URL}
+    networks:
+      - internal
     volumes:
       - media:/app/media
       - private_files:/app/private-files
