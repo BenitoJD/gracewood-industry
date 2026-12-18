@@ -174,7 +174,7 @@ export function HeaderClient(props: HeaderProps) {
         />
 
         <div className="relative z-10 flex w-full items-stretch pl-[22px] lg:px-10">
-          {/* Logo block: white card with the official GW logo on mobile, bare transparent mark over the page on desktop */}
+          {/* Logo block: white card with the official GW logo on mobile, white circular badge around the transparent mark on desktop */}
           <div
             className={cn(
               'flex shrink-0 items-center justify-center bg-white transition-[height] duration-300 lg:w-[160px] lg:bg-transparent',
@@ -187,8 +187,8 @@ export function HeaderClient(props: HeaderProps) {
             <Logo className="size-[62px] min-[380px]:size-[70px] lg:hidden" priority />
             <Logo
               className={cn(
-                'hidden transition-all duration-300 lg:inline-flex',
-                scrolled ? 'size-[50px]' : 'size-[72px]',
+                'hidden rounded-full bg-white shadow-[0_4px_18px_rgba(0,0,0,0.22)] ring-1 ring-black/[0.06] transition-all duration-300 lg:inline-flex',
+                scrolled ? 'size-[54px] p-[6px]' : 'size-[78px] p-[9px]',
               )}
               priority
             />
