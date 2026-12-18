@@ -7,9 +7,24 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { VideoGallery, type VideoItem } from '@/components/videos/VideoGallery'
+import { normalizeMediaUrl } from '@/lib/format'
 import { getSiteSettings, getVideos, one } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
 import { youtubeId, youtubeThumb } from '@/lib/video'
+
+function isoDuration(duration?: string | null): string | undefined {
+  if (!duration) return undefined
+  const parts = duration.split(':').map((p) => Number(p))
+  if (parts.some((n) => !Number.isFinite(n))) return undefined
+  if (parts.length === 2) return `PT${parts[0]}M${parts[1]}S`
+  if (parts.length === 3) return `PT${parts[0]}H${parts[1]}M${parts[2]}S`
+  return `PT${parts[0]}S`
+}
+
+function absoluteUrl(url?: string | null): string | undefined {
+  if (!url) return undefined
+  return /^https?:\/\//.test(url) ? url : `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`
+}
 
 export const dynamic = 'force-dynamic'
 
@@ -27,6 +42,25 @@ export default async function VideosPage() {
 
   const items: VideoItem[] = []
   for (const v of videos) {
+    const projectSlug = one(v.project)?.slug
+    const packageSlug = one(v.packageRef)?.slug
+    if ((v.source ?? 'youtube') === 'mp4' && v.videoUrl) {
+      items.push({
+        id: v.id,
+        title: v.title,
+        description: v.description,
+        category: v.category,
+        source: 'mp4',
+        videoUrl: normalizeMediaUrl(v.videoUrl) || v.videoUrl,
+        posterUrl: normalizeMediaUrl(v.posterUrl) || v.posterUrl || null,
+        instagramUrl: v.instagramUrl || null,
+        orientation: v.orientation === 'portrait' ? 'portrait' : 'landscape',
+        duration: v.duration || null,
+        projectSlug,
+        packageSlug,
+      })
+      continue
+    }
     const yt = youtubeId(v.youtubeUrl)
     if (!yt) continue
     items.push({
@@ -34,11 +68,16 @@ export default async function VideosPage() {
       title: v.title,
       description: v.description,
       category: v.category,
+      source: 'youtube',
       youtubeId: yt,
-      projectSlug: one(v.project)?.slug,
-      packageSlug: one(v.packageRef)?.slug,
+      posterUrl: youtubeThumb(yt),
+      orientation: 'landscape',
+      duration: v.duration || null,
+      projectSlug,
+      packageSlug,
     })
   }
+  const instagramUrl = site.instagram || 'https://www.instagram.com/gracewood_industry/'
 
   const categoryLabels: Record<string, string> = {
     walkthrough: 'Package walkthroughs',
@@ -52,9 +91,11 @@ export default async function VideosPage() {
     '@type': 'VideoObject',
     name: v.title,
     description: v.description || `${v.title} — Gracewood Industry`,
-    thumbnailUrl: youtubeThumb(v.youtubeId),
+    thumbnailUrl: absoluteUrl(v.posterUrl),
     uploadDate: new Date().toISOString().slice(0, 10),
-    embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
+    ...(v.source === 'youtube' && v.youtubeId
+      ? { embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}` }
+      : { contentUrl: absoluteUrl(v.videoUrl), duration: isoDuration(v.duration) }),
     publisher: { '@id': `${SITE_URL}/#organization` },
   }))
 
@@ -81,7 +122,7 @@ export default async function VideosPage() {
       <Section tone="canvas">
         <Container>
           {items.length ? (
-            <VideoGallery videos={items} categoryLabels={categoryLabels} />
+            <VideoGallery videos={items} categoryLabels={categoryLabels} instagramUrl={instagramUrl} />
           ) : (
             <div className="mx-auto max-w-2xl rounded-panel border border-dashed border-line bg-card p-8 text-center md:p-12">
               <span className="mx-auto grid size-16 place-items-center rounded-full bg-brass/15 text-brass-dark">
@@ -108,7 +149,7 @@ export default async function VideosPage() {
                 </ButtonLink>
               </div>
               <p className="mt-6 text-xs text-muted">
-                Team member? Add YouTube links in the admin under <Link href="/admin/collections/videos" className="link-underline text-evergreen">Content → Videos</Link>.
+                Team member? Add YouTube or MP4/Instagram reel links in the admin under <Link href="/admin/collections/videos" className="link-underline text-evergreen">Content → Videos</Link>.
               </p>
             </div>
           )}

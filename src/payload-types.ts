@@ -901,7 +901,7 @@ export interface GalleryAlbum {
   createdAt: string;
 }
 /**
- * YouTube videos shown on /videos. Paste any YouTube link (watch, youtu.be or shorts).
+ * Videos shown on /videos and the homepage video band: YouTube links or self-hosted MP4 reels (e.g. from Instagram).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "videos".
@@ -913,10 +913,31 @@ export interface Video {
    * Used in the page URL. Auto-generated from the title if left blank.
    */
   slug: string;
+  source?: ('youtube' | 'mp4') | null;
   /**
    * e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX or https://youtu.be/XXXXXXXXXXX
    */
-  youtubeUrl: string;
+  youtubeUrl?: string | null;
+  /**
+   * Direct MP4 path, e.g. /media/reel-cnc-routing.mp4 (or a full https URL).
+   */
+  videoUrl?: string | null;
+  /**
+   * Optional poster image for self-hosted videos, e.g. /media/reel-cnc-routing.jpg.
+   */
+  posterUrl?: string | null;
+  /**
+   * Link to the original Instagram reel (optional).
+   */
+  instagramUrl?: string | null;
+  /**
+   * Controls the card shape in the gallery and player.
+   */
+  orientation?: ('landscape' | 'portrait') | null;
+  /**
+   * e.g. 0:23
+   */
+  duration?: string | null;
   category?: ('walkthrough' | 'project-tour' | 'factory' | 'testimonial' | 'tips') | null;
   description?: string | null;
   project?: (number | null) | Project;
@@ -1756,7 +1777,13 @@ export interface TestimonialsSelect<T extends boolean = true> {
 export interface VideosSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  source?: T;
   youtubeUrl?: T;
+  videoUrl?: T;
+  posterUrl?: T;
+  instagramUrl?: T;
+  orientation?: T;
+  duration?: T;
   category?: T;
   description?: T;
   project?: T;

@@ -3,6 +3,7 @@ import * as migration_20261218_064243_add_blog_geo_fields from './20261218_06424
 import * as migration_20261218_065245_add_videos from './20261218_065245_add_videos';
 import * as migration_20261218_072609_add_site_hero_image from './20261218_072609_add_site_hero_image';
 import * as migration_20261218_091712_add_media_object_key from './20261218_091712_add_media_object_key';
+import * as migration_20261218_190000_add_video_sources from './20261218_190000_add_video_sources';
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261218_091712_add_media_object_key.up,
     down: migration_20261218_091712_add_media_object_key.down,
     name: '20261218_091712_add_media_object_key'
+  },
+  {
+    up: migration_20261218_190000_add_video_sources.up,
+    down: migration_20261218_190000_add_video_sources.down,
+    name: '20261218_190000_add_video_sources',
   },
 ];

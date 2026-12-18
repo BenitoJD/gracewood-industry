@@ -4,14 +4,14 @@ import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { revalidateAll } from '../lib/revalidate'
 
-/** Video gallery entries (YouTube links) — package walkthroughs, project tours, factory clips. */
+/** Video gallery entries — YouTube links or self-hosted MP4 reels (e.g. Instagram reels). */
 export const Videos: CollectionConfig = {
   slug: 'videos',
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'isFeatured', 'isActive', 'sortOrder'],
     group: 'Content',
-    description: 'YouTube videos shown on /videos. Paste any YouTube link (watch, youtu.be or shorts).',
+    description: 'Videos shown on /videos and the homepage video band: YouTube links or self-hosted MP4 reels (e.g. from Instagram).',
   },
   access: {
     read: anyone,
@@ -24,11 +24,61 @@ export const Videos: CollectionConfig = {
     { name: 'title', type: 'text', required: true },
     slugField('title'),
     {
+      name: 'source',
+      type: 'select',
+      defaultValue: 'youtube',
+      label: 'Source',
+      options: [
+        { label: 'YouTube', value: 'youtube' },
+        { label: 'MP4 / self-hosted reel', value: 'mp4' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+    {
       name: 'youtubeUrl',
       type: 'text',
-      required: true,
       label: 'YouTube URL',
-      admin: { description: 'e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX or https://youtu.be/XXXXXXXXXXX' },
+      admin: {
+        description: 'e.g. https://www.youtube.com/watch?v=XXXXXXXXXXX or https://youtu.be/XXXXXXXXXXX',
+        condition: (data) => (data?.source ?? 'youtube') === 'youtube',
+      },
+    },
+    {
+      name: 'videoUrl',
+      type: 'text',
+      label: 'Video file URL',
+      admin: {
+        description: 'Direct MP4 path, e.g. /media/reel-cnc-routing.mp4 (or a full https URL).',
+        condition: (data) => data?.source === 'mp4',
+      },
+    },
+    {
+      name: 'posterUrl',
+      type: 'text',
+      label: 'Poster image URL',
+      admin: { description: 'Optional poster image for self-hosted videos, e.g. /media/reel-cnc-routing.jpg.' },
+    },
+    {
+      name: 'instagramUrl',
+      type: 'text',
+      label: 'Instagram reel URL',
+      admin: { description: 'Link to the original Instagram reel (optional).' },
+    },
+    {
+      name: 'orientation',
+      type: 'select',
+      defaultValue: 'landscape',
+      options: [
+        { label: 'Landscape (16:9)', value: 'landscape' },
+        { label: 'Portrait (9:16 reel)', value: 'portrait' },
+      ],
+      admin: { position: 'sidebar', description: 'Controls the card shape in the gallery and player.' },
+    },
+    {
+      name: 'duration',
+      type: 'text',
+      label: 'Duration',
+      admin: { position: 'sidebar', description: 'e.g. 0:23' },
     },
     {
       name: 'category',

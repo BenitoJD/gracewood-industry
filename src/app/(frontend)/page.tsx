@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { AutoRail } from '@/components/home/AutoRail'
 import { CompletionSteps } from '@/components/home/CompletionSteps'
 import { HeroSlider, type HeroSlide } from '@/components/home/HeroSlider'
+import { HomeVideoBand } from '@/components/home/HomeVideoBand'
 import { StatCircles } from '@/components/home/StatCircles'
 import { TestimonialCarousel } from '@/components/home/TestimonialCarousel'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -81,6 +82,12 @@ export default async function HomePage() {
   for (const extra of extras) {
     if (stats.length < 6) stats.push(extra)
   }
+
+  const featuredMp4 =
+    videos.find((v) => v.source === 'mp4' && v.videoUrl && (v.orientation ?? 'landscape') === 'landscape') ??
+    videos.find((v) => v.source === 'mp4' && v.videoUrl) ??
+    null
+  const instagramUrl = site.instagram || 'https://www.instagram.com/gracewood_industry/'
 
   const slides: HeroSlide[] = [
     {
@@ -394,7 +401,16 @@ export default async function HomePage() {
       ) : null}
 
       {/* ====================== OPTIONAL VIDEO BAND ======================= */}
-      {videos.length ? (
+      {featuredMp4 ? (
+        <HomeVideoBand
+          title={featuredMp4.title}
+          description={featuredMp4.description}
+          posterUrl={normalizeMediaUrl(featuredMp4.posterUrl) || featuredMp4.posterUrl || null}
+          videoUrl={normalizeMediaUrl(featuredMp4.videoUrl) || featuredMp4.videoUrl || ''}
+          instagramUrl={featuredMp4.instagramUrl || instagramUrl}
+          duration={featuredMp4.duration}
+        />
+      ) : videos.length ? (
         <section aria-label="Gracewood videos" className="relative isolate h-[260px] overflow-hidden bg-[#2b172c] md:h-[400px]">
           <div className="absolute inset-0">
             <SmartImage
