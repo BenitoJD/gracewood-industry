@@ -11,22 +11,29 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Container, Section, SectionHeading } from '@/components/ui/Section'
 import { getFAQs, getPackages, getSiteSettings } from '@/lib/data'
 import { formatINR } from '@/lib/format'
-import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
-
+import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
+  const packages = await getPackages()
   return buildMetadata({
     title: 'Package Offers — Factory-Direct Home Interiors',
     description:
       'Compare Gracewood Industry home interior packages for 2BHK and 3BHK homes. Transparent inclusions, room-by-room breakdown and a live estimator to customise your package.',
     path: '/offers',
+    image: packages[0]?.heroImage,
   })
 }
 
 export default async function OffersPage() {
   const [packages, faqs, site] = await Promise.all([getPackages(), getFAQs('cost'), getSiteSettings()])
   const crumbs = [{ name: 'Package offers', path: '/offers' }]
-  const graph: Record<string, unknown>[] = [breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs])]
+  const graph: Record<string, unknown>[] = [
+    breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
+    itemListSchema(
+      packages.map((p) => ({ name: `${p.title} — ${p.bhk} interior package`, url: `/offers/${p.slug}`, description: `${p.tagline}. From ${formatINR(p.offerPrice)}.` })),
+      'Home interior package offers',
+    ),
+  ]
   if (faqs.length) graph.push(faqSchema(faqs))
 
   return (

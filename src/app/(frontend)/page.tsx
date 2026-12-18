@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { PackageCard, PostCard, ProjectCard, RoomCard, TestimonialCard } from '@/components/cards/Cards'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { ProcessSteps } from '@/components/sections/ProcessSteps'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
@@ -11,7 +12,7 @@ import { Container, Section, SectionHeading } from '@/components/ui/Section'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { getBlogPosts, getFAQs, getPackages, getProjects, getRooms, getAllCategories, getSiteSettings, getTestimonials } from '@/lib/data'
 import { one } from '@/lib/data'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, faqSchema, itemListSchema } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,8 +53,17 @@ export default async function HomePage() {
     if (parent) roomTypeCounts.set(parent.id, (roomTypeCounts.get(parent.id) || 0) + 1)
   })
 
+  const homeGraph: Record<string, unknown>[] = [
+    itemListSchema(
+      packages.slice(0, 3).map((p) => ({ name: `${p.title} — ${p.bhk} interior package`, url: `/offers/${p.slug}`, description: p.tagline })),
+      'Gracewood Industry package offers',
+    ),
+    ...(homeFaqs.length ? [faqSchema(homeFaqs)] : []),
+  ]
+
   return (
     <>
+      <JsonLd id="home-schema" data={homeGraph} />
       {/* ============================== HERO ============================== */}
       <section className="relative overflow-hidden bg-evergreen-deep text-canvas">
         <div className="pointer-events-none absolute -left-40 top-0 size-[34rem] rounded-full bg-brass/10 blur-3xl" aria-hidden="true" />

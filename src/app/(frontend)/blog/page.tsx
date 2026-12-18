@@ -10,11 +10,13 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  const posts = await getBlogPosts({ limit: 1, page: 1 })
   return buildMetadata({
     title: 'Journal — Interior Cost Guides, Kitchen & Room Ideas',
     description:
       'Practical guides for Indian homes — interior costs, modular kitchen layouts, materials and a look inside our CNC factory in Nagercoil.',
     path: '/blog',
+    image: posts.docs[0]?.heroImage,
   })
 }
 

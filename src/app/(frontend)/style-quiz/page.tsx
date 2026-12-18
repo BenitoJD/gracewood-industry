@@ -10,11 +10,13 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  const projects = await getProjects()
   return buildMetadata({
     title: 'Style Quiz — Find Your Interior Style in 60 Seconds',
     description:
       'Answer six quick questions and discover your interior style — Contemporary, Warm Minimal, Classic Indian, Coastal, Industrial or Luxe — with matching project ideas and a free estimate.',
     path: '/style-quiz',
+    image: projects[0]?.heroImage,
   })
 }
 

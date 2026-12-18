@@ -9,17 +9,19 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Container, Section, SectionHeading } from '@/components/ui/Section'
 import { Placeholder } from '@/components/ui/SmartImage'
 import { getAllCategories, getRooms, mediaUrl, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema, buildMetadata, itemListSchema } from '@/lib/seo'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  const rooms = await getRooms()
   return buildMetadata({
     title: 'Custom-Made Home Interiors & Furniture by Room',
     description:
       'Explore custom-made kitchens, wardrobes, TV units, dining furniture and more — designed to measure, precision-made at our Nagercoil factory.',
     path: '/products',
+    image: rooms[0]?.heroImage,
   })
 }
 
@@ -35,7 +37,13 @@ export default async function ProductsPage() {
     <>
       <JsonLd
         id="products-schema"
-        data={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }])]}
+        data={[
+          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]),
+          itemListSchema(
+            rooms.map((r) => ({ name: r.name || '', url: `/products/${r.slug}`, description: r.tagline })),
+            'Custom-made interior rooms',
+          ),
+        ]}
       />
       <PageHero
         eyebrow="Custom-made interiors"

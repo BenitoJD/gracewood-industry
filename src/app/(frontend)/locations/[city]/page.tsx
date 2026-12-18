@@ -16,6 +16,7 @@ import {
   getLocations,
   getPackages,
   getProjects,
+  getServices,
   getShowrooms,
   getSiteSettings,
   getTestimonials,
@@ -50,11 +51,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LocationDetailPage({ params }: Props) {
   const { city: slug } = await params
-  const [locations, allShowrooms, packages, projects, testimonials, faqs, site, leadSettings] = await Promise.all([
+  const [locations, allShowrooms, packages, projects, services, testimonials, faqs, site, leadSettings] = await Promise.all([
     getLocations(),
     getShowrooms(),
     getPackages(),
     getProjects(),
+    getServices(),
     getTestimonials(),
     getFAQs('locations'),
     getSiteSettings(),
@@ -198,6 +200,36 @@ export default async function LocationDetailPage({ params }: Props) {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {packages.slice(0, 3).map((pkg) => (
                 <PackageCard key={pkg.id} pkg={pkg} featured={Boolean(pkg.badge)} />
+              ))}
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
+      {/* Services in this city (city × service landing pages) */}
+      {services.length ? (
+        <Section tone="canvas" className="py-12 md:py-16">
+          <Container>
+            <SectionHeading
+              eyebrow={`${location.city} services`}
+              title={`What we do for ${location.city} homes`}
+              description={`Explore each service for ${location.city} — inclusions, local coverage and a free quote.`}
+            />
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((s) => (
+                <Link
+                  key={s.id}
+                  href={`/locations/${location.slug}/services/${s.slug}`}
+                  className="group flex items-center justify-between gap-4 rounded-card border border-line bg-card px-5 py-4 transition-colors hover:border-brass/60"
+                >
+                  <div>
+                    <p className="font-display text-lg text-ink group-hover:text-evergreen">
+                      {s.name} in {location.city}
+                    </p>
+                    <p className="line-clamp-1 text-xs text-muted">{s.tagline}</p>
+                  </div>
+                  <ArrowRight className="size-4 shrink-0 text-brass transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
               ))}
             </div>
           </Container>

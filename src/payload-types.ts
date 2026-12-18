@@ -304,6 +304,18 @@ export interface BlogPost {
    * Short summary shown on cards and in search results.
    */
   excerpt?: string | null;
+  /**
+   * GEO: 2–3 sentence direct answer to the article’s main question. Shown in a “Quick answer” box at the top and used in AI/answer-engine snippets.
+   */
+  quickAnswer?: string | null;
+  /**
+   * GEO: 3–5 short, factual takeaways shown under the quick answer.
+   */
+  keyTakeaways?: string[] | null;
+  /**
+   * FAQs shown at the end of the article and added to FAQPage structured data.
+   */
+  faqs?: (number | Faq)[] | null;
   author?: (number | null) | Author;
   category?: (number | null) | BlogCategory;
   heroImage?: (number | null) | Media;
@@ -353,6 +365,20 @@ export interface BlogPost {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: string;
+  category: 'general' | 'cost' | 'process' | 'warranty' | 'locations' | 'products' | 'careers';
+  sortOrder?: number | null;
+  isActive?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -867,20 +893,6 @@ export interface GalleryAlbum {
         id?: string | null;
       }[]
     | null;
-  sortOrder?: number | null;
-  isActive?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "faqs".
- */
-export interface Faq {
-  id: number;
-  question: string;
-  answer: string;
-  category: 'general' | 'cost' | 'process' | 'warranty' | 'locations' | 'products' | 'careers';
   sortOrder?: number | null;
   isActive?: boolean | null;
   updatedAt: string;
@@ -1529,6 +1541,9 @@ export interface BlogPostsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   excerpt?: T;
+  quickAnswer?: T;
+  keyTakeaways?: T;
+  faqs?: T;
   author?: T;
   category?: T;
   heroImage?: T;

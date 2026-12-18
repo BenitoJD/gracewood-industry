@@ -10,11 +10,13 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  const services = await getServices()
   return buildMetadata({
     title: 'Services — CNC Cutting, Panel Processing & Furniture Manufacturing',
     description:
       'Gracewood Industry services: CNC cutting, panel processing, furniture manufacturing, kitchen & wardrobes, assembly and quality control — all under one roof in Nagercoil.',
     path: '/services',
+    image: services[0]?.heroImage,
   })
 }
 

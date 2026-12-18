@@ -44,6 +44,10 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: { card: 'summary_large_image' },
     robots: { index: true, follow: true },
+    alternates: {
+      canonical: SITE_URL,
+      types: { 'application/rss+xml': `${SITE_URL}/feed.xml` },
+    },
   }
 }
 

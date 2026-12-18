@@ -11,11 +11,13 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  const projects = await getProjects()
   return buildMetadata({
     title: 'Completed Projects — Home Interiors Case Studies',
     description:
       'Explore Gracewood Industry home interior projects across Nagercoil, Kanyakumari and Tirunelveli — scope, materials, timelines and real outcomes.',
     path: '/projects',
+    image: projects[0]?.heroImage,
   })
 }
 

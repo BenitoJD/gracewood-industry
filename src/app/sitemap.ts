@@ -92,8 +92,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   categories.forEach((c) => add(`/blog/category/${c.slug}`, { priority: 0.5 }))
   for (let i = 2; i <= posts.totalPages; i++) add(`/blog/page/${i}`, { priority: 0.4 })
 
-  // Local
+  // Local (city hubs + city × service landing pages + showrooms)
   locations.forEach((l) => add(`/locations/${l.slug}`, { lastmod: l.updatedAt, priority: 0.8 }))
+  locations.forEach((l) => {
+    services.forEach((s) => add(`/locations/${l.slug}/services/${s.slug}`, { lastmod: l.updatedAt, priority: 0.7 }))
+  })
   showrooms.forEach((s) => add(`/showrooms/${s.slug}`, { lastmod: s.updatedAt, priority: 0.7 }))
 
   // Careers & legal

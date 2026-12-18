@@ -12,11 +12,13 @@ import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  const packages = await getPackages()
   return buildMetadata({
     title: 'Instant Estimate — Build Your Home Interior Package & See the Price',
     description:
       'Build your own interior package: choose a package, your home size and city, add or remove items and see an indicative price with EMI instantly. Free, no obligation.',
     path: '/estimate',
+    image: packages[0]?.heroImage,
   })
 }
 

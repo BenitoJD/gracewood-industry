@@ -51,6 +51,9 @@ export function organizationSchema(site: SiteSettingsView) {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: site.siteName,
+    alternateName: 'Gracewood',
+    slogan: site.tagline,
+    description: site.description,
     url: SITE_URL,
     logo: site.logo?.url ? absoluteUrl(site.logo.url) : undefined,
     email: site.email,
@@ -62,7 +65,58 @@ export function organizationSchema(site: SiteSettingsView) {
       addressRegion: 'Tamil Nadu',
       addressCountry: 'IN',
     },
+    areaServed: [
+      { '@type': 'City', name: 'Nagercoil' },
+      { '@type': 'City', name: 'Kanyakumari' },
+      { '@type': 'City', name: 'Tirunelveli' },
+      { '@type': 'City', name: 'Thiruvananthapuram' },
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: site.phoneE164,
+      contactType: 'sales',
+      email: site.email,
+      availableLanguage: ['English', 'Tamil', 'Malayalam'],
+      areaServed: 'IN',
+    },
+    knowsAbout: [
+      'Home interior design',
+      'Modular kitchens',
+      'Wardrobes and storage',
+      'Custom furniture manufacturing',
+      'CNC cutting and panel processing',
+      'Furniture assembly and installation',
+    ],
     sameAs: [site.instagram, site.facebook, site.youtube, site.linkedin].filter(Boolean),
+  }
+}
+
+export function howToSchema(input: { name: string; description?: string; steps: { title: string; description: string }[] }) {
+  return {
+    '@type': 'HowTo',
+    name: input.name,
+    description: input.description,
+    step: input.steps.map((s, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: s.title,
+      text: s.description,
+    })),
+  }
+}
+
+export function itemListSchema(items: { name: string; url: string; description?: string | null }[], name?: string) {
+  return {
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      url: absoluteUrl(it.url),
+      ...(it.description ? { description: it.description } : {}),
+    })),
   }
 }
 
@@ -192,12 +246,15 @@ export function articleSchema(post: Post, url: string, site: SiteSettingsView) {
     '@type': 'Article',
     headline: post.title,
     description: post.excerpt || undefined,
+    abstract: post.quickAnswer || undefined,
     image: post.heroImage && typeof post.heroImage === 'object' && post.heroImage.url ? absoluteUrl(post.heroImage.url) : undefined,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    author: author ? { '@type': 'Person', name: author.name } : { '@type': 'Organization', name: site.siteName },
+    author: author ? { '@type': 'Person', name: author.name, url: `${SITE_URL}/blog` } : { '@type': 'Organization', name: site.siteName },
     publisher: { '@id': `${SITE_URL}/#organization` },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    inLanguage: 'en-IN',
   }
 }
 

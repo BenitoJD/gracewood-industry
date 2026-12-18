@@ -9,11 +9,13 @@ import { breadcrumbSchema, buildMetadata, gallerySchema } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  const albums = await getGalleryAlbums()
   return buildMetadata({
     title: 'Gallery — Interiors, Kitchens, Wardrobes & Factory',
     description:
       'Browse photos of Gracewood Industry interiors, modular kitchens, wardrobes, living rooms and our CNC factory in Nagercoil. Filter by room, style and city.',
     path: '/gallery',
+    image: albums[0]?.cover,
   })
 }
 

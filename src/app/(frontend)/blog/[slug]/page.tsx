@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Clock, MessageCircle, Phone } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Clock, MessageCircle, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -6,13 +6,14 @@ import { PostCard } from '@/components/cards/Cards'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { RichText } from '@/components/seo/RichText'
+import { Accordion } from '@/components/ui/Accordion'
 import { Badge } from '@/components/ui/Badge'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { getBlogPosts, getPostBySlug, getSiteSettings, one } from '@/lib/data'
+import { getBlogPosts, getPostBySlug, getSiteSettings, many, one } from '@/lib/data'
 import { formatDate, initials, waLink } from '@/lib/format'
-import { articleSchema, breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { articleSchema, breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
 
 
 type Props = { params: Promise<{ slug: string }> }
@@ -43,6 +44,11 @@ export default async function BlogPostPage({ params }: Props) {
 
   const category = one(post.category)
   const author = one(post.author)
+  const linkedFaqs = many(post.faqs)
+  const updated =
+    post.updatedAt && post.publishedAt && new Date(post.updatedAt).getTime() - new Date(post.publishedAt).getTime() > 24 * 60 * 60 * 1000
+      ? post.updatedAt
+      : null
   const related = (post.relatedPosts?.length ? post.relatedPosts.map((r) => one(r)).filter(Boolean) : latest.docs.filter((p) => p.id !== post.id)).slice(0, 3)
   const path = `/blog/${post.slug}`
   const crumbs = [
@@ -61,6 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
         data={[
           articleSchema(post, `${process.env.NEXT_PUBLIC_SITE_URL || ''}${path}`, site),
           breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
+          ...(linkedFaqs.length ? [faqSchema(linkedFaqs)] : []),
         ]}
       />
 
@@ -87,7 +94,8 @@ export default async function BlogPostPage({ params }: Props) {
                   <span className="font-medium text-canvas/90">{author.name}</span>
                 </span>
               ) : null}
-              <span>{formatDate(post.publishedAt)}</span>
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+              {updated ? <span className="text-brass-light">· Updated {formatDate(updated)}</span> : null}
               {post.readTimeMinutes ? (
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="size-4" aria-hidden="true" /> {post.readTimeMinutes} min read
@@ -103,9 +111,39 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="relative aspect-[16/9] overflow-hidden rounded-panel">
                 <SmartImage media={post.heroImage} label={post.title} seed={post.slug} sizes="(min-width: 1024px) 65vw, 100vw" priority />
               </div>
+              {/* GEO: answer-first summary for readers and answer engines */}
+              {post.quickAnswer ? (
+                <div className="mt-8 max-w-[68ch] rounded-card border-l-4 border-brass bg-sand/70 p-5 md:p-6">
+                  <p className="eyebrow mb-2">Quick answer</p>
+                  <p className="font-display text-xl leading-snug text-ink md:text-[1.35rem]">{post.quickAnswer}</p>
+                </div>
+              ) : null}
+              {post.keyTakeaways?.length ? (
+                <div className="mt-4 max-w-[68ch] rounded-card border border-line bg-card p-5 md:p-6">
+                  <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted">Key takeaways</p>
+                  <ul className="space-y-2 text-[0.9375rem] text-body">
+                    {post.keyTakeaways.map((k) => (
+                      <li key={k} className="flex items-start gap-2.5">
+                        <Check className="mt-1 size-4 shrink-0 text-success" aria-hidden="true" /> {k}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
               <div className="mt-8 max-w-[68ch]">
                 <RichText data={post.content} />
               </div>
+
+              {linkedFaqs.length ? (
+                <div className="mt-10 max-w-[68ch]">
+                  <h2 className="mb-4 font-display text-2xl text-ink">Frequently asked questions</h2>
+                  <Accordion
+                    items={linkedFaqs.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))}
+                    name="post-faq"
+                  />
+                </div>
+              ) : null}
 
               {/* share */}
               <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">

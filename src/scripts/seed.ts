@@ -378,8 +378,12 @@ async function main() {
       const doc = await payload.create({ collection: 'blog-categories', context: ctx, data: c })
       catIdsBlog[c.slug] = doc.id
     }
+    const faqDocs = await payload.find({ collection: 'faqs', limit: 50, depth: 0 })
     for (const [i, post] of D.BLOG_POSTS.entries()) {
       const hero = await ensureMedia(`blog-${post.slug}`, post.title.length > 38 ? post.title.slice(0, 36) + '…' : post.title, 1400, 900, post.title)
+      const linkedFaqs = (post.faqQuestions || [])
+        .map((q) => faqDocs.docs.find((f) => f.question === q)?.id)
+        .filter((id): id is number => Boolean(id))
       await payload.create({
         collection: 'blog-posts',
         context: ctx,
@@ -387,6 +391,9 @@ async function main() {
           title: post.title,
           slug: post.slug,
           excerpt: post.excerpt,
+          quickAnswer: post.quickAnswer,
+          keyTakeaways: post.keyTakeaways,
+          faqs: linkedFaqs,
           author: author.id,
           category: catIdsBlog[post.category],
           heroImage: hero.id,

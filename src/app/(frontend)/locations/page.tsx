@@ -14,11 +14,13 @@ import { breadcrumbSchema, buildMetadata, localBusinessSchema } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locations = await getLocations()
   return buildMetadata({
     title: 'Locations & Showroom — Nagercoil, Kanyakumari, Tirunelveli, Thiruvananthapuram',
     description:
       'Visit our factory and experience centre in Nagercoil, or book a free home consultation in Kanyakumari, Tirunelveli and Thiruvananthapuram.',
     path: '/locations',
+    image: locations[0]?.heroImage,
   })
 }
 

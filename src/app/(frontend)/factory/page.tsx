@@ -3,14 +3,14 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { PageHero } from '@/components/layout/PageHero'
-import { ProcessSteps } from '@/components/sections/ProcessSteps'
+import { PROCESS_STEPS, ProcessSteps } from '@/components/sections/ProcessSteps'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { Container, Section, SectionHeading } from '@/components/ui/Section'
 import { Placeholder } from '@/components/ui/SmartImage'
 import { getGalleryAlbums, getLeadSettings, getServices, getSiteSettings, mediaUrl } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema, buildMetadata, howToSchema } from '@/lib/seo'
 
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +46,11 @@ export default async function FactoryPage() {
         data={[
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Factory & quality', path: '/factory' }]),
           { '@type': 'AboutPage', name: 'Gracewood Industry Factory & Quality', url: `${process.env.NEXT_PUBLIC_SITE_URL || ''}/factory` },
+          howToSchema({
+            name: 'How Gracewood Industry designs, manufactures and installs custom home interiors',
+            description: 'The five-step process from first consultation to handover at our Nagercoil factory.',
+            steps: PROCESS_STEPS,
+          }),
         ]}
       />
       <PageHero

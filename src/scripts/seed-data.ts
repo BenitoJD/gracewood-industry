@@ -962,6 +962,15 @@ export const BLOG_POSTS = [
     slug: 'home-interior-cost-nagercoil-2026',
     category: 'cost-guides',
     excerpt: 'What complete home interiors cost in Nagercoil in 2026 — package ranges for 2BHK and 3BHK homes, what moves the price, and where you can save without cutting quality.',
+    quickAnswer:
+      'In 2026, complete home interiors in Nagercoil typically cost ₹5.65–8 Lac for a 2BHK and ₹11.4–14 Lac for a 3BHK, with fully furnished 3BHK homes at ₹16.5–22 Lac. Pricing depends mainly on storage volume, core material (710-grade Gurjan or BWP plywood) and hardware.',
+    keyTakeaways: [
+      '2BHK essential woodwork: ₹5.65–8 Lac · 3BHK detailed woodwork: ₹11.4–14 Lac · 3BHK fully furnished: ₹16.5–22 Lac',
+      'Storage volume, core material and hardware drive 80% of the cost',
+      'Factory-direct pricing removes dealer margins of 20–30%',
+      'Get an exact, itemised quote after a free site measurement',
+    ],
+    faqQuestions: ['How much do home interiors cost in Nagercoil?', 'What is included in a package?', 'Do the prices include GST?'],
     readTimeMinutes: 6,
     isFeatured: true,
     content: lexicalDoc([
@@ -983,6 +992,15 @@ export const BLOG_POSTS = [
     slug: 'modular-kitchen-layouts-explained',
     category: 'kitchen-ideas',
     excerpt: 'Which kitchen layout suits your space and cooking style? A practical guide to the five layouts we build most, with pros, cons and ideal room sizes.',
+    quickAnswer:
+      'L-shape kitchens suit most 2BHK and 3BHK apartments (8–10 ft walls), parallel kitchens work best in narrow rooms from 7 ft wide, U-shape kitchens need at least 9–10 ft width, straight kitchens fit compact homes, and island kitchens need an open-plan space with 4–5 ft clearance around the island.',
+    keyTakeaways: [
+      'L-shape is the most versatile layout for Indian apartments',
+      'Parallel layout is the most efficient for narrow kitchens (7 ft+)',
+      'U-shape gives maximum counter space for joint families (9–10 ft+ width)',
+      'Island kitchens need 4–5 ft clearance on all sides',
+    ],
+    faqQuestions: ['What materials do you use?', 'How long does a project take?'],
     readTimeMinutes: 5,
     isFeatured: false,
     content: lexicalDoc([
@@ -1010,6 +1028,15 @@ export const BLOG_POSTS = [
     slug: 'inside-gracewood-cnc-factory',
     category: 'process-quality',
     excerpt: 'From CAD drawing to cold press, nesting, edge banding and side boring — a walk through how your furniture is produced at our Nagercoil factory.',
+    quickAnswer:
+      'At Gracewood Industry’s Nagercoil factory, approved CAD drawings go straight to CNC machines: veneers and laminates are bonded on a cold press, parts are cut on a nesting machine, edges are sealed by an automated edge bander and hinge holes are drilled on a side boring machine — all checked at three quality stages before dispatch.',
+    keyTakeaways: [
+      'CAD drawings drive the CNC router directly — no on-site re-drawing',
+      'Cold press lamination prevents warping in humid coastal weather',
+      'Nesting cuts reduce material waste and lower cost',
+      'Every order passes material-intake, in-process and pre-dispatch quality checks',
+    ],
+    faqQuestions: ['What materials do you use?', 'What warranty do you offer?'],
     readTimeMinutes: 5,
     isFeatured: false,
     content: lexicalDoc([
