@@ -48,7 +48,7 @@ async function main() {
         siteName: 'Gracewood Industry',
         tagline: 'Precision-made interiors, direct from our factory.',
         defaultDescription:
-          'Gracewood Industry designs and builds custom home interiors, modular kitchens, wardrobes and CNC-precision furniture — direct from our Nagercoil factory.',
+          'Gracewood Industry designs and builds custom home interiors, modular kitchens, wardrobes and CNC-precision furniture: direct from our Nagercoil factory.',
       },
       contact: {
         primaryPhone: '+91 63740 43346',
@@ -71,7 +71,7 @@ async function main() {
         defaultTitle: 'Gracewood Industry | Factory-Direct Home Interiors in Nagercoil',
         titleTemplate: '%s | Gracewood Industry',
         defaultDescription:
-          'Factory-direct home interiors in Nagercoil — modular kitchens, wardrobes and complete home interiors, precision-made on our own CNC machines. Free estimate and site measurement.',
+          'Factory-direct home interiors in Nagercoil: modular kitchens, wardrobes and complete home interiors, precision-made on our own CNC machines. Free estimate and site measurement.',
       },
     },
   })
@@ -92,7 +92,7 @@ async function main() {
   const existingPackages = await payload.count({ collection: 'packages' })
   if (existingPackages.totalDocs === 0) {
     for (const pkg of D.PACKAGES) {
-      const hero = await ensureMedia(`package-${pkg.slug}`, pkg.title, 1400, 900, `${pkg.title} interior package — ${pkg.tagline}`)
+      const hero = await ensureMedia(`package-${pkg.slug}`, pkg.title, 1400, 900, `${pkg.title} interior package: ${pkg.tagline}`)
       const detail = await ensureMedia(`package-${pkg.slug}-detail`, `${pkg.title} · Kitchen`, 1400, 900, `${pkg.title} package kitchen preview`)
       await payload.create({
         collection: 'packages',
@@ -283,7 +283,7 @@ async function main() {
       Tirunelveli: testimonialIds['dr-lakshmi'],
     }
     for (const p of D.PROJECTS) {
-      const hero = await ensureMedia(`project-${p.slug}`, p.title, 1400, 1050, `${p.title} — ${p.bhk} ${p.style} interiors in ${p.city}`)
+      const hero = await ensureMedia(`project-${p.slug}`, p.title, 1400, 1050, `${p.title}: ${p.bhk} ${p.style} interiors in ${p.city}`)
       const before = await ensureMedia(`project-${p.slug}-before`, `${p.title} · Before`, 1400, 1050, `${p.title} before interiors`)
       const g1 = await ensureMedia(`project-${p.slug}-gallery-1`, `${p.city} · Kitchen`, 1200, 900, `${p.title} kitchen`)
       const g2 = await ensureMedia(`project-${p.slug}-gallery-2`, `${p.city} · Bedroom`, 1200, 900, `${p.title} bedroom`)

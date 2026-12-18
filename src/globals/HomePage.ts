@@ -69,8 +69,8 @@ const processBlock: Block = {
   slug: 'process',
   labels: { singular: 'Process timeline', plural: 'Process timelines' },
   fields: [
-    text('headingPrefix', 'Heading — first part', { defaultValue: 'Project Completion in' }),
-    text('headingAccent', 'Heading — highlighted part', { defaultValue: '40 Working Days*' }),
+    text('headingPrefix', 'Heading: first part', { defaultValue: 'Project Completion in' }),
+    text('headingAccent', 'Heading: highlighted part', { defaultValue: '40 Working Days*' }),
     {
       name: 'steps',
       type: 'array',
@@ -193,7 +193,7 @@ const blogsBlock: Block = {
 }
 
 /**
- * Home page builder — every section of the public homepage is a block that editors can add,
+ * Home page builder: every section of the public homepage is a block that editors can add,
  * edit, delete and reorder from the admin without touching code. The frontend falls back to
  * the current default layout if no blocks have been saved yet.
  */

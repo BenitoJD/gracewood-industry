@@ -477,7 +477,7 @@ export function LeadForm({
                 required
               />
             </Field>
-            <Field label="Email" htmlFor={fid('email')} hint="Optional — for your estimate copy" className="sm:col-span-2">
+            <Field label="Email" htmlFor={fid('email')} hint="Optional: for your estimate copy" className="sm:col-span-2">
               <input
                 id={fid('email')}
                 name="email"

@@ -20,9 +20,9 @@ export function BeforeAfter({
   return (
     <div className="overflow-hidden rounded-card border border-line bg-card">
       <div className="relative aspect-[4/3] select-none overflow-hidden">
-        <Image src={afterSrc} alt={`${alt} — ${afterLabel}`} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+        <Image src={afterSrc} alt={`${alt}: ${afterLabel}`} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <Image src={beforeSrc} alt={`${alt} — ${beforeLabel}`} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+          <Image src={beforeSrc} alt={`${alt}: ${beforeLabel}`} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
           <span className="absolute left-3 top-3 rounded-full bg-evergreen-deep/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-canvas">{beforeLabel}</span>
         </div>
         <span className="absolute right-3 top-3 rounded-full bg-brass px-3 py-1 text-xs font-semibold uppercase tracking-wider text-evergreen-deep">{afterLabel}</span>

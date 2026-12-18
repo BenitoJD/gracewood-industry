@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const job = await getJobBySlug(slug)
   if (!job) return {}
   return buildMetadata({
-    title: job.seo?.title || `${job.title} — Careers at Gracewood Industry`,
+    title: job.seo?.title || `${job.title}: Careers at Gracewood Industry`,
     description: job.seo?.description || `Apply for the ${job.title} role at Gracewood Industry, ${job.location}. ${job.experience ? `${job.experience} experience.` : ''}`,
     path: `/careers/${job.slug}`,
   })

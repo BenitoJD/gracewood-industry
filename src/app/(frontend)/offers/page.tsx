@@ -16,7 +16,7 @@ import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema } from '@/li
 export async function generateMetadata(): Promise<Metadata> {
   const packages = await getPackages()
   return buildMetadata({
-    title: 'Package Offers — Factory-Direct Home Interiors',
+    title: 'Package Offers: Factory-Direct Home Interiors',
     description:
       'Compare Gracewood Industry home interior packages for 2BHK and 3BHK homes. Transparent inclusions, room-by-room breakdown and a live estimator to customise your package.',
     path: '/offers',
@@ -30,7 +30,7 @@ export default async function OffersPage() {
   const graph: Record<string, unknown>[] = [
     breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
     itemListSchema(
-      packages.map((p) => ({ name: `${p.title} — ${p.bhk} interior package`, url: `/offers/${p.slug}`, description: `${p.tagline}. From ${formatINR(p.offerPrice)}.` })),
+      packages.map((p) => ({ name: `${p.title}: ${p.bhk} interior package`, url: `/offers/${p.slug}`, description: `${p.tagline}. From ${formatINR(p.offerPrice)}.` })),
       'Home interior package offers',
     ),
   ]
@@ -46,7 +46,7 @@ export default async function OffersPage() {
             Clear packages. <em className="font-light italic text-brass-light">Honest prices.</em>
           </>
         }
-        description="Each package starts with the rooms and items most families need — then you make it yours. Remove what you don’t need for a credit, add products from our catalogue, and see your price change live in the estimator."
+        description="Each package starts with the rooms and items most families need: then you make it yours. Remove what you don’t need for a credit, add products from our catalogue, and see your price change live in the estimator."
         crumbs={crumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -100,7 +100,7 @@ export default async function OffersPage() {
           <SectionHeading
             eyebrow="Side by side"
             title="Compare the packages at a glance"
-            description="What changes between Craft, Signature and Signature Luxe — and what stays the same."
+            description="What changes between Craft, Signature and Signature Luxe: and what stays the same."
           />
           <div className="overflow-x-auto rounded-card border border-line bg-card">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
@@ -142,7 +142,7 @@ export default async function OffersPage() {
                 <tr className="border-b border-line">
                   <th scope="row" className="px-5 py-4 font-medium text-ink">Best for</th>
                   {packages.map((p) => (
-                    <td key={p.id} className="px-5 py-4 text-body">{p.people || '—'}</td>
+                    <td key={p.id} className="px-5 py-4 text-body">{p.people || '-'}</td>
                   ))}
                 </tr>
                 <tr>
@@ -171,9 +171,9 @@ export default async function OffersPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="eyebrow mb-3">Made to fit you</p>
-            <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">A package is a starting point — not a cage</h2>
+            <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">A package is a starting point: not a cage</h2>
             <p className="mt-4 text-body">
-              Every home is different. That’s why each package is fully customisable — adjust it in the estimator, or sit with our designer to plan it room by room.
+              Every home is different. That’s why each package is fully customisable: adjust it in the estimator, or sit with our designer to plan it room by room.
             </p>
             <ButtonLink href="/estimate" variant="primary" size="lg" className="mt-6">
               Customise in the estimator <ArrowRight className="size-4" aria-hidden="true" />
@@ -183,7 +183,7 @@ export default async function OffersPage() {
             {[
               { t: 'Remove', d: 'Don’t need an item? Remove it and get a credit towards your total.' },
               { t: 'Add', d: 'Pick from optional add-ons or anything in our product catalogue.' },
-              { t: 'Upgrade', d: 'Change materials, finishes, hardware or bed sizes — priced after measurement.' },
+              { t: 'Upgrade', d: 'Change materials, finishes, hardware or bed sizes: priced after measurement.' },
             ].map((c, i) => (
               <div key={c.t} className="rounded-card border border-line bg-card p-5">
                 <span className="font-display text-sm text-brass">0{i + 1}</span>
@@ -201,7 +201,7 @@ export default async function OffersPage() {
             <div>
               <p className="eyebrow mb-3">Pricing questions</p>
               <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">What you should know before choosing a package</h2>
-              <p className="mt-4 text-body">Still unsure? Call {site.phone} — we’ll walk you through the numbers with no pressure.</p>
+              <p className="mt-4 text-body">Still unsure? Call {site.phone}: we’ll walk you through the numbers with no pressure.</p>
               <Link href="/faq" className="mt-5 inline-flex text-sm font-semibold text-evergreen link-underline">
                 Read all FAQs
               </Link>
@@ -211,7 +211,7 @@ export default async function OffersPage() {
         </Section>
       ) : null}
 
-      <CtaBand eyebrow="Still comparing?" title="Let a designer price your exact layout — free." />
+      <CtaBand eyebrow="Still comparing?" title="Let a designer price your exact layout: free." />
     </>
   )
 }

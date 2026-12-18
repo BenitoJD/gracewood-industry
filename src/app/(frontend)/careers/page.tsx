@@ -12,9 +12,9 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Careers at Gracewood Industry — Join Our Factory & Design Team',
+    title: 'Careers at Gracewood Industry: Join Our Factory & Design Team',
     description:
-      'Open roles at Gracewood Industry in Nagercoil — design consultants, CNC operators, production and installation team members. Apply online in minutes.',
+      'Open roles at Gracewood Industry in Nagercoil: design consultants, CNC operators, production and installation team members. Apply online in minutes.',
     path: '/careers',
   })
 }
@@ -81,9 +81,9 @@ export default async function CareersPage() {
       <Section tone="sand" className="py-12 md:py-16">
         <Container className="grid gap-6 sm:grid-cols-3">
           {[
-            { t: 'Real craft, real machines', d: 'Work with CNC routers, cold press and automated edge banding — not just desks and spreadsheets.' },
-            { t: 'Grow with the company', d: 'We’re growing across Kanyakumari, Tirunelveli and Thiruvananthapuram — early team members grow fastest.' },
-            { t: 'Fair, transparent pay', d: 'Clear salary bands, on-time salaries and honest feedback — no hidden deductions.' },
+            { t: 'Real craft, real machines', d: 'Work with CNC routers, cold press and automated edge banding: not just desks and spreadsheets.' },
+            { t: 'Grow with the company', d: 'We’re growing across Kanyakumari, Tirunelveli and Thiruvananthapuram: early team members grow fastest.' },
+            { t: 'Fair, transparent pay', d: 'Clear salary bands, on-time salaries and honest feedback: no hidden deductions.' },
           ].map((b) => (
             <div key={b.t} className="rounded-card border border-line bg-card p-6">
               <h3 className="font-display text-xl text-ink">{b.t}</h3>
@@ -93,7 +93,7 @@ export default async function CareersPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Didn’t find your role?" title="Send us your CV anyway — we’re growing fast." points={['Email your CV to ' + site.email, 'Walk-ins welcome at our Nagercoil factory', 'Follow us on Instagram for updates']} />
+      <CtaBand eyebrow="Didn’t find your role?" title="Send us your CV anyway: we’re growing fast." points={['Email your CV to ' + site.email, 'Walk-ins welcome at our Nagercoil factory', 'Follow us on Instagram for updates']} />
     </>
   )
 }

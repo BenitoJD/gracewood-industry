@@ -10689,7 +10689,7 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false,
-          "default": "'Hi Gracewood Industry, I built an estimate on your website — {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.'"
+          "default": "'Hi Gracewood Industry, I built an estimate on your website: {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.'"
         },
         "updated_at": {
           "name": "updated_at",

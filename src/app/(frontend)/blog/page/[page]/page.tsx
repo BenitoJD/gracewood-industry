@@ -13,7 +13,7 @@ type Props = { params: Promise<{ page: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page } = await params
   return buildMetadata({
-    title: `Journal — Page ${page}`,
+    title: `Journal: Page ${page}`,
     description: 'Practical guides for Indian homes from the Gracewood Industry design and production team.',
     path: `/blog/page/${page}`,
   })
@@ -30,7 +30,7 @@ export default async function BlogPaginatedPage({ params }: Props) {
     <>
       <PageHero
         eyebrow="The Gracewood journal"
-        title={`Ideas, costs & craft — page ${page}`}
+        title={`Ideas, costs & craft: page ${page}`}
         crumbs={[{ name: 'Blog', path: '/blog' }, { name: `Page ${page}`, path: `/blog/page/${page}` }]}
       />
       <Section tone="canvas">

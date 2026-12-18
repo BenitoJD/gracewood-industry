@@ -13,9 +13,9 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const projects = await getProjects()
   return buildMetadata({
-    title: 'Completed Projects — Home Interiors Case Studies',
+    title: 'Completed Projects: Home Interiors Case Studies',
     description:
-      'Explore Gracewood Industry home interior projects across Nagercoil, Kanyakumari and Tirunelveli — scope, materials, timelines and real outcomes.',
+      'Explore Gracewood Industry home interior projects across Nagercoil, Kanyakumari and Tirunelveli: scope, materials, timelines and real outcomes.',
     path: '/projects',
     image: projects[0]?.heroImage,
   })
@@ -60,10 +60,10 @@ export default async function ProjectsPage({ searchParams }: Props) {
         eyebrow="Completed projects"
         title={
           <>
-            Homes we’ve delivered — <em className="font-light italic text-brass-light">in their own words.</em>
+            Homes we’ve delivered: <em className="font-light italic text-brass-light">in their own words.</em>
           </>
         }
-        description="Every project below is a real home (shared with our clients’ consent). Open a case study to see the brief, materials, timeline and outcome — not just pretty photos."
+        description="Every project below is a real home (shared with our clients’ consent). Open a case study to see the brief, materials, timeline and outcome: not just pretty photos."
         crumbs={[{ name: 'Projects', path: '/projects' }]}
       />
 

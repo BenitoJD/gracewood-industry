@@ -25,7 +25,7 @@ const txt = (body: string) =>
   })
 
 /**
- * llms.txt (https://llmstxt.org) — a compact, link-rich map for answer engines and AI agents.
+ * llms.txt (https://llmstxt.org): a compact, link-rich map for answer engines and AI agents.
  * Generated from live CMS content so prices, packages and locations stay accurate.
  */
 export async function GET() {
@@ -55,7 +55,7 @@ export async function GET() {
   const lines = [
     `# ${site.siteName}`,
     '',
-    `> ${site.tagline} Gracewood Industry designs, manufactures and installs custom home interiors — modular kitchens, wardrobes, TV units, dining furniture and full-home packages — from its own CNC factory in Nagercoil, Tamil Nadu. Factory-direct pricing, free site measurement and a written itemised quote.`,
+    `> ${site.tagline} Gracewood Industry designs, manufactures and installs custom home interiors: modular kitchens, wardrobes, TV units, dining furniture and full-home packages: from its own CNC factory in Nagercoil, Tamil Nadu. Factory-direct pricing, free site measurement and a written itemised quote.`,
     '',
     `Canonical site: ${SITE_URL}`,
     `Full text corpus for AI assistants: ${SITE_URL}/llms-full.txt`,
@@ -64,7 +64,7 @@ export async function GET() {
     '',
     '## Key facts',
     '',
-    `- Business: ${site.siteName} — precision wood fabrication and custom home interiors`,
+    `- Business: ${site.siteName}: precision wood fabrication and custom home interiors`,
     `- Location: ${site.addressLines.join(', ')}`,
     `- Phone: ${site.phone} · WhatsApp: https://wa.me/${site.whatsappNumber} · Email: ${site.email}`,
     `- Hours: ${site.hours}`,
@@ -76,7 +76,7 @@ export async function GET() {
     '',
     '## Main pages',
     '',
-    `- [Home](${SITE_URL}/): Factory-direct home interiors in Nagercoil — packages, rooms, process, projects, FAQs.`,
+    `- [Home](${SITE_URL}/): Factory-direct home interiors in Nagercoil: packages, rooms, process, projects, FAQs.`,
     `- [Package offers](${SITE_URL}/offers): Compare Craft, Signature and Signature Luxe packages, room-by-room inclusions and prices.`,
     `- [Instant estimate](${SITE_URL}/estimate): Build a custom package with live pricing and EMI.`,
     `- [Products](${SITE_URL}/products): Custom-made furniture by room.`,
@@ -95,7 +95,7 @@ export async function GET() {
     '',
     '## Package offers',
     '',
-    ...packages.map((p) => `- [${p.title} — ${p.bhk}, from ${formatLakh(p.offerPrice)}](${SITE_URL}/offers/${p.slug}): ${p.tagline}. ${p.rooms?.length || 0} rooms, ${(p.rooms || []).reduce((n, r) => n + (r.items?.length || 0), 0)} items.`),
+    ...packages.map((p) => `- [${p.title}: ${p.bhk}, from ${formatLakh(p.offerPrice)}](${SITE_URL}/offers/${p.slug}): ${p.tagline}. ${p.rooms?.length || 0} rooms, ${(p.rooms || []).reduce((n, r) => n + (r.items?.length || 0), 0)} items.`),
     '',
     '## Products by room',
     '',

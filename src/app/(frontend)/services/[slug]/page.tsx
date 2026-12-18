@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getServiceBySlug(slug)
   if (!service) return {}
   return buildMetadata({
-    title: service.seo?.title || `${service.name} — Gracewood Industry`,
+    title: service.seo?.title || `${service.name}: Gracewood Industry`,
     description: service.seo?.description || service.tagline,
     path: `/services/${service.slug}`,
     image: service.seo?.image || service.heroImage,

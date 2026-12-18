@@ -13,9 +13,9 @@ import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Contact Gracewood Industry — Free Consultation & Site Visit',
+    title: 'Contact Gracewood Industry: Free Consultation & Site Visit',
     description:
-      'Talk to a Gracewood design consultant. Call +91 63740 43346, WhatsApp us, or request a callback — we reply within 5 minutes during business hours.',
+      'Talk to a Gracewood design consultant. Call +91 63740 43346, WhatsApp us, or request a callback: we reply within 5 minutes during business hours.',
     path: '/contact',
   })
 }
@@ -34,7 +34,7 @@ export default async function ContactPage({ searchParams }: Props) {
   const pkg = sp.package ? await getPackageBySlug(sp.package) : null
   const showroom = showrooms[0]
   const generalFaqs = faqs.slice(0, 6)
-  const interest = pkg ? `${pkg.title} (${pkg.bhk}) — ${formatLakh(pkg.offerPrice)}` : sp.product ? `Product: ${sp.product}` : sp.service ? `Service: ${sp.service}` : undefined
+  const interest = pkg ? `${pkg.title} (${pkg.bhk}): ${formatLakh(pkg.offerPrice)}` : sp.product ? `Product: ${sp.product}` : sp.service ? `Service: ${sp.service}` : undefined
 
   return (
     <>
@@ -52,7 +52,7 @@ export default async function ContactPage({ searchParams }: Props) {
             Let’s talk about <em className="font-light italic text-brass-light">your home.</em>
           </>
         }
-        description="Call, WhatsApp or leave your details — a Gracewood design consultant will get back to you within minutes during business hours."
+        description="Call, WhatsApp or leave your details: a Gracewood design consultant will get back to you within minutes during business hours."
         crumbs={[{ name: 'Contact', path: '/contact' }]}
       />
 
@@ -72,7 +72,7 @@ export default async function ContactPage({ searchParams }: Props) {
             interestLabel={interest}
             defaultBhk={pkg?.bhk}
             defaultCity={sp.package ? 'Nagercoil' : ''}
-            title={pkg ? `Get the ${pkg.title} package — exact quote` : 'Tell us about your project'}
+            title={pkg ? `Get the ${pkg.title} package: exact quote` : 'Tell us about your project'}
             subtitle="A few quick questions so we can connect you with the right designer. No spam, ever."
             submitLabel={pkg ? 'Get my exact quote' : 'Get my free estimate'}
             slaMinutes={leadSettings.responseSlaMinutes || 5}
@@ -162,7 +162,7 @@ export default async function ContactPage({ searchParams }: Props) {
             <div>
               <p className="eyebrow mb-3">Before you ask</p>
               <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">Quick answers</h2>
-              <p className="mt-4 text-body">Can’t find what you need? Call {site.phone} — a real person answers during business hours.</p>
+              <p className="mt-4 text-body">Can’t find what you need? Call {site.phone}: a real person answers during business hours.</p>
             </div>
             <Accordion items={generalFaqs.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))} name="contact-faq" />
           </Container>

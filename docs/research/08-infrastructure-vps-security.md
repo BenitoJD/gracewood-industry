@@ -1,8 +1,8 @@
-# Agent 8 — Infrastructure, VPS & Security Plan (v1)
+# Agent 8: Infrastructure, VPS & Security Plan (v1)
 
 > Research report received 2026-12-18. Versions verified Dec 18, 2026.
 
-**Summary:** Buy Hostinger KVM 2, Mumbai (2 vCPU / 8 GB / 100 GB NVMe) — minimum viable spec; CI does builds. User's box (6 vCPU / 12 GB / 150 GB NVMe / 8 TB / dedicated IP) exceeds this comfortably. Ubuntu 24.04 LTS; Docker Compose (Caddy, Next.js + Payload standalone, PostgreSQL 18.7); GitHub Actions → GHCR → SSH; Cloudflare + R2. All-in ≈ **₹1,320/mo (~$14)** on the minimum spec.
+**Summary:** Buy Hostinger KVM 2, Mumbai (2 vCPU / 8 GB / 100 GB NVMe): minimum viable spec; CI does builds. User's box (6 vCPU / 12 GB / 150 GB NVMe / 8 TB / dedicated IP) exceeds this comfortably. Ubuntu 24.04 LTS; Docker Compose (Caddy, Next.js + Payload standalone, PostgreSQL 18.7); GitHub Actions → GHCR → SSH; Cloudflare + R2. All-in ≈ **₹1,320/mo (~$14)** on the minimum spec.
 
 ## 1. Verified versions (Dec 18, 2026)
 
@@ -21,11 +21,11 @@ Payload 3.97 requires Node `^22.23.5 || ^24.22.3 || >=26.13.1` and Next 16.4.5�
 
 ## 2. VPS to buy
 
-**Recommended minimum: Hostinger KVM 2, Mumbai** — 2 vCPU AMD EPYC / 8 GB / 100 GB NVMe / 8 TB: ₹799/mo (24-month prepay, renews ₹1,199) + GST. CI handles builds, so 2 vCPU suffices; 8 GB fits app + Postgres + Caddy (+ Umami/Uptime Kuma). India origin cuts admin, lead-POST and uncached TTFB latency.
+**Recommended minimum: Hostinger KVM 2, Mumbai**: 2 vCPU AMD EPYC / 8 GB / 100 GB NVMe / 8 TB: ₹799/mo (24-month prepay, renews ₹1,199) + GST. CI handles builds, so 2 vCPU suffices; 8 GB fits app + Postgres + Caddy (+ Umami/Uptime Kuma). India origin cuts admin, lead-POST and uncached TTFB latency.
 
 | Provider (region) | Specs | Approx. monthly | Trade-off |
 |---|---|---|---|
-| **Hostinger KVM 2 (Mumbai)** — pick for minimum | 2 vCPU / 8 GB / 100 GB NVMe | ₹799→₹1,199 + GST | Best India value; 24-mo prepay |
+| **Hostinger KVM 2 (Mumbai)**: pick for minimum | 2 vCPU / 8 GB / 100 GB NVMe | ₹799→₹1,199 + GST | Best India value; 24-mo prepay |
 | DigitalOcean (Bengaluru) | 2 vCPU / 4 GB / 80 GB SSD | $24; 4/8 GB $48 | Mature; SSD not NVMe; +tax |
 | Contabo VPS 10 (Navi Mumbai) | 4 vCPU / 8 GB / 75 GB NVMe | €5.75 + fees | Cheapest; promo/term pricing |
 | Hetzner CPX22 (Singapore) | 2 vCPU / 4 GB / 80 GB NVMe | €26.99 + VAT | Great hardware; no India |
@@ -35,10 +35,10 @@ Upgrade triggers: sustained CPU >70%, RAM >80%, active swap, p95 TTFB >800 ms, O
 ## 3. Deployment architecture
 
 ```text
-caddy       caddy:2.11.9-alpine — sole publisher (443; 80 optional); auto-HTTPS (ACME, or Origin CA cert + AOP CA behind CF); edge
-app         ghcr.io/<org>/gracewood:${TAG} — expose 3000; non-root; env_file .env; media:/app/media; edge+internal
-postgres    postgres:18.7-alpine — no published ports; pgdata; internal only
-redis       optional later — internal only; umami(+db), uptime-kuma optional (behind Access)
+caddy       caddy:2.11.9-alpine: sole publisher (443; 80 optional); auto-HTTPS (ACME, or Origin CA cert + AOP CA behind CF); edge
+app         ghcr.io/<org>/gracewood:${TAG}: expose 3000; non-root; env_file .env; media:/app/media; edge+internal
+postgres    postgres:18.7-alpine: no published ports; pgdata; internal only
+redis       optional later: internal only; umami(+db), uptime-kuma optional (behind Access)
 backup      host timer: pg_dump -Fc + media sync → R2
 networks: edge, internal (internal:true) | volumes: pgdata, caddy_data, media
 ```

@@ -73,7 +73,7 @@ describe('POST /api/applications', () => {
 
     const file = await payload.findByID({ collection: 'private-files', id: app.resume as number, depth: 0 })
     expect(file.filename).toMatch(/\.pdf$/)
-    expect(file.label).toContain('CV — TST-QA Applicant')
+    expect(file.label).toContain('CV: TST-QA Applicant')
     expect(file.originalName).toBe('test-cv.pdf')
   })
 

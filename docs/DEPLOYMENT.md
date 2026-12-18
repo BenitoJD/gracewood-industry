@@ -1,4 +1,4 @@
-# Deployment & Operations Runbook — Gracewood Industry
+# Deployment & Operations Runbook: Gracewood Industry
 
 Target: a single Ubuntu 24.04 LTS VPS running Docker Compose, with domain **gracewoodindustry.in** (`www` → apex redirect).
 
@@ -85,7 +85,7 @@ POSTGRES_USER=gracewood
 POSTGRES_PASSWORD=<strong password>
 PAYLOAD_SECRET=<openssl rand -hex 32>
 NEXT_PUBLIC_SITE_URL=https://gracewoodindustry.in
-SEED_ADMIN_PASSWORD=<temporary admin password — change after first login>
+SEED_ADMIN_PASSWORD=<temporary admin password: change after first login>
 
 # --- MinIO object storage (images + videos) ---
 MINIO_ROOT_USER=gracewoodadmin
@@ -106,7 +106,7 @@ TURNSTILE_SECRET_KEY=
 R2_BACKUP_REMOTE=
 ```
 
-> `NEXT_PUBLIC_*` values are baked into the bundle at **build time** (GitHub Actions repository variables + build args). Rebuild the image after changing them — set them as repo variables (`NEXT_PUBLIC_SITE_URL=https://gracewoodindustry.in`, optionally `NEXT_PUBLIC_TURNSTILE_SITE_KEY`) and let CI build/deploy.
+> `NEXT_PUBLIC_*` values are baked into the bundle at **build time** (GitHub Actions repository variables + build args). Rebuild the image after changing them: set them as repo variables (`NEXT_PUBLIC_SITE_URL=https://gracewoodindustry.in`, optionally `NEXT_PUBLIC_TURNSTILE_SITE_KEY`) and let CI build/deploy.
 
 ### 2.1 DNS & HTTPS
 
@@ -148,7 +148,7 @@ Repository configuration (already set for this repo):
 | Variable `NEXT_PUBLIC_SITE_URL` | `https://gracewoodindustry.in` |
 | Variable `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | optional |
 
-The GHCR package must be **public** for the VPS to pull without credentials (repo is public; image contains no secrets — all runtime secrets come from `.env`).
+The GHCR package must be **public** for the VPS to pull without credentials (repo is public; image contains no secrets: all runtime secrets come from `.env`).
 
 ### 2.4 First launch
 
@@ -182,10 +182,10 @@ Log in at `https://gracewoodindustry.in/admin` and **change the admin password i
 
 ## 3. How zero-downtime deploys work
 
-- **Two slots**: `app_blue` (10.88.0.10) and `app_green` (10.88.0.11) are identical services with fixed IPs on the `edge` Docker network, so Caddy's static upstreams never depend on slot DNS — a VPS reboot or Caddy restart works even with one slot stopped.
+- **Two slots**: `app_blue` (10.88.0.10) and `app_green` (10.88.0.11) are identical services with fixed IPs on the `edge` Docker network, so Caddy's static upstreams never depend on slot DNS: a VPS reboot or Caddy restart works even with one slot stopped.
 - **Active health checks**: Caddy load-balances across both slots and only routes to slots whose `GET /api/ready` returns **200**.
-  - `/api/health` — app + Postgres liveness; used by Docker healthcheck, deploy smoke test and uptime monitors (stays `200` while a slot drains, so monitors never see a deploy blip).
-  - `/api/ready` — Caddy readiness: `503` while draining (`/tmp/draining`), `503` while a new slot is **gated** (`/app/gate/draining`, host file `./data/gates/<slot>/draining`), `503` when Postgres is unavailable; otherwise `200`.
+  - `/api/health`: app + Postgres liveness; used by Docker healthcheck, deploy smoke test and uptime monitors (stays `200` while a slot drains, so monitors never see a deploy blip).
+  - `/api/ready`: Caddy readiness: `503` while draining (`/tmp/draining`), `503` while a new slot is **gated** (`/app/gate/draining`, host file `./data/gates/<slot>/draining`), `503` when Postgres is unavailable; otherwise `200`.
 - **Rollout sequence** (`deploy/deploy.sh`):
   1. Pull the new image; ensure Postgres + MinIO are running (untouched unless their compose config changed) and the media bucket exists.
   2. Create the promotion gate file for the idle slot; start/recreate the idle slot with the new image while the live slot serves all traffic.
@@ -202,9 +202,9 @@ Log in at `https://gracewoodindustry.in/admin` and **change the admin password i
 
 `deploy/backup.sh` (run nightly by cron as `deploy`) creates under `/opt/gracewood/backups/`:
 
-- `daily/gracewood-<UTC timestamp>.dump` — `pg_dump -Fc` (custom format; verified immediately with `pg_restore --list`)
-- `daily/media-<UTC timestamp>.tar.gz` — `minio_data` + `private_files` Docker volumes (all uploaded images/videos/CVs; verified with `gzip -t`)
-- `weekly/gracewood-<timestamp>.dump` — Sunday copy
+- `daily/gracewood-<UTC timestamp>.dump`: `pg_dump -Fc` (custom format; verified immediately with `pg_restore --list`)
+- `daily/media-<UTC timestamp>.tar.gz`: `minio_data` + `private_files` Docker volumes (all uploaded images/videos/CVs; verified with `gzip -t`)
+- `weekly/gracewood-<timestamp>.dump`: Sunday copy
 - Retention: 14 daily DB dumps, 8 weekly DB dumps, 7 daily media archives.
 - Failed backups exit non-zero and are logged to `/opt/gracewood/backups/backup.log`.
 
@@ -283,7 +283,7 @@ Default seeded admin (local only): `admin@gracewoodindustry.com` / `SEED_ADMIN_P
 
 | Script | Purpose |
 |---|---|
-| `npm run dev` | Dev server (Turbopack) — schema auto-push to local Postgres |
+| `npm run dev` | Dev server (Turbopack): schema auto-push to local Postgres |
 | `npm run build` / `npm run start` | Production build & serve (build does **not** need a database) |
 | `npm run seed` | Seed admin user, settings, packages, catalog, services, locations, projects, gallery, blog, jobs, pages |
 | `npm run seed:art` | Regenerate editorial artwork + link home hero |
@@ -311,9 +311,9 @@ git add src/migrations && git commit
 | Caddy returns 503 / empty replies | Check `/opt/gracewood/.deploy-state` for the active slot and `docker compose ps`; `curl -i http://127.0.0.1:8080/api/health` and `/api/ready` via `caddy_test`; inspect `docker compose logs caddy app_<slot>` |
 | New deploy fails | `deploy.sh` stops the failed slot and leaves the live slot serving; read the printed logs, fix, push again. State file is untouched on smoke failures |
 | Both slots gated (after interrupted first deploy) | Remove gate markers: `rm -f data/gates/blue/draining data/gates/green/draining`, or re-run `./deploy/deploy.sh <tag>` |
-| Media upload fails with `column media._objectkey does not exist` | New migration pending — deploy the latest image (migrations run on boot), or `docker compose --profile tools run --rm tools npx payload migrate` |
+| Media upload fails with `column media._objectkey does not exist` | New migration pending: deploy the latest image (migrations run on boot), or `docker compose --profile tools run --rm tools npx payload migrate` |
 | Caddy certificate errors / no HTTPS | DNS still points elsewhere (parked/GoDaddy): set `A` records for apex + `www` to the VPS IP; check `docker compose logs caddy`; behind Cloudflare orange cloud, use a Cloudflare Origin Certificate |
-| App restarts / unhealthy | `docker compose logs app_<slot>` — usually bad `DATABASE_URL` (must use host `postgres`), missing `PAYLOAD_SECRET`, or missing `MINIO_ROOT_*`; `/api/health` returns the error body |
+| App restarts / unhealthy | `docker compose logs app_<slot>`: usually bad `DATABASE_URL` (must use host `postgres`), missing `PAYLOAD_SECRET`, or missing `MINIO_ROOT_*`; `/api/health` returns the error body |
 | Media 404 / 502 | Check `docker compose ps minio`, bucket objects (`mc ls local/gracewood-media` inside the minio container) and `S3_*` values; `/media/<filename>` streams from MinIO server-side. Restore `minio_data` from a backup archive if needed |
 | App boot hangs at "run migrations, data loss will occur? (y/N)" | Only happens if the DB schema was created by Payload's dev-mode push (e.g. NODE_ENV=development against the same DB). With real data: take a dump, answer N, reconcile manually. Fresh DB: recreate volumes (`docker compose down -v` wipes DB!), then deploy + seed |
 | Wrong admin credentials / seeding fails on duplicate | Seed is idempotent; check `SEED_ADMIN_PASSWORD` in `.env` and logs |

@@ -8,7 +8,7 @@ export const runtime = 'nodejs'
 /**
  * Liveness endpoint used by the Docker healthcheck, deploy smoke test and uptime monitors.
  * (Caddy's load-balancer health check uses `/api/ready`, which also honours the deploy drain
- * marker and promotion gate — this endpoint stays 200 while a slot is being drained.)
+ * marker and promotion gate: this endpoint stays 200 while a slot is being drained.)
  * - 503 when the database / Payload is not ready
  * - 200 when the app can serve content
  */

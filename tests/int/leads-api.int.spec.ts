@@ -42,7 +42,7 @@ afterAll(async () => {
   await cleanupTestLeads(payload)
 })
 
-describe('POST /api/leads — validation', () => {
+describe('POST /api/leads: validation', () => {
   it('rejects a missing consent flag', async () => {
     const { status, data } = await call(validBody({ consent: false }))
     expect(status).toBe(422)
@@ -89,7 +89,7 @@ describe('POST /api/leads — validation', () => {
   })
 })
 
-describe('POST /api/leads — creation flow', () => {
+describe('POST /api/leads: creation flow', () => {
   it('creates a normalised lead with attribution, consent and a system activity', async () => {
     const phone = uniquePhone()
     const { status, data } = await call(

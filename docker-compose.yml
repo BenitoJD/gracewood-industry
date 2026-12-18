@@ -1,4 +1,4 @@
-# Gracewood Industry — production stack for a single VPS.
+# Gracewood Industry: production stack for a single VPS.
 #
 #   caddy        → edge proxy (automatic HTTPS) with blue/green load balancing + active health checks
 #   app_blue / app_green → two identical app slots; deploy.sh rolls one at a time (zero downtime)
@@ -9,7 +9,7 @@
 #
 # Images are built & pushed to GHCR by GitHub Actions (`ci.yml`) and rolled out by `deploy.yml` → `deploy/deploy.sh`.
 # App slots use fixed IPs on the `edge` network (10.88.0.10 / 10.88.0.11) so Caddy can reach them via
-# active health checks even when the other slot is stopped — keep the IPs in sync with `Caddyfile`.
+# active health checks even when the other slot is stopped: keep the IPs in sync with `Caddyfile`.
 
 name: gracewood
 
@@ -116,7 +116,7 @@ services:
     volumes:
       - minio_data:/bitnami/minio/data
     ports:
-      # MinIO Console — loopback only; reach it with: ssh -L 9001:127.0.0.1:9001 deploy@VPS
+      # MinIO Console: loopback only; reach it with: ssh -L 9001:127.0.0.1:9001 deploy@VPS
       - '127.0.0.1:9001:9001'
     networks:
       - edge

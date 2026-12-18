@@ -107,7 +107,7 @@ export default async function HomePage() {
     },
     {
       image: heroFallbackImages[1],
-      title: 'Spaces that feel like you — designed, built and installed by one team.',
+      title: 'Spaces that feel like you: designed, built and installed by one team.',
       badge: 'Book a Free Consultation',
       note: 'Free site measurement across Nagercoil & Kanyakumari district',
       href: '/contact',
@@ -179,7 +179,7 @@ export default async function HomePage() {
 
   const homeGraph: Record<string, unknown>[] = [
     itemListSchema(
-      packages.slice(0, 3).map((p) => ({ name: `${p.title} — ${p.bhk} interior package`, url: `/offers/${p.slug}`, description: p.tagline })),
+      packages.slice(0, 3).map((p) => ({ name: `${p.title}: ${p.bhk} interior package`, url: `/offers/${p.slug}`, description: p.tagline })),
       'Gracewood Industry package offers',
     ),
   ]

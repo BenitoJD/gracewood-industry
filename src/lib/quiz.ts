@@ -13,13 +13,13 @@ export const STYLE_INFO: Record<StyleName, StyleInfo> = {
     name: 'Contemporary',
     tagline: 'Clean lines, calm surfaces, one confident focal point.',
     description:
-      'You like interiors that feel current without trying too hard — open layouts, handle-less shutters, integrated lighting and a single statement piece that carries the room.',
+      'You like interiors that feel current without trying too hard: open layouts, handle-less shutters, integrated lighting and a single statement piece that carries the room.',
     palette: ['#2F3A38', '#C9C2B8', '#B9813B'],
     traits: ['Handle-less cabinetry', 'Integrated profile lighting', 'Sculptural furniture', 'Neutral base + one accent'],
   },
   'Warm Minimal': {
     name: 'Warm Minimal',
-    tagline: 'Less, but softer — wood, linen and honest materials.',
+    tagline: 'Less, but softer: wood, linen and honest materials.',
     description:
       'You want room to breathe. Warm wood tones, uncluttered counters, hidden storage and tactile fabrics make your home feel quiet and grounded.',
     palette: ['#E9DFD1', '#B58A62', '#3E3A34'],

@@ -30,7 +30,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Video Gallery — Home Tours, Package Walkthroughs & Factory Clips',
+    title: 'Video Gallery: Home Tours, Package Walkthroughs & Factory Clips',
     description:
       'Watch Gracewood Industry videos: home interior walkthroughs, package previews, factory & CNC clips and client stories from Nagercoil and around Tamil Nadu.',
     path: '/videos',
@@ -90,7 +90,7 @@ export default async function VideosPage() {
   const videoGraph = items.slice(0, 20).map((v) => ({
     '@type': 'VideoObject',
     name: v.title,
-    description: v.description || `${v.title} — Gracewood Industry`,
+    description: v.description || `${v.title}: Gracewood Industry`,
     thumbnailUrl: absoluteUrl(v.posterUrl),
     uploadDate: new Date().toISOString().slice(0, 10),
     ...(v.source === 'youtube' && v.youtubeId
@@ -115,7 +115,7 @@ export default async function VideosPage() {
             See the homes, the factory <em className="font-light italic text-brass-light">and the craft in motion.</em>
           </>
         }
-        description="Walkthroughs of our packages and finished homes, clips from our Nagercoil factory and honest words from clients — all in one place."
+        description="Walkthroughs of our packages and finished homes, clips from our Nagercoil factory and honest words from clients: all in one place."
         crumbs={[{ name: 'Video gallery', path: '/videos' }]}
       />
 

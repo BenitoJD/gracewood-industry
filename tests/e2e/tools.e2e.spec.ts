@@ -114,7 +114,7 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     await expect(page.locator('main')).toContainText('Retake quiz')
 
     // Lookbook CTA reveals the compact lead form
-    await page.getByRole('button', { name: /Get this look — free estimate/ }).click()
+    await page.getByRole('button', { name: /Get this look: free estimate/ }).click()
     const form = page.locator('#quiz-lead-form form')
     await expect(form).toBeVisible()
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window

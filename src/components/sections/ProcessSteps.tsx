@@ -9,7 +9,7 @@ export const PROCESS_STEPS = [
   },
   {
     title: 'CNC production at our factory',
-    description: 'Cold press, nesting, edge banding and side boring — precise to 0.1 mm, under one roof.',
+    description: 'Cold press, nesting, edge banding and side boring: precise to 0.1 mm, under one roof.',
   },
   {
     title: 'Delivery & installation',

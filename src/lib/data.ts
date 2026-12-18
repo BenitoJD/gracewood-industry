@@ -197,7 +197,7 @@ export const getEstimatorSettings = cache(async (): Promise<EstimatorSetting> =>
     disclaimer:
       'Indicative estimate only. Final price depends on site measurement, material selection and actual scope. GST and statutory charges extra where applicable.',
     whatsappTemplate:
-      'Hi Gracewood Industry, I built an estimate on your website — {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.',
+      'Hi Gracewood Industry, I built an estimate on your website: {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.',
     updatedAt: '',
     createdAt: '',
   } as EstimatorSetting
@@ -264,7 +264,7 @@ export const getRooms = cache(async (): Promise<ProductCategory[]> => {
       limit: 50,
       depth: 1,
     })
-    // parent exists:false can be unreliable for unset relationships in some adapters — filter defensively
+    // parent exists:false can be unreliable for unset relationships in some adapters: filter defensively
     const rooms = res.docs.filter((c) => !c.parent)
     return rooms.length ? rooms : res.docs
   } catch (err) {
@@ -699,7 +699,7 @@ export async function searchSite(query: string): Promise<SearchResults> {
     const [packages, products, projects, posts, services, locations, pages] = await Promise.all([
       payload.find({ collection: 'packages', where: { isActive: { equals: true }, or: [{ title: like }, { tagline: like }, { description: like }] }, limit: 6, depth: 0 }),
       payload.find({ collection: 'products', where: { isActive: { equals: true }, or: [{ name: like }, { shortDescription: like }] }, limit: 8, depth: 2 }),
-      // Note: `style` is a Postgres enum column — ILIKE is not supported on enums, so only text columns are matched.
+      // Note: `style` is a Postgres enum column: ILIKE is not supported on enums, so only text columns are matched.
       payload.find({ collection: 'projects', where: { isActive: { equals: true }, or: [{ title: like }, { city: like }, { challenge: like }, { outcome: like }] }, limit: 6, depth: 1 }),
       payload.find({ collection: 'blog-posts', where: { _status: { equals: 'published' }, or: [{ title: like }, { excerpt: like }, { quickAnswer: like }] }, limit: 6, depth: 1 }),
       payload.find({ collection: 'services', where: { isActive: { equals: true }, or: [{ name: like }, { tagline: like }] }, limit: 6, depth: 0 }),

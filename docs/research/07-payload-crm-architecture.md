@@ -1,9 +1,9 @@
-# Agent 7 — Payload CMS 3 + Lead CRM Architecture (Gracewood v1)
+# Agent 7: Payload CMS 3 + Lead CRM Architecture (Gracewood v1)
 
 > Research report received 2026-12-18.
 
 ## 1. Payload CMS 3: verified state
-- **Versions/compat:** **3.97.0** stable (Dec 16, 2026; critical security fixes — pin ≥3.97.0); **4.0.0-beta.15** is prerelease — stay on 3.x. Next.js `15.2.9–15.2.x`, `15.3.9–15.3.x`, `15.4.11–15.4.x`, or `16.4.5–16.x`; Node `^22.23.5 || ^24.22.3 || >=26.13.1`; no `cacheComponents`.
+- **Versions/compat:** **3.97.0** stable (Dec 16, 2026; critical security fixes: pin ≥3.97.0); **4.0.0-beta.15** is prerelease: stay on 3.x. Next.js `15.2.9–15.2.x`, `15.3.9–15.3.x`, `15.4.11–15.4.x`, or `16.4.5–16.x`; Node `^22.23.5 || ^24.22.3 || >=26.13.1`; no `cacheComponents`.
 - **Core:** `/admin` via `app/(payload)`; collections, globals, blocks (`blockReferences`); collection/global/field access (boolean/`Where`; Local API bypasses by default); auth (cookies/JWT, API keys, lockout/verify); drafts/versions/autosave + scheduled publish (Jobs Queue); field-level localization; uploads with `imageSizes`, crop/focal point; Live Preview. Folders/dashboard widgets/localized status are beta.
 - **Postgres:** `@payloadcms/db-postgres` (Drizzle + `pg`); `push` dev-only; production needs migrations or `prodMigrations` on container start; never mix push/migrate.
 - **Plugins:** Redirects, SEO (`meta` + preview), Search (indexed), Import/Export (CSV; jobs runner unless sync), S3. Skip Multi-Tenant (single brand), Form Builder (custom Leads wins); Nested Docs optional. R2 on VPS: `@payloadcms/storage-s3` (`region:'auto'`, `forcePathStyle:true`, public domain, `disablePayloadAccessControl:true`); `storage-r2` is Workers-only.
@@ -27,7 +27,7 @@
 | **FAQs** | question, answer, related refs (Packages/Products/Locations), isActive. |
 | **Locations** | city, slug*, hero, intro, whyChooseUs[], areasServed[], featured packages/projects/testimonials/FAQs, nearbyLocations→self, phone/WhatsApp override. |
 | **Showrooms** | name, slug*, location→Locations, address, phone/WhatsApp, hours[], cover/gallery[], mapEmbed. |
-| **Leads / LeadActivities** | CRM schema — see §3. |
+| **Leads / LeadActivities** | CRM schema: see §3. |
 | **Jobs** | title, slug*, department, location→Locations, employmentType, experience, salaryRange, requirements[], isActive. |
 | **Applications** | job→Jobs, name, email, phone, city, portfolioUrl, resume→Resumes, status `new\|screening\|interview\|offered\|hired\|rejected`, assignedTo→Users, consent; private. |
 | **Redirects** | from, to (doc/URL), type 301/302. |
@@ -48,9 +48,9 @@
 | Area | Admin | Editor | Sales | Viewer |
 |---|---|---|---|---|
 | Content/Media/Jobs/Redirects | Full/publish/delete | Create/update/publish | Read-only catalog | Read-only |
-| Applications/Resumes | Full | Read/update status | — | — |
-| Leads | All + assign/merge/delete/export | — | Assigned/unassigned: update stage/notes/follow-ups, claim; own export; no delete/merge/reassign | Read-only; no export |
-| LeadActivities | All | — | Create/read own leads | Read |
+| Applications/Resumes | Full | Read/update status |: |: |
+| Leads | All + assign/merge/delete/export |: | Assigned/unassigned: update stage/notes/follow-ups, claim; own export; no delete/merge/reassign | Read-only; no export |
+| LeadActivities | All |: | Create/read own leads | Read |
 | Users/Settings | Full | Own profile | Own profile | Own profile |
 
 ## 4. Admin UX extras

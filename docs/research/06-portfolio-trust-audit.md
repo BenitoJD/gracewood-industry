@@ -1,4 +1,4 @@
-# Agent 6 — Portfolio, Social Proof & Trust Content Audit
+# Agent 6: Portfolio, Social Proof & Trust Content Audit
 
 > Research report received 2026-12-18. Sources: dlifeinteriors.com gallery, projects, testimonials, company, FAQ, careers, CSR pages.
 

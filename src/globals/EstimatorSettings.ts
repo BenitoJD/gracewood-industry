@@ -63,7 +63,7 @@ export const EstimatorSettings: GlobalConfig = {
       name: 'whatsappTemplate',
       type: 'textarea',
       defaultValue:
-        'Hi Gracewood Industry, I built an estimate on your website — {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.',
+        'Hi Gracewood Industry, I built an estimate on your website: {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.',
       admin: { description: 'Placeholders: {tier} {bhk} {city} {total}' },
     },
   ],

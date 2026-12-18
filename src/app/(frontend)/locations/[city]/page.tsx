@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const loc = locations.find((l) => l.slug === slug)
   if (!loc) return {}
   return buildMetadata({
-    title: loc.seo?.title || `Home Interior Designers in ${loc.city} — Factory-Direct`,
+    title: loc.seo?.title || `Home Interior Designers in ${loc.city}: Factory-Direct`,
     description:
       loc.seo?.description ||
       `Custom home interiors, modular kitchens and wardrobes for homes in ${loc.city}. Designed for your space, made at our own factory, installed by our own team. Free consultation and estimate.`,
@@ -179,7 +179,7 @@ export default async function LocationDetailPage({ params }: Props) {
             <div className="flex flex-col items-start justify-between gap-5 rounded-card border border-line bg-card p-6 sm:flex-row sm:items-center md:p-8">
               <div>
                 <h2 className="font-display text-2xl text-ink">We come to you in {location.city}</h2>
-                <p className="mt-2 max-w-xl text-body">No showroom needed — book a free consultation and site measurement at your home, and see samples and 3D layouts in person.</p>
+                <p className="mt-2 max-w-xl text-body">No showroom needed: book a free consultation and site measurement at your home, and see samples and 3D layouts in person.</p>
               </div>
               <ButtonLink href="#city-enquiry" variant="primary" size="lg" className="shrink-0">Book free site visit</ButtonLink>
             </div>
@@ -194,7 +194,7 @@ export default async function LocationDetailPage({ params }: Props) {
             <SectionHeading
               eyebrow={`Popular in ${location.city}`}
               title="Packages, delivered to your door"
-              description={`Indicative starting prices for ${location.city} homes — your final quote follows a free site measurement.`}
+              description={`Indicative starting prices for ${location.city} homes: your final quote follows a free site measurement.`}
               action={<ButtonLink href="/offers" variant="outline" size="md">Compare packages <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>}
             />
             <div className="snap-rail">
@@ -213,7 +213,7 @@ export default async function LocationDetailPage({ params }: Props) {
             <SectionHeading
               eyebrow={`${location.city} services`}
               title={`What we do for ${location.city} homes`}
-              description={`Explore each service for ${location.city} — inclusions, local coverage and a free quote.`}
+              description={`Explore each service for ${location.city}: inclusions, local coverage and a free quote.`}
             />
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s) => (

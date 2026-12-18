@@ -18,7 +18,7 @@ mkdir -p "$DAILY" "$WEEKLY"
 
 echo "[$(date -Is)] backup start ($STAMP)"
 
-# 1) PostgreSQL dump (custom format) — credentials come from the postgres container environment
+# 1) PostgreSQL dump (custom format): credentials come from the postgres container environment
 DUMP="$DAILY/gracewood-$STAMP.dump"
 docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$DUMP.part"
 if [ ! -s "$DUMP.part" ]; then
@@ -36,7 +36,7 @@ docker run --rm \
   -v "$(pwd)/$DAILY:/backup" \
   alpine:3.20 sh -c "tar -czf /backup/media-$STAMP.tar.gz -C / minio private"
 
-# 3) Integrity checks — fail loudly (non-zero exit → cron log shows failure)
+# 3) Integrity checks: fail loudly (non-zero exit → cron log shows failure)
 docker compose exec -T postgres sh -c 'pg_restore --list' < "$DUMP" >/dev/null
 gzip -t "$MEDIA"
 

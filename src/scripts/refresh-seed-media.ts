@@ -73,7 +73,7 @@ async function main() {
     await fs.copyFile(path.join(mediaDir, 'hero-home.png'), filePath)
     hero = await payload.create({
       collection: 'media',
-      data: { alt: 'Gracewood Industry living room interior — editorial illustration' },
+      data: { alt: 'Gracewood Industry living room interior: editorial illustration' },
       filePath,
       context: { disableRevalidate: true },
     })

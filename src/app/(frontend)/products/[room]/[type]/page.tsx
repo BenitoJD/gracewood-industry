@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pair = await getTypeBySlugs(roomSlug, typeSlug)
   if (!pair) return {}
   return buildMetadata({
-    title: pair.type.seo?.title || `${pair.type.name} — Custom-Made Designs`,
+    title: pair.type.seo?.title || `${pair.type.name}: Custom-Made Designs`,
     description:
       pair.type.seo?.description ||
       pair.type.description ||
@@ -132,7 +132,7 @@ export default async function TypePage({ params }: Props) {
       </Section>
 
       <div id="enquiry" className="scroll-mt-24">
-        <CtaBand eyebrow={`Need a custom ${type.name?.toLowerCase()}?`} title="Tell us your measurements — we’ll design around them." />
+        <CtaBand eyebrow={`Need a custom ${type.name?.toLowerCase()}?`} title="Tell us your measurements: we’ll design around them." />
       </div>
     </>
   )

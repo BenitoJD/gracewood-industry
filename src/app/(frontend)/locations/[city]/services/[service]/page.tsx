@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { location, service } = await resolve(citySlug, serviceSlug)
   if (!location || !service) return {}
   return buildMetadata({
-    title: `${service.name} in ${location.city} — ${location.state}`,
+    title: `${service.name} in ${location.city}: ${location.state}`,
     description: `${service.name} in ${location.city}: ${service.tagline} Gracewood Industry offers factory-direct pricing, free site measurement in ${location.city} and an itemised written quote.`.slice(0, 160),
     path: `/locations/${location.slug}/services/${service.slug}`,
     image: service.heroImage || location.heroImage,
@@ -119,7 +119,7 @@ export default async function CityServicePage({ params }: Props) {
           <div>
             <p className="eyebrow mb-3">Overview</p>
             <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">
-              {service.name} for {location.city} homes — factory-direct
+              {service.name} for {location.city} homes: factory-direct
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-body">
               {location.intro} For {service.name.toLowerCase()}, our {location.city} team handles everything from the first measurement visit to final handover: {service.description || service.tagline}
@@ -183,7 +183,7 @@ export default async function CityServicePage({ params }: Props) {
               <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
                 <p className="eyebrow mb-2">Free site visit</p>
                 <h3 className="font-display text-xl text-ink">We come to you in {location.city}</h3>
-                <p className="mt-2 text-sm text-body">Book a free consultation and site measurement at your home — see samples, layouts and an itemised quote before you decide.</p>
+                <p className="mt-2 text-sm text-body">Book a free consultation and site measurement at your home: see samples, layouts and an itemised quote before you decide.</p>
                 <ButtonLink href="#city-service-enquiry" variant="primary" size="md" className="mt-4">Book free site visit</ButtonLink>
               </div>
             )}
@@ -198,7 +198,7 @@ export default async function CityServicePage({ params }: Props) {
             <SectionHeading
               eyebrow={`Popular in ${location.city}`}
               title={`Packages for ${location.city} homes`}
-              description={`Indicative starting prices — your final ${service.name.toLowerCase()} quote follows a free site measurement in ${location.city}.`}
+              description={`Indicative starting prices: your final ${service.name.toLowerCase()} quote follows a free site measurement in ${location.city}.`}
               action={<ButtonLink href="/offers" variant="outline" size="md">Compare packages <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>}
             />
             <div className="snap-rail">
@@ -231,7 +231,7 @@ export default async function CityServicePage({ params }: Props) {
             interestLabel={`${service.name} in ${location.city}`}
             snapshot={{ kind: 'city_service', city: location.city, service: service.name }}
             title={`Get a free ${service.name.toLowerCase()} quote in ${location.city}`}
-            subtitle={`Share a few details — a ${location.city} consultant will call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours.`}
+            subtitle={`Share a few details: a ${location.city} consultant will call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours.`}
             submitLabel="Get my free quote"
             slaMinutes={leadSettings.responseSlaMinutes || 5}
             phone={localPhone}

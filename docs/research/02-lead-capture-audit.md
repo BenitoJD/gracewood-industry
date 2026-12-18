@@ -1,4 +1,4 @@
-# Agent 2 — D'LIFE Lead Capture & Conversion Audit
+# Agent 2: D'LIFE Lead Capture & Conversion Audit
 
 > Research report received 2026-12-18. Live HTML/JS inspected Dec 18, 2026.
 
@@ -21,18 +21,18 @@ All forms use Contact Form 7 6.1.7 (AJAX). **No public form has city/BHK/budget 
 - **Offers/trust:** 30% Discount/Buy Direct; Essential 2BHK ₹8.85L→₹6.37L, Eleganza 3BHK ₹15.84L→₹11.41L, Eleganza Plus 3BHK ₹24.03L→₹16.82L; no deadline/urgency, unexplained asterisks; modals lack response time/privacy/warranty/rating reassurance; thank-you pages promise contact in 7 minutes (`/thank-you/`) or 8 minutes (`/thank-you-2/`); hours 8am–10pm Mon–Sat, 9am–9pm Sun.
 
 ### 3. Contact page & non-CTA content
-- **Showrooms (30, no embedded maps—Google Maps links only):** Karnataka 5; Kerala 9; Tamil Nadu 7 (incl. Nagercoil); Telangana 2; Maharashtra 4; Gujarat/Haryana/UP 1 each. Head Office: Karimpanal Chambers, NH Bypass, Maradu, Kochi 682304; CIN U74999KL2009PTC02637.
+- **Showrooms (30, no embedded maps-Google Maps links only):** Karnataka 5; Kerala 9; Tamil Nadu 7 (incl. Nagercoil); Telangana 2; Maharashtra 4; Gujarat/Haryana/UP 1 each. Head Office: Karimpanal Chambers, NH Bypass, Maradu, Kochi 682304; CIN U74999KL2009PTC02637.
 - **Contact:** `enquiry@dlifeinteriors.com`; no inline form (CTA opens `#Planning`). Socials: Facebook `/dlifehome`, Instagram/Pinterest `/dlifeinteriors`, YouTube, LinkedIn.
 - **Claims:** since 2004, 30 showrooms, 1,800+ employees, 350,000 sq ft factories, 300 projects/month, 16,000+ customers, 40 working days*, 10-year warranty, lifetime service, Hettich 15-year; 5-step process; testimonials. One-minute page contradicts (26 showrooms, 20 years, 10,000+ projects, 1,25,000 sq ft factory).
 
 ## B. 10 improvements for Gracewood v1
 1. **Multi-step estimate form** (location → BHK/scope/budget → contact, save partials).
-2. **City/BHK/budget/timeline dropdowns or chips** — enables instant showroom routing and price bands.
+2. **City/BHK/budget/timeline dropdowns or chips**: enables instant showroom routing and price bands.
 3. **Contextual WhatsApp handoff** (prefilled page/product/offer/city text, tracked taps, post-submit fallback).
-4. **Showroom-aware sticky mobile bar** (Call, WhatsApp, Enquire) — D'LIFE's bar has none of these and hides Free Estimate <576px.
+4. **Showroom-aware sticky mobile bar** (Call, WhatsApp, Enquire): D'LIFE's bar has none of these and hides Free Estimate <576px.
 5. **One canonical number per showroom/city** across header, modal, thank-you and WhatsApp.
 6. **Response SLA + instant WhatsApp/SMS confirmation + slot booking** (preferred slot in v1).
-7. **Promote the "1-Minute Estimate" PDF lead magnet** — D'LIFE hides it on a noindex page.
+7. **Promote the "1-Minute Estimate" PDF lead magnet**: D'LIFE hides it on a noindex page.
 8. **On-card offers CTAs** ("Get this package" / "Book free consultation") with explained T&C and real deadline only.
 9. **Trust + consent strip inside every form** (warranty, 40-day delivery, rating/count, "no spam" line, consent checkbox).
 10. **Attribution + anti-spam stack** (Turnstile + honeypot; UTM/gclid/fbclid; GA4/Ads/Meta thank-you events; call/WhatsApp click tracking; lead source + showroom in Payload/Postgres with SLA timer).

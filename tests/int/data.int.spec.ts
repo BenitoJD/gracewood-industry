@@ -221,7 +221,7 @@ describe('sitemap, robots & GEO endpoints', () => {
     expect(res.headers.get('content-type')).toContain('application/rss+xml')
     const xml = await res.text()
     expect(xml).toContain('<rss version="2.0"')
-    expect(xml).toContain('<title>Gracewood Industry — Journal</title>')
+    expect(xml).toContain('<title>Gracewood Industry: Journal</title>')
     expect(xml).toContain('/blog/home-interior-cost-nagercoil-2026')
     expect(xml).toContain('<guid isPermaLink="true">')
   })

@@ -128,7 +128,7 @@ export async function Footer() {
             Company Direct Showrooms
           </h2>
           <p className="mt-1 text-[11px] font-light uppercase tracking-[0.08em] text-[#818285] md:text-[12px]">
-            (*Our own factory &amp; experience centre — no franchise in India)
+            (*Our own factory &amp; experience centre: no franchise in India)
           </p>
           <div className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
             {entries.map((e) => (

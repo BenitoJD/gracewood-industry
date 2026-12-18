@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/seo'
 export const dynamic = 'force-dynamic'
 
 /**
- * llms-full.txt — complete plain-text corpus for AI answer engines and retrieval pipelines.
+ * llms-full.txt: complete plain-text corpus for AI answer engines and retrieval pipelines.
  * Everything is derived from live CMS content, so it stays consistent with the website.
  */
 export async function GET() {
@@ -24,12 +24,12 @@ export async function GET() {
   ])
 
   const out: string[] = []
-  out.push(`# ${site.siteName} — Full Content for AI Assistants`)
+  out.push(`# ${site.siteName}: Full Content for AI Assistants`)
   out.push(`Source: ${SITE_URL} · Generated: ${new Date().toISOString().slice(0, 10)} · Canonical summary: ${SITE_URL}/llms.txt`)
   out.push('')
   out.push('## Business profile')
   out.push('')
-  out.push(`${site.siteName} — ${site.tagline}`)
+  out.push(`${site.siteName}: ${site.tagline}`)
   out.push(`Address: ${site.addressLines.join(', ')}`)
   out.push(`Phone: ${site.phone} | WhatsApp: https://wa.me/${site.whatsappNumber} | Email: ${site.email}`)
   out.push(`Hours: ${site.hours}`)
@@ -52,12 +52,12 @@ export async function GET() {
   out.push('All prices are indicative starting prices in INR, excluding GST, electrical points and site-specific civil work. Final quotes follow a free site measurement. Every package is customisable.')
   out.push('')
   for (const p of packages) {
-    out.push(`### ${p.title} (${p.bhk}) — from ${formatINR(p.offerPrice)} (MRP ${formatINR(p.originalPrice)})`)
+    out.push(`### ${p.title} (${p.bhk}): from ${formatINR(p.offerPrice)} (MRP ${formatINR(p.originalPrice)})`)
     out.push(`URL: ${SITE_URL}/offers/${p.slug}`)
     out.push(`Summary: ${p.tagline}. ${p.description || ''}`)
     if (p.highlights?.length) out.push(`Highlights: ${p.highlights.join('; ')}`)
     for (const room of p.rooms || []) {
-      out.push(`Room — ${room.name}:`)
+      out.push(`Room: ${room.name}:`)
       for (const item of room.items || []) {
         const meta = [item.qty, item.inclusionType === 'optional' ? `optional add-on${item.addOnPrice ? ` +${formatINR(item.addOnPrice)}` : ''}` : item.inclusionType === 'upgrade' ? 'upgrade' : 'included', item.brand, item.warrantyNote].filter(Boolean).join(', ')
         out.push(`- ${item.name}${meta ? ` (${meta})` : ''}`)
@@ -82,7 +82,7 @@ export async function GET() {
   out.push('## Locations & showroom')
   out.push('')
   for (const l of locations) {
-    out.push(`### ${l.city}, ${l.state}${l.isServiceArea === false ? ' — showroom & factory' : ' — service area'}`)
+    out.push(`### ${l.city}, ${l.state}${l.isServiceArea === false ? ': showroom & factory' : ': service area'}`)
     out.push(`URL: ${SITE_URL}/locations/${l.slug}`)
     if (l.tagline) out.push(l.tagline)
     if (l.intro) out.push(l.intro)

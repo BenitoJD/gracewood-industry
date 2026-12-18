@@ -874,7 +874,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"emi_annual_interest_rate" numeric DEFAULT 12,
   	"emi_tenure_months" numeric DEFAULT 36,
   	"disclaimer" varchar DEFAULT 'Indicative estimate only. Final price depends on site measurement, material selection and actual scope. GST and statutory charges extra where applicable.',
-  	"whatsapp_template" varchar DEFAULT 'Hi Gracewood Industry, I built an estimate on your website — {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.',
+  	"whatsapp_template" varchar DEFAULT 'Hi Gracewood Industry, I built an estimate on your website: {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.',
   	"updated_at" timestamp(3) with time zone,
   	"created_at" timestamp(3) with time zone
   );

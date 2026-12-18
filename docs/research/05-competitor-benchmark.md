@@ -1,4 +1,4 @@
-# Agent 5 — Competitor Benchmark: D'LIFE vs India's Leading Home-Interior Brands
+# Agent 5: Competitor Benchmark: D'LIFE vs India's Leading Home-Interior Brands
 
 > Research report received 2026-12-18. Sites inspected Dec 18, 2026.
 

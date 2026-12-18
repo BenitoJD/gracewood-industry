@@ -18,7 +18,7 @@ test.describe('Lead forms & job applications', () => {
     const form = page.locator('#contact-form')
     await expect(form).toContainText('Tell us about your project')
 
-    // Step 1 — city is required
+    // Step 1: city is required
     await form.getByRole('button', { name: /^Continue/ }).click()
     await expect(form.getByRole('alert')).toContainText('Please enter your city or town')
 
@@ -26,14 +26,14 @@ test.describe('Lead forms & job applications', () => {
     await form.getByRole('button', { name: '3BHK', exact: true }).click()
     await form.getByRole('button', { name: /^Continue/ }).click()
 
-    // Step 2 — chips + message
+    // Step 2: chips + message
     await expect(form).toContainText('Step 2 of 3')
     await form.getByRole('button', { name: '₹10–15 Lac', exact: true }).click()
     await form.getByRole('button', { name: '1–3 months', exact: true }).click()
-    await form.locator('textarea[name="message"]').fill('E2E automated enquiry — please ignore.')
+    await form.locator('textarea[name="message"]').fill('E2E automated enquiry: please ignore.')
     await form.getByRole('button', { name: /^Continue/ }).click()
 
-    // Step 3 — contact validation
+    // Step 3: contact validation
     await expect(form).toContainText('Step 3 of 3')
     await form.locator('button[type="submit"]').click()
     await expect(form.getByRole('alert')).toContainText('Please enter your name')
@@ -125,7 +125,7 @@ test.describe('Lead forms & job applications', () => {
     const phone = uniquePhone()
     await page.goto('/contact?package=signature', { waitUntil: 'networkidle' })
     const form = page.locator('#contact-form')
-    await expect(form).toContainText('Get the Signature package — exact quote')
+    await expect(form).toContainText('Get the Signature package: exact quote')
     await expect(form.locator('input[name="city"]')).toHaveValue('Nagercoil')
     await expect(form.getByRole('button', { name: '3BHK', exact: true })).toHaveAttribute('aria-pressed', 'true')
 
@@ -150,7 +150,7 @@ test.describe('Lead forms & job applications', () => {
     await form.locator('input[name="phone"]').fill('9876500077')
     await form.locator('input[name="email"]').fill('qa-applicant@example.com')
     await form.locator('input[name="city"]').fill('Nagercoil')
-    await form.locator('textarea[name="note"]').fill('E2E application — please ignore.')
+    await form.locator('textarea[name="note"]').fill('E2E application: please ignore.')
     await form.locator('input[name="resume"]').setInputFiles({ name: 'qa-cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from(MINIMAL_PDF) })
 
     await form.getByRole('button', { name: 'Submit application' }).click()
@@ -171,6 +171,6 @@ test.describe('Lead forms & job applications', () => {
     const resumeId = typeof app.resume === 'number' ? app.resume : (app.resume as { id: number }).id
     const file = await payload.findByID({ collection: 'private-files', id: resumeId, depth: 0 })
     expect(file.filename).toMatch(/\.pdf$/)
-    expect(file.label).toContain('CV — TST-QA Applicant')
+    expect(file.label).toContain('CV: TST-QA Applicant')
   })
 })

@@ -1,4 +1,4 @@
-# Agent 1 — Site & Page Audit: dlifeinteriors.com
+# Agent 1: Site & Page Audit: dlifeinteriors.com
 
 > Research report received 2026-12-18. Inspected via sitemaps and sampled pages: `/`, `/company/`, `/custom-made/`, `/design-and-build/`, `/offers/`, `/gallery/`, `/completed-projects/`, `/contacts/`, `/faq/`, `/careers/`, `/csr/`, `/blog/`, one blog post, `/platinum-membership/`, `/silver-envoy/`, kitchen/bedroom/living/dining pages, a subcategory, a model page (`.../l-shape-kitchen/sunray/`), `/location/bangalore/`, `/location/coimbatore/`, `/mumbai/`, `/interior-designers-in-whitefield/`, `/testimonials/`, a testimonial detail page, `/home-interior-videos/`, `/celebrity-gallery/`.
 
@@ -18,7 +18,7 @@ Sitemap counts: 43 pages, 335 posts, 86 testimonials, 350 products, 31 product c
 ## 2. Header, sticky/mobile elements, footer
 
 - **Header** (`#Header`, absolute overlay, not sticky): logo; city ticker (13 locations); **CALL NOW** dropdown with 13 numbers; hamburger opening modal drawer. No horizontal nav or true mega menu. Drawer accordion: Home, Company, What We Do, Products (6), Offers, Gallery, Testimonials (mobile only), Locations (grouped by state), More (Platinum Membership, Silver Envoy, FAQ, Careers, CSR, Annual Returns), Blogs, Contact.
-- **Fixed elements:** right rail — Call Back, WhatsApp, Send Mail, Free Estimate; mobile bottom bar — COMPANY, offers, centre logo, Gallery, Menu. Call Back opens a branch phone modal, not a callback form. Free Estimate opens Contact Form 7 popups.
+- **Fixed elements:** right rail: Call Back, WhatsApp, Send Mail, Free Estimate; mobile bottom bar: COMPANY, offers, centre logo, Gallery, Menu. Call Back opens a branch phone modal, not a callback form. Free Estimate opens Contact Form 7 popups.
 - **Footer:** 6-col showroom directory (29 entries including UAE marketing office, grouped by city/state with phones), franchise disclaimer repeated, 3-col **Useful Links** (19 city pages), 3-col **Quick Links** (15 links; Products=`#`, Platinum=`/?page_id=42` → 404), bottom logo/copyright/social icons.
 
 ## 3. Section blocks by template
@@ -43,7 +43,7 @@ WordPress 6.9.12, `d-life` theme, Yoast SEO, Contact Form 7 6.1.7 + Conditional 
 
 1. **Broken/inconsistent links:** footer Platinum → 404; Products → `#`; Platinum "Refer Now" self-anchor; homepage "Chennai" links to Coimbatore; legacy `/gallery-images/`, typo `/email-varification/`.
 2. **Contradictory facts:** 25 vs 29 vs 30 showrooms; 14,000+ vs 16,000+ customers/projects; Call Back modal lists Bengaluru `999 551 77 77` vs `97447 56666`; footer/contact branch names and phones differ.
-3. **Weak navigation/conversion:** desktop menu hidden in a drawer; three separate contact mechanisms; Call Back has no form; multiple duplicate modals collect only name/phone/email/location—no city dropdown, project type, budget, timeline or privacy consent; two WhatsApp numbers.
+3. **Weak navigation/conversion:** desktop menu hidden in a drawer; three separate contact mechanisms; Call Back has no form; multiple duplicate modals collect only name/phone/email/location-no city dropdown, project type, budget, timeline or privacy consent; two WhatsApp numbers.
 4. **Thin product/commerce content:** no pricing bands, BOQ/specs, materials, lead times, Product/Offer schema, or context-aware enquiry from product pages; package CTAs send users to `/contacts/`; asterisked prices lack disclaimers.
 5. **Performance/DOM bloat:** duplicated desktop/mobile markup, base64 placeholders; HTML sizes: home 389 KB, gallery 495 KB, completed projects 813 KB, blog 1.2 MB, contacts 484 KB. All 335 posts render in DOM; 36 projects/912 images load together; duplicate chat scripts.
 6. **SEO/technical hygiene:** no FAQPage, LocalBusiness, Product or Offer JSON-LD; sitemap omits Platinum/Silver Envoy yet includes utility pages and 7 `/material-category/` URLs returning homepage content; no visible breadcrumb UI on blog posts.

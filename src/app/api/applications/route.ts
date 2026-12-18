@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
     try {
       const fileDoc = await payload.create({
         collection: 'private-files',
-        data: { label: `CV — ${name} (${job.title})`, originalName: resume.name },
+        data: { label: `CV: ${name} (${job.title})`, originalName: resume.name },
         filePath: tmpPath,
       })
       fileDocId = fileDoc.id
@@ -117,14 +117,14 @@ export async function POST(req: NextRequest) {
         portfolioUrl ? `Portfolio: ${portfolioUrl}` : null,
         note ? `Note: ${note}` : null,
         ``,
-        `Application #${application.id} — review in the admin panel (HR → Applications).`,
+        `Application #${application.id}: review in the admin panel (HR → Applications).`,
       ]
         .filter((l): l is string => l !== null)
         .join('\n')
       if (to.length) {
         await sendEmail({
           to,
-          subject: `New application: ${name} — ${job.title}`,
+          subject: `New application: ${name}: ${job.title}`,
           text,
           html: `<pre style="font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap">${escapeHtml(text)}</pre>`,
         })

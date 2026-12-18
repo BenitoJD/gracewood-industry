@@ -12,9 +12,9 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const services = await getServices()
   return buildMetadata({
-    title: 'Services — CNC Cutting, Panel Processing & Furniture Manufacturing',
+    title: 'Services: CNC Cutting, Panel Processing & Furniture Manufacturing',
     description:
-      'Gracewood Industry services: CNC cutting, panel processing, furniture manufacturing, kitchen & wardrobes, assembly and quality control — all under one roof in Nagercoil.',
+      'Gracewood Industry services: CNC cutting, panel processing, furniture manufacturing, kitchen & wardrobes, assembly and quality control: all under one roof in Nagercoil.',
     path: '/services',
     image: services[0]?.heroImage,
   })
@@ -39,7 +39,7 @@ export default async function ServicesPage() {
         eyebrow="What we do"
         title={
           <>
-            Complete wood fabrication — <em className="font-light italic text-brass-light">under one roof.</em>
+            Complete wood fabrication: <em className="font-light italic text-brass-light">under one roof.</em>
           </>
         }
         description="From a single CNC-cut panel to a fully installed home interior, every service runs through our own Nagercoil facility and our own team."
@@ -51,7 +51,7 @@ export default async function ServicesPage() {
           <SectionHeading
             eyebrow="Our expertise"
             title="Six services that build your home"
-            description="Whether you are a homeowner planning interiors or an architect, builder or hotel sourcing precision components — we handle the full chain."
+            description="Whether you are a homeowner planning interiors or an architect, builder or hotel sourcing precision components: we handle the full chain."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
@@ -68,7 +68,7 @@ export default async function ServicesPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Need components or a full interior?" title="Send us your drawings or requirements — we’ll quote in 48 hours." points={['CNC cutting from CAD files', 'Bulk orders for builders, hotels and offices', 'Factory-direct rates, itemised quotes']} />
+      <CtaBand eyebrow="Need components or a full interior?" title="Send us your drawings or requirements: we’ll quote in 48 hours." points={['CNC cutting from CAD files', 'Bulk orders for builders, hotels and offices', 'Factory-direct rates, itemised quotes']} />
     </>
   )
 }

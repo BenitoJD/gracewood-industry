@@ -13,9 +13,9 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Design ’N’ Build — One Team From First Sketch to Handover',
+    title: 'Design ’N’ Build: One Team From First Sketch to Handover',
     description:
-      'Gracewood Industry’s Design ’N’ Build model: design, factory production, installation and handover — all by one accountable team. Free consultation, 3D layouts and itemised quotes.',
+      'Gracewood Industry’s Design ’N’ Build model: design, factory production, installation and handover: all by one accountable team. Free consultation, 3D layouts and itemised quotes.',
     path: '/design-and-build',
   })
 }
@@ -79,7 +79,7 @@ export default function DesignAndBuildPage() {
             One team from first sketch <em className="font-light italic text-brass-light">to final handover.</em>
           </>
         }
-        description="Most projects fail in the gaps between the designer, the factory and the installer. In our Design ’N’ Build model there are no gaps — we design it, we make it, we fit it, and we stand behind it."
+        description="Most projects fail in the gaps between the designer, the factory and the installer. In our Design ’N’ Build model there are no gaps: we design it, we make it, we fit it, and we stand behind it."
         crumbs={[{ name: 'Design ’N’ Build', path: '/design-and-build' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -96,7 +96,7 @@ export default function DesignAndBuildPage() {
         <Container>
           <SectionHeading
             eyebrow="Four pillars"
-            title="Design, production, execution, handover — under one roof"
+            title="Design, production, execution, handover: under one roof"
             description="Each stage is handled by Gracewood’s own people and checked before it moves to the next."
           />
           <div className="grid gap-5 md:grid-cols-2">
@@ -138,7 +138,7 @@ export default function DesignAndBuildPage() {
         <Container>
           <SectionHeading
             eyebrow="Why it matters"
-            title="Integrated beats assembled — every time"
+            title="Integrated beats assembled: every time"
             description="What changes when design and build live under the same roof."
           />
           <div className="overflow-x-auto rounded-card border border-line bg-card">
@@ -181,7 +181,7 @@ export default function DesignAndBuildPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Start with a conversation" title="Tell us about your home — we’ll handle the rest, end to end." />
+      <CtaBand eyebrow="Start with a conversation" title="Tell us about your home: we’ll handle the rest, end to end." />
     </>
   )
 }

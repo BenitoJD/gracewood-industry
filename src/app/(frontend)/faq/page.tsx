@@ -13,7 +13,7 @@ import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Frequently Asked Questions — Cost, Process, Warranty & More',
+    title: 'Frequently Asked Questions: Cost, Process, Warranty & More',
     description: 'Answers to common questions about Gracewood Industry home interiors: costs, packages, timelines, materials, warranty and service areas.',
     path: '/faq',
   })
@@ -44,7 +44,7 @@ export default async function FAQPage() {
             Questions, answered <em className="font-light italic text-brass-light">honestly.</em>
           </>
         }
-        description="Everything you might want to know before starting your interiors — costs, timelines, materials, warranty and where we work."
+        description="Everything you might want to know before starting your interiors: costs, timelines, materials, warranty and where we work."
         crumbs={[{ name: 'FAQ', path: '/faq' }]}
       />
 
@@ -65,7 +65,7 @@ export default async function FAQPage() {
             </nav>
             <div className="mt-6 hidden rounded-card border border-line bg-card p-5 lg:block">
               <p className="font-display text-lg text-ink">Still stuck?</p>
-              <p className="mt-1 text-sm text-body">Call us — we’ll walk you through it.</p>
+              <p className="mt-1 text-sm text-body">Call us: we’ll walk you through it.</p>
               <ButtonLink href={`tel:${site.phoneE164}`} variant="outline" size="md" className="mt-3 w-full" external>
                 <Phone className="size-4" aria-hidden="true" /> {site.phone}
               </ButtonLink>
@@ -84,7 +84,7 @@ export default async function FAQPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Still have a question?" title="Talk to a designer — no pressure, no obligation." />
+      <CtaBand eyebrow="Still have a question?" title="Talk to a designer: no pressure, no obligation." />
     </>
   )
 }

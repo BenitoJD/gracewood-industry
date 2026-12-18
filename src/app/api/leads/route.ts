@@ -146,7 +146,7 @@ export async function POST(req: NextRequest) {
   }
   const data = parsed.data
 
-  // Honeypot — pretend everything is fine for bots
+  // Honeypot: pretend everything is fine for bots
   if (data.website && data.website.trim().length > 0) {
     return NextResponse.json({ ok: true, reference: 'GW-00000' })
   }
@@ -273,8 +273,8 @@ export async function POST(req: NextRequest) {
         duplicateOf ? `Note: possible duplicate of lead #${duplicateOf}` : null,
         ``,
         `Reference: ${reference}`,
-        `Page: ${data.pageUrl || '—'}`,
-        data.utmSource ? `UTM: ${data.utmSource} / ${data.utmMedium || '—'} / ${data.utmCampaign || '—'}` : null,
+        `Page: ${data.pageUrl || '-'}`,
+        data.utmSource ? `UTM: ${data.utmSource} / ${data.utmMedium || '-'} / ${data.utmCampaign || '-'}` : null,
       ].filter((l): l is string => l !== null)
       const text = lines.join('\n')
       if (emails.length) {
@@ -289,7 +289,7 @@ export async function POST(req: NextRequest) {
       if (data.email) {
         await sendEmail({
           to: data.email,
-          subject: `We've received your enquiry (${reference}) — Gracewood Industry`,
+          subject: `We've received your enquiry (${reference}): Gracewood Industry`,
           text: `${data.name},\n\n${settings.autoReplyText || 'Thank you for reaching out to Gracewood Industry. Our design consultant will contact you shortly.'}\n\nYour reference: ${reference}\n\nWarm regards,\nGracewood Industry\n${settings.businessHours || ''}`,
         })
       }

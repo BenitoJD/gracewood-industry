@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return {}
   const p = data.product
   return buildMetadata({
-    title: p.seo?.title || `${p.name} — ${data.type.name}`,
+    title: p.seo?.title || `${p.name}: ${data.type.name}`,
     description: p.seo?.description || p.shortDescription || p.description?.slice(0, 155) || undefined,
     path: `/products/${room}/${type}/${model}`,
     image: p.seo?.image || p.gallery?.[0],
@@ -108,7 +108,7 @@ export default async function ModelPage({ params }: Props) {
                       </Badge>
                     ))}
                   </div>
-                  <p className="mt-3 text-xs text-muted">Bring your own inspiration — we can match most laminate, veneer and PU shades.</p>
+                  <p className="mt-3 text-xs text-muted">Bring your own inspiration: we can match most laminate, veneer and PU shades.</p>
                 </div>
               ) : null}
             </div>
@@ -179,7 +179,7 @@ export default async function ModelPage({ params }: Props) {
                 </ButtonLink>
               </div>
               <p className="mt-4 text-xs leading-relaxed text-muted">
-                Prices depend on dimensions, materials and hardware. Share your wall size and we’ll send a written quote — free.
+                Prices depend on dimensions, materials and hardware. Share your wall size and we’ll send a written quote: free.
               </p>
             </div>
           </aside>

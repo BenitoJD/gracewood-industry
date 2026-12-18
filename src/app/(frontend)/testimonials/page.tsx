@@ -40,7 +40,7 @@ export default async function TestimonialsPage() {
             Trusted in homes across <em className="font-light italic text-brass-light">Kanyakumari & Tirunelveli.</em>
           </>
         }
-        description="We ask every client for honest feedback after handover — the good and the not-so-good — so we keep getting better."
+        description="We ask every client for honest feedback after handover: the good and the not-so-good: so we keep getting better."
         crumbs={[{ name: 'Testimonials', path: '/testimonials' }]}
       >
         {testimonials.length ? (
@@ -63,7 +63,7 @@ export default async function TestimonialsPage() {
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
               <p className="text-sm leading-relaxed text-body">
-                <strong className="font-semibold text-ink">Verified reviews.</strong> Reviews marked “Verified client” are collected from delivered projects — linked to the actual home, city and package.
+                <strong className="font-semibold text-ink">Verified reviews.</strong> Reviews marked “Verified client” are collected from delivered projects: linked to the actual home, city and package.
               </p>
             </div>
             <ButtonLink
@@ -86,7 +86,7 @@ export default async function TestimonialsPage() {
           ) : (
             <div className="rounded-card border border-dashed border-line bg-card p-10 text-center">
               <p className="font-display text-2xl text-ink">Reviews coming soon</p>
-              <p className="mt-2 text-body">We’re collecting reviews from our recent clients — check back shortly.</p>
+              <p className="mt-2 text-body">We’re collecting reviews from our recent clients: check back shortly.</p>
             </div>
           )}
         </Container>

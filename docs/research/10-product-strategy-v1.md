@@ -1,10 +1,10 @@
-# Agent 10 — Product Strategy: "How Gracewood beats D'LIFE in v1"
+# Agent 10: Product Strategy: "How Gracewood beats D'LIFE in v1"
 
 > Research report received 2026-12-18. Source: sub-agent benchmark of dlifeinteriors.com + Indian competitors.
 
 ## 1. Scan: D'LIFE baseline and openings
-- **D'LIFE baseline (home, offers, contacts, FAQ, careers + linked sections):** 3 packages — Essential ₹6.37L (2BHK), Eleganza ₹11.41L (3BHK), Eleganza Plus ₹16.82L (3BHK) — with MRP strike-through, room-by-room inclusions, accessories, videos and FAQs; products by room; completed projects, gallery, client testimonials, blog; 29–30 showrooms across 13 regions (address, phone, Maps); FAQ, careers, CSR, Annual Return, Platinum Membership; Free Estimate, Callback, Contact, call, WhatsApp, email and sticky bars.
-- **Openings:** Offers end at "Contact Us" — no estimator, comparison, add/remove or EMI. Home is ~368 KB HTML with 54 script tags; city/showroom lists repeat everywhere. No visible slot booking, response-time promise, language switch or post-sale portal.
+- **D'LIFE baseline (home, offers, contacts, FAQ, careers + linked sections):** 3 packages: Essential ₹6.37L (2BHK), Eleganza ₹11.41L (3BHK), Eleganza Plus ₹16.82L (3BHK): with MRP strike-through, room-by-room inclusions, accessories, videos and FAQs; products by room; completed projects, gallery, client testimonials, blog; 29–30 showrooms across 13 regions (address, phone, Maps); FAQ, careers, CSR, Annual Return, Platinum Membership; Free Estimate, Callback, Contact, call, WhatsApp, email and sticky bars.
+- **Openings:** Offers end at "Contact Us": no estimator, comparison, add/remove or EMI. Home is ~368 KB HTML with 54 script tags; city/showroom lists repeat everywhere. No visible slot booking, response-time promise, language switch or post-sale portal.
 - **Competitor steals:** Livspace calculators, design-idea library and video hub; HomeLane estimate flow, VastuSense, Google review proof, issue portal and payment transparency; DesignCafe calculators, customer dashboard, sample EMIs and "what's inside" experience-centre pages.
 
 ## 2. Idea scoring (19 ideas)
@@ -35,7 +35,7 @@
 
 ## 3. Final v1 checklist
 
-### Parity — match/exceed every D'LIFE feature
+### Parity: match/exceed every D'LIFE feature
 - **Company/pages:** Home; Company; Design 'N' Build + Custom Made; Platinum Membership (static); CSR; Annual Return; Careers + apply; FAQ; Sitemap; privacy/terms; 404.
 - **Offers/products:** three tiers with MRP/offer price, room-by-room inclusions, accessories, videos, FAQs, customisation note, CTAs; Products by room (Kitchen, Bedroom, Living, Dining, etc.) with detail pages.
 - **Proof/content:** Projects (list/detail); Gallery (filters); Testimonials + client pages; Blog; social links.
@@ -43,7 +43,7 @@
 - **Conversion:** Free Estimate, Callback, Contact, consultation/package CTAs, click-to-call, WhatsApp click-to-chat, email, sticky Call/WhatsApp/Estimate bar, top city/phone strip. Every lead stored in Payload with source, page, city, UTM; sales notified; consent logged.
 - **Substantiated claims only:** 10-year warranty, 40-day completion, lifetime support, own factory, direct showrooms, real project/customer counts.
 
-### Upgrades — 7 chosen differentiators (v1 = scored rows 1–3, 5, 8, 11, 13–14, 17)
+### Upgrades: 7 chosen differentiators (v1 = scored rows 1–3, 5, 8, 11, 13–14, 17)
 - **U1 Instant Estimate + Build-My-Package + EMI.** City → BHK/rooms → tier in three steps → itemised range, live add/remove, tier comparison, "EMI from ₹X/mo", save/share link; ends in WhatsApp handoff or consultation request. Rate cards in Payload; "subject to site measurement".
 - **U2 WhatsApp-first response engine.** Every CTA prefills city, BHK, package, estimate and page URL; auto-ack <60s; "reply in ≤5 minutes, 9am–9pm"; round-robin by city/showroom; SLA timer and escalation.
 - **U3 Style quiz → lookbook.** 6–8 visual questions → style mix + curated projects/products; save/share without login; attached to lead and WhatsApp-shareable.

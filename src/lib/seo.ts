@@ -276,7 +276,7 @@ export function projectSchema(project: Project, url: string) {
 export function gallerySchema(albums: GalleryAlbum[], url: string) {
   return {
     '@type': 'ImageGallery',
-    name: 'Gracewood Industry — Project Gallery',
+    name: 'Gracewood Industry: Project Gallery',
     url,
     associatedMedia: albums
       .flatMap((a) => a.images || [])

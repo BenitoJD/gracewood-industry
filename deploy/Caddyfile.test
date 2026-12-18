@@ -1,4 +1,4 @@
-# Local / VPS verification proxy — plain HTTP on 127.0.0.1:8080, no TLS/ACME.
+# Local / VPS verification proxy: plain HTTP on 127.0.0.1:8080, no TLS/ACME.
 # Mirrors the production Caddyfile load-balancing & health-check behaviour for zero-downtime testing.
 #   docker compose --profile test up -d caddy_test
 {

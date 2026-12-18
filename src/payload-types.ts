@@ -995,7 +995,7 @@ export interface Service {
   description?: string | null;
   heroImage?: (number | null) | Media;
   /**
-   * What we offer — bullet list.
+   * What we offer: bullet list.
    */
   features?: string[] | null;
   sortOrder?: number | null;
@@ -1025,7 +1025,7 @@ export interface Service {
   createdAt: string;
 }
 /**
- * City landing pages. Only add cities Gracewood genuinely serves — with unique local content.
+ * City landing pages. Only add cities Gracewood genuinely serves: with unique local content.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "locations".

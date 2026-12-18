@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!t) return {}
   const snippet = t.quote.length > 120 ? `${t.quote.slice(0, 117)}…` : t.quote
   return buildMetadata({
-    title: t.seo?.title || `${t.authorName} — Client Review${t.city ? `, ${t.city}` : ''}`,
+    title: t.seo?.title || `${t.authorName}: Client Review${t.city ? `, ${t.city}` : ''}`,
     description: t.seo?.description || snippet,
     path: `/testimonials/${t.slug}`,
     image: t.seo?.image || t.photo,
@@ -56,7 +56,7 @@ export default async function TestimonialDetailPage({ params }: Props) {
           breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
           {
             '@type': 'WebPage',
-            name: `${t.authorName} — Client Review`,
+            name: `${t.authorName}: Client Review`,
             url: `${process.env.NEXT_PUBLIC_SITE_URL || ''}/testimonials/${t.slug}`,
             ...(t.verified ? { about: { '@id': `${process.env.NEXT_PUBLIC_SITE_URL || ''}/#organization` } } : {}),
           },
@@ -159,7 +159,7 @@ export default async function TestimonialDetailPage({ params }: Props) {
             <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
               <p className="eyebrow mb-2">Your home next?</p>
               <h2 className="font-display text-xl text-ink">Get a free estimate for your space</h2>
-              <p className="mt-2 text-sm text-body">Know your budget in under a minute — or talk to a designer.</p>
+              <p className="mt-2 text-sm text-body">Know your budget in under a minute: or talk to a designer.</p>
               <ButtonLink href="/estimate" variant="primary" size="md" className="mt-4 w-full">
                 Start free estimate
               </ButtonLink>

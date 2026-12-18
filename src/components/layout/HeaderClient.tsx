@@ -120,7 +120,7 @@ export function HeaderClient(props: HeaderProps) {
     ) || pathname.startsWith('/projects')
   const productsActive = pathname.startsWith('/products')
   const locationsActive = pathname.startsWith('/locations') || pathname.startsWith('/showrooms')
-  // Service area shown in the top utility bar — editable in Admin → Site Settings → Header & service area.
+  // Service area shown in the top utility bar: editable in Admin → Site Settings → Header & service area.
   const tickerLocations = locations.filter((l) => tickerCities.some((c) => c.toLowerCase() === l.city.toLowerCase()))
   const citiesText = tickerCities.length
     ? tickerCities.map((c) => c.toUpperCase()).join(' - ')
@@ -165,7 +165,7 @@ export function HeaderClient(props: HeaderProps) {
         />
 
         <div className="relative z-10 flex w-full items-stretch pl-[22px] lg:px-10">
-          {/* Logo block — white card with the official GW logo on mobile, purple block with white badge on desktop (D'LIFE) */}
+          {/* Logo block: white card with the official GW logo on mobile, purple block with white badge on desktop (D'LIFE) */}
           <div
             className={cn(
               'flex shrink-0 items-center justify-center bg-white transition-[height] duration-300 lg:w-[160px] lg:bg-[#814882]',
@@ -186,7 +186,7 @@ export function HeaderClient(props: HeaderProps) {
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col">
-            {/* Top utility strip (.TopMenu) — 41px, hidden when scrolled, like D'LIFE #TopHeader */}
+            {/* Top utility strip (.TopMenu): 41px, hidden when scrolled, like D'LIFE #TopHeader */}
             {!scrolled ? (
               <div
                 className={cn(
@@ -242,7 +242,7 @@ export function HeaderClient(props: HeaderProps) {
               </div>
             ) : null}
 
-            {/* Desktop navigation — 60px row, 17px uppercase links at 1440px with 12px horizontal padding (D'LIFE) */}
+            {/* Desktop navigation: 60px row, 17px uppercase links at 1440px with 12px horizontal padding (D'LIFE) */}
             <nav
               aria-label="Primary"
               className={cn(

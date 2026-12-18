@@ -166,7 +166,7 @@ export const DEFAULT_PROCESS_STEPS: { title: string; icon: HomeStepIcon }[] = [
 ]
 
 /**
- * Built-in default layout — used when the Home Page global has no blocks yet (fresh installs / CI)
+ * Built-in default layout: used when the Home Page global has no blocks yet (fresh installs / CI)
  * and mirrored in the seeded admin blocks so editors start from the current homepage content.
  */
 export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
@@ -183,7 +183,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
       },
       {
         image: null,
-        title: 'Spaces that feel like you — designed, built and installed by one team.',
+        title: 'Spaces that feel like you: designed, built and installed by one team.',
         badge: 'Book a Free Consultation',
         note: 'Free site measurement across Nagercoil & Kanyakumari district',
         href: '/contact',
@@ -227,7 +227,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
       },
       {
         heading: 'Custom-made Home Interiors',
-        body: 'Every home is different, so every Gracewood interior is made to measure. Choose your layouts, materials, finishes and hardware — our designers turn them into detailed drawings and a transparent itemised quote before anything is cut.\n\nYour kitchen, wardrobes and furniture are then produced at our Nagercoil factory, quality-checked at every stage and installed by our own assembly team. One team, one clear process, from first sketch to handover.',
+        body: 'Every home is different, so every Gracewood interior is made to measure. Choose your layouts, materials, finishes and hardware: our designers turn them into detailed drawings and a transparent itemised quote before anything is cut.\n\nYour kitchen, wardrobes and furniture are then produced at our Nagercoil factory, quality-checked at every stage and installed by our own assembly team. One team, one clear process, from first sketch to handover.',
         image: null,
         imageCaption: 'Own Factory. Own Team.',
         ctaLabel: 'Book a Free Consultation',
@@ -240,7 +240,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
   {
     type: 'factory',
     heading: 'Large Modular Furniture Factories',
-    body: 'At Gracewood, we design and manufacture high-quality furniture and interior modules at our own facility in Chettikulam, Nagercoil. Our factory is equipped for precise panel processing — cold press, nesting, edge banding and side boring — so every cabinet, wardrobe and kitchen unit is built to exact measurement.\n\nFrom raw board to finished module, our team runs multi-stage quality checks before dispatch. Because we control design, production and installation under one roof, your interiors are delivered on schedule and finished to last.',
+    body: 'At Gracewood, we design and manufacture high-quality furniture and interior modules at our own facility in Chettikulam, Nagercoil. Our factory is equipped for precise panel processing: cold press, nesting, edge banding and side boring: so every cabinet, wardrobe and kitchen unit is built to exact measurement.\n\nFrom raw board to finished module, our team runs multi-stage quality checks before dispatch. Because we control design, production and installation under one roof, your interiors are delivered on schedule and finished to last.',
     checklist: ['0.1 mm CNC cutting precision', 'Own factory & installation team in Nagercoil', 'No middlemen. No franchise markups.'],
     ctaLabel: 'Contact for Customized Home Interiors',
     ctaHref: '/contact',

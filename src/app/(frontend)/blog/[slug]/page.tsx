@@ -57,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
     { name: post.title, path },
   ]
 
-  const shareText = encodeURIComponent(`${post.title} — ${site.siteName}`)
+  const shareText = encodeURIComponent(`${post.title}: ${site.siteName}`)
   const shareUrl = encodeURIComponent(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}${path}`)
 
   return (
@@ -167,7 +167,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
                 <p className="eyebrow mb-2">Free tool</p>
                 <h2 className="font-display text-xl text-ink">Know your budget before you call</h2>
-                <p className="mt-2 text-sm text-body">Pick a package, your home size and city — get an indicative price with EMI in under a minute.</p>
+                <p className="mt-2 text-sm text-body">Pick a package, your home size and city: get an indicative price with EMI in under a minute.</p>
                 <ButtonLink href="/estimate" variant="primary" size="md" className="mt-4 w-full">
                   Get a free estimate <ArrowRight className="size-4" aria-hidden="true" />
                 </ButtonLink>
@@ -219,7 +219,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="hidden">
         <a href={waLink(site.whatsappNumber, site.whatsappMessage)}>WhatsApp</a>
       </div>
-      <CtaBand eyebrow="Planning a project?" title="Get a free estimate — or talk to a designer first." />
+      <CtaBand eyebrow="Planning a project?" title="Get a free estimate: or talk to a designer first." />
     </>
   )
 }

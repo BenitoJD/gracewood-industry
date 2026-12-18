@@ -10,7 +10,7 @@ export const Locations: CollectionConfig = {
     useAsTitle: 'city',
     defaultColumns: ['city', 'state', 'isServiceArea', 'isActive'],
     group: 'Locations',
-    description: 'City landing pages. Only add cities Gracewood genuinely serves — with unique local content.',
+    description: 'City landing pages. Only add cities Gracewood genuinely serves: with unique local content.',
   },
   access: {
     read: anyone,

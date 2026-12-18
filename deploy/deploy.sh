@@ -92,7 +92,7 @@ fi
 
 # ---------------------------------------------------------------- start the new slot & wait for healthy
 echo "==> Starting app_$TARGET"
-FAILED_MSG="!! app_$TARGET did not become healthy — stopping it; live: ${ACTIVE_SLOT:-none}"
+FAILED_MSG="!! app_$TARGET did not become healthy: stopping it; live: ${ACTIVE_SLOT:-none}"
 stop_failed_target() {
   echo "$FAILED_MSG"
   docker compose logs --tail 40 "app_$TARGET" || true
@@ -132,7 +132,7 @@ for _ in $(seq 1 30); do
   sleep 2
 done
 if [ "$SMOKE_OK" != "1" ]; then
-  FAILED_MSG="!! Smoke test failed for app_$TARGET — stopping it; live: ${ACTIVE_SLOT:-none}"
+  FAILED_MSG="!! Smoke test failed for app_$TARGET: stopping it; live: ${ACTIVE_SLOT:-none}"
   echo "$FAILED_MSG"
   docker compose logs --tail 50 "app_$TARGET" || true
   if [ "$FIRST_DEPLOY" = "1" ]; then

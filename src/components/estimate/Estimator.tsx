@@ -149,7 +149,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
     }
   }
 
-  const waMessage = (settings.whatsappTemplate || 'Hi Gracewood Industry, I built an estimate — {tier} for a {bhk} home in {city}. Estimated total: {total}.')
+  const waMessage = (settings.whatsappTemplate || 'Hi Gracewood Industry, I built an estimate: {tier} for a {bhk} home in {city}. Estimated total: {total}.')
     .replace('{tier}', pkg.title)
     .replace('{bhk}', bhk.label)
     .replace('{city}', city.name)
@@ -190,7 +190,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
         {step === 0 ? (
           <div>
             <h2 className="font-display text-2xl text-ink md:text-3xl">Which package fits your home?</h2>
-            <p className="mt-2 text-body">Pick a starting point — you can fine-tune every item in the next steps.</p>
+            <p className="mt-2 text-body">Pick a starting point: you can fine-tune every item in the next steps.</p>
             <div className="mt-6 grid gap-4 md:grid-cols-3" role="radiogroup" aria-label="Choose package">
               {packages.map((p) => {
                 const active = p.slug === pkg.slug
@@ -292,7 +292,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
           <div>
             <h2 className="font-display text-2xl text-ink md:text-3xl">Build your package</h2>
             <p className="mt-2 text-body">
-              Remove what you don’t need and add optional extras — your estimate updates live. Everything can still be tailored after a site visit.
+              Remove what you don’t need and add optional extras: your estimate updates live. Everything can still be tailored after a site visit.
             </p>
 
             <div className="mt-6 space-y-4">
@@ -488,7 +488,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
           <LeadForm
             source="estimate"
             packageInterest={pkg.id}
-            interestLabel={`Estimate: ${pkg.title} (${bhk.label}, ${city.name}) — ${formatINR(calc.total)}`}
+            interestLabel={`Estimate: ${pkg.title} (${bhk.label}, ${city.name}): ${formatINR(calc.total)}`}
             defaultCity={city.name}
             defaultBhk={bhk.label}
             snapshot={snapshot}

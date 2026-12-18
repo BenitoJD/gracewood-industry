@@ -7,7 +7,7 @@ export async function CtaBand({
   id = 'callback',
   eyebrow = 'Let’s plan your home',
   title = 'Tell us about your space. We’ll take it from there.',
-  points = ['Free consultation and site measurement', 'Itemised written quote — no hidden charges', 'Factory-direct pricing, no middlemen'],
+  points = ['Free consultation and site measurement', 'Itemised written quote: no hidden charges', 'Factory-direct pricing, no middlemen'],
   defaultCity,
 }: {
   id?: string
@@ -63,7 +63,7 @@ export async function CtaBand({
           variant="compact"
           defaultCity={defaultCity}
           title="Request a callback"
-          subtitle={`Leave your number — a design consultant will call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours.`}
+          subtitle={`Leave your number: a design consultant will call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours.`}
           submitLabel="Request callback"
           slaMinutes={leadSettings.responseSlaMinutes || 5}
           phone={site.phone}

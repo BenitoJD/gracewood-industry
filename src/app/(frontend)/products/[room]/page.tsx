@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const room = await getRoomBySlug(roomSlug)
   if (!room) return {}
   return buildMetadata({
-    title: room.seo?.title || `${room.name} — Custom-Made ${room.name} Interiors`,
+    title: room.seo?.title || `${room.name}: Custom-Made ${room.name} Interiors`,
     description: room.seo?.description || room.description || room.tagline || undefined,
     path: `/products/${room.slug}`,
     image: room.seo?.image || room.heroImage,

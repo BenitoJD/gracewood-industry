@@ -12,7 +12,7 @@ function esc(s?: string | null): string {
     .replace(/'/g, '&apos;')
 }
 
-/** RSS 2.0 feed for the Gracewood journal — helps syndication and discovery by crawlers & AI agents. */
+/** RSS 2.0 feed for the Gracewood journal: helps syndication and discovery by crawlers & AI agents. */
 export async function GET() {
   const [site, posts] = await Promise.all([getSiteSettings(), getBlogPosts({ limit: 30, page: 1 })])
 
@@ -38,7 +38,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${esc(site.siteName)} — Journal</title>
+    <title>${esc(site.siteName)}: Journal</title>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <description>${esc(site.description)}</description>

@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: 'Custom-Made Home Interiors & Furniture by Room',
     description:
-      'Explore custom-made kitchens, wardrobes, TV units, dining furniture and more — designed to measure, precision-made at our Nagercoil factory.',
+      'Explore custom-made kitchens, wardrobes, TV units, dining furniture and more: designed to measure, precision-made at our Nagercoil factory.',
     path: '/products',
     image: rooms[0]?.heroImage,
   })
@@ -70,7 +70,7 @@ export default async function ProductsPage() {
           <SectionHeading
             eyebrow="Browse by room"
             title="What would you like to make?"
-            description="Six rooms, 24 product types and a catalogue of designs — all customisable to your exact measurements."
+            description="Six rooms, 24 product types and a catalogue of designs: all customisable to your exact measurements."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {rooms.map((room, i) => (
@@ -111,7 +111,7 @@ export default async function ProductsPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="eyebrow mb-3">Why custom-made</p>
-            <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">Furniture that fits your walls — not the other way round</h2>
+            <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">Furniture that fits your walls: not the other way round</h2>
             <p className="mt-4 text-body">
               Ready-made furniture leaves gaps, wastes height and rarely matches the rest of the room. Our pieces are drawn for your exact measurements and produced in our own factory.
             </p>
@@ -136,7 +136,7 @@ export default async function ProductsPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Have a floor plan?" title="Send it over — we’ll suggest layouts for every room." points={['Free consultation over WhatsApp or at our Nagercoil centre', 'Room-by-room recommendations with indicative prices', 'No obligation, no pressure']} />
+      <CtaBand eyebrow="Have a floor plan?" title="Send it over: we’ll suggest layouts for every room." points={['Free consultation over WhatsApp or at our Nagercoil centre', 'Room-by-room recommendations with indicative prices', 'No obligation, no pressure']} />
     </>
   )
 }

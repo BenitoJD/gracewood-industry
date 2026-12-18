@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = await getPackageBySlug(slug)
   if (!pkg) return {}
   return buildMetadata({
-    title: pkg.seo?.title || `${pkg.title} Package (${pkg.bhk}) — ${formatLakh(pkg.offerPrice)}`,
+    title: pkg.seo?.title || `${pkg.title} Package (${pkg.bhk}): ${formatLakh(pkg.offerPrice)}`,
     description: pkg.seo?.description || `${pkg.title}: ${pkg.tagline}. Room-by-room inclusions, transparent pricing and free customisation. ${pkg.description || ''}`.slice(0, 160),
     path: `/offers/${pkg.slug}`,
     image: pkg.seo?.image || pkg.heroImage,
@@ -220,7 +220,7 @@ export default async function PackageDetailPage({ params }: Props) {
 
                 <div className="mt-5 space-y-2.5">
                   <ButtonLink href="#enquiry" variant="primary" size="lg" className="w-full">
-                    Get this package — exact quote
+                    Get this package: exact quote
                   </ButtonLink>
                   <ButtonLink href={`/estimate?pkg=${pkg.slug}`} variant="outline" size="md" className="w-full">
                     <Sparkles className="size-4" aria-hidden="true" /> Customise & estimate
@@ -268,7 +268,7 @@ export default async function PackageDetailPage({ params }: Props) {
           <LeadForm
             source="package_enquiry"
             packageInterest={pkg.id}
-            interestLabel={`${pkg.title} (${pkg.bhk}) — ${formatLakh(pkg.offerPrice)}`}
+            interestLabel={`${pkg.title} (${pkg.bhk}): ${formatLakh(pkg.offerPrice)}`}
             snapshot={{ kind: 'package', package: pkg.title, slug: pkg.slug, offerPrice: pkg.offerPrice }}
             title={`Get the ${pkg.title} package`}
             subtitle="A few quick questions so we can prepare the right quote for your layout."

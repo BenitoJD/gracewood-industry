@@ -7,8 +7,8 @@ import { buildMetadata } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug('about')
   return buildMetadata({
-    title: page?.seo?.title || 'About Gracewood Industry — Precision Wood Fabrication & Interiors',
-    description: page?.seo?.description || page?.heroSubheading || 'Meet Gracewood Industry — a Nagercoil-based interior design and manufacturing company with its own CNC factory.',
+    title: page?.seo?.title || 'About Gracewood Industry: Precision Wood Fabrication & Interiors',
+    description: page?.seo?.description || page?.heroSubheading || 'Meet Gracewood Industry: a Nagercoil-based interior design and manufacturing company with its own CNC factory.',
     path: '/about',
     image: page?.seo?.image || page?.heroImage,
   })

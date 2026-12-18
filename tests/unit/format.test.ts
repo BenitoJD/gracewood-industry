@@ -80,7 +80,7 @@ describe('contact helpers', () => {
 describe('slugify', () => {
   it('creates url-safe slugs and trims separators', () => {
     expect(slugify("The Chettikulam Courtyard Home!")).toBe('the-chettikulam-courtyard-home')
-    expect(slugify('  Modular Kitchen — 2026  ')).toBe('modular-kitchen-2026')
+    expect(slugify('  Modular Kitchen: 2026  ')).toBe('modular-kitchen-2026')
     expect(slugify("Design 'N' Build")).toBe('design-n-build')
   })
 })

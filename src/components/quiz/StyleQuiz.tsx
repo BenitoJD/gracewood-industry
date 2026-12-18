@@ -127,7 +127,7 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
             </ul>
             <div className="mt-7 flex flex-wrap gap-2.5">
               <Button variant="brass" size="lg" onClick={() => setShowForm(true)}>
-                Get this look — free estimate
+                Get this look: free estimate
               </Button>
               <a
                 href={waLink(whatsappNumber, `Hi Gracewood Industry, my style quiz result is ${style.name}. I'd like to discuss interiors in this style.`)}
@@ -204,7 +204,7 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
             interestLabel={`Style quiz: ${style.name}`}
             snapshot={{ kind: 'style_quiz', style: style.name, scores: result.scores }}
             title={`Love the ${style.name} look?`}
-            subtitle="Tell us where to send your lookbook and estimate — we’ll also match products and finishes to your style."
+            subtitle="Tell us where to send your lookbook and estimate: we’ll also match products and finishes to your style."
             submitLabel="Send me my lookbook"
             slaMinutes={slaMinutes}
             phone={phone}

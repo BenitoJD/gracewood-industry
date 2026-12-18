@@ -80,7 +80,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(feed.headers()['content-type']).toContain('application/rss+xml')
     const rss = await feed.text()
     expect(rss).toContain('<rss version="2.0"')
-    expect(rss).toContain('<title>Gracewood Industry — Journal</title>')
+    expect(rss).toContain('<title>Gracewood Industry: Journal</title>')
     expect(rss).toContain('/blog/home-interior-cost-nagercoil-2026')
     expect(rss.match(/<item>/g)?.length).toBeGreaterThanOrEqual(3)
 

@@ -29,7 +29,7 @@ test.describe('Admin Panel', () => {
 
   test('can navigate to list view', async () => {
     await page.goto('http://localhost:3000/admin/collections/users')
-    // Payload appends list params (e.g. ?depth=1&limit=10) — assert the path, not the exact query string
+    // Payload appends list params (e.g. ?depth=1&limit=10): assert the path, not the exact query string
     await expect(page).toHaveURL(/\/admin\/collections\/users(\?.*)?$/)
     const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
     await expect(listViewArtifact).toBeVisible()

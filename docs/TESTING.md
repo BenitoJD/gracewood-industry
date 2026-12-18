@@ -1,12 +1,12 @@
-# Testing Guide — Gracewood Industry
+# Testing Guide: Gracewood Industry
 
 Deep testing is part of the build, not an afterthought. This repo has a three-layer test pyramid plus quality gates, all runnable locally and in CI.
 
 | Layer | Tool | Command | Scope |
 |---|---|---|---|
 | Static gates | TypeScript · ESLint · Next build | `npx tsc --noEmit` · `npm run lint` · `npm run build` | types, lint, production build (DB-less) |
-| Unit | Vitest | `npx vitest run tests/unit` | pure logic — 41 tests |
-| Integration | Vitest (real Postgres + route handlers) | `npx vitest run tests/int` | APIs, access control, data layer, SEO/GEO endpoints — 41 tests |
+| Unit | Vitest | `npx vitest run tests/unit` | pure logic: 41 tests |
+| Integration | Vitest (real Postgres + route handlers) | `npx vitest run tests/int` | APIs, access control, data layer, SEO/GEO endpoints: 41 tests |
 | End-to-end | Playwright (Chromium) | `npm run test:e2e` | 56 browser tests across 7 specs |
 
 Current totals: **82 Vitest tests (11 files) + 56 Playwright tests (7 files) = 138 automated checks**, plus lint/type/build gates.
@@ -26,9 +26,9 @@ Current totals: **82 Vitest tests (11 files) + 56 Playwright tests (7 files) = 1
 
 ### Commands
 ```bash
-npm run test:unit     # Vitest — unit specs only (fast, no DB)
-npm run test:int      # Vitest — unit + integration (needs local DB, ~10 s)
-npm run test:e2e      # Playwright — full browser suite (needs DB; starts/uses dev server on :3000)
+npm run test:unit     # Vitest: unit specs only (fast, no DB)
+npm run test:int      # Vitest: unit + integration (needs local DB, ~10 s)
+npm run test:e2e      # Playwright: full browser suite (needs DB; starts/uses dev server on :3000)
 npm run test          # test:int + test:e2e
 npm run lint && npx tsc --noEmit && npm run build   # gates (build works without a DB)
 ```
@@ -36,7 +36,7 @@ npm run lint && npx tsc --noEmit && npm run build   # gates (build works without
 Playwright reuses a running `http://localhost:3000` server (`reuseExistingServer`), or starts `npm run dev` automatically if none is running. Override the target with `PLAYWRIGHT_BASE_URL=https://staging…` after seeding a test DB there carefully (E2E writes and cleans QA records).
 
 ### Data hygiene
-- Integration/E2E records are prefixed **`TST-QA`** and removed in `afterAll` hooks (`cleanupTestLeads`, `cleanupTestApplications`) — leads, lead activities, applications and their private CV files.
+- Integration/E2E records are prefixed **`TST-QA`** and removed in `afterAll` hooks (`cleanupTestLeads`, `cleanupTestApplications`): leads, lead activities, applications and their private CV files.
 - E2E browsers send a per-spec `x-forwarded-for` header so parallel specs don't share the lead rate-limit bucket.
 - The 1.2 s anti-bot timing window is respected in E2E (`waitForTimeout(1300)` where forms mount right before a rapid automated submit).
 
@@ -54,7 +54,7 @@ Playwright reuses a running `http://localhost:3000` server (`reuseExistingServer
 | `seo.test.ts` | Metadata builder (canonical, OG/Twitter, `en_IN`, noindex), Organization NAP/areaServed/contactPoint/sameAs, breadcrumbs, FAQ, HowTo, ItemList, Product/Offer (price omitted when unknown), Service, Article (abstract = quick answer), CreativeWork, ImageGallery, LocalBusiness, location Service vs LocalBusiness |
 | `scene-art.test.ts` | Scene/palette inference per seed, `before` sketch palette, deterministic output, valid PNG magic + exact dimensions, all 10 scenes render without error |
 
-### Integration tests (`tests/int/`) — real Postgres, real route handlers
+### Integration tests (`tests/int/`): real Postgres, real route handlers
 | File | Verifies |
 |---|---|
 | `leads-api.int.spec.ts` | `POST /api/leads`: rejects missing consent / bad phone / bad email / short name / bot-fast submits / malformed JSON; honeypot returns fake success and stores nothing; full creation normalises `98…` → `+91…`, stores attribution (UTM, gclid, page URL), consent version/time, IP hash, priority/tags hot-routing; package link defaults `interestLabel`; duplicate phone flags `duplicateOf`; system activity row created; **rate limiting: 15 allowed, 16th → 429**; minimal callback payload accepted |
@@ -63,7 +63,7 @@ Playwright reuses a running `http://localhost:3000` server (`reuseExistingServer
 | `data.int.spec.ts` | Data layer against seeded DB: globals (site, estimator, lead settings), packages ordering + rooms→items, rooms→types→models slug chain, content collections, blog drafts/published, quick answers + linked FAQs, pages (about/terms/privacy/referrals), redirects, **searchSite** (results for kitchen/wardrobe/city, enum-safe project search, nonsense/short queries → 0), **sitemap** (≥80 unique absolute URLs, product models, 24 city×service pages, no admin/api/thank-you leakage), **robots** (AI crawlers, disallows), **llms.txt** (slug-correct URLs), **llms-full.txt** (packages, quick answers, FAQs, citation guidance), **RSS** |
 | `api.int.spec.ts` | Base Payload smoke test |
 
-### End-to-end tests (`tests/e2e/`) — Chromium via Playwright
+### End-to-end tests (`tests/e2e/`): Chromium via Playwright
 | File | Verifies |
 |---|---|
 | `frontend.e2e.spec.ts` | 49 public routes return 200; homepage sections; offers + prices + compare table; package detail inclusions & enquiry form; product model price/specs/form; estimator renders; GEO endpoints; city×service page & blog quick answer; parity pages; **branded 404** + recovery links; **301 legacy redirects** (6 Firebase URLs) |
@@ -88,7 +88,7 @@ Playwright reuses a running `http://localhost:3000` server (`reuseExistingServer
 | `forms.e2e.spec.ts` | `LeadForm` success card dropped its container `id` (breaks anchors/tests) | `id` preserved on success state |
 | `frontend.e2e.spec.ts` | Unmatched URLs rendered Next's default 404 instead of the branded page | `(frontend)/[...slug]` catch-all → CMS `redirects` then `notFound()` |
 | `seo-geo.e2e.spec.ts` | Security headers only existed in Caddy; app responses lacked `nosniff` etc. | `headers()` in `next.config.ts` |
-| `seo-geo.e2e.spec.ts` | Root canonical normalised by Next (trailing slash) — test expectation adjusted | Test uses origin for `/` |
+| `seo-geo.e2e.spec.ts` | Root canonical normalised by Next (trailing slash): test expectation adjusted | Test uses origin for `/` |
 | `leads-api.int.spec.ts` | Rate limit of 8/10 min was too tight for shared NAT IPs | Raised to 15/10 min |
 | `applications-api.int.spec.ts` | Test fixture PDFs must pass Payload's PDF validation (`%PDF-`, `xref`, `%%EOF`) | Shared `MINIMAL_PDF` fixture with a corrupted-PDF negative test |
 
@@ -97,7 +97,7 @@ Playwright reuses a running `http://localhost:3000` server (`reuseExistingServer
 ## 4. Adding tests
 
 - **New helper/utility?** Add a `tests/unit/<name>.test.ts`.
-- **New API route or access rule?** Add cases to `tests/int/` — use `testPayload()` and `NextRequest` directly; clean up anything you create.
+- **New API route or access rule?** Add cases to `tests/int/`: use `testPayload()` and `NextRequest` directly; clean up anything you create.
 - **New page/user flow?** Add a Playwright spec in `tests/e2e/`; import helpers from `tests/helpers/e2e.ts` (`expectNoOverflow`, `fillFullLeadForm`, `trackErrors`, `cleanupE2EData`). Add the route to `PUBLIC_ROUTES` (frontend spec) and `ROUTES` (responsive spec).
 - **New collection/field?** `npm run generate:types`, create a migration (see DEPLOYMENT.md), and extend `data.int.spec.ts`/`access-control.int.spec.ts`.
 - Naming: `*.test.ts` for unit, `*.int.spec.ts` for Vitest integration, `*.e2e.spec.ts` for Playwright.

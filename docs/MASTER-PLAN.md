@@ -1,4 +1,4 @@
-# Gracewood Industry — Master Plan (v1)
+# Gracewood Industry: Master Plan (v1)
 
 > Compiled 2026-12-18 from 10 research streams (see `docs/research/`). Single v1 release: **full feature parity with dlifeinteriors.com + 7 differentiators**, built for Gracewood Industry's own brand.
 
@@ -8,27 +8,27 @@
 
 | Item | Decision |
 |---|---|
-| Brand | **Gracewood Industry** — precision wood fabrication & custom home interiors |
+| Brand | **Gracewood Industry**: precision wood fabrication & custom home interiors |
 | HQ | 26J, Rajjakamangalam Road, Chettikulam, Nagercoil, Tamil Nadu, India |
 | Contact | +91 63740 43346 · info.gracewoodindustry@gmail.com · WhatsApp `wa.me/916374043346` · [@gracewood_industry](https://www.instagram.com/gracewood_industry) |
 | Old site | https://grace-wood-industry-d2899.web.app/ (Firebase static site + Firestore admin) |
 | Benchmark | https://dlifeinteriors.com/ (WordPress, 873 sitemap URLs, 3 packages, 350 product models, 335 posts, 86 testimonials, 21 location pages) |
 | Stack | **Next.js 16.5.3 (App Router) + Payload CMS 3.97.0 + PostgreSQL 18.7** + Tailwind CSS v4 + shadcn/ui + motion |
 | Runtime | Node 26.15.1 LTS · Docker Compose · Caddy 2.11.9 · Cloudflare (Full strict, WAF, Turnstile) · R2 |
-| VPS | User's box: **6 vCPU / 12 GB RAM / 150 GB NVMe / 8 TB / 1 dedicated IP** — exceeds requirement (min 2 vCPU / 8 GB / 100 GB). OS: Ubuntu 24.04 LTS. Region: India (Mumbai/Bangalore) else Singapore |
+| VPS | User's box: **6 vCPU / 12 GB RAM / 150 GB NVMe / 8 TB / 1 dedicated IP**: exceeds requirement (min 2 vCPU / 8 GB / 100 GB). OS: Ubuntu 24.04 LTS. Region: India (Mumbai/Bangalore) else Singapore |
 | Repo | https://github.com/BenitoJD/gracewood-industry |
 
 **Reference monthly cost (minimum spec, Hostinger KVM 2 Mumbai):** ≈ ₹1,320 / $14 (VPS ₹943, domain ₹86, R2 ₹153, Zoho Mail ₹139, Cloudflare/monitoring free). See [08-infrastructure-vps-security.md](research/08-infrastructure-vps-security.md).
 
 ---
 
-## 1. Positioning — how Gracewood differs from D'LIFE
+## 1. Positioning: how Gracewood differs from D'LIFE
 
 D'LIFE is a national interior-design retailer with 30 showrooms. Gracewood is a **real factory** (CNC cutting, cold press, nesting, edge banding, side boring, assembly, QC) in Nagercoil. The new platform keeps Gracewood's manufacturing identity and wraps it in D'LIFE's full consumer journey:
 
-> **"Precision-made interiors, direct from our factory."** Home interiors and custom furniture, CNC-engineered and factory-direct — with a live price estimate before you talk to anyone.
+> **"Precision-made interiors, direct from our factory."** Home interiors and custom furniture, CNC-engineered and factory-direct: with a live price estimate before you talk to anyone.
 
-Reuse from old site (migrate into CMS): services (CNC Cutting, Panel Processing, Furniture Manufacturing, Kitchen & Wardrobes, Assembly, Quality Control), machinery (Cold Press, Nesting, Edge Banding, Side Boring), 6-step production timeline (Day 1 → Day 8+), portfolio, stats (5+ years, 500+ projects, 99.9% satisfaction — confirm current numbers), team (replace placeholders with real names/photos).
+Reuse from old site (migrate into CMS): services (CNC Cutting, Panel Processing, Furniture Manufacturing, Kitchen & Wardrobes, Assembly, Quality Control), machinery (Cold Press, Nesting, Edge Banding, Side Boring), 6-step production timeline (Day 1 → Day 8+), portfolio, stats (5+ years, 500+ projects, 99.9% satisfaction: confirm current numbers), team (replace placeholders with real names/photos).
 
 Do **not** copy D'LIFE's invented scale, pricing, or brand names. All claims must be real and consistent site-wide.
 
@@ -62,7 +62,7 @@ Do **not** copy D'LIFE's invented scale, pricing, or brand names. All claims mus
 
 Gracewood has **one facility in Nagercoil** today. Do not fabricate 30 showrooms like D'LIFE.
 - Launch: **Nagercoil** showroom/experience-centre page (real NAP, hours, map, photos).
-- Service-area city pages only where Gracewood genuinely delivers — candidates to confirm with owner: Kanyakumari, Padmanabhapuram, Thuckalay, Marthandam, Kuzhithurai, Colachel, Tirunelveli, Thiruvananthapuram.
+- Service-area city pages only where Gracewood genuinely delivers: candidates to confirm with owner: Kanyakumari, Padmanabhapuram, Thuckalay, Marthandam, Kuzhithurai, Colachel, Tirunelveli, Thiruvananthapuram.
 - Every city×service page is gated by `seo.indexable` + unique local content (intro, price table, local projects, FAQs). No thin doorway pages.
 - Schema: `LocalBusiness` only for the real Nagercoil facility; other cities use `Service.areaServed`.
 
@@ -72,7 +72,7 @@ Gracewood has **one facility in Nagercoil** today. Do not fabricate 30 showrooms
 
 ### 3.1 Global chrome
 - [ ] Utility top bar: city selector (persists, swaps phone/WhatsApp/showroom), phone, WhatsApp, email
-- [ ] Sticky header with real mega menu (Rooms, Packages, Projects, Showrooms, Company) — D'LIFE hides its desktop nav in a drawer
+- [ ] Sticky header with real mega menu (Rooms, Packages, Projects, Showrooms, Company): D'LIFE hides its desktop nav in a drawer
 - [ ] Mobile full-screen drawer (accordions, city chip, Call/WhatsApp pinned, focus trap)
 - [ ] Sticky mobile CTA bar: **Call · WhatsApp · Free Estimate** (D'LIFE's mobile bar lacks all three)
 - [ ] Floating WhatsApp button (desktop, dismissible)
@@ -99,7 +99,7 @@ Gracewood has **one facility in Nagercoil** today. Do not fabricate 30 showrooms
 
 ### 3.3 Lead capture & conversion (parity + upgrades)
 - [ ] Free Estimate form (multi-step: project/city → BHK/scope/budget/timeline → name/phone/consent)
-- [ ] Callback request form (real form — D'LIFE's "Call Back" is just a phone list)
+- [ ] Callback request form (real form: D'LIFE's "Call Back" is just a phone list)
 - [ ] Contact form
 - [ ] Package-aware enquiry ("Get this package"), product enquiry, project enquiry ("Get this look")
 - [ ] Contextual WhatsApp click-to-chat (prefilled city, package, estimate, page URL), tracked
@@ -162,7 +162,7 @@ Form (client) → POST /api/leads → Zod validation → Turnstile verify → ho
 |---|---|
 | **Users** | name, email, role (`admin/editor/sales/viewer`), phone, locations[]; no public signup, 2FA via Cloudflare Access |
 | **Media** | alt* (required), folder/tags, sizes (thumb/card/hero/og), focal point; R2 via `@payloadcms/storage-s3` |
-| **PrivateFiles** | CVs/resumes — private storage, access-controlled |
+| **PrivateFiles** | CVs/resumes: private storage, access-controlled |
 | **Pages** | title, slug, SEO, layout blocks: hero, statsBar, richText, imageText, uspGrid, room/package/product/project/gallery/testimonial showcases, processSteps, team, faq, leadFormCta, contactInfo, showrooms, ctaBanner |
 | **Packages** | title, slug, eyebrow, bhk, badge, originalPrice, offerPrice (₹ ints, saving %), heroImage, gallery, videoUrl, highlights[], rooms[] → items[] (name, qty, unit, product ref, inclusionType, allowRemove, removalCredit, addOnPrice), faqs, terms/footnotes, validUntil, isActive, sortOrder |
 | **ProductCategories** | name, slug, parent (self-rel: room → type), description, heroImage, intro blocks, faqs, isActive, sortOrder |
@@ -189,8 +189,8 @@ Form (client) → POST /api/leads → Zod validation → Turnstile verify → ho
 | Area | Admin | Editor | Sales | Viewer |
 |---|---|---|---|---|
 | Content / Media / Jobs / Redirects | Full | Create/update/publish | Read-only | Read-only |
-| Applications / Resumes | Full | Read/update status | — | — |
-| Leads | All + assign/merge/delete/export | — | Update assigned/unassigned stage/notes/follow-ups, claim, own export; no delete/merge | Read-only |
+| Applications / Resumes | Full | Read/update status |: |: |
+| Leads | All + assign/merge/delete/export |: | Update assigned/unassigned stage/notes/follow-ups, claim, own export; no delete/merge | Read-only |
 | Users / Settings | Full | Own profile | Own profile | Own profile |
 
 ### Plugins & admin UX
@@ -211,7 +211,7 @@ Form (client) → POST /api/leads → Zod validation → Turnstile verify → ho
 
 ---
 
-## 8. Design system — "The Warm Modernist"
+## 8. Design system: "The Warm Modernist"
 
 Brief: premium, calm, Indian-rooted; plain, specific copy, no bravado.
 
@@ -232,10 +232,10 @@ Brief: premium, calm, Indian-rooted; plain, specific copy, no bravado.
 
 **Docker Compose services**
 ```
-caddy       caddy:2.11.9-alpine — sole publisher (443); auto-HTTPS / Origin CA cert + Authenticated Origin Pulls
-app         ghcr.io/benitojd/gracewood:${TAG} — Next.js standalone, non-root, :3000, env_file .env
-postgres    postgres:18.7-alpine — no published ports, internal network only, pgdata volume
-redis       optional (rate limiting, cache) — internal only
+caddy       caddy:2.11.9-alpine: sole publisher (443); auto-HTTPS / Origin CA cert + Authenticated Origin Pulls
+app         ghcr.io/benitojd/gracewood:${TAG}: Next.js standalone, non-root, :3000, env_file .env
+postgres    postgres:18.7-alpine: no published ports, internal network only, pgdata volume
+redis       optional (rate limiting, cache): internal only
 backup      host timer: pg_dump -Fc + media sync → Cloudflare R2
 ```
 - **Networks:** `edge`, `internal: true`; volumes `pgdata`, `caddy_data`, `media`.
@@ -250,7 +250,7 @@ backup      host timer: pg_dump -Fc + media sync → Cloudflare R2
 - **Go-live checklist:** origin locked to Cloudflare, admin behind Access + 2FA, lead form E2E test (Turnstile → DB → email → WhatsApp), SPF/DKIM/DMARC, sitemap/robots/GSC/GA4, alerts + restore test, mobile CWV pass, publish→revalidation verified.
 - Full detail: [08-infrastructure-vps-security.md](research/08-infrastructure-vps-security.md).
 
-**Note on the shared VPS spec (6 vCPU / 12 GB / 150 GB NVMe / 8 TB / dedicated IP):** approved and over-provisioned for v1 — it can host production + staging + Postgres + Redis + Umami + Uptime Kuma comfortably. Confirm **region = India (Mumbai/Bangalore)** or Singapore, provider reputation/backups, and order **Ubuntu 24.04 LTS**.
+**Note on the shared VPS spec (6 vCPU / 12 GB / 150 GB NVMe / 8 TB / dedicated IP):** approved and over-provisioned for v1: it can host production + staging + Postgres + Redis + Umami + Uptime Kuma comfortably. Confirm **region = India (Mumbai/Bangalore)** or Singapore, provider reputation/backups, and order **Ubuntu 24.04 LTS**.
 
 ---
 
@@ -258,13 +258,13 @@ backup      host timer: pg_dump -Fc + media sync → Cloudflare R2
 
 | Milestone | Scope | Done when |
 |---|---|---|
-| **M0 — Foundation** | Repo, Next.js 16 + Payload 3.97 scaffold, Tailwind v4 + design tokens, Docker dev env, Postgres, CI (lint/typecheck/test), layout shell (utility bar, header, mega menu, mobile drawer, CTA bar, footer) | App runs locally & in Docker; CI green |
-| **M1 — CMS core + CRM** | All collections/globals, roles, media sizes, SEO/redirects plugins, revalidation hooks, lead API + spam stack + notifications, CRM admin views, Firestore data export/migration script | Editor can publish content; test lead flows end-to-end |
-| **M2 — Core pages** | Home, Offers list/detail, Products 3 levels, Services, About/Company, Factory/Quality, FAQ, Contact, Careers, legal, thank-you | Full parity pages rendered from CMS, responsive |
-| **M3 — Portfolio & content** | Projects hub + case-study detail (before/after), Gallery + albums + lightbox, Testimonials + review invites, Blog list/categories/authors/post, search | Content collections live; seed content loaded |
-| **M4 — Locations & SEO engine** | Locations, showrooms, city×service pages, schema `@graph`, metadata, sitemaps, robots, redirects, Nagercoil GBP alignment | Rich Results tests pass; sitemap validates |
-| **M5 — Differentiators** | U1 estimator + package builder + EMI + share link; U2 contextual WhatsApp + SLA; U3 style quiz + lookbook; U4 verified reviews + trust register; U6 locator | Each upgrade shipped with analytics events |
-| **M6 — Production launch** | VPS provisioning (Docker, Caddy, ufw, swap, backups), Cloudflare, R2, CI/CD deploy, monitoring, load/perf pass, accessibility audit, content/SEO QA, go-live | Live on domain, Lighthouse mobile ≥90, backups + restore verified |
+| **M0: Foundation** | Repo, Next.js 16 + Payload 3.97 scaffold, Tailwind v4 + design tokens, Docker dev env, Postgres, CI (lint/typecheck/test), layout shell (utility bar, header, mega menu, mobile drawer, CTA bar, footer) | App runs locally & in Docker; CI green |
+| **M1: CMS core + CRM** | All collections/globals, roles, media sizes, SEO/redirects plugins, revalidation hooks, lead API + spam stack + notifications, CRM admin views, Firestore data export/migration script | Editor can publish content; test lead flows end-to-end |
+| **M2: Core pages** | Home, Offers list/detail, Products 3 levels, Services, About/Company, Factory/Quality, FAQ, Contact, Careers, legal, thank-you | Full parity pages rendered from CMS, responsive |
+| **M3: Portfolio & content** | Projects hub + case-study detail (before/after), Gallery + albums + lightbox, Testimonials + review invites, Blog list/categories/authors/post, search | Content collections live; seed content loaded |
+| **M4: Locations & SEO engine** | Locations, showrooms, city×service pages, schema `@graph`, metadata, sitemaps, robots, redirects, Nagercoil GBP alignment | Rich Results tests pass; sitemap validates |
+| **M5: Differentiators** | U1 estimator + package builder + EMI + share link; U2 contextual WhatsApp + SLA; U3 style quiz + lookbook; U4 verified reviews + trust register; U6 locator | Each upgrade shipped with analytics events |
+| **M6: Production launch** | VPS provisioning (Docker, Caddy, ufw, swap, backups), Cloudflare, R2, CI/CD deploy, monitoring, load/perf pass, accessibility audit, content/SEO QA, go-live | Live on domain, Lighthouse mobile ≥90, backups + restore verified |
 
 ---
 
@@ -286,7 +286,7 @@ backup      host timer: pg_dump -Fc + media sync → Cloudflare R2
 4. **Real stats & proof:** years in business, projects completed, team size, factory sq ft, warranty/handover commitments, certifications (GST/Udyam etc.).
 5. **Brand assets:** high-res logo, factory/machinery photos, project photos before/after, team names + photos, testimonials (with consent).
 6. **Lead routing:** which phone number and inbox receive leads; WhatsApp click-to-chat now + WhatsApp Business API later?
-7. **Optional pages:** Careers, CSR, Annual Return, referral/partner programme — include at launch only if real content exists.
+7. **Optional pages:** Careers, CSR, Annual Return, referral/partner programme: include at launch only if real content exists.
 8. **Analytics & ads IDs:** GA4, GTM, Meta Pixel, Google Ads, Search Console access.
 
 ---

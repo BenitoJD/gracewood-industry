@@ -15,7 +15,7 @@ import { breadcrumbSchema, buildMetadata, howToSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Our Factory & Quality — Inside Gracewood Industry',
+    title: 'Our Factory & Quality: Inside Gracewood Industry',
     description:
       'Inside our Nagercoil factory: CNC routers, cold press, nesting, edge banding and side boring machines, multi-stage quality checks and our own installation team.',
     path: '/factory',
@@ -23,8 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const MACHINES = [
-  { name: 'Cold Press Machine', desc: 'Bonds veneers and laminates evenly under sustained pressure for a flawless, warp-free finish — even in coastal humidity.' },
-  { name: 'Nesting Machine', desc: 'Optimises panel layouts and cuts multiple parts in a single automated run — less waste, faster delivery, sharper pricing.' },
+  { name: 'Cold Press Machine', desc: 'Bonds veneers and laminates evenly under sustained pressure for a flawless, warp-free finish: even in coastal humidity.' },
+  { name: 'Nesting Machine', desc: 'Optimises panel layouts and cuts multiple parts in a single automated run: less waste, faster delivery, sharper pricing.' },
   { name: 'Edge Banding Machine', desc: 'Applies smooth, durable PVC or laminate edges that match your panel finish for a seamless, sealed look.' },
   { name: 'Side Boring Machine', desc: 'Drills hinge, dowel and fitting holes with perfect alignment, so doors hang straight and drawers glide evenly.' },
 ]
@@ -96,7 +96,7 @@ export default async function FactoryPage() {
           <SectionHeading
             eyebrow="Our machinery"
             title="The advanced equipment behind every finished piece"
-            description="Each machine does one job exceptionally well — together they turn a stack of boards into furniture that fits to the millimetre."
+            description="Each machine does one job exceptionally well: together they turn a stack of boards into furniture that fits to the millimetre."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {MACHINES.map((m, i) => (
@@ -135,7 +135,7 @@ export default async function FactoryPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="eyebrow mb-4 text-brass-light">Quality control</p>
-            <h2 className="font-display text-3xl text-canvas md:text-[2.6rem] md:leading-[1.08]">Checked at every stage — not just at the end</h2>
+            <h2 className="font-display text-3xl text-canvas md:text-[2.6rem] md:leading-[1.08]">Checked at every stage: not just at the end</h2>
             <p className="mt-5 text-canvas/70">
               Our quality process follows the order from the day material arrives to the day your home is handed over. If something is off by even a millimetre, it does not leave the factory.
             </p>
@@ -166,7 +166,7 @@ export default async function FactoryPage() {
             <p className="eyebrow mb-3">See it for yourself</p>
             <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">Walk through our factory and experience centre</h2>
             <p className="mt-4 text-body">
-              Touch the materials, see hardware demos and watch live CNC production. We’ll keep time aside for you — just tell us when you’d like to visit.
+              Touch the materials, see hardware demos and watch live CNC production. We’ll keep time aside for you: just tell us when you’d like to visit.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-body">
               <li className="flex items-start gap-2.5"><Factory className="mt-0.5 size-4 shrink-0 text-brass-dark" aria-hidden="true" /> {site.addressLines.join(', ')}</li>
@@ -183,7 +183,7 @@ export default async function FactoryPage() {
             defaultCity="Nagercoil"
             interestLabel="Factory visit request"
             title="Book a factory visit"
-            subtitle={`Leave your number — we’ll call within ${leadSettings.responseSlaMinutes || 5} minutes during business hours to confirm a slot.`}
+            subtitle={`Leave your number: we’ll call within ${leadSettings.responseSlaMinutes || 5} minutes during business hours to confirm a slot.`}
             submitLabel="Request a visit"
             slaMinutes={leadSettings.responseSlaMinutes || 5}
             phone={site.phone}

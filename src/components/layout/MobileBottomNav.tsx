@@ -27,7 +27,7 @@ export function MobileBottomNav() {
           <Tag className={iconCls} strokeWidth={1.3} aria-hidden="true" />
           <span>Offers</span>
         </Link>
-        <Link href="/" aria-label="Gracewood Industry — Home" className="relative flex items-center justify-center">
+        <Link href="/" aria-label="Gracewood Industry: Home" className="relative flex items-center justify-center">
           <span className="absolute -top-[34px] grid size-[72px] place-items-center rounded-full border-[3px] border-white bg-white shadow-[0_0_20px_rgba(0,0,0,0.22)]">
             <Logo href={null} size="mark" priority={false} />
           </span>

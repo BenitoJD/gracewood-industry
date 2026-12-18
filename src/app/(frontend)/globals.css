@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette — D'LIFE-inspired: purple primary, warm yellow accent, neutral greys */
+  /* Palette: D'LIFE-inspired: purple primary, warm yellow accent, neutral greys */
   --color-evergreen: #814882;
   --color-evergreen-soft: #965b97;
   --color-evergreen-deep: #2b172c;
@@ -23,7 +23,7 @@
   /* Surfaces */
   --color-whatsapp: #25d366;
 
-  /* Radii & shadows — D'LIFE uses 8px buttons, square images/cards */
+  /* Radii & shadows: D'LIFE uses 8px buttons, square images/cards */
   --radius-control: 0.5rem;
   --radius-card: 0.125rem;
   --radius-panel: 0.25rem;
@@ -155,7 +155,7 @@
     padding-inline: var(--page-gutter);
   }
 
-  /* Fluid display type — D'LIFE-style Roboto headlines */
+  /* Fluid display type: D'LIFE-style Roboto headlines */
   .text-display-xl {
     font-family: var(--font-display);
     font-weight: 700;
@@ -296,7 +296,7 @@
     }
   }
 
-  /* Fixed right rail glass card — D'LIFE: translucent glass with 30px blur */
+  /* Fixed right rail glass card: D'LIFE: translucent glass with 30px blur */
   .dl-rail-glass {
     background: rgba(255, 255, 255, 0.28);
     backdrop-filter: blur(30px);
@@ -379,7 +379,7 @@
     animation: heroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* D'LIFE sticky header entrance (desktop only — mobile header slides away on scroll) */
+  /* D'LIFE sticky header entrance (desktop only: mobile header slides away on scroll) */
   @media (min-width: 1024px) {
     .header-sticky-in {
       animation: fadeInDown 0.5s ease both;
@@ -555,7 +555,7 @@
   background-size: 14px 14px;
 }
 
-/* Progressive scroll reveal — content is always visible in server HTML; JS only enhances below-fold items.
+/* Progressive scroll reveal: content is always visible in server HTML; JS only enhances below-fold items.
    Mirrors D'LIFE's AOS fade-up/left/right (100px travel, 100px offsets, ease-out slide-in). */
 [data-reveal='armed'] {
   opacity: 0;

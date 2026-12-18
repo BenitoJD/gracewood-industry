@@ -118,10 +118,10 @@ export const PACKAGES = [
     sortOrder: 2,
     isFeatured: true,
     description:
-      'Our most requested package. Complete woodwork for every room in a 3BHK — wardrobes in all bedrooms, a full modular kitchen, TV and prayer units, a partition and dining furniture.',
+      'Our most requested package. Complete woodwork for every room in a 3BHK: wardrobes in all bedrooms, a full modular kitchen, TV and prayer units, a partition and dining furniture.',
     highlights: ['7 rooms covered', 'Wardrobes in all 3 bedrooms', 'Chimney, hob & Hettich hardware included', 'Save 28% on MRP'],
     customisationNote:
-      'Swap any item for a credit or upgrade it. Popular upgrades include a king-size bed with storage, a dressing unit, wallpapers and Roman blinds — see Signature Luxe for the fully dressed version.',
+      'Swap any item for a credit or upgrade it. Popular upgrades include a king-size bed with storage, a dressing unit, wallpapers and Roman blinds: see Signature Luxe for the fully dressed version.',
     footnotes: [
       { mark: '*', text: 'Prices are indicative starting prices for the listed BHK configuration and exclude GST, electrical points and site-specific civil work.' },
       { mark: '*', text: 'Hettich hardware carries the manufacturer’s warranty; terms apply.' },
@@ -208,7 +208,7 @@ export const PACKAGES = [
     sortOrder: 3,
     isFeatured: true,
     description:
-      'Everything in Signature, plus the details that make a home feel finished — sofa, centre table, mattresses, wallpapers, blinds, panelling, bed linen and a designer carpet.',
+      'Everything in Signature, plus the details that make a home feel finished: sofa, centre table, mattresses, wallpapers, blinds, panelling, bed linen and a designer carpet.',
     highlights: ['7 rooms, fully dressed', 'Furniture, soft furnishing & décor included', 'Premium panelling & wallpapers', 'Save 31% on MRP'],
     customisationNote:
       'Want the Signature woodwork without soft furnishing? Remove individual items for a credit, or talk to a designer about a phased plan (woodwork first, furnishing later).',
@@ -266,7 +266,7 @@ export const PACKAGES = [
           inc('Premium Roman blinds', 'As per windows', 16000),
           inc('Accent chair', '1 No', 18000),
           inc('Wallpaper', '3 Rolls', 12000),
-          inc('Mattress — 6 inch', '1 No', 18000),
+          inc('Mattress: 6 inch', '1 No', 18000),
           inc('Bed linen set', '1 Set', 6000),
         ],
       },
@@ -277,7 +277,7 @@ export const PACKAGES = [
           inc('Queen bed with headboard', '1 No', 26000),
           inc('Bedside tables', '2 Nos', 7000),
           inc('Bed linen set', '1 Set', 5000),
-          inc('Mattress — 6 inch', '1 No', 16000),
+          inc('Mattress: 6 inch', '1 No', 16000),
           inc('Soft-close hinged wardrobe', '1 No', 44000),
           inc('Custom study unit', '1 No', 18000),
           inc('Wallpaper', '3 Rolls', 12000),
@@ -291,7 +291,7 @@ export const PACKAGES = [
           inc('Bedside tables', '2 Nos', 6000),
           inc('Premium Roman blinds', 'As per windows', 12000),
           inc('Wallpaper', '3 Rolls', 12000),
-          inc('Mattress — 6 inch', '1 No', 18000),
+          inc('Mattress: 6 inch', '1 No', 18000),
           inc('Bed linen set', '1 Set', 5000),
           inc('Soft-close hinged wardrobe', '1 No', 44000),
           inc('Ceiling primer + 2 coats premium emulsion**', 'As per scope', 16000),
@@ -316,11 +316,11 @@ export const PACKAGES = [
 /* ------------------------------------------------------------------ */
 
 export const ROOMS = [
-  { name: 'Kitchen', slug: 'kitchen', tagline: 'Modular kitchens engineered for Indian cooking', description: 'Layouts built around your cooking style — with smart storage, easy-clean surfaces and hardware that lasts.', sortOrder: 1 },
-  { name: 'Bedroom', slug: 'bedroom', tagline: 'Wardrobes and beds that use every inch well', description: 'From soft-close hinged wardrobes to storage beds and dressing units — made to measure for your room.', sortOrder: 2 },
+  { name: 'Kitchen', slug: 'kitchen', tagline: 'Modular kitchens engineered for Indian cooking', description: 'Layouts built around your cooking style: with smart storage, easy-clean surfaces and hardware that lasts.', sortOrder: 1 },
+  { name: 'Bedroom', slug: 'bedroom', tagline: 'Wardrobes and beds that use every inch well', description: 'From soft-close hinged wardrobes to storage beds and dressing units: made to measure for your room.', sortOrder: 2 },
   { name: 'Living Room', slug: 'living-room', tagline: 'TV units, partitions and storage that lift the room', description: 'A living room should feel open yet practical. We build TV units, partitions, pooja units and more to fit your wall.', sortOrder: 3 },
   { name: 'Dining Room', slug: 'dining-room', tagline: 'Made for long meals and louder conversations', description: 'Dining tables, crockery units, wash counters and bar counters crafted for everyday use and special occasions.', sortOrder: 4 },
-  { name: 'Kids Room', slug: 'kids-room', tagline: 'Safe, durable and playful — built to grow with them', description: 'Study tables, wardrobes and beds designed with rounded edges, child-safe finishes and room to grow.', sortOrder: 5 },
+  { name: 'Kids Room', slug: 'kids-room', tagline: 'Safe, durable and playful: built to grow with them', description: 'Study tables, wardrobes and beds designed with rounded edges, child-safe finishes and room to grow.', sortOrder: 5 },
   { name: 'Decorative Units', slug: 'decorative-units', tagline: 'The finishing touches that make it feel like home', description: 'Vanity units, wall panelling, bookshelves and feature units that add character to your interiors.', sortOrder: 6 },
 ]
 
@@ -391,7 +391,7 @@ export const PRODUCTS: {
     type: 'u-shape-kitchen',
     shortDescription: 'A generous U-shaped kitchen with three work zones and a dedicated breakfast ledge.',
     description:
-      'Built for families that cook together — the Terracotta U-shape gives you a wet zone, a prep zone and a cooking zone with plenty of counter space. A breakfast ledge doubles as a serving counter.',
+      'Built for families that cook together: the Terracotta U-shape gives you a wet zone, a prep zone and a cooking zone with plenty of counter space. A breakfast ledge doubles as a serving counter.',
     materials: ['BWP-grade plywood', 'Granite countertop', 'Hettich soft-close hardware'],
     finishes: ['Terracotta matte laminate', 'Fluted oak accents', 'Profile lighting under wall units'],
     specs: [
@@ -430,7 +430,7 @@ export const PRODUCTS: {
     type: 'wardrobe',
     shortDescription: 'Classic hinged wardrobe with soft-close doors and a loft for suitcases.',
     description:
-      'Our most popular bedroom wardrobe — three hinged shutters that open wide so you can see everything at a glance, with a loft above for suitcases and seasonal items.',
+      'Our most popular bedroom wardrobe: three hinged shutters that open wide so you can see everything at a glance, with a loft above for suitcases and seasonal items.',
     materials: ['710-grade Gurjan plywood', 'Soft-close hinges'],
     finishes: ['Grey wood-grain laminate', 'Warm white matte', 'Two-tone combination'],
     specs: [
@@ -450,7 +450,7 @@ export const PRODUCTS: {
     type: 'bed',
     shortDescription: 'Queen bed with a tufted headboard and a full-width under-bed drawer.',
     description:
-      'A low-profile queen bed with a cushioned headboard and a deep full-width drawer on smooth runners — ideal for apartments where every inch counts.',
+      'A low-profile queen bed with a cushioned headboard and a deep full-width drawer on smooth runners: ideal for apartments where every inch counts.',
     materials: ['710-grade Gurjan plywood', 'Engineered wood headboard', 'Hydraulic lift optional'],
     finishes: ['Fabric upholstered headboard', 'Walnut laminate base', 'PU paint finish'],
     specs: [
@@ -563,7 +563,7 @@ export const PRODUCTS: {
     type: 'vanity-unit',
     shortDescription: 'A moisture-resistant vanity with fluted shutters and a back-lit mirror.',
     description:
-      'Built for wash areas that see daily steam — BWP-grade plywood, fluted shutters and a spacious counter with soft-close drawers.',
+      'Built for wash areas that see daily steam: BWP-grade plywood, fluted shutters and a spacious counter with soft-close drawers.',
     materials: ['BWP-grade plywood', 'Marine-grade adhesive'],
     finishes: ['Fluted oak laminate', 'Matte white', 'Back-lit mirror option'],
     specs: [
@@ -581,7 +581,7 @@ export const PRODUCTS: {
     type: 'kids-study-table',
     shortDescription: 'A study desk with shelves, a pinboard and a pull-out drawer on castors.',
     description:
-      'A study corner kids actually enjoy using — rounded edges, a cork pinboard, open shelves for books and a deep drawer for art supplies.',
+      'A study corner kids actually enjoy using: rounded edges, a cork pinboard, open shelves for books and a deep drawer for art supplies.',
     materials: ['710-grade plywood', 'Child-safe low-VOC laminate'],
     finishes: ['Soft mint + oak', 'Sky blue + white', 'Custom colours'],
     specs: [
@@ -603,14 +603,14 @@ export const SERVICES = [
   {
     name: 'CNC Cutting',
     slug: 'cnc-cutting',
-    tagline: 'High-precision CNC routing and cutting for wood, MDF, laminates and acrylic — engineered for accuracy, speed and repeatable quality on every batch.',
+    tagline: 'High-precision CNC routing and cutting for wood, MDF, laminates and acrylic: engineered for accuracy, speed and repeatable quality on every batch.',
     icon: 'cnc',
     sortOrder: 1,
     description:
       'Our multi-axis CNC routers deliver tight tolerances for clean, accurate cuts on every panel. Designs are imported directly from CAD files, so what you approve on screen is exactly what gets cut.',
     features: [
       '0.1mm precision tolerance on every cut',
-      'Wide material range — plywood, MDF, particle board, laminates, acrylic and veneered panels',
+      'Wide material range: plywood, MDF, particle board, laminates, acrylic and veneered panels',
       'CAD/CAM integration for exact replication of your drawings',
       'Optimised nesting layouts that minimise material wastage',
       'Complex profiles, carvings, engravings and inlays',
@@ -620,14 +620,14 @@ export const SERVICES = [
   {
     name: 'Panel Processing',
     slug: 'panel-processing',
-    tagline: 'Complete panel finishing powered by our cold press, nesting machine, edge banding machine and side boring machine — turning raw boards into ready-to-assemble components.',
+    tagline: 'Complete panel finishing powered by our cold press, nesting machine, edge banding machine and side boring machine: turning raw boards into ready-to-assemble components.',
     icon: 'panel',
     sortOrder: 2,
     description:
       'From raw board to ready-to-assemble component, every panel is processed in-house with calibrated machines and checked at every stage.',
     features: [
-      'Cold press lamination — even, warp-free bonding of veneers and laminates',
-      'Nesting machine cutting — optimised layouts in a single automated run',
+      'Cold press lamination: even, warp-free bonding of veneers and laminates',
+      'Nesting machine cutting: optimised layouts in a single automated run',
       'Automated edge banding in matching PVC or laminate finishes',
       'Side boring for hinges, dowels and fittings with perfect alignment',
       'Precision panel sizing to exact dimensions',
@@ -641,11 +641,11 @@ export const SERVICES = [
     icon: 'furniture',
     sortOrder: 3,
     description:
-      'Bespoke furniture for homes, hotels and offices — engineered for ergonomics, built from premium boards and finished to your specification.',
+      'Bespoke furniture for homes, hotels and offices: engineered for ergonomics, built from premium boards and finished to your specification.',
     features: [
       'Custom design furniture to your exact specifications',
       'Bulk production for hotels, offices and large residential projects',
-      'Premium material sourcing — solid wood, plywood and engineered boards',
+      'Premium material sourcing: solid wood, plywood and engineered boards',
       'Ergonomic design focus for everyday comfort',
       'Quality hinges, runners and fittings from trusted brands',
       'Polished, laminated or painted finishes tailored to your aesthetic',
@@ -658,7 +658,7 @@ export const SERVICES = [
     icon: 'kitchen',
     sortOrder: 4,
     description:
-      'Layouts that work for real Indian homes — smart storage, moisture-resistant materials, soft-close hardware and finishes that suit your style and budget.',
+      'Layouts that work for real Indian homes: smart storage, moisture-resistant materials, soft-close hardware and finishes that suit your style and budget.',
     features: [
       'L-shape, U-shape, parallel, straight and island kitchen layouts',
       'Soft-close hinged and sliding wardrobes up to ceiling height',
@@ -675,10 +675,10 @@ export const SERVICES = [
     icon: 'assembly',
     sortOrder: 5,
     description:
-      'Our own trained technicians handle assembly and fitting at your home or site — no third-party contractors, no guesswork.',
+      'Our own trained technicians handle assembly and fitting at your home or site: no third-party contractors, no guesswork.',
     features: [
       'On-site professional assembly at your home, office or site',
-      'Expert hardware fitting — hinges, handles, runners and fixtures',
+      'Expert hardware fitting: hinges, handles, runners and fixtures',
       'Quality checks for alignment, stability and finish before handover',
       'Efficient processes that minimise disruption to your space',
       'Experienced installers familiar with all our modular systems',
@@ -692,7 +692,7 @@ export const SERVICES = [
     icon: 'quality',
     sortOrder: 6,
     description:
-      'Quality is checked into the process — not inspected at the end. Every order passes through material intake, in-process and pre-dispatch checks.',
+      'Quality is checked into the process: not inspected at the end. Every order passes through material intake, in-process and pre-dispatch checks.',
     features: [
       'Multi-stage inspection at material intake, production and pre-delivery',
       'Dimensional accuracy checks against approved drawings',
@@ -715,14 +715,14 @@ export const LOCATIONS = [
     state: 'Tamil Nadu',
     isServiceArea: false,
     sortOrder: 1,
-    tagline: 'Our home base — factory, experience centre and full installation team.',
+    tagline: 'Our home base: factory, experience centre and full installation team.',
     intro:
-      'Gracewood Industry is based in Chettikulam, Nagercoil. Visit our factory and experience centre to see materials, hardware and finishes up close — and watch your furniture being cut on our own CNC machines.',
+      'Gracewood Industry is based in Chettikulam, Nagercoil. Visit our factory and experience centre to see materials, hardware and finishes up close: and watch your furniture being cut on our own CNC machines.',
     description:
-      'From compact 2BHK apartments to independent houses, we deliver complete home interiors across Nagercoil and nearby towns — with factory-direct pricing, itemised quotes and our own installation team.',
+      'From compact 2BHK apartments to independent houses, we deliver complete home interiors across Nagercoil and nearby towns: with factory-direct pricing, itemised quotes and our own installation team.',
     whyChooseUs: [
       'Walk into our factory and see exactly how your furniture is made',
-      'Same-town team — faster site visits, measurements and service',
+      'Same-town team: faster site visits, measurements and service',
       'Factory-direct pricing with no dealers or middlemen',
     ],
     areasServed: ['Chettikulam', 'Nagercoil town', 'Vettoornimadam', 'Kottar', 'Ramanputhur', 'Suchindram', 'Agastheeswaram'],
@@ -735,7 +735,7 @@ export const LOCATIONS = [
     sortOrder: 2,
     tagline: 'Factory-direct interiors for homes across the Kanyakumari district.',
     intro:
-      'We design, manufacture and install complete home interiors for homes in Kanyakumari and surrounding towns — all produced at our Nagercoil factory, just a short drive away.',
+      'We design, manufacture and install complete home interiors for homes in Kanyakumari and surrounding towns: all produced at our Nagercoil factory, just a short drive away.',
     description:
       'Our team handles everything from the first measurement visit to final handover, with the same factory-direct pricing you would get in Nagercoil.',
     whyChooseUs: ['Close to our Nagercoil factory', 'One team from design to installation', 'Coastal-humidity-ready materials and finishes'],
@@ -749,7 +749,7 @@ export const LOCATIONS = [
     sortOrder: 3,
     tagline: 'Complete home interiors, delivered from our Nagercoil factory.',
     intro:
-      'Gracewood serves Tirunelveli homes with modular kitchens, wardrobes and full-home interiors — designed for your space and manufactured at our own factory.',
+      'Gracewood serves Tirunelveli homes with modular kitchens, wardrobes and full-home interiors: designed for your space and manufactured at our own factory.',
     description:
       'Schedule a free consultation and site measurement at your home in Tirunelveli. We share itemised quotes and 3D layouts before you commit.',
     whyChooseUs: ['Free site measurement in Tirunelveli', 'Itemised quotes with no hidden charges', 'Dedicated installation crew'],
@@ -805,7 +805,7 @@ export const PROJECTS = [
     challenge: 'A 3BHK with a narrow kitchen and three bedrooms that each needed full-height storage without making the rooms feel smaller.',
     approach:
       'We moved the kitchen to an L-shape with tall units on the short wall, used handle-less matte shutters, and took every wardrobe to the ceiling in light wood-grain finishes to bounce daylight around the rooms.',
-    outcome: 'Handed over in 41 working days including festival-week installation. The family moved in with only their sofa and mattress — everything else was factory-finished and fitted.',
+    outcome: 'Handed over in 41 working days including festival-week installation. The family moved in with only their sofa and mattress: everything else was factory-finished and fitted.',
     materials: ['710-grade Gurjan plywood', 'Quartz countertop', 'Hettich soft-close hardware', 'Matte laminate & oak veneer'],
     isFeatured: true,
   },
@@ -844,7 +844,7 @@ export const PROJECTS = [
     scope: ['Modular kitchen', 'Wardrobes', 'TV unit', 'Shoe rack', 'Study table'],
     challenge: 'A compact 2BHK for a doctor who wanted a calm, clutter-free home with a home-office corner and easy-to-clean surfaces.',
     approach:
-      'Concealed storage everywhere — a full-wall TV unit, a fold-away study inside the guest wardrobe, warm oak tones with linen-textured laminates, and a kitchen layout built around a single tall appliance column.',
+      'Concealed storage everywhere: a full-wall TV unit, a fold-away study inside the guest wardrobe, warm oak tones with linen-textured laminates, and a kitchen layout built around a single tall appliance column.',
     outcome: 'A calm, uncluttered flat that feels twice its size. The study folds away in seconds when guests stay over.',
     materials: ['710-grade plywood', 'Soft-close hinges', 'Oak wood-grain laminate', 'Profile lighting'],
     isFeatured: true,
@@ -853,7 +853,7 @@ export const PROJECTS = [
 
 export const GALLERY_ALBUMS = [
   {
-    title: 'Interiors — Recent Work',
+    title: 'Interiors: Recent Work',
     slug: 'interiors-recent-work',
     albumType: 'interior',
     description: 'Kitchens, wardrobes, living rooms and details from homes we have delivered across Kanyakumari and Tirunelveli.',
@@ -874,10 +874,10 @@ export const GALLERY_ALBUMS = [
     albumType: 'factory',
     description: 'The machines and people behind every Gracewood order.',
     items: [
-      { caption: 'Cold press — even, warp-free lamination', room: 'Factory', style: 'Production', city: 'Nagercoil' },
-      { caption: 'Nesting machine — optimised panel cutting', room: 'Factory', style: 'Production', city: 'Nagercoil' },
-      { caption: 'Edge banding — seamless matching edges', room: 'Factory', style: 'Production', city: 'Nagercoil' },
-      { caption: 'Side boring — precise hinge and dowel alignment', room: 'Factory', style: 'Production', city: 'Nagercoil' },
+      { caption: 'Cold press: even, warp-free lamination', room: 'Factory', style: 'Production', city: 'Nagercoil' },
+      { caption: 'Nesting machine: optimised panel cutting', room: 'Factory', style: 'Production', city: 'Nagercoil' },
+      { caption: 'Edge banding: seamless matching edges', room: 'Factory', style: 'Production', city: 'Nagercoil' },
+      { caption: 'Side boring: precise hinge and dowel alignment', room: 'Factory', style: 'Production', city: 'Nagercoil' },
     ],
   },
 ]
@@ -890,7 +890,7 @@ export const TESTIMONIALS = [
     homeType: '3BHK Apartment',
     rating: 5,
     quote:
-      'What surprised us most was the clarity — the quote matched the final bill to the rupee. We could visit the factory and actually see our wardrobe panels being cut. The installation team was punctual and left the house spotless every evening.',
+      'What surprised us most was the clarity: the quote matched the final bill to the rupee. We could visit the factory and actually see our wardrobe panels being cut. The installation team was punctual and left the house spotless every evening.',
     source: 'google',
     verified: false,
     isFeatured: true,
@@ -914,7 +914,7 @@ export const TESTIMONIALS = [
     homeType: '2BHK Apartment',
     rating: 5,
     quote:
-      'I wanted a calm, clutter-free flat and they delivered exactly that. The fold-away study inside the wardrobe was their idea — I would never have thought of it. Delivery was a week ahead of the promised date.',
+      'I wanted a calm, clutter-free flat and they delivered exactly that. The fold-away study inside the wardrobe was their idea: I would never have thought of it. Delivery was a week ahead of the promised date.',
     source: 'facebook',
     verified: false,
     isFeatured: true,
@@ -927,12 +927,12 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   { question: 'How much do home interiors cost in Nagercoil?', answer: 'Our package offers start from ₹5.65 Lac for a 2BHK and ₹11.40 Lac for a 3BHK, covering woodwork across the main rooms. Final pricing depends on your layout, measurements, materials and chosen hardware. Use our instant estimator for an indicative range, or book a free measurement visit for an itemised quote.', category: 'cost', sortOrder: 1 },
-  { question: 'What is included in a package?', answer: 'Each package lists its inclusions room by room — modular kitchen, wardrobes, beds, TV unit, dining furniture and more. Every package is customisable: remove items for a credit, add products from our catalogue, or upgrade materials and finishes.', category: 'cost', sortOrder: 2 },
+  { question: 'What is included in a package?', answer: 'Each package lists its inclusions room by room: modular kitchen, wardrobes, beds, TV unit, dining furniture and more. Every package is customisable: remove items for a credit, add products from our catalogue, or upgrade materials and finishes.', category: 'cost', sortOrder: 2 },
   { question: 'Do the prices include GST?', answer: 'Listed package prices are indicative starting prices and exclude GST, electrical points and site-specific civil work. Your written quote will clearly separate material, hardware, labour and taxes so there are no surprises.', category: 'cost', sortOrder: 3 },
   { question: 'How long does a project take?', answer: 'Typical 2BHK projects are produced in about 7–10 days at our factory and installed in 3–5 days. A full 3BHK package usually completes in around 40–45 working days from design approval, depending on site readiness.', category: 'process', sortOrder: 4 },
-  { question: 'What is the process — do you visit my home?', answer: 'Yes. It starts with a free consultation, followed by a site measurement at home. We share layouts, 3D views and an itemised quote. Once approved, your furniture is produced at our Nagercoil factory and installed by our own team.', category: 'process', sortOrder: 5 },
+  { question: 'What is the process: do you visit my home?', answer: 'Yes. It starts with a free consultation, followed by a site measurement at home. We share layouts, 3D views and an itemised quote. Once approved, your furniture is produced at our Nagercoil factory and installed by our own team.', category: 'process', sortOrder: 5 },
   { question: 'What warranty do you offer?', answer: 'Woodwork carries a 10-year warranty against manufacturing defects, and branded hardware such as Hettich carries the manufacturer’s warranty. Warranty terms are shared in writing with your handover documents.', category: 'warranty', sortOrder: 6 },
-  { question: 'Do you handle service requests after installation?', answer: 'Yes — we offer lifetime service support. Call or WhatsApp us with your project details and our team will schedule a visit for adjustments, hardware servicing or minor repairs.', category: 'warranty', sortOrder: 7 },
+  { question: 'Do you handle service requests after installation?', answer: 'Yes: we offer lifetime service support. Call or WhatsApp us with your project details and our team will schedule a visit for adjustments, hardware servicing or minor repairs.', category: 'warranty', sortOrder: 7 },
   { question: 'Which materials do you use?', answer: 'We use 710-grade Gurjan plywood for interior woodwork and BWP-grade plywood in moisture-prone areas like kitchens and wash units, finished with quality laminates, veneers or PU paints. Hardware is from trusted brands such as Hettich.', category: 'products', sortOrder: 8 },
   { question: 'Do you work in Kanyakumari, Tirunelveli and Thiruvananthapuram?', answer: 'Yes. We serve Nagercoil and nearby towns from our factory, and take up complete projects in Kanyakumari district, Tirunelveli and Thiruvananthapuram. Share your location and we will confirm the next available site-visit slot.', category: 'locations', sortOrder: 9 },
   { question: 'Can I see samples and finishes before deciding?', answer: 'Absolutely. Visit our factory and experience centre in Chettikulam, Nagercoil to see materials, hardware, finishes and live CNC production. We can also bring sample boxes to your home during the consultation.', category: 'general', sortOrder: 10 },
@@ -961,7 +961,7 @@ export const BLOG_POSTS = [
     title: 'Home Interior Cost in Nagercoil (2026): 2BHK and 3BHK Guide',
     slug: 'home-interior-cost-nagercoil-2026',
     category: 'cost-guides',
-    excerpt: 'What complete home interiors cost in Nagercoil in 2026 — package ranges for 2BHK and 3BHK homes, what moves the price, and where you can save without cutting quality.',
+    excerpt: 'What complete home interiors cost in Nagercoil in 2026: package ranges for 2BHK and 3BHK homes, what moves the price, and where you can save without cutting quality.',
     quickAnswer:
       'In 2026, complete home interiors in Nagercoil typically cost ₹5.65–8 Lac for a 2BHK and ₹11.4–14 Lac for a 3BHK, with fully furnished 3BHK homes at ₹16.5–22 Lac. Pricing depends mainly on storage volume, core material (710-grade Gurjan or BWP plywood) and hardware.',
     keyTakeaways: [
@@ -980,11 +980,11 @@ export const BLOG_POSTS = [
       { p: 'These ranges assume about 900–1,100 sq ft for a 2BHK and 1,300–1,600 sq ft for a 3BHK. Smaller homes, fewer rooms or simpler finishes bring costs down; premium hardware, wallpapers and soft furnishing add to them.' },
       { h: 2, text: 'What makes up the cost?' },
       { p: 'Interior cost is mostly driven by three things: the amount of storage you build, the materials and hardware you choose, and the finishes on shutters and walls.' },
-      { ol: ['Storage volume — more wardrobes, loft units and tall cabinets mean more material and more labour.', 'Core material — 710-grade Gurjan plywood for interior woodwork and BWP-grade in wet areas is our standard, because cheap board is the most expensive mistake in a humid climate.', 'Hardware — soft-close hinges and channels from brands like Hettich cost more upfront but eliminate the rattle-and-sag problems that show up within two years.'] },
+      { ol: ['Storage volume: more wardrobes, loft units and tall cabinets mean more material and more labour.', 'Core material: 710-grade Gurjan plywood for interior woodwork and BWP-grade in wet areas is our standard, because cheap board is the most expensive mistake in a humid climate.', 'Hardware: soft-close hinges and channels from brands like Hettich cost more upfront but eliminate the rattle-and-sag problems that show up within two years.'] },
       { h: 2, text: 'Where can you save without cutting quality?' },
-      { ul: ['Start with the essentials: a great kitchen and wardrobes in every bedroom. Add décor later.', 'Keep the number of shutter finishes to two or three — fewer material changes, less wastage.', 'Choose factory-direct: with no dealer or showroom margin, the same plywood and hardware cost 20–30% less than typical retail packages.'] },
+      { ul: ['Start with the essentials: a great kitchen and wardrobes in every bedroom. Add décor later.', 'Keep the number of shutter finishes to two or three: fewer material changes, less wastage.', 'Choose factory-direct: with no dealer or showroom margin, the same plywood and hardware cost 20–30% less than typical retail packages.'] },
       { h: 2, text: 'Get an estimate for your home' },
-      { p: 'Our instant estimator gives you an indicative total with EMI in under a minute — just pick a package, your home size and city. For an exact, itemised quote, book a free measurement visit and we will share drawings and pricing within 48 hours.' },
+      { p: 'Our instant estimator gives you an indicative total with EMI in under a minute: just pick a package, your home size and city. For an exact, itemised quote, book a free measurement visit and we will share drawings and pricing within 48 hours.' },
     ]),
   },
   {
@@ -1005,33 +1005,33 @@ export const BLOG_POSTS = [
     isFeatured: false,
     content: lexicalDoc([
       { p: 'The right kitchen layout depends on how you cook, how many people cook with you, and how much wall space you have. After building hundreds of kitchens, here is how we help clients choose.' },
-      { h: 2, text: 'L-Shape — the all-rounder' },
+      { h: 2, text: 'L-Shape: the all-rounder' },
       { p: 'Two runs at right angles give you a natural work triangle between the sink, hob and fridge. It suits almost any corner and pairs beautifully with a tall unit on the third wall.' },
-      { ul: ['Best for: 2BHK and 3BHK apartments, 8–10 ft walls', 'Watch out for: the corner cabinet — use a carousel or Le-Mans pull-out to make it useful'] },
-      { h: 2, text: 'Parallel (galley) — the efficient corridor' },
+      { ul: ['Best for: 2BHK and 3BHK apartments, 8–10 ft walls', 'Watch out for: the corner cabinet: use a carousel or Le-Mans pull-out to make it useful'] },
+      { h: 2, text: 'Parallel (galley): the efficient corridor' },
       { p: 'Two opposite counters keep everything two steps apart. Ideal for narrow kitchens with a window at the far end.' },
       { ul: ['Best for: long, narrow rooms from 7 ft wide', 'Tip: keep the sink and hob on opposite counters to avoid door clashes'] },
-      { h: 2, text: 'U-Shape — maximum counter space' },
-      { p: 'Three walls of worktop and storage — great for joint families where two or three people cook together, and for busy festival days.' },
+      { h: 2, text: 'U-Shape: maximum counter space' },
+      { p: 'Three walls of worktop and storage: great for joint families where two or three people cook together, and for busy festival days.' },
       { ul: ['Best for: rooms at least 9–10 ft wide', 'Tip: use one arm as a breakfast or serving counter'] },
-      { h: 2, text: 'Straight — compact and budget-friendly' },
+      { h: 2, text: 'Straight: compact and budget-friendly' },
       { p: 'One wall, every function in a line. With tall units at one end it can still offer a surprising amount of storage.' },
       { ul: ['Best for: studios, compact homes and kitchens that open into the living area'] },
-      { h: 2, text: 'Island — the social kitchen' },
+      { h: 2, text: 'Island: the social kitchen' },
       { p: 'An island adds seating, prep space and a natural gathering point, but needs a generous floor area and careful planning of plumbing and electrics.' },
       { ul: ['Best for: villas and open-plan homes with at least 4–5 ft clearance around the island'] },
-      { p: 'Still deciding? Send us your kitchen measurements on WhatsApp and our designers will suggest the best layout for your space — free.' },
+      { p: 'Still deciding? Send us your kitchen measurements on WhatsApp and our designers will suggest the best layout for your space: free.' },
     ]),
   },
   {
     title: 'Inside Gracewood’s CNC Factory: How Precision Woodwork Is Made',
     slug: 'inside-gracewood-cnc-factory',
     category: 'process-quality',
-    excerpt: 'From CAD drawing to cold press, nesting, edge banding and side boring — a walk through how your furniture is produced at our Nagercoil factory.',
+    excerpt: 'From CAD drawing to cold press, nesting, edge banding and side boring: a walk through how your furniture is produced at our Nagercoil factory.',
     quickAnswer:
-      'At Gracewood Industry’s Nagercoil factory, approved CAD drawings go straight to CNC machines: veneers and laminates are bonded on a cold press, parts are cut on a nesting machine, edges are sealed by an automated edge bander and hinge holes are drilled on a side boring machine — all checked at three quality stages before dispatch.',
+      'At Gracewood Industry’s Nagercoil factory, approved CAD drawings go straight to CNC machines: veneers and laminates are bonded on a cold press, parts are cut on a nesting machine, edges are sealed by an automated edge bander and hinge holes are drilled on a side boring machine: all checked at three quality stages before dispatch.',
     keyTakeaways: [
-      'CAD drawings drive the CNC router directly — no on-site re-drawing',
+      'CAD drawings drive the CNC router directly: no on-site re-drawing',
       'Cold press lamination prevents warping in humid coastal weather',
       'Nesting cuts reduce material waste and lower cost',
       'Every order passes material-intake, in-process and pre-dispatch quality checks',
@@ -1040,18 +1040,18 @@ export const BLOG_POSTS = [
     readTimeMinutes: 5,
     isFeatured: false,
     content: lexicalDoc([
-      { p: 'Most furniture problems in Indian homes do not come from the design — they come from how the furniture was made. Here is why we invested in our own CNC factory, and what happens to every board before it reaches your home.' },
+      { p: 'Most furniture problems in Indian homes do not come from the design: they come from how the furniture was made. Here is why we invested in our own CNC factory, and what happens to every board before it reaches your home.' },
       { h: 2, text: '1. Drawings go straight to the machine' },
-      { p: 'Once you approve the layout, our designers export CAD/CAM files that drive the CNC router. There is no re-drawing on site and no guessing at dimensions — the panel on your wall matches the drawing you approved.' },
+      { p: 'Once you approve the layout, our designers export CAD/CAM files that drive the CNC router. There is no re-drawing on site and no guessing at dimensions: the panel on your wall matches the drawing you approved.' },
       { h: 2, text: '2. Cold press lamination' },
-      { p: 'Veneers and laminates are bonded under sustained pressure so the finish stays flat and warp-free — even in humid coastal weather.' },
-      { h: 2, text: '3. Nesting — cutting with less waste' },
+      { p: 'Veneers and laminates are bonded under sustained pressure so the finish stays flat and warp-free: even in humid coastal weather.' },
+      { h: 2, text: '3. Nesting: cutting with less waste' },
       { p: 'The nesting machine arranges every part from a single sheet to minimise offcuts. Less waste means better prices for you and fewer glue lines in visible places.' },
       { h: 2, text: '4. Edge banding and side boring' },
       { p: 'Automated edge banding gives every shelf and shutter a clean, sealed edge. Side boring drills hinge, dowel and fitting holes to exact alignment, so doors hang straight and drawers glide evenly.' },
       { h: 2, text: '5. Multi-stage quality checks' },
       { p: 'Every batch is checked at material intake, after machining and before dispatch. Only then is it packed, delivered and installed by our own assembly team.' },
-      { p: 'Want to see it in person? Visit our factory and experience centre in Chettikulam, Nagercoil — we are happy to show you around.' },
+      { p: 'Want to see it in person? Visit our factory and experience centre in Chettikulam, Nagercoil: we are happy to show you around.' },
     ]),
   },
 ]
@@ -1076,7 +1076,7 @@ export const JOBS = [
       'Two-wheeler and willingness to travel for site visits',
     ],
     description: lexicalDoc([
-      { p: 'You will be the first person clients meet — visiting homes, understanding how they live, and turning measurements into layouts, 3D views and itemised quotes alongside our production team.' },
+      { p: 'You will be the first person clients meet: visiting homes, understanding how they live, and turning measurements into layouts, 3D views and itemised quotes alongside our production team.' },
       { ul: ['Meet clients at our Nagercoil centre and at their homes', 'Prepare layouts, 3D views and quotations', 'Coordinate with the factory from design approval to installation', 'Follow up with clients through handover'] },
     ]),
   },
@@ -1112,14 +1112,14 @@ export const PAGES = [
     eyebrow: 'Our story',
     heroHeading: 'Precision wood fabrication, built on trust.',
     heroSubheading:
-      'Gracewood Industry is a Nagercoil-based interior design and manufacturing company. We design, engineer and build custom home interiors at our own factory — and stand behind every piece we install.',
+      'Gracewood Industry is a Nagercoil-based interior design and manufacturing company. We design, engineer and build custom home interiors at our own factory: and stand behind every piece we install.',
     content: lexicalDoc([
       { p: 'Gracewood Industry began with a simple observation: homeowners were paying premium prices for furniture that was cut and assembled by third parties, with no one accountable when something went wrong.' },
-      { p: 'So we built something different — a factory that designs, machines, finishes and installs its own work. Today, our team handles everything from the first design consultation to the final handover: CNC cutting, panel processing, furniture manufacturing, kitchen and wardrobes, assembly and quality control.' },
+      { p: 'So we built something different: a factory that designs, machines, finishes and installs its own work. Today, our team handles everything from the first design consultation to the final handover: CNC cutting, panel processing, furniture manufacturing, kitchen and wardrobes, assembly and quality control.' },
       { h: 2, text: 'What we stand for' },
-      { ul: ['Precise engineering — every cut, joint and finish is made to exact specifications', 'Advanced machinery — CNC routers, cold press, nesting, edge banding and side boring machines', 'Modular thinking — flexible designs that adapt to any space and scale', 'Quality assured — multi-stage inspection at every production phase', 'Built on trust — transparent pricing, dependable delivery and lifetime service support'] },
+      { ul: ['Precise engineering: every cut, joint and finish is made to exact specifications', 'Advanced machinery: CNC routers, cold press, nesting, edge banding and side boring machines', 'Modular thinking: flexible designs that adapt to any space and scale', 'Quality assured: multi-stage inspection at every production phase', 'Built on trust: transparent pricing, dependable delivery and lifetime service support'] },
       { h: 2, text: 'Where we work' },
-      { p: 'From our factory in Chettikulam, Nagercoil, we serve homes across Kanyakumari district, Tirunelveli and Thiruvananthapuram — with complete interiors, modular kitchens, wardrobes and custom furniture.' },
+      { p: 'From our factory in Chettikulam, Nagercoil, we serve homes across Kanyakumari district, Tirunelveli and Thiruvananthapuram: with complete interiors, modular kitchens, wardrobes and custom furniture.' },
       { h: 2, text: 'Visit us' },
       { p: 'You are welcome to walk through our factory and experience centre. See the machines, touch the materials and meet the people who will build your home. Call +91 63740 43346 to book a slot.' },
     ]),
@@ -1155,7 +1155,7 @@ export const PAGES = [
     content: lexicalDoc([
       { p: 'By using this website or engaging Gracewood Industry for a project, you agree to the following terms.' },
       { h: 2, text: 'Estimates and package prices' },
-      { p: 'Prices shown on this website — including package offers and the instant estimator — are indicative only and do not constitute a binding offer. Final pricing is confirmed in a written quotation after site measurement, material selection and scope finalisation. GST and site-specific civil or electrical work are extra unless stated otherwise.' },
+      { p: 'Prices shown on this website: including package offers and the instant estimator: are indicative only and do not constitute a binding offer. Final pricing is confirmed in a written quotation after site measurement, material selection and scope finalisation. GST and site-specific civil or electrical work are extra unless stated otherwise.' },
       { h: 2, text: 'Projects and timelines' },
       { p: 'Production and installation timelines begin after design approval and receipt of the agreed advance. Timelines may shift due to site readiness, client-driven changes, transportation delays or events beyond our control.' },
       { h: 2, text: 'Warranty' },
@@ -1163,7 +1163,7 @@ export const PAGES = [
       { h: 2, text: 'Payments' },
       { p: 'Projects follow the payment schedule set out in your quotation. Goods remain the property of Gracewood Industry until fully paid.' },
       { h: 2, text: 'Intellectual property' },
-      { p: 'All content on this website — text, images, designs and layouts — belongs to Gracewood Industry and may not be reproduced without permission.' },
+      { p: 'All content on this website: text, images, designs and layouts: belongs to Gracewood Industry and may not be reproduced without permission.' },
       { h: 2, text: 'Contact' },
       { p: 'Questions about these terms? Write to info.gracewoodindustry@gmail.com or call +91 63740 43346.' },
     ]),
@@ -1174,18 +1174,18 @@ export const PAGES = [
     eyebrow: 'Referral & partner programme',
     heroHeading: 'Know someone planning their home? Send them our way.',
     heroSubheading:
-      'Most of Gracewood’s work comes from happy clients telling their friends and family. If someone you know is planning interiors, introduce us — we’ll take great care of them, and thank you for it.',
+      'Most of Gracewood’s work comes from happy clients telling their friends and family. If someone you know is planning interiors, introduce us: we’ll take great care of them, and thank you for it.',
     content: lexicalDoc([
-      { p: 'Great homes are built on trust. When you refer a friend, relative or colleague who is planning home interiors, you’re vouching for our work — and we treat that trust seriously from the very first call.' },
+      { p: 'Great homes are built on trust. When you refer a friend, relative or colleague who is planning home interiors, you’re vouching for our work: and we treat that trust seriously from the very first call.' },
       { h: 2, text: 'How the referral programme works' },
-      { ol: ['Share your referral’s name and phone number with us on WhatsApp or by phone — with their consent.', 'Our design consultant contacts them within 5 minutes during business hours, and arranges a free consultation and site measurement at their convenience.', 'Once their project is confirmed and booked, we arrange a thank-you reward for you and a welcome benefit for your referral.', 'We keep you posted at handover so you know your referral was looked after properly.'] },
+      { ol: ['Share your referral’s name and phone number with us on WhatsApp or by phone: with their consent.', 'Our design consultant contacts them within 5 minutes during business hours, and arranges a free consultation and site measurement at their convenience.', 'Once their project is confirmed and booked, we arrange a thank-you reward for you and a welcome benefit for your referral.', 'We keep you posted at handover so you know your referral was looked after properly.'] },
       { h: 2, text: 'For architects, builders & interior partners' },
       { p: 'We work with architects, builders, apartment developers and interior designers who want a reliable, factory-direct fabrication partner for kitchens, wardrobes and custom furniture. Partner projects get dedicated coordination, trade pricing and priority production slots.' },
       { ul: ['Factory-direct pricing for your client projects', 'CAD/CAM drawing support and sample boxes', 'Dedicated project coordinator from design to installation', 'White-labelled delivery and installation on request'] },
       { h: 2, text: 'The fine print' },
-      { ul: ['Reward amounts and partner terms are confirmed in writing at the time of referral — ask us for current terms.', 'The referral must be a new enquiry introduced before their first consultation with us.', 'Rewards are processed after the referred project is confirmed and the advance is received.', 'Referrals are always contacted only with the person’s consent.'] },
+      { ul: ['Reward amounts and partner terms are confirmed in writing at the time of referral: ask us for current terms.', 'The referral must be a new enquiry introduced before their first consultation with us.', 'Rewards are processed after the referred project is confirmed and the advance is received.', 'Referrals are always contacted only with the person’s consent.'] },
       { h: 2, text: 'How to send a referral' },
-      { p: 'WhatsApp us at +91 63740 43346 with your name, your referral’s name and phone number (after checking they’re happy to be contacted), and the rooms they’re planning. That’s it — we handle the rest.' },
+      { p: 'WhatsApp us at +91 63740 43346 with your name, your referral’s name and phone number (after checking they’re happy to be contacted), and the rooms they’re planning. That’s it: we handle the rest.' },
     ]),
   },
 ]

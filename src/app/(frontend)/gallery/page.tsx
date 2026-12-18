@@ -11,7 +11,7 @@ import { breadcrumbSchema, buildMetadata, gallerySchema } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const albums = await getGalleryAlbums()
   return buildMetadata({
-    title: 'Gallery — Interiors, Kitchens, Wardrobes & Factory',
+    title: 'Gallery: Interiors, Kitchens, Wardrobes & Factory',
     description:
       'Browse photos of Gracewood Industry interiors, modular kitchens, wardrobes, living rooms and our CNC factory in Nagercoil. Filter by room, style and city.',
     path: '/gallery',
@@ -75,7 +75,7 @@ export default async function GalleryPage({ searchParams }: Props) {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="See something you like?" title="Tell us which room caught your eye — we’ll recreate the look for your home." defaultCity="" />
+      <CtaBand eyebrow="See something you like?" title="Tell us which room caught your eye: we’ll recreate the look for your home." defaultCity="" />
     </>
   )
 }

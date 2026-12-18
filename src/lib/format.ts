@@ -71,7 +71,7 @@ export function roomsSummary(rooms?: { name: string }[] | null): string {
 
 /**
  * Payload may return absolute media URLs (e.g. http://localhost:3000/api/media/file/x.png).
- * next/image needs either a relative path for local files or a configured remote host —
+ * next/image needs either a relative path for local files or a configured remote host -
  * strip our own origin so local media always resolves against localPatterns.
  */
 export function normalizeMediaUrl(url?: string | null): string | null {

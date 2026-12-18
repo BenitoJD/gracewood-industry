@@ -1,22 +1,22 @@
-# Agent 9 — UX & Design System Brief (v1)
+# Agent 9: UX & Design System Brief (v1)
 
 > Research report received 2026-12-18. Scope: D'LIFE UX review + Gracewood design direction, components, wireframes, accessibility/performance.
 
 ## 1. D'LIFE review
 **Strengths:** complete conversion path; transparent struck pricing (₹8.85 → ₹6.37 Lac); room-led browsing; proof (2004, 10-year warranty, 40-working-day handover, own factory, 16,000+ clients, testimonials); Call/WhatsApp/city links; strong local SEO.
 
-**Weaknesses:** homepage opens with 13 cities/phones and five contact CTAs before the logo; repeated sections; "View details" jumps down one long page — no compare, sticky price/CTA. ~1.4MB CSS, image bloat; dated plum (#814882)/yellow (#FCC524), Roboto/Muli, tiny asterisks, "largest" claims; mobile discovery buried in "Menu". No cookie/pop-up friction observed; add none.
+**Weaknesses:** homepage opens with 13 cities/phones and five contact CTAs before the logo; repeated sections; "View details" jumps down one long page: no compare, sticky price/CTA. ~1.4MB CSS, image bloat; dated plum (#814882)/yellow (#FCC524), Roboto/Muli, tiny asterisks, "largest" claims; mobile discovery buried in "Menu". No cookie/pop-up friction observed; add none.
 
 **Takeaway:** keep every entry point and proof cue; one primary action per viewport, progressive disclosure.
 
-## 2. Design direction — "The Warm Modernist"
+## 2. Design direction: "The Warm Modernist"
 Premium, calm, Indian-rooted; plain, specific copy, no bravado.
 
-- **Palette — Primary** Evergreen `#1F3A32`; **Accent** Brass `#B9813B` (text-safe `#85581E`; on dark `#E2B878`); **Neutrals** Ink `#1C1B18`, Body `#4B463E`, Muted `#6F685D`, Border `#E4DACB`; **Surfaces** Canvas `#FAF7F2`, Sand `#F2EADF`, Card `#FFFFFF`, Dark `#17251F`; **Status** Success `#2E7D4F`, Warning `#B45309`, Error `#B42318`.
-- **Type —** Fraunces 500/600 for headings and prices (lining tabular numerals, Indian grouping `₹6,37,000`); Plus Jakarta Sans 400–600 body/UI. Scale 12–64; H1 36–40 mobile/58–64 desktop; body 16/1.6. Self-host woff2; Noto Sans Devanagari/Tamil fallback.
-- **Space/shape —** 4pt base (4–128); sections 56/112px; container 1280, 20px gutters. Radius 8 controls, 16 cards, 24 feature panels, pill badges. Hairline borders; shadows: sm 0 8px 24px rgba(28,27,24,.06), lg overlay 0 24px 64px rgba(23,37,31,.16).
-- **Imagery —** real Indian homes, daylight, warm wood/stone/linen/brass, lived-in detail, ivory/earth grade. Crops 4:5 mobile/gallery, 3:2 editorial, 1:1 product. Tag renders "3D concept"; no HDR/Western stock. Illustrations: 1.5px line icons/floor plans, brass accents.
-- **Motion —** Framer Motion: 180ms micro, 320ms menus/drawers, 500ms reveals; ease cubic-bezier(.22,1,.36,1); fade +10px rise, image scale ≤1.03; counters once; no scroll-jacking; hero fade ≥7s with pause; reduced motion = instant.
+- **Palette: Primary** Evergreen `#1F3A32`; **Accent** Brass `#B9813B` (text-safe `#85581E`; on dark `#E2B878`); **Neutrals** Ink `#1C1B18`, Body `#4B463E`, Muted `#6F685D`, Border `#E4DACB`; **Surfaces** Canvas `#FAF7F2`, Sand `#F2EADF`, Card `#FFFFFF`, Dark `#17251F`; **Status** Success `#2E7D4F`, Warning `#B45309`, Error `#B42318`.
+- **Type -** Fraunces 500/600 for headings and prices (lining tabular numerals, Indian grouping `₹6,37,000`); Plus Jakarta Sans 400–600 body/UI. Scale 12–64; H1 36–40 mobile/58–64 desktop; body 16/1.6. Self-host woff2; Noto Sans Devanagari/Tamil fallback.
+- **Space/shape -** 4pt base (4–128); sections 56/112px; container 1280, 20px gutters. Radius 8 controls, 16 cards, 24 feature panels, pill badges. Hairline borders; shadows: sm 0 8px 24px rgba(28,27,24,.06), lg overlay 0 24px 64px rgba(23,37,31,.16).
+- **Imagery -** real Indian homes, daylight, warm wood/stone/linen/brass, lived-in detail, ivory/earth grade. Crops 4:5 mobile/gallery, 3:2 editorial, 1:1 product. Tag renders "3D concept"; no HDR/Western stock. Illustrations: 1.5px line icons/floor plans, brass accents.
+- **Motion -** Framer Motion: 180ms micro, 320ms menus/drawers, 500ms reveals; ease cubic-bezier(.22,1,.36,1); fade +10px rise, image scale ≤1.03; counters once; no scroll-jacking; hero fade ≥7s with pause; reduced motion = instant.
 
 ## 3. Component inventory
 - **Chrome:** utility bar (city▾, phone, WhatsApp); sticky 64/56px header, mega menu (Rooms, Packages, Projects, Showrooms, Company), city selector (persists; swaps phone/WhatsApp/showrooms); full-screen mobile drawer (city chip, accordions, Call/WhatsApp pinned, focus trap); floating WhatsApp desktop (dismissible).

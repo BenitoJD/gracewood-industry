@@ -4,7 +4,7 @@ import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { revalidateAll } from '../lib/revalidate'
 
-/** Video gallery entries — YouTube links or self-hosted MP4 reels (e.g. Instagram reels). */
+/** Video gallery entries: YouTube links or self-hosted MP4 reels (e.g. Instagram reels). */
 export const Videos: CollectionConfig = {
   slug: 'videos',
   admin: {

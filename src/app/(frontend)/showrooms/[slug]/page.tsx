@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const showroom = await getShowroomBySlug(slug)
   if (!showroom) return {}
   return buildMetadata({
-    title: showroom.seo?.title || `${showroom.name} — Visit Our Factory & Experience Centre`,
+    title: showroom.seo?.title || `${showroom.name}: Visit Our Factory & Experience Centre`,
     description: showroom.seo?.description || `Visit ${showroom.name}: ${showroom.address}. See materials, finishes and live CNC production. Book a free consultation.`,
     path: `/showrooms/${showroom.slug}`,
     image: showroom.seo?.image || showroom.coverImage,

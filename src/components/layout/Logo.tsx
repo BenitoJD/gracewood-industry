@@ -5,7 +5,7 @@ import { cn } from '@/lib/format'
 const LOGO_SRC = '/logo/gracewood-logo.png'
 
 /**
- * Gracewood Industry brand mark — the official GW wood-grain logo, cropped to a clean square on white.
+ * Gracewood Industry brand mark: the official GW wood-grain logo, cropped to a clean square on white.
  * Use a white-backed circular clip (`rounded-full bg-white`) when placing it on purple/dark surfaces.
  */
 export function Logo({
@@ -41,7 +41,7 @@ export function Logo({
     )
   }
   return (
-    <Link href={href} aria-label="Gracewood Industry — Home" className={classes}>
+    <Link href={href} aria-label="Gracewood Industry: Home" className={classes}>
       {image}
     </Link>
   )

@@ -35,7 +35,7 @@ export function Reveal({
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     // AOS exact offset: elements trigger once their top crosses (viewport bottom - 120px).
-    // Anything already past that line stays visible — never flash/hide content the user can see.
+    // Anything already past that line stays visible: never flash/hide content the user can see.
     const offset = Math.min(120, Math.max(40, window.innerHeight * 0.15))
     const rect = el.getBoundingClientRect()
     if (rect.top <= window.innerHeight - offset) return

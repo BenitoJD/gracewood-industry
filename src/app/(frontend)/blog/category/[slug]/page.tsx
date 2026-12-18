@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = cats.find((c) => c.slug === slug)
   if (!cat) return {}
   return buildMetadata({
-    title: `${cat.name} — Articles & Guides`,
+    title: `${cat.name}: Articles & Guides`,
     description: cat.description || `Articles about ${cat.name.toLowerCase()} from Gracewood Industry.`,
     path: `/blog/category/${cat.slug}`,
   })

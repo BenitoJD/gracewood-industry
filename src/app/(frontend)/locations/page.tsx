@@ -16,7 +16,7 @@ import { breadcrumbSchema, buildMetadata, localBusinessSchema } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const locations = await getLocations()
   return buildMetadata({
-    title: 'Locations & Showroom — Nagercoil, Kanyakumari, Tirunelveli, Thiruvananthapuram',
+    title: 'Locations & Showroom: Nagercoil, Kanyakumari, Tirunelveli, Thiruvananthapuram',
     description:
       'Visit our factory and experience centre in Nagercoil, or book a free home consultation in Kanyakumari, Tirunelveli and Thiruvananthapuram.',
     path: '/locations',
@@ -46,7 +46,7 @@ export default async function LocationsPage() {
             Factory in Nagercoil. <em className="font-light italic text-brass-light">Serving homes across the region.</em>
           </>
         }
-        description="Walk into our factory and experience centre in Chettikulam, Nagercoil — or book a free consultation and site measurement at your home."
+        description="Walk into our factory and experience centre in Chettikulam, Nagercoil: or book a free consultation and site measurement at your home."
         crumbs={[{ name: 'Locations', path: '/locations' }]}
       />
 
@@ -109,7 +109,7 @@ export default async function LocationsPage() {
       {serviceAreas.length ? (
         <Section tone="sand">
           <Container>
-            <SectionHeading eyebrow="Service areas" title="We also deliver and install in" description="Same factory, same team, same transparent pricing — with free site measurement at your home." />
+            <SectionHeading eyebrow="Service areas" title="We also deliver and install in" description="Same factory, same team, same transparent pricing: with free site measurement at your home." />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {serviceAreas.map((l) => (
                 <LocationCard key={l.id} location={l} />
@@ -120,7 +120,7 @@ export default async function LocationsPage() {
               <a href={waLink(site.whatsappNumber, 'Hi Gracewood Industry, do you serve my area?')} target="_blank" rel="noopener noreferrer" className="font-semibold text-evergreen link-underline">
                 Ask us on WhatsApp
               </a>{' '}
-              — we’ll confirm the same day.
+             : we’ll confirm the same day.
             </p>
           </Container>
         </Section>

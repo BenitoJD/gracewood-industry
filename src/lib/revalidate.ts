@@ -5,7 +5,7 @@ function safeRevalidate() {
   try {
     revalidatePath('/', 'layout')
   } catch {
-    // revalidatePath throws outside a request scope (e.g. seed scripts) — safe to ignore
+    // revalidatePath throws outside a request scope (e.g. seed scripts): safe to ignore
   }
 }
 

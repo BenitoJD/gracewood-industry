@@ -12,9 +12,9 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await getBlogPosts({ limit: 1, page: 1 })
   return buildMetadata({
-    title: 'Journal — Interior Cost Guides, Kitchen & Room Ideas',
+    title: 'Journal: Interior Cost Guides, Kitchen & Room Ideas',
     description:
-      'Practical guides for Indian homes — interior costs, modular kitchen layouts, materials and a look inside our CNC factory in Nagercoil.',
+      'Practical guides for Indian homes: interior costs, modular kitchen layouts, materials and a look inside our CNC factory in Nagercoil.',
     path: '/blog',
     image: posts.docs[0]?.heroImage,
   })
@@ -37,7 +37,7 @@ export default async function BlogIndexPage() {
         eyebrow="The Gracewood journal"
         title={
           <>
-            Ideas, costs & craft — <em className="font-light italic text-brass-light">for real Indian homes.</em>
+            Ideas, costs & craft: <em className="font-light italic text-brass-light">for real Indian homes.</em>
           </>
         }
         description="Honest guides written by our design and production team: what interiors really cost, which kitchen layout suits you, and how quality furniture is made."

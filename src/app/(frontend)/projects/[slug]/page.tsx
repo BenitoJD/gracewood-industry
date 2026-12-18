@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProjectBySlug(slug)
   if (!project) return {}
   return buildMetadata({
-    title: project.seo?.title || `${project.title} — ${project.bhk || ''} ${project.style || ''} Interiors in ${project.city}`.trim(),
+    title: project.seo?.title || `${project.title}: ${project.bhk || ''} ${project.style || ''} Interiors in ${project.city}`.trim(),
     description: project.seo?.description || project.challenge || project.outcome || undefined,
     path: `/projects/${project.slug}`,
     image: project.seo?.image || project.heroImage,
@@ -238,7 +238,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </Section>
       ) : null}
 
-      <CtaBand eyebrow="Want a home like this?" title={`Let’s plan your ${project.style?.toLowerCase() || 'dream'} home — starting with a free estimate.`} />
+      <CtaBand eyebrow="Want a home like this?" title={`Let’s plan your ${project.style?.toLowerCase() || 'dream'} home: starting with a free estimate.`} />
     </>
   )
 }
