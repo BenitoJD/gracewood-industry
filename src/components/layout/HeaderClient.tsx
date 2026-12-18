@@ -53,20 +53,35 @@ export function HeaderClient(props: HeaderProps) {
     }
   }, [open])
 
+  const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href + '/'))
   const navLink = (href: string, label: string) => {
-    const active = pathname === href || (href !== '/' && pathname.startsWith(href + '/'))
+    const active = isActive(href)
     return (
       <Link
         href={href}
+        aria-current={active ? 'page' : undefined}
         className={cn(
-          'rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-evergreen',
+          'relative rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-evergreen',
           active ? 'text-evergreen' : 'text-ink/80',
         )}
       >
         {label}
+        {active ? <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brass" aria-hidden="true" /> : null}
       </Link>
     )
   }
+  const roomsActive = pathname.startsWith('/products')
+  const locationsActive = pathname.startsWith('/locations') || pathname.startsWith('/showrooms')
+  const companyActive =
+    ['/about', '/factory', '/services', '/design-and-build', '/videos', '/testimonials', '/blog', '/careers', '/faq', '/contact', '/referrals'].some(
+      (p) => pathname === p || pathname.startsWith(p + '/'),
+    )
+  const triggerCls = (active: boolean) =>
+    cn(
+      'relative inline-flex items-center gap-1 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-evergreen',
+      active ? 'text-evergreen' : 'text-ink/80',
+    )
+  const triggerUnderline = <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brass" aria-hidden="true" />
 
   return (
     <header className="sticky top-0 z-40">
@@ -93,17 +108,14 @@ export function HeaderClient(props: HeaderProps) {
 
       {/* Main bar */}
       <div className="border-b border-line/80 bg-canvas/95 backdrop-blur-md">
-        <div className="container-page flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+        <div className="container-page flex h-16 items-center justify-between gap-2 md:h-[4.5rem] sm:gap-4">
           <Logo />
 
           <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
             <div className="group relative">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-[0.9375rem] font-medium text-ink/80 transition-colors hover:text-evergreen"
-                aria-haspopup="true"
-              >
+              <button type="button" className={triggerCls(roomsActive)} aria-haspopup="true">
                 Rooms <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
+                {roomsActive ? triggerUnderline : null}
               </button>
               <div className="invisible absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 translate-y-2 rounded-card border border-line bg-card p-5 opacity-0 shadow-overlay transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 <div className="grid grid-cols-2 gap-1">
@@ -134,12 +146,9 @@ export function HeaderClient(props: HeaderProps) {
             {navLink('/gallery', 'Gallery')}
 
             <div className="group relative">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-[0.9375rem] font-medium text-ink/80 transition-colors hover:text-evergreen"
-                aria-haspopup="true"
-              >
+              <button type="button" className={triggerCls(locationsActive)} aria-haspopup="true">
                 Locations <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
+                {locationsActive ? triggerUnderline : null}
               </button>
               <div className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 translate-y-2 rounded-card border border-line bg-card p-3 opacity-0 shadow-overlay transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 {locations.slice(0, 8).map((l) => (
@@ -154,12 +163,9 @@ export function HeaderClient(props: HeaderProps) {
             </div>
 
             <div className="group relative">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-[0.9375rem] font-medium text-ink/80 transition-colors hover:text-evergreen"
-                aria-haspopup="true"
-              >
+              <button type="button" className={triggerCls(companyActive)} aria-haspopup="true">
                 Company <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden="true" />
+                {companyActive ? triggerUnderline : null}
               </button>
               <div className="invisible absolute right-0 top-full z-50 w-56 translate-y-2 rounded-card border border-line bg-card p-3 opacity-0 shadow-overlay transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                 {COMPANY_LINKS.map((l) => (
@@ -171,11 +177,11 @@ export function HeaderClient(props: HeaderProps) {
             </div>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1 min-[380px]:gap-2 sm:gap-2.5">
             <Link
               href="/search"
               aria-label="Search the website"
-              className="grid size-10 place-items-center rounded-full text-evergreen transition-colors hover:bg-sand"
+              className="grid size-9 place-items-center rounded-full text-evergreen transition-colors hover:bg-sand min-[380px]:size-10"
             >
               <Search className="size-[18px]" aria-hidden="true" />
             </Link>
@@ -195,7 +201,7 @@ export function HeaderClient(props: HeaderProps) {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="grid size-11 place-items-center rounded-control border border-line text-ink lg:hidden"
+              className="grid size-10 place-items-center rounded-control border border-line text-ink min-[380px]:size-11 lg:hidden"
               aria-label="Open menu"
               aria-expanded={open}
             >

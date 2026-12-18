@@ -197,7 +197,7 @@ export default async function LocationDetailPage({ params }: Props) {
               description={`Indicative starting prices for ${location.city} homes — your final quote follows a free site measurement.`}
               action={<ButtonLink href="/offers" variant="outline" size="md">Compare packages <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>}
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="snap-rail">
               {packages.slice(0, 3).map((pkg) => (
                 <PackageCard key={pkg.id} pkg={pkg} featured={Boolean(pkg.badge)} />
               ))}

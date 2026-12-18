@@ -56,7 +56,7 @@ export function SectionHeading({
     >
       <div className={cn('max-w-2xl', align === 'center' && 'mx-auto')}>
         {eyebrow ? <p className={cn('eyebrow mb-3', tone === 'dark' && 'text-brass-light')}>{eyebrow}</p> : null}
-        <h2 className={cn('text-3xl md:text-[2.75rem] md:leading-[1.08]', tone === 'dark' ? 'text-canvas' : 'text-ink')}>{title}</h2>
+        <h2 className={cn('text-display-md', tone === 'dark' && 'text-canvas')}>{title}</h2>
         {description ? (
           <p className={cn('mt-4 text-base md:text-lg', tone === 'dark' ? 'text-canvas/70' : 'text-body')}>{description}</p>
         ) : null}

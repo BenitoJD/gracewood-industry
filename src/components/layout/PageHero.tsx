@@ -22,8 +22,8 @@ export function PageHero({
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-25" aria-hidden="true" />
       <Container className="relative py-10 md:py-14">
         {crumbs?.length ? <Breadcrumbs items={crumbs} tone="dark" /> : null}
-        {eyebrow ? <p className="eyebrow mt-6 text-brass-light">{eyebrow}</p> : null}
-        <h1 className="mt-3 max-w-4xl font-display text-[2.15rem] leading-[1.08] text-canvas sm:text-4xl md:text-[3.1rem]">{title}</h1>
+        {eyebrow ? <p className="eyebrow mt-5 text-brass-light md:mt-6">{eyebrow}</p> : null}
+        <h1 className="text-display-lg mt-3 max-w-4xl text-canvas">{title}</h1>
         {description ? <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-canvas/70 md:text-lg">{description}</p> : null}
         {children ? <div className="mt-6">{children}</div> : null}
       </Container>

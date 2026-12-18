@@ -17,7 +17,8 @@ Premium home interior design & custom wood fabrication platform — matching eve
   7. **Performance & accessibility** — next/image AVIF/WebP, dynamic server rendering, reduced-motion support, keyboard-accessible lightbox/accordion/slider, semantic landmarks & skip link
 - **Admin & CRM** (`/admin`) — Payload CMS 3 with roles (admin, editor, sales, viewer): content collections, media library, packages/catalog, locations, leads pipeline (stages, priority, tags, assignment, follow-ups, activities, attribution, consent, duplicate detection, CSV-friendly admin), applications inbox with private CV storage
 - **Lead API** (`POST /api/leads`) — Zod validation, Turnstile verification (optional), rate limiting, Indian phone normalisation, duplicate detection, team email + auto-reply via Resend (log-only if not configured)
-- **Seed script** — admin user, settings, 3 packages with room-by-room inclusions, 6 rooms / 24 types / 12 models, 6 services, 4 locations + Nagercoil showroom, 3 sample projects, 2 gallery albums, 3 sample testimonials, 10 FAQs, 3 blog posts, 2 jobs, 3 CMS pages and redirects — with generated placeholder artwork (replace with real photos)
+- **Seed script** — admin user, settings, 3 packages with room-by-room inclusions, 6 rooms / 24 types / 12 models, 6 services, 4 locations + Nagercoil showroom, 3 sample projects, 2 gallery albums, 3 sample testimonials, 10 FAQs, 3 blog posts, 2 jobs, 4 CMS pages and redirects — with a cohesive **editorial illustration system** (10 SVG scene types × 7 palettes rendered via sharp; replace with real photos anytime). Hero image is editable in Admin → Site Settings → Brand → heroImage
+- **Responsive design system** — fluid display typography (`clamp()`) from 280 px fold screens to 4K/ultrawide, gutter-aware swipeable **snap-rail** card rows on phones/tablets that become 3-column grids on laptops, adaptive header (mega menu ≥1024 px, drawer below), 2×2 mobile room tiles, progressive scroll-reveal that keeps content visible without JS, active nav indicators, and verified zero horizontal overflow across 11 device shapes (280 → 2560 px)
 
 ## Tech stack
 
@@ -51,6 +52,7 @@ Seeded admin (local only): `admin@gracewoodindustry.com` / `SEED_ADMIN_PASSWORD`
 | `npm run dev` | Dev server (schema auto-push to local Postgres) |
 | `npm run build` / `npm run start` | Production build & serve (build needs no database) |
 | `npm run seed` | Seed admin user + full sample content |
+| `npm run seed:art` | Regenerate all seeded editorial scene illustrations + the home hero image (links it in Site Settings → Brand → heroImage) |
 | `npm run generate:types` / `generate:importmap` | Regenerate Payload types / admin import map |
 | `npm run lint` / `npx tsc --noEmit` | Lint & typecheck |
 | `npm run test:int` / `npm run test:e2e` | Vitest integration / Playwright E2E (6 tests) |

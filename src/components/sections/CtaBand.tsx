@@ -24,7 +24,7 @@ export async function CtaBand({
       <div className="container-page relative grid gap-10 lg:grid-cols-[1fr_460px] lg:items-center">
         <div>
           <p className="eyebrow mb-4 text-brass-light">{eyebrow}</p>
-          <h2 className="max-w-xl font-display text-3xl text-canvas md:text-[2.75rem] md:leading-[1.08]">{title}</h2>
+          <h2 className="text-display-md max-w-xl text-canvas">{title}</h2>
           <ul className="mt-7 space-y-3">
             {points.map((p) => (
               <li key={p} className="flex items-start gap-3 text-canvas/80">

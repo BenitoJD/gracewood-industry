@@ -89,19 +89,19 @@ export function RoomCard({ room, typesCount, index = 0 }: { room: ProductCategor
   return (
     <Link
       href={`/products/${room.slug}`}
-      className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-card p-5 text-canvas md:p-6"
+      className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-card p-3.5 text-canvas sm:p-5 md:p-6"
     >
       <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-        <SmartImage media={room.heroImage} label={room.name} seed={room.slug} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+        <SmartImage media={room.heroImage} label={room.name} seed={room.slug} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 50vw" />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-evergreen-deep/85 via-evergreen-deep/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-evergreen-deep/90 via-evergreen-deep/25 to-transparent" />
       <div className="relative">
-        <span className="font-display text-xs text-brass-light">0{index + 1}</span>
-        <h3 className="mt-1 font-display text-2xl text-canvas">{room.name}</h3>
-        {room.tagline ? <p className="mt-1 line-clamp-2 text-sm text-canvas/75">{room.tagline}</p> : null}
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brass-light">
-          Explore {typesCount ? `${typesCount} types` : 'products'}
-          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+        <span className="hidden font-display text-xs text-brass-light sm:block">0{index + 1}</span>
+        <h3 className="font-display text-[1.05rem] leading-tight text-canvas sm:mt-1 sm:text-2xl">{room.name}</h3>
+        {room.tagline ? <p className="mt-1 hidden line-clamp-2 text-sm text-canvas/75 sm:block">{room.tagline}</p> : null}
+        <span className="mt-2 inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-brass-light min-[380px]:text-xs sm:mt-4 sm:gap-1.5 sm:text-sm">
+          Explore{typesCount ? <span className="hidden min-[380px]:inline">· {typesCount} types</span> : null}
+          <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-4" aria-hidden="true" />
         </span>
       </div>
     </Link>

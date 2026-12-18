@@ -67,13 +67,18 @@ export default async function OffersPage() {
             description="Starting prices for the standard configuration. Every package can be tailored to your layout after a free site measurement."
           />
           {packages.length ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {packages.map((pkg, i) => (
-                <Reveal key={pkg.id} delay={i * 0.06}>
-                  <PackageCard pkg={pkg} featured={Boolean(pkg.badge)} />
-                </Reveal>
-              ))}
-            </div>
+            <>
+              <div className="snap-rail">
+                {packages.map((pkg, i) => (
+                  <Reveal key={pkg.id} delay={i * 0.06} className="h-full">
+                    <PackageCard pkg={pkg} featured={Boolean(pkg.badge)} />
+                  </Reveal>
+                ))}
+              </div>
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-muted lg:hidden" aria-hidden="true">
+                <span className="inline-block h-px w-6 bg-brass" /> Swipe to compare packages
+              </p>
+            </>
           ) : (
             <p className="rounded-card border border-dashed border-line bg-card p-8 text-center text-body">
               Packages are being updated. Call {site.phone} for the latest offers.

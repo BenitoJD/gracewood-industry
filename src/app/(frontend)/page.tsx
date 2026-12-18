@@ -76,9 +76,9 @@ export default async function HomePage() {
               <Factory className="size-3.5" aria-hidden="true" />
               Own CNC factory · Nagercoil
             </p>
-            <h1 className="mt-6 font-display text-[2.35rem] leading-[1.06] text-canvas sm:text-5xl lg:text-[3.9rem]">
+            <h1 className="text-display-xl mt-5 text-canvas md:mt-6">
               Factory-made interiors,
-              <br />
+              <br className="hidden min-[420px]:inline" />{' '}
               <em className="font-light italic text-brass-light">built to fit your home.</em>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-canvas/75 md:text-lg">
@@ -102,13 +102,24 @@ export default async function HomePage() {
           </div>
 
           {/* Hero visual */}
-          <div className="relative mx-auto w-full max-w-[520px] lg:max-w-none">
-            <div className="relative aspect-[5/5.4] overflow-hidden rounded-panel border border-canvas/10 shadow-overlay">
-              <SmartImage media={null} alt="" seed="hero-gracewood-warm-kitchen" sizes="50vw" priority />
-              <div className="absolute inset-0 bg-gradient-to-tr from-evergreen-deep/35 via-transparent to-brass/10" aria-hidden="true" />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-evergreen-deep/80 to-transparent" aria-hidden="true" />
+          <div className="relative mx-auto w-full max-w-[500px] pb-6 lg:max-w-none lg:pb-0">
+            <div className="pointer-events-none absolute -inset-3 rounded-[2rem] border border-brass-light/20 md:-inset-4 md:rounded-[2.2rem]" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-12 -top-12 size-64 rounded-full bg-brass/20 blur-3xl" aria-hidden="true" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-panel border border-canvas/10 shadow-overlay">
+              <SmartImage
+                media={site.heroImage}
+                alt="Modular kitchen interior by Gracewood Industry"
+                label=""
+                seed="hero-gracewood-warm-kitchen"
+                sizes="(min-width: 1024px) 46vw, (min-width: 768px) 500px, 92vw"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-evergreen-deep/60 via-evergreen-deep/5 to-transparent" aria-hidden="true" />
+              <div className="absolute right-4 top-4 rounded-full border border-canvas/20 bg-evergreen-deep/75 px-3.5 py-1.5 text-xs font-medium text-brass-light backdrop-blur">
+                Gracewood Industry · Nagercoil
+              </div>
             </div>
-            <div className="absolute -bottom-5 -left-3 w-[15rem] rounded-card bg-card p-4 text-ink shadow-overlay sm:-left-7 sm:w-[17rem]">
+            <div className="absolute -bottom-1 -left-2 w-[15rem] rounded-card border border-line/60 bg-card p-4 text-ink shadow-overlay sm:-left-6 sm:w-[17rem] lg:-bottom-5">
               <div className="flex items-center gap-3">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sand text-evergreen">
                   <Ruler className="size-5" aria-hidden="true" />
@@ -119,10 +130,7 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="mt-3 h-px bg-line" />
-              <p className="mt-3 text-xs leading-relaxed text-body">Every panel is nested, laminated, edged and bored in-house before it reaches your home.</p>
-            </div>
-            <div className="absolute right-4 top-4 rounded-full border border-canvas/15 bg-evergreen-deep/70 px-3.5 py-1.5 text-xs font-medium text-brass-light backdrop-blur">
-              Gracewood Industry · Est. in Nagercoil
+              <p className="mt-3 hidden text-xs leading-relaxed text-body min-[380px]:block">Every panel is nested, laminated, edged and bored in-house before it reaches your home.</p>
             </div>
           </div>
         </Container>
@@ -161,14 +169,17 @@ export default async function HomePage() {
                 </ButtonLink>
               }
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="snap-rail">
               {packages.slice(0, 3).map((pkg, i) => (
-                <Reveal key={pkg.id} delay={i * 0.06}>
+                <Reveal key={pkg.id} delay={i * 0.06} className="h-full">
                   <PackageCard pkg={pkg} featured={Boolean(pkg.badge)} />
                 </Reveal>
               ))}
             </div>
-            <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-card border border-dashed border-brass/50 bg-sand/60 px-5 py-4 sm:flex-row md:px-6">
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-muted lg:hidden" aria-hidden="true">
+              <span className="inline-block h-px w-6 bg-brass" /> Swipe to compare packages
+            </p>
+            <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-card border border-dashed border-brass/50 bg-sand/60 px-5 py-4 sm:flex-row md:mt-8 md:px-6">
               <p className="text-sm text-body">
                 <strong className="font-semibold text-ink">Not sure which fits?</strong> Build your own package and see a live estimate with EMI in under a minute.
               </p>
@@ -194,7 +205,7 @@ export default async function HomePage() {
                 </ButtonLink>
               }
             />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 min-[360px]:gap-4 lg:grid-cols-4">
               {rooms.slice(0, 4).map((room, i) => (
                 <Reveal key={room.id} delay={i * 0.05}>
                   <RoomCard room={room} index={i} typesCount={roomTypeCounts.get(room.id)} />
@@ -202,7 +213,7 @@ export default async function HomePage() {
               ))}
             </div>
             {rooms.length > 4 ? (
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2">
                 {rooms.slice(4).map((room) => (
                   <Link
                     key={room.id}
@@ -286,9 +297,9 @@ export default async function HomePage() {
                 </ButtonLink>
               }
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="snap-rail">
               {featuredProjects.map((p, i) => (
-                <Reveal key={p.id} delay={i * 0.06}>
+                <Reveal key={p.id} delay={i * 0.06} className="h-full">
                   <ProjectCard project={p} />
                 </Reveal>
               ))}
@@ -310,9 +321,9 @@ export default async function HomePage() {
                 </ButtonLink>
               }
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="snap-rail">
               {featuredTestimonials.map((t, i) => (
-                <Reveal key={t.id} delay={i * 0.06}>
+                <Reveal key={t.id} delay={i * 0.06} className="h-full">
                   <TestimonialCard t={t} />
                 </Reveal>
               ))}
@@ -366,9 +377,9 @@ export default async function HomePage() {
                 </ButtonLink>
               }
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="snap-rail">
               {blog.docs.map((post, i) => (
-                <Reveal key={post.id} delay={i * 0.06}>
+                <Reveal key={post.id} delay={i * 0.06} className="h-full">
                   <PostCard post={post} />
                 </Reveal>
               ))}

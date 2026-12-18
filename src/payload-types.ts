@@ -2287,6 +2287,10 @@ export interface SiteSetting {
     siteName: string;
     tagline?: string | null;
     logo?: (number | null) | Media;
+    /**
+     * Home page hero visual (portrait 4:5 works best). Replace the seeded illustration with a real project photo when available.
+     */
+    heroImage?: (number | null) | Media;
     defaultDescription?: string | null;
   };
   contact: {
@@ -2422,6 +2426,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         siteName?: T;
         tagline?: T;
         logo?: T;
+        heroImage?: T;
         defaultDescription?: T;
       };
   contact?:

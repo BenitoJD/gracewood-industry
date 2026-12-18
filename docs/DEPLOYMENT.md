@@ -120,9 +120,12 @@ Database migrations run automatically on boot in production (`prodMigrations` in
 ### 2.3 Create the admin user & seed demo content (optional)
 
 ```bash
-# tools = builder-stage image on host network; creates admin@gracewoodindustry.com (password = SEED_ADMIN_PASSWORD) + full demo content
+# tools = builder-stage image on the compose network; creates admin@gracewoodindustry.com (password = SEED_ADMIN_PASSWORD) + full demo content
 docker compose --profile tools run --rm tools npm run seed
+docker compose --profile tools run --rm tools npm run seed:art   # regenerate editorial artwork + link the home hero image
 ```
+
+> After regenerating artwork for records that already existed, restart the app container so the Next.js image cache is cleared: `docker compose restart app`.
 
 > **Order matters:** start the app stack once (§2.2) before running the `tools` seed container so the database is up and migrations are applied. The `tools` image runs in production mode on the internal compose network — it runs the same committed migrations (`prodMigrations`, idempotent) and never pushes schema, so there is no migration prompt. (If you ever downgrade the tools service to development mode, migrations vs push can conflict — keep `NODE_ENV: production`.)
 

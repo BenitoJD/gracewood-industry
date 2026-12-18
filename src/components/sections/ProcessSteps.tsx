@@ -23,10 +23,10 @@ export const PROCESS_STEPS = [
 
 export function ProcessSteps({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   return (
-    <ol className="grid gap-6 md:grid-cols-5 md:gap-4">
+    <ol className="grid gap-7 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-5 lg:gap-4">
       {PROCESS_STEPS.map((step, i) => (
-        <li key={step.title} className="relative">
-          <div className="flex items-center gap-3 md:flex-col md:items-start">
+        <li key={step.title} className={i === PROCESS_STEPS.length - 1 ? 'relative sm:col-span-2 lg:col-span-1' : 'relative'}>
+          <div className="flex items-center gap-3 lg:flex-col lg:items-start">
             <span
               className={
                 tone === 'dark'
@@ -37,10 +37,10 @@ export function ProcessSteps({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
               {i + 1}
             </span>
             {i < PROCESS_STEPS.length - 1 ? (
-              <span className={tone === 'dark' ? 'hidden h-px flex-1 bg-canvas/15 md:block md:w-full' : 'hidden h-px flex-1 bg-line md:block md:w-full'} aria-hidden="true" />
+              <span className={tone === 'dark' ? 'hidden h-px flex-1 bg-canvas/15 lg:block' : 'hidden h-px flex-1 bg-line lg:block'} aria-hidden="true" />
             ) : null}
           </div>
-          <h3 className={tone === 'dark' ? 'mt-4 font-display text-lg text-canvas' : 'mt-4 font-display text-lg text-ink'}>{step.title}</h3>
+          <h3 className={tone === 'dark' ? 'mt-3 font-display text-lg text-canvas lg:mt-4' : 'mt-3 font-display text-lg text-ink lg:mt-4'}>{step.title}</h3>
           <p className={tone === 'dark' ? 'mt-1.5 text-sm leading-relaxed text-canvas/65' : 'mt-1.5 text-sm leading-relaxed text-body'}>{step.description}</p>
         </li>
       ))}

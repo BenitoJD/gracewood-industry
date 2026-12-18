@@ -22,6 +22,12 @@ export const SiteSettings: GlobalConfig = {
         { name: 'siteName', type: 'text', defaultValue: 'Gracewood Industry', required: true },
         { name: 'tagline', type: 'text', defaultValue: 'Precision-made interiors, direct from our factory.' },
         { name: 'logo', type: 'upload', relationTo: 'media' },
+        {
+          name: 'heroImage',
+          type: 'upload',
+          relationTo: 'media',
+          admin: { description: 'Home page hero visual (portrait 4:5 works best). Replace the seeded illustration with a real project photo when available.' },
+        },
         { name: 'defaultDescription', type: 'textarea' },
       ],
     },

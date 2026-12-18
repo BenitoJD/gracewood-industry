@@ -62,6 +62,7 @@ export type SiteSettingsView = {
   tagline: string
   description: string
   logo: Media | null
+  heroImage: Media | null
   phone: string
   phoneE164: string
   whatsappNumber: string
@@ -97,6 +98,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
     tagline: SITE_FALLBACK.tagline,
     description: SITE_FALLBACK.description,
     logo: null,
+    heroImage: null,
     phone: SITE_FALLBACK.phoneDisplay,
     phoneE164: SITE_FALLBACK.phoneE164,
     whatsappNumber: SITE_FALLBACK.whatsappNumber,
@@ -124,6 +126,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
       tagline: s.brand?.tagline || fallback.tagline,
       description: s.brand?.defaultDescription || fallback.description,
       logo: one(s.brand?.logo) ?? null,
+      heroImage: one(s.brand?.heroImage) ?? null,
       phone: s.contact?.primaryPhone || fallback.phone,
       phoneE164: s.contact?.primaryPhoneE164 || fallback.phoneE164,
       whatsappNumber: s.contact?.whatsappNumber || fallback.whatsappNumber,
