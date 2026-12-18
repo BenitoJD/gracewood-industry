@@ -3,21 +3,22 @@ import fs from 'fs/promises'
 import os from 'os'
 import path from 'path'
 import config from '@payload-config'
-import { REST_DELETE, REST_GET, REST_OPTIONS, REST_PATCH, REST_PUT } from '@payloadcms/next/routes'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getPayload } from 'payload'
 import { escapeHtml, sendEmail } from '@/lib/email'
+import { payloadRestFor } from '@/lib/payload-rest'
 
 export const runtime = 'nodejs'
 
 // This static route shadows Payload's `/api/[...slug]` REST handler, which the admin UI calls for
 // the Applications collection list and bulk actions. Non-POST methods delegate to Payload's REST
-// handlers; POST below is the public careers application endpoint (multipart CV upload).
-export const GET = REST_GET(config)
-export const PATCH = REST_PATCH(config)
-export const PUT = REST_PUT(config)
-export const DELETE = REST_DELETE(config)
-export const OPTIONS = REST_OPTIONS(config)
+// endpoint for `/api/applications`; POST below is the public careers application endpoint.
+const applicationsRest = payloadRestFor('/applications')
+export const GET = applicationsRest
+export const PATCH = applicationsRest
+export const PUT = applicationsRest
+export const DELETE = applicationsRest
+export const OPTIONS = applicationsRest
 
 const ALLOWED = new Set([
   'application/pdf',

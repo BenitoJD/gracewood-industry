@@ -1,22 +1,23 @@
 import crypto from 'crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 import config from '@payload-config'
-import { REST_DELETE, REST_GET, REST_OPTIONS, REST_PATCH, REST_PUT } from '@payloadcms/next/routes'
 import { getPayload } from 'payload'
 import { z } from 'zod'
 import { escapeHtml, sendEmail } from '@/lib/email'
+import { payloadRestFor } from '@/lib/payload-rest'
 import type { Package as PackageDoc } from '@/payload-types'
 
 export const runtime = 'nodejs'
 
 // This static route shadows Payload's `/api/[...slug]` REST handler, which the admin UI calls for
-// the Leads collection list and bulk actions. Non-POST methods delegate to Payload's REST handlers;
-// POST below is the public website form endpoint.
-export const GET = REST_GET(config)
-export const PATCH = REST_PATCH(config)
-export const PUT = REST_PUT(config)
-export const DELETE = REST_DELETE(config)
-export const OPTIONS = REST_OPTIONS(config)
+// the Leads collection list and bulk actions. Non-POST methods delegate to Payload's REST endpoint
+// for `/api/leads`; POST below is the public website form endpoint.
+const leadsRest = payloadRestFor('/leads')
+export const GET = leadsRest
+export const PATCH = leadsRest
+export const PUT = leadsRest
+export const DELETE = leadsRest
+export const OPTIONS = leadsRest
 
 const SOURCES = [
   'free_estimate',

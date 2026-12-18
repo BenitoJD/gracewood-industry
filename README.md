@@ -28,8 +28,8 @@ Premium home interior design & custom wood fabrication platform — matching eve
 | CMS / Admin | Payload CMS 3.97 (embedded in Next.js) |
 | Database | PostgreSQL 18 (Drizzle adapter, committed migrations, `prodMigrations` at boot) |
 | UI | Tailwind CSS v4 + custom design system ("The Warm Modernist": Fraunces + Plus Jakarta Sans, evergreen/brass palette), lucide-react, motion |
-| Runtime | Node 26.15.1 LTS · Docker Compose · Caddy 2.11 · Cloudflare + R2 ready |
-| CI/CD | GitHub Actions (typecheck, lint, build, Docker image → GHCR) · `deploy/deploy.sh` |
+| Runtime | Node 26.15.1 LTS · Docker Compose · Caddy 2.11 (blue/green, zero-downtime) · MinIO (S3-compatible media) |
+| CI/CD | GitHub Actions (checks + Vitest + Playwright → GHCR image → zero-downtime deploy over SSH) |
 
 ## Quick start (local)
 
@@ -61,15 +61,15 @@ Seeded admin (local only): `admin@gracewoodindustry.com` / `SEED_ADMIN_PASSWORD`
 
 ## Deployment
 
-Single VPS stack (Ubuntu 24.04 + Docker Compose + Caddy):
+Production runs on a single VPS (Ubuntu 24.04 + Docker Compose + Caddy + PostgreSQL 18 + MinIO):
 
-```bash
-cp .env.example .env   # production values — see docs/DEPLOYMENT.md
-docker compose up -d --build --wait
-docker compose --profile tools run --rm tools npm run seed   # optional first-time seed
-```
+- **CI** (`.github/workflows/ci.yml`): typecheck, lint, build, Vitest (unit + integration against Postgres) and Playwright E2E; pushes `ghcr.io/benitojd/gracewood-industry:{latest,sha-<short>}` on `main`.
+- **Deploy** (`.github/workflows/deploy.yml`): triggers after CI succeeds on `main` (or manually via `workflow_dispatch` with an `image_tag`), syncs `/opt/gracewood` and runs `deploy/deploy.sh <tag>`.
+- **Zero-downtime**: Caddy load-balances two pinned app slots (`app_blue` 10.88.0.10 / `app_green` 10.88.0.11) with active health checks on `/api/ready`; the idle slot is started gated, smoke-tested, promoted, then the old slot is drained and stopped.
+- **Media**: uploads are stored in MinIO (`S3_*` env vars) and streamed through `/media/<key>`.
+- **Backups**: daily cron (`deploy/backup.sh`) dumps Postgres and archives the MinIO + private-files volumes into `backups/daily` (14-day DB / 7-day media retention, weekly copies).
 
-Full runbook (server hardening, DNS/TLS, Cloudflare, migrations, backups/restore, updates, go-live checklist): **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+Full runbook (server hardening, `.env`, DNS/TLS, MinIO user creation, seeding, backups/restore, rollback, go-live checklist): **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
 
 ## Documentation
 
