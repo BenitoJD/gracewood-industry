@@ -18,17 +18,17 @@ TAG="${1:-latest}"
 REPO="${IMAGE_REPO:-ghcr.io/benitojd/gracewood-industry}"
 IMAGE="$REPO:$TAG"
 STATE_FILE=".deploy-state"
-CADDY_HASH="$(sha256sum Caddyfile | cut -d' ' -f1)"
 
 # ---------------------------------------------------------------- state
 ACTIVE_SLOT=""
 BLUE_TAG="latest"
 GREEN_TAG="latest"
-PREV_CADDY_HASH=""
+CADDY_HASH=""
 if [ -f "$STATE_FILE" ]; then
   # shellcheck disable=SC1090
   source "$STATE_FILE"
 fi
+NEW_CADDY_HASH="$(sha256sum Caddyfile | cut -d' ' -f1)"
 
 FIRST_DEPLOY=0
 if [ -z "$ACTIVE_SLOT" ]; then
@@ -151,7 +151,7 @@ gate_write "$TARGET" remove
 # Caddy reaches both slots by fixed IP (see Caddyfile), so a reboot or restart never depends on slot DNS.
 # Recreate Caddy only on first deploy, when the Caddyfile changed (single-file bind mount), or if it is down;
 # otherwise a graceful reload keeps every live connection open.
-if [ "$FIRST_DEPLOY" = "1" ] || [ "$PREV_CADDY_HASH" != "$CADDY_HASH" ] || ! docker compose ps --status running --services 2>/dev/null | grep -qx caddy; then
+if [ "$FIRST_DEPLOY" = "1" ] || [ "${CADDY_HASH:-}" != "$NEW_CADDY_HASH" ] || ! docker compose ps --status running --services 2>/dev/null | grep -qx caddy; then
   echo "==> Starting Caddy"
   docker compose up -d --no-deps --force-recreate caddy
 else
@@ -167,7 +167,7 @@ cat > "$STATE_FILE" <<EOF
 ACTIVE_SLOT=$TARGET
 BLUE_TAG=$BLUE_TAG
 GREEN_TAG=$GREEN_TAG
-CADDY_HASH=$CADDY_HASH
+CADDY_HASH=$NEW_CADDY_HASH
 DEPLOYED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 DEPLOYED_IMAGE=$IMAGE
 EOF
