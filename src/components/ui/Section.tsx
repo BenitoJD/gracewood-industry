@@ -17,13 +17,13 @@ export function Section({
   id?: string
 }) {
   const tones = {
-    canvas: 'bg-canvas text-body',
+    canvas: 'bg-white text-body',
     sand: 'bg-sand text-body',
-    dark: 'bg-dark text-canvas/80',
+    dark: 'bg-[#4c4c4c] text-white/85',
     white: 'bg-white text-body',
   }
   return (
-    <section id={id} className={cn('py-14 md:py-24', tones[tone], className)}>
+    <section id={id} className={cn('py-12 md:py-20', tones[tone], className)}>
       {children}
     </section>
   )
@@ -49,16 +49,18 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'mb-8 flex flex-col gap-4 md:mb-12',
+        'mb-8 flex flex-col gap-4 md:mb-11',
         align === 'center' ? 'items-center text-center' : 'md:flex-row md:items-end md:justify-between',
         className,
       )}
     >
-      <div className={cn('max-w-2xl', align === 'center' && 'mx-auto')}>
-        {eyebrow ? <p className={cn('eyebrow mb-3', tone === 'dark' && 'text-brass-light')}>{eyebrow}</p> : null}
-        <h2 className={cn('text-display-md', tone === 'dark' && 'text-canvas')}>{title}</h2>
+      <div className={cn('max-w-3xl', align === 'center' && 'mx-auto')}>
+        {eyebrow ? <p className={cn('eyebrow mb-2.5 text-evergreen', tone === 'dark' && 'text-brass')}>{eyebrow}</p> : null}
+        <h2 className={cn('text-display-md font-normal uppercase', tone === 'dark' && 'text-white')}>{title}</h2>
         {description ? (
-          <p className={cn('mt-4 text-base md:text-lg', tone === 'dark' ? 'text-canvas/70' : 'text-body')}>{description}</p>
+          <p className={cn('mt-3 text-[15px] leading-relaxed md:text-base', tone === 'dark' ? 'text-white/70' : 'text-body')}>
+            {description}
+          </p>
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

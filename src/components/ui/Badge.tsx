@@ -11,9 +11,9 @@ export function Badge({
   className?: string
 }) {
   const tones: Record<string, string> = {
-    sand: 'bg-sand text-evergreen',
-    brass: 'bg-brass text-evergreen-deep',
-    evergreen: 'bg-evergreen text-canvas',
+    sand: 'bg-[#f7eff7] text-evergreen',
+    brass: 'bg-brass text-[#211321]',
+    evergreen: 'bg-evergreen text-white',
     error: 'bg-error text-white',
     success: 'bg-success text-white',
     outline: 'border border-line text-muted',
@@ -21,7 +21,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] leading-5',
+        'inline-flex items-center gap-1 rounded-[3px] px-2 py-0.5 text-[10.5px] font-semibold uppercase leading-5 tracking-[0.07em]',
         tones[tone],
         className,
       )}

@@ -1,15 +1,15 @@
 import Image from 'next/image'
 import { cn, normalizeMediaUrl } from '@/lib/format'
-import { one } from '@/lib/data'
+import { one } from '@/lib/relations'
 import type { Media } from '@/lib/types'
 
 const PALETTES: [string, string, string][] = [
-  ['#1F3A32', '#2C4D43', '#E2B878'],
-  ['#3B2A1E', '#6B5138', '#E9C796'],
-  ['#2A3B34', '#4A665B', '#DCC8A8'],
-  ['#41332B', '#7C5F49', '#F0DCC0'],
-  ['#1E2D2A', '#365048', '#C99A5B'],
-  ['#4A4037', '#8A745F', '#F2E6D2'],
+  ['#3a203b', '#814882', '#fcc524'],
+  ['#2b172c', '#6f3b70', '#f6dd8a'],
+  ['#4c2d4d', '#965b97', '#ffe08a'],
+  ['#3d2340', '#a56ba6', '#fcc524'],
+  ['#51334f', '#7a467b', '#ffe9a8'],
+  ['#2f1d30', '#8f5a90', '#fcc524'],
 ]
 
 function hashString(value: string) {

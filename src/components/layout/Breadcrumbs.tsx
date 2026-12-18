@@ -10,18 +10,18 @@ export function Breadcrumbs({ items, tone = 'light' }: { items: Crumb[]; tone?: 
   return (
     <>
       <JsonLd data={breadcrumbSchema(all)} />
-      <nav aria-label="Breadcrumb" className={tone === 'dark' ? 'text-canvas/60' : 'text-muted'}>
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs md:text-[0.8125rem]">
+      <nav aria-label="Breadcrumb" className={tone === 'dark' ? 'text-white/65' : 'text-muted'}>
+        <ol className="flex flex-wrap items-center gap-1.5 text-xs md:text-[13px]">
           {all.map((item, i) => {
             const last = i === all.length - 1
             return (
               <li key={item.path} className="inline-flex items-center gap-1.5">
                 {last ? (
-                  <span aria-current="page" className={tone === 'dark' ? 'text-canvas/90' : 'text-ink'}>
+                  <span aria-current="page" className={tone === 'dark' ? 'text-white' : 'text-ink'}>
                     {item.name}
                   </span>
                 ) : (
-                  <Link href={item.path} className="transition-colors hover:text-brass-dark">
+                  <Link href={item.path} className={tone === 'dark' ? 'transition-colors hover:text-white' : 'transition-colors hover:text-evergreen'}>
                     {item.name}
                   </Link>
                 )}

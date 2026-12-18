@@ -55,10 +55,10 @@ export default async function LocationsPage() {
           <Container>
             <SectionHeading eyebrow="Visit us" title="Our factory & experience centre" description="See the machines, touch the materials and meet the people who will build your interiors." />
             <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-panel border border-line">
+              <div className="relative aspect-[16/10] min-w-0 overflow-hidden rounded-panel border border-line">
                 <SmartImage media={showroom.coverImage} label={showroom.name} seed={showroom.slug} sizes="(min-width: 1024px) 55vw, 100vw" priority />
               </div>
-              <div className="rounded-card border border-line bg-card p-6 md:p-8">
+              <div className="min-w-0 rounded-card border border-line bg-card p-6 md:p-8">
                 <h3 className="font-display text-2xl text-ink">{showroom.name}</h3>
                 <ul className="mt-5 space-y-3.5 text-[0.9375rem] text-body">
                   <li className="flex items-start gap-3">
@@ -74,7 +74,7 @@ export default async function LocationsPage() {
                   {showroom.email ? (
                     <li className="flex items-center gap-3">
                       <Mail className="size-5 shrink-0 text-brass-dark" aria-hidden="true" />
-                      <a href={`mailto:${showroom.email}`} className="hover:text-evergreen">{showroom.email}</a>
+                      <a href={`mailto:${showroom.email}`} className="min-w-0 break-all hover:text-evergreen">{showroom.email}</a>
                     </li>
                   ) : null}
                   {showroom.hours ? (

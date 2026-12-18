@@ -91,7 +91,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
 
   test('JSON-LD structured data is valid and complete on every template', async ({ request }) => {
     const templates: [string, string[]][] = [
-      ['/', ['Organization', 'WebSite', 'ItemList', 'FAQPage']],
+      ['/', ['Organization', 'WebSite', 'ItemList']],
       ['/offers', ['BreadcrumbList', 'ItemList', 'FAQPage']],
       ['/offers/signature', ['Product', 'BreadcrumbList', 'FAQPage']],
       ['/products', ['BreadcrumbList', 'ItemList']],

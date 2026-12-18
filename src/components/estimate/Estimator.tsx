@@ -174,7 +174,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
     <div>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
       {/* ---------------- main column ---------------- */}
-      <div>
+      <div className="min-w-0">
         {/* steps */}
         <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Estimate steps">
           {STEPS.map((label, i) => (
@@ -393,7 +393,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
       </div>
 
       {/* ---------------- summary column ---------------- */}
-      <aside className="lg:sticky lg:top-28 lg:self-start">
+      <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
         <div className="overflow-hidden rounded-card border border-evergreen/20 bg-evergreen-deep text-canvas shadow-overlay">
           <div className="border-b border-canvas/10 px-6 py-5">
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-brass-light">Your indicative estimate</p>
@@ -404,8 +404,8 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
           </div>
 
           <div className="px-6 py-5">
-            <div className="flex items-baseline gap-3">
-              <span className="font-display text-4xl leading-none text-canvas" style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-display text-3xl leading-none text-canvas sm:text-4xl" style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}>
                 {formatINR(calc.total)}
               </span>
               {calc.originalScaled > calc.total ? (

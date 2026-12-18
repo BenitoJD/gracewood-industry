@@ -20,7 +20,12 @@ export async function Header() {
       hours={site.hours}
       rooms={rooms.map((r) => ({ name: r.name, slug: r.slug, tagline: r.tagline }))}
       packages={packages.map((p) => ({ title: p.title, slug: p.slug, bhk: p.bhk, offerPrice: p.offerPrice }))}
-      locations={locations.map((l) => ({ city: l.city, slug: l.slug }))}
+      locations={locations.map((l) => ({
+        city: l.city,
+        slug: l.slug,
+        state: l.state || 'Tamil Nadu',
+        phone: l.phone || null,
+      }))}
     />
   )
 }

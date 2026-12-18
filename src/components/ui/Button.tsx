@@ -6,24 +6,24 @@ export type ButtonVariant = 'primary' | 'brass' | 'outline' | 'ghost' | 'light' 
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-evergreen text-canvas hover:bg-evergreen-soft shadow-soft',
-  brass: 'bg-brass text-evergreen-deep hover:bg-brass-light font-semibold',
-  outline: 'border border-evergreen/25 text-evergreen hover:bg-evergreen hover:text-canvas',
-  ghost: 'text-evergreen hover:bg-sand',
-  light: 'bg-canvas text-evergreen hover:bg-white',
+  primary: 'bg-evergreen text-white hover:bg-[#6c3a6d] shadow-[0_2px_10px_rgba(129,72,130,0.25)]',
+  brass: 'bg-brass text-[#211321] hover:bg-[#ffd449] font-medium',
+  outline: 'border border-evergreen text-evergreen hover:bg-evergreen hover:text-white',
+  ghost: 'text-evergreen hover:bg-[#f7eff7]',
+  light: 'bg-white text-evergreen hover:bg-[#f7eff7]',
   whatsapp: 'bg-whatsapp text-white hover:brightness-95',
-  dark: 'bg-evergreen-deep text-canvas hover:bg-evergreen',
+  dark: 'bg-[#2b172c] text-white hover:bg-[#452a46]',
 }
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3.5 text-sm gap-1.5',
-  md: 'h-11 px-5 text-[0.9375rem] gap-2',
-  lg: 'h-12 px-6 text-base gap-2',
+  sm: 'min-h-9 px-4 py-1.5 text-[13px] gap-1.5',
+  md: 'min-h-11 px-5 py-2 text-[14px] gap-2',
+  lg: 'min-h-[50px] px-6 py-2.5 text-[15px] gap-2',
 }
 
 export function buttonClasses(opts?: { variant?: ButtonVariant; size?: ButtonSize; className?: string }) {
   return cn(
-    'inline-flex items-center justify-center rounded-control font-medium tracking-[-0.005em] transition-all duration-200 ease-out select-none whitespace-nowrap disabled:opacity-50 disabled:pointer-events-none active:translate-y-px',
+    'inline-flex max-w-full items-center justify-center rounded-control text-center font-medium leading-[1.2] tracking-[0.005em] transition-all duration-200 ease-out select-none disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
     VARIANTS[opts?.variant ?? 'primary'],
     SIZES[opts?.size ?? 'md'],
     opts?.className,

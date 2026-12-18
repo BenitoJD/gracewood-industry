@@ -334,7 +334,7 @@ export function LeadForm({
   const progress = isCompact ? 100 : ((step + 1) / STEP_LABELS.length) * 100
 
   return (
-    <div ref={topRef} id={id} className={cn('rounded-card border border-line bg-card p-5 shadow-soft md:p-7', className)}>
+    <div ref={topRef} id={id} className={cn('min-w-0 rounded-card border border-line bg-card p-5 shadow-soft md:p-7', className)}>
       {title || subtitle ? (
         <div className="mb-5">
           {title ? <h3 className="font-display text-2xl text-ink">{title}</h3> : null}
@@ -527,16 +527,18 @@ export function LeadForm({
 
         <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
           {isCompact ? (
-            <p className="inline-flex items-center gap-1.5 text-xs text-muted">
-              <ShieldCheck className="size-4 text-success" aria-hidden="true" /> Reply within {slaMinutes} min during business hours
+            <p className="flex items-start gap-1.5 text-xs text-muted">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+              <span>Reply within {slaMinutes} min during business hours</span>
             </p>
           ) : step > 0 ? (
             <Button type="button" variant="ghost" size="md" onClick={back} disabled={submitting}>
               <ArrowLeft className="size-4" aria-hidden="true" /> Back
             </Button>
           ) : (
-            <p className="inline-flex items-center gap-1.5 text-xs text-muted">
-              <ShieldCheck className="size-4 text-success" aria-hidden="true" /> Free · No obligation · Reply within {slaMinutes} min
+            <p className="flex items-start gap-1.5 text-xs text-muted">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+              <span>Free · No obligation · Reply within {slaMinutes} min</span>
             </p>
           )}
 

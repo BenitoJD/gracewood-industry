@@ -1,26 +1,21 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import { Roboto } from 'next/font/google'
 import React from 'react'
+import { FixedRail } from '@/components/layout/FixedRail'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
-import { MobileCtaBar } from '@/components/layout/MobileCtaBar'
-import { WhatsAppFloat } from '@/components/layout/WhatsAppFloat'
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getSiteSettings } from '@/lib/data'
+import { waLink } from '@/lib/format'
 import { organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
-const fraunces = Fraunces({
+const roboto = Roboto({
   subsets: ['latin'],
+  weight: ['300', '400', '500', '700', '900'],
   display: 'swap',
-  variable: '--font-fraunces',
-  axes: ['SOFT', 'WONK', 'opsz'],
-})
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-jakarta',
+  variable: '--font-roboto',
 })
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#1F3A32',
+  themeColor: '#814882',
   width: 'device-width',
   initialScale: 1,
 }
@@ -62,22 +57,27 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const graph = [organizationSchema(site), websiteSchema(site)]
 
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html lang="en-IN" className={roboto.variable}>
       <body className="bg-canvas text-body antialiased">
         <JsonLd id="site-schema" data={graph} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-evergreen focus:px-4 focus:py-2 focus:text-canvas"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-control focus:bg-evergreen focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        {/* spacer so the sticky mobile CTA bar never covers footer content */}
-        <div className="h-20 md:hidden" aria-hidden="true" />
-        <MobileCtaBar />
-        <WhatsAppFloat />
+        {/* spacer so the fixed mobile bottom nav never covers footer content */}
+        <div className="h-[68px] lg:hidden" aria-hidden="true" />
+        <MobileBottomNav />
+        <FixedRail
+          whatsappHref={waLink(site.whatsappNumber, site.whatsappMessage)}
+          email={site.email}
+          phone={site.phone}
+          phoneE164={site.phoneE164}
+        />
         <Analytics site={site} />
       </body>
     </html>

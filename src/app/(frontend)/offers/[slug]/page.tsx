@@ -104,7 +104,7 @@ export default async function PackageDetailPage({ params }: Props) {
       <Section tone="canvas" className="py-10 md:py-16">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
           {/* Left column */}
-          <div>
+          <div className="min-w-0">
             {pkg.description ? <p className="max-w-3xl text-lg leading-relaxed text-body">{pkg.description}</p> : null}
 
             {pkg.gallery && pkg.gallery.length > 1 ? (
@@ -193,7 +193,7 @@ export default async function PackageDetailPage({ params }: Props) {
           </div>
 
           {/* Right sticky card */}
-          <aside className="lg:sticky lg:top-36 lg:self-start">
+          <aside className="min-w-0 lg:sticky lg:top-36 lg:self-start">
             <div className="overflow-hidden rounded-card border border-line bg-card shadow-soft">
               <div className="relative aspect-[16/10]">
                 <SmartImage media={pkg.heroImage} label={pkg.title} seed={pkg.slug} sizes="360px" />

@@ -66,8 +66,8 @@ test.describe('Responsive: no horizontal overflow on any device shape', () => {
 })
 
 test.describe('Responsive: header & sticky controls adapt to breakpoints', () => {
-  test('drawer → mega-menu switch at 1024px and search/menu controls stay inside the viewport', async ({ browser }) => {
-    for (const [w, h, expectDrawer] of [
+  test('mobile bottom nav → desktop mega-menu switch at 1024px and search/menu controls stay inside the viewport', async ({ browser }) => {
+    for (const [w, h, mobileNav] of [
       [280, 653, true],
       [320, 568, true],
       [390, 844, true],
@@ -79,48 +79,56 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
       const page = await ctx.newPage()
       await page.goto('/', { waitUntil: 'load' })
       const menuBtn = page.getByRole('button', { name: 'Open menu' })
-      const roomsBtn = page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: /^Rooms/ })
-      const searchLink = page.locator('header a[href="/search"]')
+      const productsBtn = page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: /^Products/ })
+      const searchLink = page.locator('header a[href="/search"]:visible').first()
       await expect(searchLink).toBeVisible()
       const sBox = await searchLink.boundingBox()
       expect(sBox!.x + sBox!.width, `search icon fits at ${w}px`).toBeLessThanOrEqual(w)
 
-      if (expectDrawer) {
+      if (mobileNav) {
         await expect(menuBtn, `menu button visible at ${w}px`).toBeVisible()
-        await expect(roomsBtn).toBeHidden()
+        await expect(productsBtn).toBeHidden()
         const box = await menuBtn.boundingBox()
         expect(box!.x + box!.width, `menu button fits at ${w}px`).toBeLessThanOrEqual(w)
+        await expect(page.locator('nav[aria-label="Mobile quick links"]')).toBeVisible()
+        await expect(page.locator('nav[aria-label="Mobile quick links"]').getByRole('link', { name: 'Offers' })).toBeVisible()
       } else {
-        await expect(menuBtn, `menu button hidden at ${w}px`).toBeHidden()
-        await expect(roomsBtn).toBeVisible()
-        await expect(page.locator('header').getByRole('link', { name: 'Free Estimate', exact: true })).toBeVisible()
+        // D'LIFE-style desktop header keeps a hamburger / side-menu trigger on the right of the nav
+        await expect(menuBtn, `desktop hamburger visible at ${w}px`).toBeVisible()
+        await expect(productsBtn).toBeVisible()
+        await expect(page.locator('nav[aria-label="Mobile quick links"]')).toBeHidden()
+        await expect(page.getByRole('link', { name: 'Free Estimate', exact: true })).toBeVisible()
       }
       await ctx.close()
     }
   })
 
-  test('sticky mobile CTA bar shows on phones and hides on tablets/desktops', async ({ browser }) => {
+  test('fixed mobile bottom nav & vertical Free Estimate tab show below 1024px and hide on desktop', async ({ browser }) => {
     for (const [w, h, visible] of [
       [390, 844, true],
-      [768, 1024, false],
+      [768, 1024, true],
       [1440, 900, false],
     ] as const) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } })
       const page = await ctx.newPage()
       await page.goto('/', { waitUntil: 'load' })
-      const bar = page.locator('div.fixed.inset-x-0.bottom-0')
+      const nav = page.locator('nav[aria-label="Mobile quick links"]')
+      const estimateTab = page.locator('a[href="/estimate"][class*="vertical-rl"]')
       if (visible) {
-        await expect(bar).toBeVisible()
-        await expect(bar.locator('a[href^="tel:"]')).toBeVisible()
-        await expect(bar.locator('a[href^="https://wa.me/"]')).toBeVisible()
-        await expect(bar.locator('a[href="/estimate"]')).toBeVisible()
-        // Something meaningful must remain visible above the bar when scrolled to the footer
+        await expect(nav).toBeVisible()
+        await expect(nav.locator('a[href="/about"]')).toBeVisible()
+        await expect(nav.locator('a[href="/offers"]')).toBeVisible()
+        await expect(nav.locator('a[href="/gallery"]')).toBeVisible()
+        await expect(nav.getByRole('button', { name: 'Open menu' })).toBeVisible()
+        await expect(estimateTab).toBeVisible()
+        // The fixed bar stays anchored inside the viewport when scrolled to the footer
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
         await page.waitForTimeout(250)
-        const barBox = await bar.boundingBox()
+        const barBox = await nav.boundingBox()
         expect(barBox!.y + barBox!.height).toBeLessThanOrEqual(h + 1)
       } else {
-        await expect(bar).toBeHidden()
+        await expect(nav).toBeHidden()
+        await expect(estimateTab).toBeHidden()
       }
       await ctx.close()
     }

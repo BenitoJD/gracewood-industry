@@ -4,11 +4,11 @@ import { trackErrors } from '../helpers/e2e'
 test.describe('Desktop navigation & footer', () => {
   test.use({ viewport: { width: 1280, height: 800 } })
 
-  test('mega menu dropdowns (Rooms / Locations / Company) navigate correctly', async ({ page }) => {
+  test('mega menu dropdowns (Products / Locations / Company) navigate correctly', async ({ page }) => {
     const errors = trackErrors(page)
     await page.goto('/', { waitUntil: 'networkidle' })
 
-    await page.getByRole('button', { name: /^Rooms/ }).hover()
+    await page.getByRole('button', { name: /^Products/ }).hover()
     await page.locator('header a[href="/products/kitchen"]').click()
     await expect(page).toHaveURL(/\/products\/kitchen$/, { timeout: 15000 })
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Kitchen')
@@ -20,9 +20,14 @@ test.describe('Desktop navigation & footer', () => {
 
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.getByRole('button', { name: /^Company/ }).hover()
-    await page.locator('header a[href="/design-and-build"]').click()
+    await page.locator('header nav[aria-label="Primary"] a[href="/design-and-build"]:visible').first().click()
     await expect(page).toHaveURL(/\/design-and-build$/, { timeout: 15000 })
     await expect(page.getByRole('heading', { level: 1 })).toContainText('One team from first sketch')
+
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: /^What We Do/ }).hover()
+    await page.locator('header nav[aria-label="Primary"] a[href="/factory"]:visible').first().click()
+    await expect(page).toHaveURL(/\/factory$/, { timeout: 15000 })
     expect(errors).toEqual([])
   })
 
@@ -33,16 +38,16 @@ test.describe('Desktop navigation & footer', () => {
     await expect(page).toHaveURL(/\/offers$/)
     await expect(nav.getByRole('link', { name: 'Offers', exact: true })).toHaveAttribute('aria-current', 'page')
 
-    await nav.getByRole('link', { name: 'Projects', exact: true }).click()
-    await expect(page).toHaveURL(/\/projects$/)
-    await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('aria-current', 'page')
-
     await nav.getByRole('link', { name: 'Gallery', exact: true }).click()
     await expect(page).toHaveURL(/\/gallery$/)
+    await expect(nav.getByRole('link', { name: 'Gallery', exact: true })).toHaveAttribute('aria-current', 'page')
+
+    await nav.getByRole('link', { name: 'Blogs', exact: true }).click()
+    await expect(page).toHaveURL(/\/blog$/)
 
     // Products trigger shows active state on inner product pages
     await page.goto('/products/bedroom', { waitUntil: 'networkidle' })
-    await expect(nav.getByRole('button', { name: /^Rooms/ }).locator('span.bg-brass')).toHaveCount(1)
+    await expect(nav.getByRole('button', { name: /^Products/ }).locator('span.bg-brass')).toHaveCount(1)
   })
 
   test('footer links, contact details and legal pages resolve', async ({ page }) => {
@@ -50,7 +55,8 @@ test.describe('Desktop navigation & footer', () => {
     const footer = page.locator('footer')
     await expect(footer).toContainText('+91 63740 43346')
     await expect(footer).toContainText('Rajjakamangalam Road')
-    await expect(footer.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+916374043346')
+    await expect(footer).toContainText('Company Direct Showrooms')
+    await expect(footer.locator('a[href^="tel:"]').first()).toHaveAttribute('href', 'tel:+916374043346')
 
     await footer.getByRole('link', { name: 'Privacy Policy' }).click()
     await expect(page).toHaveURL(/\/privacy-policy$/)
@@ -62,8 +68,18 @@ test.describe('Desktop navigation & footer', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('in motion')
 
     await page.goto('/', { waitUntil: 'networkidle' })
-    await footer.getByRole('link', { name: 'Interiors in Tirunelveli' }).click()
+    await footer.getByRole('link', { name: 'Interior Designers in Tirunelveli' }).click()
     await expect(page).toHaveURL(/\/locations\/tirunelveli$/)
+  })
+
+  test('desktop hamburger opens the side menu drawer', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: 'Open menu' }).click()
+    const drawer = page.getByRole('dialog', { name: 'Menu' })
+    await expect(drawer).toBeVisible()
+    await expect(drawer.getByRole('link', { name: /Search packages, products, guides/ })).toBeVisible()
+    await drawer.getByRole('button', { name: 'Close menu' }).click()
+    await expect(drawer).toBeHidden()
   })
 
   test('keyboard users can reach the skip link first', async ({ page }) => {
@@ -113,7 +129,7 @@ test.describe('Mobile navigation drawer', () => {
     await page.getByRole('button', { name: 'Open menu' }).click()
     drawer = page.getByRole('dialog', { name: 'Menu' })
     await drawer.locator('summary', { hasText: 'Company' }).click()
-    await drawer.locator('a[href="/design-and-build"]').click()
+    await drawer.getByRole('link', { name: 'Design ’N’ Build', exact: true }).click()
     await expect(page).toHaveURL(/\/design-and-build$/, { timeout: 15000 })
     await expect(drawer).toBeHidden()
   })

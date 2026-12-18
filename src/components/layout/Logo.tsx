@@ -1,31 +1,55 @@
 import Link from 'next/link'
 import { cn } from '@/lib/format'
 
-export function Logo({ tone = 'dark', className }: { tone?: 'dark' | 'light'; className?: string }) {
-  const dark = tone === 'dark'
+/**
+ * Gracewood wordmark — a two-weight geometric wordmark in the D'LIFE-style block logo treatment.
+ * - tone "purple": purple wordmark for white / light surfaces
+ * - tone "white": white wordmark for purple / dark surfaces
+ * - size "mark": compact stacked mark for the circular mobile-nav button
+ */
+export function Logo({
+  tone = 'purple',
+  size = 'md',
+  className,
+  href = '/',
+}: {
+  tone?: 'purple' | 'white'
+  size?: 'sm' | 'md' | 'mark'
+  className?: string
+  href?: string
+}) {
+  const color = tone === 'white' ? 'text-white' : 'text-[#814882]'
+
+  if (size === 'mark') {
+    return (
+      <span className={cn('flex flex-col items-center justify-center leading-none', color, className)} aria-hidden="true">
+        <span className="text-[13px] font-black uppercase leading-none tracking-[-0.02em]">Grace</span>
+        <span className="mt-[1px] text-[11px] font-light uppercase leading-none tracking-[0.14em]">Wood</span>
+      </span>
+    )
+  }
+
   return (
-    <Link href="/" className={cn('group inline-flex min-w-0 items-center gap-2 min-[380px]:gap-2.5', className)} aria-label="Gracewood Industry — Home">
+    <Link
+      href={href}
+      aria-label="Gracewood Industry — Home"
+      className={cn('inline-flex min-w-0 flex-col items-center justify-center leading-none', color, className)}
+    >
       <span
         className={cn(
-          'relative grid size-9 shrink-0 place-items-center rounded-[10px] font-display text-[1.2rem] leading-none tracking-tight min-[380px]:size-10 min-[380px]:text-[1.4rem]',
-          dark ? 'bg-evergreen text-brass-light' : 'bg-brass text-evergreen-deep',
+          'whitespace-nowrap font-black uppercase leading-none tracking-[-0.025em]',
+          size === 'sm' ? 'text-[20px]' : 'text-[25px]',
         )}
-        style={{ fontFamily: 'var(--font-display)' }}
-        aria-hidden="true"
       >
-        G
-        <span className={cn('absolute -bottom-1 -right-1 size-2.5 rounded-full bg-brass ring-2', dark ? 'ring-canvas' : 'ring-evergreen-deep')} />
+        GRACE<span className="font-light tracking-[-0.01em]">WOOD</span>
       </span>
-      <span className="flex min-w-0 flex-col leading-none">
-        <span
-          className={cn('font-display text-[1.08rem] font-medium leading-none tracking-[-0.02em] min-[380px]:text-[1.32rem]', dark ? 'text-ink' : 'text-canvas')}
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          Gracewood
-        </span>
-        <span className={cn('mt-0.5 text-[0.55rem] font-semibold uppercase leading-none tracking-[0.28em] min-[380px]:mt-1 min-[380px]:text-[0.6rem] min-[380px]:tracking-[0.34em]', dark ? 'text-brass-dark' : 'text-brass-light')}>
-          Industry
-        </span>
+      <span
+        className={cn(
+          'font-medium uppercase leading-none',
+          size === 'sm' ? 'mt-1 text-[7px] tracking-[0.32em]' : 'mt-1.5 text-[9px] tracking-[0.36em]',
+        )}
+      >
+        Industry
       </span>
     </Link>
   )

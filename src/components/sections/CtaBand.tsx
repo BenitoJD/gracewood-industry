@@ -18,25 +18,31 @@ export async function CtaBand({
 }) {
   const [site, leadSettings] = await Promise.all([getSiteSettings(), getLeadSettings()])
   return (
-    <section id={id} className="relative overflow-hidden bg-evergreen-deep py-16 text-canvas md:py-24">
-      <div className="pointer-events-none absolute -right-32 -top-32 size-[28rem] rounded-full bg-brass/15 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 bg-grain opacity-[0.35]" aria-hidden="true" />
+    <section id={id} className="relative isolate overflow-hidden bg-evergreen py-14 text-white md:py-20">
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_10%,rgba(255,255,255,0.16),transparent_42%),radial-gradient(circle_at_5%_95%,rgba(252,197,36,0.18),transparent_40%)]"
+        aria-hidden="true"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-grain opacity-30" aria-hidden="true" />
       <div className="container-page relative grid gap-10 lg:grid-cols-[1fr_460px] lg:items-center">
         <div>
-          <p className="eyebrow mb-4 text-brass-light">{eyebrow}</p>
-          <h2 className="text-display-md max-w-xl text-canvas">{title}</h2>
-          <ul className="mt-7 space-y-3">
+          <p className="eyebrow mb-3 text-brass">{eyebrow}</p>
+          <h2 className="max-w-xl text-display-md font-normal uppercase text-white">{title}</h2>
+          <ul className="mt-6 space-y-3">
             {points.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-canvas/80">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brass/25">
-                  <Check className="size-3 text-brass-light" aria-hidden="true" />
+              <li key={p} className="flex items-start gap-3 text-white/90">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-white/15">
+                  <Check className="size-3 text-brass" aria-hidden="true" />
                 </span>
                 {p}
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={`tel:${site.phoneE164}`} className="inline-flex h-11 items-center gap-2 rounded-control border border-canvas/25 px-5 text-sm font-medium text-canvas transition-colors hover:bg-canvas/10">
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href={`tel:${site.phoneE164}`}
+              className="inline-flex h-11 items-center gap-2 rounded-control border border-white/40 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+            >
               <Phone className="size-4" aria-hidden="true" /> {site.phone}
             </a>
             <a
@@ -48,7 +54,9 @@ export async function CtaBand({
               <MessageCircle className="size-4" aria-hidden="true" /> Chat on WhatsApp
             </a>
           </div>
-          <p className="mt-5 text-xs text-canvas/55">{site.hours} · {site.addressLines.join(', ')}</p>
+          <p className="mt-5 text-xs text-white/65">
+            {site.hours} · {site.addressLines.join(', ')}
+          </p>
         </div>
         <LeadForm
           source="callback"

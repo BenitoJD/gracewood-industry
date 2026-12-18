@@ -71,7 +71,7 @@ export default async function ShowroomPage({ params }: Props) {
 
       <Section tone="canvas" className="py-12 md:py-16">
         <Container className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
+          <div className="min-w-0">
             <div className="relative aspect-[16/10] overflow-hidden rounded-panel border border-line">
               <SmartImage media={showroom.coverImage} label={showroom.name} seed={showroom.slug} sizes="(min-width: 1024px) 55vw, 100vw" priority />
             </div>
@@ -86,7 +86,7 @@ export default async function ShowroomPage({ params }: Props) {
             ) : null}
           </div>
 
-          <div className="rounded-card border border-line bg-card p-6 md:p-8">
+          <div className="min-w-0 rounded-card border border-line bg-card p-6 md:p-8">
             <h2 className="font-display text-2xl text-ink">Plan your visit</h2>
             <ul className="mt-5 space-y-4 text-[0.9375rem] text-body">
               <li className="flex items-start gap-3">
@@ -105,7 +105,7 @@ export default async function ShowroomPage({ params }: Props) {
               {showroom.email ? (
                 <li className="flex items-center gap-3">
                   <Mail className="size-5 shrink-0 text-brass-dark" aria-hidden="true" />
-                  <a href={`mailto:${showroom.email}`} className="hover:text-evergreen">{showroom.email}</a>
+                  <a href={`mailto:${showroom.email}`} className="min-w-0 break-all hover:text-evergreen">{showroom.email}</a>
                 </li>
               ) : null}
               {showroom.hours ? (
@@ -138,27 +138,29 @@ export default async function ShowroomPage({ params }: Props) {
 
       <Section tone="sand" id="visit" className="scroll-mt-24 py-12 md:py-16">
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <div>
+          <div className="min-w-0">
             <p className="eyebrow mb-3">Book a visit</p>
             <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">Prefer a guided walkthrough? We’ll keep time for you.</h2>
             <p className="mt-4 text-body">
               Tell us when you’d like to visit and what you’re planning. We’ll confirm your slot on WhatsApp and have samples ready for your rooms.
             </p>
           </div>
-          <LeadForm
-            source="contact"
-            variant="compact"
-            defaultCity={location?.city || ''}
-            interestLabel={`Visit request: ${showroom.name}`}
-            title="Request a visit slot"
-            subtitle={`We’ll call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours to confirm.`}
-            submitLabel="Request visit slot"
-            slaMinutes={leadSettings.responseSlaMinutes || 5}
-            phone={site.phone}
-            phoneE164={site.phoneE164}
-            whatsappNumber={site.whatsappNumber}
-            turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-          />
+          <div className="min-w-0">
+            <LeadForm
+              source="contact"
+              variant="compact"
+              defaultCity={location?.city || ''}
+              interestLabel={`Visit request: ${showroom.name}`}
+              title="Request a visit slot"
+              subtitle={`We’ll call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours to confirm.`}
+              submitLabel="Request visit slot"
+              slaMinutes={leadSettings.responseSlaMinutes || 5}
+              phone={site.phone}
+              phoneE164={site.phoneE164}
+              whatsappNumber={site.whatsappNumber}
+              turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+            />
+          </div>
         </Container>
       </Section>
     </>

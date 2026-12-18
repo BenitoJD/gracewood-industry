@@ -61,16 +61,20 @@ test.describe('Public site smoke tests', () => {
     }
   })
 
-  test('homepage renders brand title, hero, navigation and structured sections', async ({ page }) => {
+  test('homepage renders brand title, hero, navigation and D’LIFE-style structured sections', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     await expect(page).toHaveTitle(/Gracewood Industry/)
     await expect(page.locator('h1').first()).toContainText('Factory-made interiors')
-    await expect(page.getByRole('heading', { name: 'Clear packages. Honest prices.' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Every room, made to measure' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Homes we’ve delivered' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'What families say about us' })).toBeVisible()
-    await page.getByRole('heading', { name: 'Questions people ask before they start' }).scrollIntoViewIfNeeded()
-    await expect(page.getByRole('heading', { name: 'Questions people ask before they start' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Professional Home Interior Design Company' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Package Offers', exact: true })).toBeVisible()
+    for (const t of ['Craft', 'Signature', 'Signature Luxe']) {
+      await expect(page.getByRole('heading', { name: t, exact: true }).first()).toBeVisible()
+    }
+    await expect(page.getByRole('heading', { name: 'What We Do', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Project Completion in 40 Working Days*' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Latest Blogs', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Satisfied Customers/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Large Modular Furniture Factories' })).toBeVisible()
   })
 
   test('offers page lists all three packages with prices and comparison table', async ({ page }) => {

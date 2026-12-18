@@ -167,9 +167,12 @@ export default function DesignAndBuildPage() {
           </div>
           <p className="mt-4 text-xs text-muted">On mobile, swipe the table sideways to compare.</p>
           <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-card border border-dashed border-brass/50 bg-sand/60 px-5 py-4 sm:flex-row sm:items-center md:px-6">
-            <p className="inline-flex items-center gap-2.5 text-sm text-body">
-              <ClipboardList className="size-5 shrink-0 text-brass-dark" aria-hidden="true" />
-              Prefer a ready-made starting point? Compare our <strong className="text-ink">Craft</strong>, <strong className="text-ink">Signature</strong> and <strong className="text-ink">Signature Luxe</strong> packages.
+            <p className="flex items-start gap-2.5 text-sm text-body">
+              <ClipboardList className="mt-0.5 size-5 shrink-0 text-brass-dark" aria-hidden="true" />
+              <span>
+                Prefer a ready-made starting point? Compare our <strong className="text-ink">Craft</strong>,{' '}
+                <strong className="text-ink">Signature</strong> and <strong className="text-ink">Signature Luxe</strong> packages.
+              </span>
             </p>
             <ButtonLink href="/offers" variant="primary" size="md" className="shrink-0">
               View packages <ArrowRight className="size-4" aria-hidden="true" />

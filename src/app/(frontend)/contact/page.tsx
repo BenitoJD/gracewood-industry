@@ -75,8 +75,8 @@ export default async function ContactPage({ searchParams }: Props) {
             turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
           />
 
-          <div className="space-y-5">
-            <div className="rounded-card border border-line bg-card p-6 md:p-7">
+          <div className="min-w-0 space-y-5">
+            <div className="min-w-0 rounded-card border border-line bg-card p-6 md:p-7">
               <h2 className="font-display text-2xl text-ink">Reach us directly</h2>
               <ul className="mt-5 space-y-4 text-[0.9375rem] text-body">
                 <li className="flex items-start gap-3">
@@ -99,7 +99,7 @@ export default async function ContactPage({ searchParams }: Props) {
                   <Mail className="mt-0.5 size-5 shrink-0 text-brass-dark" aria-hidden="true" />
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Email</p>
-                    <a href={`mailto:${site.email}`} className="font-medium text-ink hover:text-evergreen">{site.email}</a>
+                    <a href={`mailto:${site.email}`} className="break-all font-medium text-ink hover:text-evergreen">{site.email}</a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -123,7 +123,7 @@ export default async function ContactPage({ searchParams }: Props) {
             </div>
 
             {showroom ? (
-              <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
+              <div className="min-w-0 rounded-card border border-brass/40 bg-sand/70 p-6">
                 <p className="eyebrow mb-2">Visit us</p>
                 <h3 className="font-display text-xl text-ink">{showroom.name}</h3>
                 <p className="mt-2 text-sm text-body">{showroom.address}</p>

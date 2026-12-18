@@ -84,9 +84,9 @@ test.describe('Lead forms & job applications', () => {
     expect(errors).toEqual([])
   })
 
-  test('callback form on the home page creates a callback lead', async ({ page }) => {
+  test('callback form on the offers page creates a callback lead', async ({ page }) => {
     const phone = uniquePhone()
-    await page.goto('/#callback', { waitUntil: 'networkidle' })
+    await page.goto('/offers#callback', { waitUntil: 'networkidle' })
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window
     const form = page.locator('#callback form')
     await form.locator('button[type="submit"]').click()
@@ -129,6 +129,7 @@ test.describe('Lead forms & job applications', () => {
     await expect(form.locator('input[name="city"]')).toHaveValue('Nagercoil')
     await expect(form.getByRole('button', { name: '3BHK', exact: true })).toHaveAttribute('aria-pressed', 'true')
 
+    await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window
     await fillFullLeadForm(form, { name: `${TEST_PREFIX} Package`, phone })
     await expect(form.getByText('Thank you, TST-QA!')).toBeVisible({ timeout: 15000 })
     await expect(form).toContainText(/GW-\d{5}/)
