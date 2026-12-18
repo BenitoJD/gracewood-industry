@@ -14,7 +14,7 @@ export const SITE_FALLBACK = {
   whatsappNumber: '916374043346',
   addressLines: ['26J, Rajjakamangalam Road', 'Chettikulam, Nagercoil', 'Tamil Nadu, India'],
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=26J%2C%20Rajjakamangalam%20Road%2C%20Chettikulam%2C%20Nagercoil',
+    'https://maps.app.goo.gl/WqeHAJjTARabCwjEA',
   instagram: 'https://www.instagram.com/gracewood_industry',
   hours: 'Mon–Sat · 9:00 AM – 7:00 PM',
 } as const

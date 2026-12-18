@@ -57,7 +57,7 @@ async function main() {
         whatsappMessage: "Hi Gracewood Industry, I'd like to discuss a home interior project.",
         email: 'info.gracewoodindustry@gmail.com',
         addressLines: ['26J, Rajjakamangalam Road', 'Chettikulam, Nagercoil', 'Tamil Nadu, India'],
-        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=26J%2C%20Rajjakamangalam%20Road%2C%20Chettikulam%2C%20Nagercoil',
+        mapsUrl: 'https://maps.app.goo.gl/WqeHAJjTARabCwjEA',
         hours: 'Mon–Sat · 9:00 AM – 7:00 PM',
       },
       socials: { instagram: 'https://www.instagram.com/gracewood_industry' },

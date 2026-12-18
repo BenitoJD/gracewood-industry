@@ -59,7 +59,7 @@ export const SiteSettings: GlobalConfig = {
         { name: 'whatsappMessage', type: 'textarea', defaultValue: "Hi Gracewood Industry, I'd like to discuss a home interior project." },
         { name: 'email', type: 'text', defaultValue: 'info.gracewoodindustry@gmail.com', required: true },
         { name: 'addressLines', type: 'text', hasMany: true, defaultValue: ['26J, Rajjakamangalam Road', 'Chettikulam, Nagercoil', 'Tamil Nadu, India'] },
-        { name: 'mapsUrl', type: 'text', defaultValue: 'https://www.google.com/maps/search/?api=1&query=26J%2C%20Rajjakamangalam%20Road%2C%20Chettikulam%2C%20Nagercoil' },
+        { name: 'mapsUrl', type: 'text', defaultValue: 'https://maps.app.goo.gl/WqeHAJjTARabCwjEA' },
         { name: 'hours', type: 'text', defaultValue: 'Mon–Sat · 9:00 AM – 7:00 PM' },
       ],
     },

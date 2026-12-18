@@ -780,7 +780,7 @@ export const SHOWROOM = {
   whatsapp: '916374043346',
   email: 'info.gracewoodindustry@gmail.com',
   hours: 'Mon–Sat: 9:00 AM – 7:00 PM\nSunday: By appointment',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=26J%2C%20Rajjakamangalam%20Road%2C%20Chettikulam%2C%20Nagercoil',
+  mapsUrl: 'https://maps.app.goo.gl/WqeHAJjTARabCwjEA',
   sortOrder: 1,
 }
 
