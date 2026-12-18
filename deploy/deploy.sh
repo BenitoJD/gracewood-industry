@@ -69,16 +69,18 @@ docker compose exec -T minio sh -c '
 '
 
 # ---------------------------------------------------------------- gate the new slot (Caddy /api/ready → 503)
-# The gate marker lives in a per-slot Docker volume, so it survives container restarts and the
-# freshly started slot receives NO live traffic until its smoke test passes.
+# The gate marker is a host file bind-mounted read-only at /app/gate in each slot (./data/gates/<slot>),
+# so it survives container recreation and the freshly started slot receives NO live traffic until its
+# smoke test passes.
+GATE_DIR="data/gates"
 gate_write() { # $1 = slot (blue|green), $2 = add|remove
-  local slot="$1" mode="$2" script
+  local slot="$1" mode="$2"
+  mkdir -p "$GATE_DIR/$slot"
   if [ "$mode" = "add" ]; then
-    script="require('fs').mkdirSync('/g',{recursive:true});require('fs').writeFileSync('/g/draining','1')"
+    touch "$GATE_DIR/$slot/draining"
   else
-    script="require('fs').rmSync('/g/draining',{force:true})"
+    rm -f "$GATE_DIR/$slot/draining"
   fi
-  docker run --rm --user 0 -v "gracewood_gate_${slot}:/g" --entrypoint node "$IMAGE" -e "$script"
 }
 
 echo "==> Gating app_$TARGET until the smoke test passes"

@@ -8,7 +8,7 @@ Internet → Caddy (:80/:443, automatic HTTPS, active health checks on /api/read
               └─ app_green (10.88.0.11:3000)  ┘  one live, one idle/standby
                     ├─ postgres (internal network only, Postgres 18.7)
                     └─ minio    (S3-compatible media storage, internal, console on 127.0.0.1:9001)
-Named volumes: pgdata · minio_data · private_files · gate_blue · gate_green · caddy_data · caddy_config
+Named volumes: pgdata · minio_data · private_files · caddy_data · caddy_config (gates: host files in ./data/gates/<slot>)
 CI/CD: GitHub Actions → checks + Vitest/Playwright → build & push image to GHCR → zero-downtime deploy over SSH
 Backups: daily cron on the server → ./backups/daily (Postgres dump + MinIO/private archive), weekly copies in ./backups/weekly
 ```
@@ -184,11 +184,11 @@ Log in at `https://gracewoodindustry.in/admin` and **change the admin password i
 
 - **Two slots**: `app_blue` (10.88.0.10) and `app_green` (10.88.0.11) are identical services with fixed IPs on the `edge` Docker network, so Caddy's static upstreams never depend on slot DNS — a VPS reboot or Caddy restart works even with one slot stopped.
 - **Active health checks**: Caddy load-balances across both slots and only routes to slots whose `GET /api/ready` returns **200**.
-  - `/api/health` — app + Postgres liveness (`503` while draining); used by Docker healthcheck, smoke tests and uptime monitors.
-  - `/api/ready` — Caddy readiness: `503` while draining (`/tmp/draining`), `503` while a new slot is **gated** (`/app/gate/draining`), `503` when Postgres is unavailable; otherwise `200`.
+  - `/api/health` — app + Postgres liveness (`503` while draining); used by Docker healthcheck, deploy smoke test and uptime monitors.
+  - `/api/ready` — Caddy readiness: `503` while draining (`/tmp/draining`), `503` while a new slot is **gated** (`/app/gate/draining`, host file `./data/gates/<slot>/draining`), `503` when Postgres is unavailable; otherwise `200`.
 - **Rollout sequence** (`deploy/deploy.sh`):
   1. Pull the new image; ensure Postgres + MinIO are running (untouched unless their compose config changed) and the media bucket exists.
-  2. Create the promotion gate in the idle slot's gate volume; start/recreate the idle slot with the new image while the live slot serves all traffic.
+  2. Create the promotion gate file for the idle slot; start/recreate the idle slot with the new image while the live slot serves all traffic.
   3. Wait for Docker healthcheck `/api/health`; run a full SSR smoke test directly against the new container (`/`, `/offers`, `/products`, `/admin/login`).
   4. On failure: stop the new slot, leave the live slot serving, exit non-zero (state unchanged; gate remains for the next attempt).
   5. On success: remove the promotion gate, start/reload Caddy gracefully, record the active slot + tags in `.deploy-state`.
@@ -310,7 +310,8 @@ git add src/migrations && git commit
 |---|---|
 | Caddy returns 503 / empty replies | Check `/opt/gracewood/.deploy-state` for the active slot and `docker compose ps`; `curl -i http://127.0.0.1:8080/api/health` and `/api/ready` via `caddy_test`; inspect `docker compose logs caddy app_<slot>` |
 | New deploy fails | `deploy.sh` stops the failed slot and leaves the live slot serving; read the printed logs, fix, push again. State file is untouched on smoke failures |
-| Both slots gated (after interrupted first deploy) | Remove gate markers: `docker run --rm --user 0 -v gracewood_gate_blue:/g --entrypoint node <image> -e "require('fs').rmSync('/g/draining',{force:true})"` (same for green), or re-run `./deploy/deploy.sh <tag>` |
+| Both slots gated (after interrupted first deploy) | Remove gate markers: `rm -f data/gates/blue/draining data/gates/green/draining`, or re-run `./deploy/deploy.sh <tag>` |
+| Media upload fails with `column media._objectkey does not exist` | New migration pending — deploy the latest image (migrations run on boot), or `docker compose --profile tools run --rm tools npx payload migrate` |
 | Caddy certificate errors / no HTTPS | DNS still points elsewhere (parked/GoDaddy): set `A` records for apex + `www` to the VPS IP; check `docker compose logs caddy`; behind Cloudflare orange cloud, use a Cloudflare Origin Certificate |
 | App restarts / unhealthy | `docker compose logs app_<slot>` — usually bad `DATABASE_URL` (must use host `postgres`), missing `PAYLOAD_SECRET`, or missing `MINIO_ROOT_*`; `/api/health` returns the error body |
 | Media 404 / 502 | Check `docker compose ps minio`, bucket objects (`mc ls local/gracewood-media` inside the minio container) and `S3_*` values; `/media/<filename>` streams from MinIO server-side. Restore `minio_data` from a backup archive if needed |

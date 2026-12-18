@@ -8,6 +8,9 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/unit/**/*.test.ts', 'tests/int/**/*.int.spec.ts'],
+    // Integration tests share one Postgres database and clean up TST-QA rows in afterAll;
+    // running test files sequentially prevents cross-file cleanup races.
+    fileParallelism: false,
     testTimeout: 30000,
     hookTimeout: 60000,
   },

@@ -71,7 +71,7 @@ services:
     image: ghcr.io/benitojd/gracewood-industry:${BLUE_TAG:-latest}
     volumes:
       - private_files:/app/private-files
-      - gate_blue:/app/gate
+      - ./data/gates/blue:/app/gate:ro
     networks:
       edge:
         ipv4_address: 10.88.0.10
@@ -82,7 +82,7 @@ services:
     image: ghcr.io/benitojd/gracewood-industry:${GREEN_TAG:-latest}
     volumes:
       - private_files:/app/private-files
-      - gate_green:/app/gate
+      - ./data/gates/green:/app/gate:ro
     networks:
       edge:
         ipv4_address: 10.88.0.11
@@ -181,8 +181,6 @@ volumes:
   caddy_data:
   caddy_config:
   caddy_test_config:
-  gate_blue:
-  gate_green:
 
 networks:
   edge:
