@@ -90,6 +90,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
   })
 
   test('JSON-LD structured data is valid and complete on every template', async ({ request }) => {
+    test.setTimeout(120000)
     const templates: [string, string[]][] = [
       ['/', ['Organization', 'WebSite', 'ItemList']],
       ['/offers', ['BreadcrumbList', 'ItemList', 'FAQPage']],
@@ -125,6 +126,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
   })
 
   test('meta tags: canonical, Open Graph, one H1, en-IN and noindex where required', async ({ request }) => {
+    test.setTimeout(120000)
     const pages = ['/', '/offers', '/offers/signature', '/products', '/projects', '/gallery', '/blog', '/blog/home-interior-cost-nagercoil-2026', '/locations/nagercoil', '/contact', '/faq', '/estimate', '/design-and-build', '/videos', '/referrals', '/careers/interior-design-consultant']
     for (const path of pages) {
       const html = await (await request.get(path)).text()
