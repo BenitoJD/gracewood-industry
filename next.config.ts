@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
       { pathname: '/api/media/file/**' },
       // Object storage (MinIO / R2) served through the /media route
       { pathname: '/media/**' },
+      // Brand logo & static brand assets in /public
+      { pathname: '/logo/**' },
     ],
     remotePatterns: [
       // YouTube thumbnails for the video gallery

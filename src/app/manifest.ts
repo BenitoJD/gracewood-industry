@@ -8,8 +8,12 @@ export default function manifest(): MetadataRoute.Manifest {
       'Custom home interiors, modular kitchens, wardrobes and CNC-precision furniture — factory-direct from Nagercoil.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FAF7F2',
-    theme_color: '#1F3A32',
+    background_color: '#ffffff',
+    theme_color: '#814882',
     lang: 'en-IN',
+    icons: [
+      { src: '/logo/gracewood-logo-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/logo/gracewood-logo.png', sizes: '512x512', type: 'image/png' },
+    ],
   }
 }

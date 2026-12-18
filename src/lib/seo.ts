@@ -56,7 +56,7 @@ export function organizationSchema(site: SiteSettingsView) {
     slogan: site.tagline,
     description: site.description,
     url: SITE_URL,
-    logo: site.logo?.url ? absoluteUrl(site.logo.url) : undefined,
+    logo: site.logo?.url ? absoluteUrl(site.logo.url) : `${SITE_URL}/logo/gracewood-logo.png`,
     email: site.email,
     telephone: site.phoneE164,
     address: {
