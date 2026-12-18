@@ -183,7 +183,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
       },
       {
         image: null,
-        title: 'Spaces that feel like you: designed, built and installed by one team.',
+        title: 'Spaces that feel like you, designed, built and installed by one team.',
         badge: 'Book a Free Consultation',
         note: 'Free site measurement across Nagercoil & Kanyakumari district',
         href: '/contact',

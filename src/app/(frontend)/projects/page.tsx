@@ -60,7 +60,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
         eyebrow="Completed projects"
         title={
           <>
-            Homes we’ve delivered: <em className="font-light italic text-brass-light">in their own words.</em>
+            Homes we’ve delivered, <em className="font-light italic text-brass-light">in their own words.</em>
           </>
         }
         description="Every project below is a real home (shared with our clients’ consent). Open a case study to see the brief, materials, timeline and outcome, not just pretty photos."

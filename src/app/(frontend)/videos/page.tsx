@@ -115,7 +115,7 @@ export default async function VideosPage() {
             See the homes, the factory <em className="font-light italic text-brass-light">and the craft in motion.</em>
           </>
         }
-        description="Walkthroughs of our packages and finished homes, clips from our Nagercoil factory and honest words from clients: all in one place."
+        description="Walkthroughs of our packages and finished homes, clips from our Nagercoil factory and honest words from clients, all in one place."
         crumbs={[{ name: 'Video gallery', path: '/videos' }]}
       />
 
