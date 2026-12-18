@@ -171,7 +171,8 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <div>
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
       {/* ---------------- main column ---------------- */}
       <div>
         {/* steps */}
@@ -479,9 +480,11 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
 
         {settings.disclaimer ? <p className="mt-3 px-1 text-xs leading-relaxed text-muted">{settings.disclaimer}</p> : null}
       </aside>
+      </div>
 
+      {/* Lead form sits below the grid so the sticky summary can never overlap it */}
       {showForm ? (
-        <div id="estimate-lead-form" className="lg:col-span-2">
+        <div id="estimate-lead-form" className="mx-auto mt-10 max-w-3xl scroll-mt-28 md:mt-14">
           <LeadForm
             source="estimate"
             packageInterest={pkg.id}

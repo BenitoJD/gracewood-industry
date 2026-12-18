@@ -1,0 +1,120 @@
+import { expect, test } from '@playwright/test'
+import { trackErrors } from '../helpers/e2e'
+
+test.describe('Desktop navigation & footer', () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+
+  test('mega menu dropdowns (Rooms / Locations / Company) navigate correctly', async ({ page }) => {
+    const errors = trackErrors(page)
+    await page.goto('/', { waitUntil: 'networkidle' })
+
+    await page.getByRole('button', { name: /^Rooms/ }).hover()
+    await page.locator('header a[href="/products/kitchen"]').click()
+    await expect(page).toHaveURL(/\/products\/kitchen$/, { timeout: 15000 })
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Kitchen')
+
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: /^Locations/ }).hover()
+    await page.locator('header a[href="/locations/nagercoil"]').click()
+    await expect(page).toHaveURL(/\/locations\/nagercoil$/, { timeout: 15000 })
+
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: /^Company/ }).hover()
+    await page.locator('header a[href="/design-and-build"]').click()
+    await expect(page).toHaveURL(/\/design-and-build$/, { timeout: 15000 })
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('One team from first sketch')
+    expect(errors).toEqual([])
+  })
+
+  test('primary nav links work and mark the active page', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    const nav = page.locator('header nav[aria-label="Primary"]')
+    await nav.getByRole('link', { name: 'Offers', exact: true }).click()
+    await expect(page).toHaveURL(/\/offers$/)
+    await expect(nav.getByRole('link', { name: 'Offers', exact: true })).toHaveAttribute('aria-current', 'page')
+
+    await nav.getByRole('link', { name: 'Projects', exact: true }).click()
+    await expect(page).toHaveURL(/\/projects$/)
+    await expect(nav.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('aria-current', 'page')
+
+    await nav.getByRole('link', { name: 'Gallery', exact: true }).click()
+    await expect(page).toHaveURL(/\/gallery$/)
+
+    // Products trigger shows active state on inner product pages
+    await page.goto('/products/bedroom', { waitUntil: 'networkidle' })
+    await expect(nav.getByRole('button', { name: /^Rooms/ }).locator('span.bg-brass')).toHaveCount(1)
+  })
+
+  test('footer links, contact details and legal pages resolve', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    const footer = page.locator('footer')
+    await expect(footer).toContainText('+91 63740 43346')
+    await expect(footer).toContainText('Rajjakamangalam Road')
+    await expect(footer.locator('a[href^="tel:"]')).toHaveAttribute('href', 'tel:+916374043346')
+
+    await footer.getByRole('link', { name: 'Privacy Policy' }).click()
+    await expect(page).toHaveURL(/\/privacy-policy$/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Privacy Policy')
+
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await footer.locator('a[href="/videos"]').click()
+    await expect(page).toHaveURL(/\/videos$/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('in motion')
+
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await footer.getByRole('link', { name: 'Interiors in Tirunelveli' }).click()
+    await expect(page).toHaveURL(/\/locations\/tirunelveli$/)
+  })
+
+  test('keyboard users can reach the skip link first', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.keyboard.press('Tab')
+    const focusedText = await page.evaluate(() => document.activeElement?.textContent?.trim())
+    expect(focusedText).toBe('Skip to content')
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/#main$/)
+  })
+})
+
+test.describe('Mobile navigation drawer', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } as never)
+
+  test('drawer opens, locks scroll, exposes pinned contact links and closes cleanly', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const drawer = page.getByRole('dialog', { name: 'Menu' })
+    await expect(drawer).toBeVisible()
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden')
+
+    await expect(drawer.locator('a[href^="tel:"]').last()).toHaveAttribute('href', 'tel:+916374043346')
+    await expect(drawer.locator('a[href^="https://wa.me/916374043346"]').last()).toBeVisible()
+    await expect(drawer).toContainText('Search packages, products, guides')
+
+    await drawer.getByRole('button', { name: 'Close menu' }).click()
+    await expect(drawer).toBeHidden()
+    expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden')
+  })
+
+  test('drawer search, Offers accordion and Company links navigate and auto-close', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    let drawer = page.getByRole('dialog', { name: 'Menu' })
+    await drawer.getByRole('link', { name: /Search packages, products, guides/ }).click()
+    await expect(page).toHaveURL(/\/search$/)
+    await expect(drawer).toBeHidden()
+
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    drawer = page.getByRole('dialog', { name: 'Menu' })
+    await drawer.locator('summary', { hasText: 'Offers' }).click()
+    await drawer.locator('a[href="/offers/signature"]').click()
+    await expect(page).toHaveURL(/\/offers\/signature$/)
+    await expect(drawer).toBeHidden()
+
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    drawer = page.getByRole('dialog', { name: 'Menu' })
+    await drawer.locator('summary', { hasText: 'Company' }).click()
+    await drawer.locator('a[href="/design-and-build"]').click()
+    await expect(page).toHaveURL(/\/design-and-build$/, { timeout: 15000 })
+    await expect(drawer).toBeHidden()
+  })
+})

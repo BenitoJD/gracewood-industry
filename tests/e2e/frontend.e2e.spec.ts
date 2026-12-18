@@ -1,35 +1,119 @@
-import { test, expect } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
-test.describe('Frontend', () => {
-  test('homepage renders with brand title and hero', async ({ page }) => {
-    await page.goto('http://localhost:3000')
+const PUBLIC_ROUTES = [
+  '/',
+  '/offers',
+  '/offers/craft',
+  '/offers/signature',
+  '/offers/signature-luxe',
+  '/products',
+  '/products/kitchen',
+  '/products/bedroom',
+  '/products/kitchen/l-shape-kitchen',
+  '/products/kitchen/l-shape-kitchen/ivory-arch',
+  '/projects',
+  '/projects/chettikulam-courtyard-home',
+  '/projects/kanyakumari-coastal-retreat',
+  '/gallery',
+  '/testimonials',
+  '/testimonials/priya-karthik',
+  '/blog',
+  '/blog/modular-kitchen-layouts-explained',
+  '/blog/home-interior-cost-nagercoil-2026',
+  '/blog/category/kitchen-ideas',
+  '/locations',
+  '/locations/nagercoil',
+  '/locations/kanyakumari',
+  '/locations/tirunelveli',
+  '/locations/thiruvananthapuram',
+  '/locations/nagercoil/services/kitchen-wardrobes',
+  '/locations/tirunelveli/services/cnc-cutting',
+  '/showrooms/nagercoil',
+  '/services',
+  '/services/cnc-cutting',
+  '/services/panel-processing',
+  '/design-and-build',
+  '/videos',
+  '/referrals',
+  '/about',
+  '/factory',
+  '/contact',
+  '/faq',
+  '/careers',
+  '/careers/interior-design-consultant',
+  '/careers/cnc-machine-operator',
+  '/estimate',
+  '/style-quiz',
+  '/search?q=kitchen',
+  '/search',
+  '/sitemap',
+  '/privacy-policy',
+  '/terms',
+  '/thank-you',
+]
 
-    await expect(page).toHaveTitle(/Gracewood Industry/)
-
-    const heading = page.locator('h1').first()
-    await expect(heading).toContainText('Factory-made interiors')
+test.describe('Public site smoke tests', () => {
+  test('all public routes return HTTP 200', async ({ request }) => {
+    test.setTimeout(120000)
+    for (const route of PUBLIC_ROUTES) {
+      const res = await request.get(route)
+      expect(res.status(), route).toBe(200)
+    }
   })
 
-  test('offers page lists packages', async ({ page }) => {
-    await page.goto('http://localhost:3000/offers')
-    await expect(page.locator('body')).toContainText('Signature')
+  test('homepage renders brand title, hero, navigation and structured sections', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await expect(page).toHaveTitle(/Gracewood Industry/)
+    await expect(page.locator('h1').first()).toContainText('Factory-made interiors')
+    await expect(page.getByRole('heading', { name: 'Clear packages. Honest prices.' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Every room, made to measure' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Homes we’ve delivered' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'What families say about us' })).toBeVisible()
+    await page.getByRole('heading', { name: 'Questions people ask before they start' }).scrollIntoViewIfNeeded()
+    await expect(page.getByRole('heading', { name: 'Questions people ask before they start' })).toBeVisible()
+  })
+
+  test('offers page lists all three packages with prices and comparison table', async ({ page }) => {
+    await page.goto('/offers', { waitUntil: 'networkidle' })
+    for (const t of ['Craft', 'Signature', 'Signature Luxe']) await expect(page.getByRole('heading', { name: t, exact: true }).first()).toBeVisible()
+    await expect(page.locator('main')).toContainText('₹5.65 Lac')
+    await expect(page.locator('main')).toContainText('₹11.4 Lac')
+    await expect(page.locator('main')).toContainText('₹16.5 Lac')
+    await expect(page.getByRole('heading', { name: 'Compare the packages at a glance' })).toBeVisible()
+  })
+
+  test('package detail shows room-by-room inclusions, sticky price card and enquiry form', async ({ page }) => {
+    await page.goto('/offers/signature', { waitUntil: 'networkidle' })
+    await expect(page.locator('h1')).toContainText('Signature')
+    await expect(page.locator('main')).toContainText('₹11.4 Lac')
+    await expect(page.getByRole('heading', { name: 'Modular Kitchen' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Hettich soft-close hardware & accessories' }).or(page.getByText('Hettich soft-close hardware & accessories').first())).toBeVisible()
+    await expect(page.locator('#enquiry form')).toBeVisible()
+  })
+
+  test('product model page shows price, specs and enquiry form', async ({ page }) => {
+    await page.goto('/products/kitchen/l-shape-kitchen/ivory-arch', { waitUntil: 'networkidle' })
+    await expect(page.locator('h1')).toContainText('Ivory Arch L-Shape Kitchen')
+    await expect(page.locator('main')).toContainText('From ₹1,85,000')
+    await expect(page.getByRole('heading', { name: 'Specifications' })).toBeVisible()
+    await expect(page.locator('#product-enquiry form')).toBeVisible()
   })
 
   test('estimate page renders the estimator', async ({ page }) => {
-    await page.goto('http://localhost:3000/estimate')
+    await page.goto('/estimate', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('Which package fits your home')
   })
 
   test('GEO endpoints: llms.txt, llms-full.txt and robots.txt expose AI crawler policy', async ({ request }) => {
-    const llms = await request.get('http://localhost:3000/llms.txt')
+    const llms = await request.get('/llms.txt')
     expect(llms.ok()).toBeTruthy()
     expect(await llms.text()).toContain('# Gracewood Industry')
 
-    const full = await request.get('http://localhost:3000/llms-full.txt')
+    const full = await request.get('/llms-full.txt')
     expect(full.ok()).toBeTruthy()
     expect(await full.text()).toContain('## Package offers')
 
-    const robots = await request.get('http://localhost:3000/robots.txt')
+    const robots = await request.get('/robots.txt')
     const robotsTxt = await robots.text()
     expect(robotsTxt).toContain('OAI-SearchBot')
     expect(robotsTxt).toContain('PerplexityBot')
@@ -37,29 +121,54 @@ test.describe('Frontend', () => {
   })
 
   test('city × service landing page and blog quick answer render', async ({ page }) => {
-    await page.goto('http://localhost:3000/locations/nagercoil/services/kitchen-wardrobes')
+    await page.goto('/locations/nagercoil/services/kitchen-wardrobes', { waitUntil: 'networkidle' })
     await expect(page.locator('h1').first()).toContainText('Kitchen & Wardrobes in Nagercoil')
+    await expect(page.getByRole('heading', { name: 'What’s included' })).toBeVisible()
 
-    await page.goto('http://localhost:3000/blog/home-interior-cost-nagercoil-2026')
+    await page.goto('/blog/home-interior-cost-nagercoil-2026', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('Quick answer')
     await expect(page.locator('body')).toContainText('Key takeaways')
   })
 
   test('D’LIFE-parity pages: search, testimonials detail, Design ’N’ Build, videos & referrals', async ({ page }) => {
-    await page.goto('http://localhost:3000/search?q=kitchen')
+    await page.goto('/search?q=kitchen', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('results for')
     await expect(page.locator('body')).toContainText('Signature')
 
-    await page.goto('http://localhost:3000/testimonials/priya-karthik')
+    await page.goto('/testimonials/priya-karthik', { waitUntil: 'networkidle' })
     await expect(page.locator('h1').first()).toContainText('Priya')
 
-    await page.goto('http://localhost:3000/design-and-build')
+    await page.goto('/design-and-build', { waitUntil: 'networkidle' })
     await expect(page.locator('h1').first()).toContainText('One team from first sketch')
 
-    await page.goto('http://localhost:3000/videos')
+    await page.goto('/videos', { waitUntil: 'networkidle' })
     await expect(page.locator('h1').first()).toContainText('in motion')
 
-    await page.goto('http://localhost:3000/referrals')
+    await page.goto('/referrals', { waitUntil: 'networkidle' })
     await expect(page.locator('h1').first()).toContainText('Know someone planning their home')
+  })
+
+  test('unknown routes return the branded 404 page with helpful links', async ({ page }) => {
+    const res = await page.goto('/this-page-does-not-exist', { waitUntil: 'networkidle' })
+    expect(res?.status()).toBe(404)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('never cut')
+    await page.getByRole('link', { name: 'Back to home' }).click()
+    await expect(page).toHaveURL(/\/$/)
+  })
+
+  test('legacy Firebase URLs redirect permanently to their new pages', async ({ request }) => {
+    const redirects: [string, string][] = [
+      ['/cnc_cutting.html', '/services/cnc-cutting'],
+      ['/panel_processing.html', '/services/panel-processing'],
+      ['/furniture_manufacturing.html', '/services/furniture-manufacturing'],
+      ['/assembly.html', '/services/assembly'],
+      ['/quality_control.html', '/services/quality-control'],
+      ['/index.html', '/'],
+    ]
+    for (const [from, to] of redirects) {
+      const res = await request.get(from, { maxRedirects: 0 })
+      expect(res.status(), `${from} status`).toBe(301)
+      expect(res.headers()['location'], from).toBe(to)
+    }
   })
 })

@@ -1,6 +1,6 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
-import { cache } from 'react'
+import { cache } from './cache'
 import type {
   Author,
   BlogCategory,
@@ -22,30 +22,14 @@ import type {
   Testimonial,
   Video,
 } from '@/payload-types'
-import { normalizeMediaUrl } from './format'
 import { DEFAULT_WHATSAPP_MESSAGE, SITE_FALLBACK } from './site'
 
 /* ------------------------------------------------------------------ */
-/* helpers                                                             */
+/* helpers (re-exported from relations.ts so existing imports keep working) */
 /* ------------------------------------------------------------------ */
 
-export function one<T>(value: T | number | null | undefined): T | null {
-  return value && typeof value === 'object' ? (value as T) : null
-}
-
-export function many<T>(value: (T | number)[] | null | undefined): T[] {
-  if (!value) return []
-  return value.filter((v): v is T => Boolean(v) && typeof v === 'object')
-}
-
-export function mediaUrl(media: Media | number | null | undefined): string | null {
-  const m = one(media)
-  return m?.url ? normalizeMediaUrl(m.url) : null
-}
-
-export function mediaAlt(media: Media | number | null | undefined): string {
-  return one(media)?.alt || ''
-}
+import { many, mediaAlt, mediaUrl, one } from './relations'
+export { many, mediaAlt, mediaUrl, one }
 
 async function db() {
   return getPayload({ config })
@@ -351,7 +335,8 @@ export const getAllProducts = cache(async (): Promise<Product[]> => {
       where: { isActive: { equals: true } },
       sort: 'sortOrder',
       limit: 500,
-      depth: 1,
+      // depth 2: product → category (type) → parent (room), needed to build /products/room/type/model URLs
+      depth: 2,
     })
     return res.docs
   } catch {

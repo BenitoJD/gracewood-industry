@@ -107,7 +107,7 @@ export async function GET() {
     '',
     '## Locations',
     '',
-    ...locations.map((l) => `- [Home interiors in ${l.city}, ${l.state}](${SITE_URL}/locations/${l.city}): ${l.tagline}${l.areasServed?.length ? ` Areas: ${l.areasServed.join(', ')}.` : ''}`),
+    ...locations.map((l) => `- [Home interiors in ${l.city}, ${l.state}](${SITE_URL}/locations/${l.slug}): ${l.tagline}${l.areasServed?.length ? ` Areas: ${l.areasServed.join(', ')}.` : ''}`),
     ...showrooms.map((s) => `- [${s.name}](${SITE_URL}/showrooms/${s.slug}): ${s.address}. ${s.phones?.join(', ') || ''}. ${s.hours || ''}`),
     '',
     '## Completed projects',

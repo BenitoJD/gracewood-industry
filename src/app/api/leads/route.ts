@@ -56,6 +56,9 @@ const leadSchema = z.object({
 type Bucket = { count: number; resetAt: number }
 const rateBuckets = new Map<string, Bucket>()
 
+/** Allow up to 15 submissions per IP in a rolling 10-minute window (shared office/NAT IPs included). */
+const RATE_LIMIT_MAX = 15
+
 function rateLimited(key: string): boolean {
   const now = Date.now()
   const windowMs = 10 * 60 * 1000
@@ -68,7 +71,7 @@ function rateLimited(key: string): boolean {
   if (rateBuckets.size > 5000) {
     for (const [k, b] of rateBuckets) if (b.resetAt < now) rateBuckets.delete(k)
   }
-  return bucket.count > 8
+  return bucket.count > RATE_LIMIT_MAX
 }
 
 function normalizePhone(raw: string): string {

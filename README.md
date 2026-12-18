@@ -55,7 +55,9 @@ Seeded admin (local only): `admin@gracewoodindustry.com` / `SEED_ADMIN_PASSWORD`
 | `npm run seed:art` | Regenerate all seeded editorial scene illustrations + the home hero image (links it in Site Settings → Brand → heroImage) |
 | `npm run generate:types` / `generate:importmap` | Regenerate Payload types / admin import map |
 | `npm run lint` / `npx tsc --noEmit` | Lint & typecheck |
-| `npm run test:int` / `npm run test:e2e` | Vitest integration / Playwright E2E (6 tests) |
+| `npm run test:unit` | Vitest unit tests (fast, no DB) |
+| `npm run test:int` | Vitest unit + integration tests (82 tests, needs local DB) |
+| `npm run test:e2e` | Playwright E2E — forms, tools, navigation, SEO/GEO, admin, responsive matrix (56 tests) |
 
 ## Deployment
 
@@ -74,6 +76,7 @@ Full runbook (server hardening, DNS/TLS, Cloudflare, migrations, backups/restore
 - **[Master Plan (v1)](docs/MASTER-PLAN.md)** — architecture, sitemap, parity checklist, differentiators, CRM flow, CMS schema, SEO plan, design system, roadmap
 - **[Deployment & Operations Runbook](docs/DEPLOYMENT.md)**
 - **[SEO + GEO Playbook](docs/SEO-GEO-PLAYBOOK.md)** — technical SEO & Generative Engine Optimization built into the site (`llms.txt`, `llms-full.txt`, AI crawler policy, answer-first content, JSON-LD), plus local/geographic SEO and a monthly action plan
+- **[Testing Guide](docs/TESTING.md)** — 138 automated checks (82 Vitest unit/integration + 56 Playwright E2E across forms, tools, navigation, SEO/GEO, admin and 10 device shapes), bugs caught by the suite, how to add tests and a manual QA checklist
 - **Research reports** — 10 deep-dive audits in [`docs/research/`](docs/research/):
   [01 Site audit](docs/research/01-site-page-audit.md) · [02 Lead capture](docs/research/02-lead-capture-audit.md) · [03 Offers & catalog](docs/research/03-offers-catalog-analysis.md) · [04 SEO & content](docs/research/04-seo-content-audit.md) · [05 Competitor benchmark](docs/research/05-competitor-benchmark.md) · [06 Portfolio & trust](docs/research/06-portfolio-trust-audit.md) · [07 Payload & CRM](docs/research/07-payload-crm-architecture.md) · [08 Infrastructure & security](docs/research/08-infrastructure-vps-security.md) · [09 UX & design system](docs/research/09-ux-design-brief.md) · [10 Product strategy](docs/research/10-product-strategy-v1.md)
 

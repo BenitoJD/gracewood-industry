@@ -24,6 +24,7 @@ export function ApplyForm({ jobId, jobTitle }: { jobId: number; jobTitle: string
     const form = e.currentTarget
     const fd = new FormData(form)
     fd.set('formStartedAt', String(startedAt.current))
+    fd.set('consent', consent ? 'on' : '')
     if (!consent) {
       setError('Please allow us to store your application.')
       return

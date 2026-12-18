@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { mediaAlt, mediaUrl, one, type SiteSettingsView } from './data'
+import { mediaAlt, mediaUrl, one } from './relations'
+import type { SiteSettingsView } from './data'
 import type { Faq, GalleryAlbum, Location, Media, Post, Product, Project, Service, Showroom } from './types'
 
 export const SITE_URL = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')

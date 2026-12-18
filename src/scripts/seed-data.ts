@@ -1000,7 +1000,7 @@ export const BLOG_POSTS = [
       'U-shape gives maximum counter space for joint families (9–10 ft+ width)',
       'Island kitchens need 4–5 ft clearance on all sides',
     ],
-    faqQuestions: ['What materials do you use?', 'How long does a project take?'],
+    faqQuestions: ['How long does a project take?'],
     readTimeMinutes: 5,
     isFeatured: false,
     content: lexicalDoc([
@@ -1036,7 +1036,7 @@ export const BLOG_POSTS = [
       'Nesting cuts reduce material waste and lower cost',
       'Every order passes material-intake, in-process and pre-dispatch quality checks',
     ],
-    faqQuestions: ['What materials do you use?', 'What warranty do you offer?'],
+    faqQuestions: ['Which materials do you use?', 'What warranty do you offer?'],
     readTimeMinutes: 5,
     isFeatured: false,
     content: lexicalDoc([

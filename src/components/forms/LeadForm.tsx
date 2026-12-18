@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import Script from 'next/script'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { cn, waLink } from '@/lib/format'
 import { SITE_FALLBACK } from '@/lib/site'
@@ -146,6 +146,8 @@ export function LeadForm({
   id,
 }: LeadFormProps) {
   const isCompact = variant === 'compact'
+  const uid = useId()
+  const fid = (name: string) => `lead-${name}-${uid}`
   const [step, setStep] = useState(0)
   const [values, setValues] = useState<Values>({
     city: defaultCity,
@@ -294,7 +296,7 @@ export function LeadForm({
       interestLabel ? ` about ${interestLabel}` : ''
     }. Please share the next steps.`
     return (
-      <div className={cn('rounded-card border border-line bg-card p-6 text-center md:p-8', className)} role="status" aria-live="polite">
+      <div id={id} className={cn('rounded-card border border-line bg-card p-6 text-center md:p-8', className)} role="status" aria-live="polite">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-success/10">
           <CheckCircle2 className="size-8 text-success" aria-hidden="true" />
         </span>
@@ -363,9 +365,9 @@ export function LeadForm({
 
         {isCompact ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Your name" htmlFor="lead-name" required>
+            <Field label="Your name" htmlFor={fid('name')} required>
               <input
-                id="lead-name"
+                id={fid('name')}
                 name="name"
                 autoComplete="name"
                 className={inputCls}
@@ -375,9 +377,9 @@ export function LeadForm({
                 required
               />
             </Field>
-            <Field label="Mobile number" htmlFor="lead-phone" required>
+            <Field label="Mobile number" htmlFor={fid('phone')} required>
               <input
-                id="lead-phone"
+                id={fid('phone')}
                 name="phone"
                 type="tel"
                 inputMode="tel"
@@ -394,9 +396,9 @@ export function LeadForm({
 
         {!isCompact && step === 0 ? (
           <div className="grid gap-5">
-            <Field label="City or town" htmlFor="lead-city" required>
+            <Field label="City or town" htmlFor={fid('city')} required>
               <input
-                id="lead-city"
+                id={fid('city')}
                 name="city"
                 autoComplete="address-level2"
                 className={inputCls}
@@ -406,7 +408,7 @@ export function LeadForm({
                 required
               />
             </Field>
-            <Field label="What kind of property is it?" htmlFor="lead-project-type">
+            <Field label="What kind of property is it?" htmlFor={fid('project-type')}>
               <ChipGroup
                 options={PROJECT_TYPES}
                 value={values.projectType}
@@ -414,7 +416,7 @@ export function LeadForm({
                 ariaLabel="Property type"
               />
             </Field>
-            <Field label="Home size" htmlFor="lead-bhk">
+            <Field label="Home size" htmlFor={fid('bhk')}>
               <ChipGroup
                 options={BHK_OPTIONS.map((b) => ({ label: b, value: b }))}
                 value={values.bhk}
@@ -427,15 +429,15 @@ export function LeadForm({
 
         {!isCompact && step === 1 ? (
           <div className="grid gap-5">
-            <Field label="Approximate budget" htmlFor="lead-budget">
+            <Field label="Approximate budget" htmlFor={fid('budget')}>
               <ChipGroup options={BUDGET_OPTIONS} value={values.budget} onChange={(v) => set('budget', v)} ariaLabel="Budget" />
             </Field>
-            <Field label="When would you like to start?" htmlFor="lead-timeline">
+            <Field label="When would you like to start?" htmlFor={fid('timeline')}>
               <ChipGroup options={TIMELINE_OPTIONS} value={values.timeline} onChange={(v) => set('timeline', v)} ariaLabel="Timeline" />
             </Field>
-            <Field label="Anything specific we should know?" htmlFor="lead-message" hint="Optional">
+            <Field label="Anything specific we should know?" htmlFor={fid('message')} hint="Optional">
               <textarea
-                id="lead-message"
+                id={fid('message')}
                 name="message"
                 rows={3}
                 className={cn(inputCls, 'h-auto py-3')}
@@ -449,9 +451,9 @@ export function LeadForm({
 
         {!isCompact && step === 2 ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Your name" htmlFor="lead-name" required>
+            <Field label="Your name" htmlFor={fid('name')} required>
               <input
-                id="lead-name"
+                id={fid('name')}
                 name="name"
                 autoComplete="name"
                 className={inputCls}
@@ -461,9 +463,9 @@ export function LeadForm({
                 required
               />
             </Field>
-            <Field label="Mobile number" htmlFor="lead-phone" required>
+            <Field label="Mobile number" htmlFor={fid('phone')} required>
               <input
-                id="lead-phone"
+                id={fid('phone')}
                 name="phone"
                 type="tel"
                 inputMode="tel"
@@ -475,9 +477,9 @@ export function LeadForm({
                 required
               />
             </Field>
-            <Field label="Email" htmlFor="lead-email" hint="Optional — for your estimate copy" className="sm:col-span-2">
+            <Field label="Email" htmlFor={fid('email')} hint="Optional — for your estimate copy" className="sm:col-span-2">
               <input
-                id="lead-email"
+                id={fid('email')}
                 name="email"
                 type="email"
                 autoComplete="email"
