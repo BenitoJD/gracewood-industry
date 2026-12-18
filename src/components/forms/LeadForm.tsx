@@ -402,7 +402,7 @@ export function LeadForm({
                 name="city"
                 autoComplete="address-level2"
                 className={inputCls}
-                placeholder="e.g. Nagercoil, Tirunelveli, Thiruvananthapuram"
+                placeholder="e.g. Nagercoil, Kanyakumari"
                 value={values.city}
                 onChange={(e) => set('city', e.target.value)}
                 required

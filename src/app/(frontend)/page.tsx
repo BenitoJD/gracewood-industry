@@ -101,7 +101,7 @@ export default async function HomePage() {
       image: site.heroImage ?? one(kitchen?.heroImage),
       title: 'Spaces that feel like you — designed, built and installed by one team.',
       badge: 'Book a Free Consultation',
-      note: 'Free site measurement across Kanyakumari, Tirunelveli & Thiruvananthapuram',
+      note: 'Free site measurement across Nagercoil & Kanyakumari district',
       href: '/contact',
     },
     {
@@ -324,7 +324,7 @@ export default async function HomePage() {
               <div className="mt-4 space-y-4 text-[14.5px] leading-[1.78] text-[#4c4c4c] md:text-[15px]">
                 <p>
                   Gracewood Industry is a factory-direct home interior company in Chettikulam, Nagercoil, designing and building complete
-                  interiors across Kanyakumari, Tirunelveli and Thiruvananthapuram. From modular kitchens and fitted wardrobes to TV
+                  interiors across Nagercoil and the Kanyakumari district. From modular kitchens and fitted wardrobes to TV
                   units, pooja units and full-home woodwork, every panel is cut on our own CNC machines to 0.1 mm precision.
                 </p>
                 <p>

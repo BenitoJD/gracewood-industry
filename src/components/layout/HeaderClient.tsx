@@ -119,9 +119,11 @@ export function HeaderClient(props: HeaderProps) {
     ) || pathname.startsWith('/projects')
   const productsActive = pathname.startsWith('/products')
   const locationsActive = pathname.startsWith('/locations') || pathname.startsWith('/showrooms')
-  const citiesText = locations.length
-    ? locations.map((l) => l.city.toUpperCase()).join(' - ')
-    : 'NAGERCOIL - KANYAKUMARI - TIRUNELVELI - THIRUVANANTHAPURAM'
+  // Service area shown in the top utility bar: Nagercoil & Kanyakumari district only.
+  const tickerLocations = locations.filter((l) => /nagercoil|kanyakumari/i.test(l.city))
+  const citiesText = tickerLocations.length
+    ? tickerLocations.map((l) => l.city.toUpperCase()).join(' - ')
+    : 'NAGERCOIL - KANYAKUMARI'
 
   const groupedLocations = locations.reduce<Record<string, HeaderLocation[]>>((acc, l) => {
     const key = l.state || 'Tamil Nadu'
@@ -208,8 +210,8 @@ export function HeaderClient(props: HeaderProps) {
                     <ChevronDown className="size-3 opacity-70 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
                   </button>
                   <div className={cn(panelCls, 'right-0 w-[260px]')}>
-                    {locations.length ? (
-                      locations.map((l) => (
+                    {tickerLocations.length ? (
+                      tickerLocations.map((l) => (
                         <a
                           key={l.slug}
                           href={`tel:${telHref(l.phone, phoneE164)}`}
