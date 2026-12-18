@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDown, Phone, Search, X } from 'lucide-react'
+import { ChevronDown, Clock, Mail, MapPin, Phone, Search, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -19,6 +19,7 @@ export type HeaderProps = {
   whatsappHref: string
   email: string
   hours: string
+  addressLines: string[]
   tickerCities: string[]
   rooms: HeaderRoom[]
   packages: HeaderPackage[]
@@ -67,7 +68,7 @@ function telHref(raw: string | null | undefined, fallback: string) {
 }
 
 export function HeaderClient(props: HeaderProps) {
-  const { phone, phoneE164, whatsappHref, rooms, packages, locations, tickerCities } = props
+  const { phone, phoneE164, whatsappHref, email, hours, addressLines, rooms, packages, locations, tickerCities } = props
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname() || '/'
@@ -125,6 +126,14 @@ export function HeaderClient(props: HeaderProps) {
   const citiesText = tickerCities.length
     ? tickerCities.map((c) => c.toUpperCase()).join(' - ')
     : 'NAGERCOIL - KANYAKUMARI'
+  // Top utility bar: locality from the saved address (e.g. "Chettikulam, Nagercoil").
+  const locality = addressLines[1] || addressLines[0] || 'Chettikulam, Nagercoil'
+  const metaLinkCls = cn(
+    'inline-flex min-w-0 items-center gap-1.5 uppercase leading-none tracking-[0.02em] transition-colors duration-300',
+    lightText ? 'text-white/90 hover:text-white' : 'text-[#4c4c4c] hover:text-[#814882]',
+  )
+  const metaTextCls = lightText ? 'text-white/90' : 'text-[#4c4c4c]'
+  const metaRuleCls = cn('h-3.5 w-px shrink-0', lightText ? 'bg-white/25' : 'bg-[#d9d9d9]')
 
   const groupedLocations = locations.reduce<Record<string, HeaderLocation[]>>((acc, l) => {
     const key = l.state || 'Tamil Nadu'
@@ -190,55 +199,81 @@ export function HeaderClient(props: HeaderProps) {
             {!scrolled ? (
               <div
                 className={cn(
-                  'hidden h-[41px] items-center justify-end gap-5 border-b px-0 text-[13px] lg:flex xl:text-[14px]',
+                  'hidden h-[41px] items-center justify-between gap-5 border-b px-0 text-[12.5px] lg:flex xl:text-[13.5px]',
                   lightText ? 'border-white/20 text-white' : 'border-[#e5e5e5] text-[#4c4c4c]',
                 )}
               >
-                <p className="ml-auto min-w-0 truncate uppercase leading-none tracking-[0.02em]">{citiesText}</p>
-                <div className="group relative shrink-0">
-                  <button
-                    type="button"
+                {/* Left: visit / call / write details from Site Settings → Contact */}
+                <div className="flex min-w-0 items-center gap-4 xl:gap-5">
+                  <Link href="/contact" className={metaLinkCls}>
+                    <MapPin className="size-3.5 shrink-0 opacity-80" aria-hidden="true" />
+                    <span className="truncate">{locality}</span>
+                  </Link>
+                  <span className={cn('hidden xl:block', metaRuleCls)} aria-hidden="true" />
+                  {hours ? (
+                    <span className={cn('hidden items-center gap-1.5 whitespace-nowrap uppercase leading-none tracking-[0.02em] xl:inline-flex', metaTextCls)}>
+                      <Clock className="size-3.5 shrink-0 opacity-80" aria-hidden="true" />
+                      {hours}
+                    </span>
+                  ) : null}
+                  <span className={cn('hidden min-[1500px]:block', metaRuleCls)} aria-hidden="true" />
+                  <a
+                    href={`mailto:${email}`}
+                    className={cn(metaLinkCls, 'hidden min-[1500px]:inline-flex normal-case tracking-normal')}
+                  >
+                    <Mail className="size-3.5 shrink-0 opacity-80" aria-hidden="true" />
+                    <span className="truncate">{email}</span>
+                  </a>
+                </div>
+
+                {/* Right: service area, call dropdown and search */}
+                <div className="flex shrink-0 items-center gap-5 text-[13px] xl:text-[14px]">
+                  <p className="min-w-0 truncate uppercase leading-none tracking-[0.02em]">{citiesText}</p>
+                  <div className="group relative shrink-0">
+                    <button
+                      type="button"
+                      className={cn(
+                        'flex h-[25px] items-center gap-2.5 transition-colors duration-300',
+                        lightText ? 'text-white' : 'text-[#4c4c4c] hover:text-[#814882]',
+                      )}
+                      aria-haspopup="true"
+                    >
+                      <span className="grid size-[25px] place-items-center rounded-full bg-[#814882]">
+                        <Phone className="size-[11px] fill-white text-white" aria-hidden="true" />
+                      </span>
+                      <span className="text-[14px] uppercase leading-none tracking-[0.02em] xl:text-[15px]">Call Now</span>
+                      <ChevronDown className="size-3 opacity-70 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
+                    </button>
+                    <div className={cn(panelCls, 'right-0 w-[260px]')}>
+                      {tickerLocations.length ? (
+                        tickerLocations.map((l) => (
+                          <a
+                            key={l.slug}
+                            href={`tel:${telHref(l.phone, phoneE164)}`}
+                            className="flex items-center justify-between gap-3 px-5 py-2.5 text-[13px] transition-colors duration-200 hover:bg-[#814882] hover:text-white"
+                          >
+                            <span className="font-medium uppercase">{l.city}</span>
+                            <span>{prettyPhone(l.phone, phone)}</span>
+                          </a>
+                        ))
+                      ) : (
+                        <a href={`tel:${phoneE164}`} className="block px-5 py-2.5 text-[13px] text-[#4c4c4c]">
+                          {phone}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <Link
+                    href="/search"
+                    aria-label="Search the website"
                     className={cn(
-                      'flex h-[25px] items-center gap-2.5 transition-colors duration-300',
+                      'grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300',
                       lightText ? 'text-white' : 'text-[#4c4c4c] hover:text-[#814882]',
                     )}
-                    aria-haspopup="true"
                   >
-                    <span className="grid size-[25px] place-items-center rounded-full bg-[#814882]">
-                      <Phone className="size-[11px] fill-white text-white" aria-hidden="true" />
-                    </span>
-                    <span className="text-[14px] uppercase leading-none tracking-[0.02em] xl:text-[15px]">Call Now</span>
-                    <ChevronDown className="size-3 opacity-70 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
-                  </button>
-                  <div className={cn(panelCls, 'right-0 w-[260px]')}>
-                    {tickerLocations.length ? (
-                      tickerLocations.map((l) => (
-                        <a
-                          key={l.slug}
-                          href={`tel:${telHref(l.phone, phoneE164)}`}
-                          className="flex items-center justify-between gap-3 px-5 py-2.5 text-[13px] transition-colors duration-200 hover:bg-[#814882] hover:text-white"
-                        >
-                          <span className="font-medium uppercase">{l.city}</span>
-                          <span>{prettyPhone(l.phone, phone)}</span>
-                        </a>
-                      ))
-                    ) : (
-                      <a href={`tel:${phoneE164}`} className="block px-5 py-2.5 text-[13px] text-[#4c4c4c]">
-                        {phone}
-                      </a>
-                    )}
-                  </div>
+                    <Search className="size-4" aria-hidden="true" />
+                  </Link>
                 </div>
-                <Link
-                  href="/search"
-                  aria-label="Search the website"
-                  className={cn(
-                    'grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300',
-                    lightText ? 'text-white' : 'text-[#4c4c4c] hover:text-[#814882]',
-                  )}
-                >
-                  <Search className="size-4" aria-hidden="true" />
-                </Link>
               </div>
             ) : null}
 
