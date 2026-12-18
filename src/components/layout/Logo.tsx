@@ -2,7 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { cn } from '@/lib/format'
 
-const LOGO_SRC = '/logo/gracewood-logo.png'
+// v=2 busts browser / Next Image caches of the old white-backed PNG (the optimizer caches by URL for hours).
+const LOGO_SRC = '/logo/gracewood-logo.png?v=2'
 
 /**
  * Gracewood Industry brand mark: the official GW wood-grain logo on a transparent background,
