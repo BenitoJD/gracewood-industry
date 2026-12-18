@@ -39,6 +39,63 @@ jobs:
       - name: Build
         run: npm run build
 
+  tests:
+    name: Unit, integration & E2E tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18.7-alpine
+        env:
+          POSTGRES_USER: gracewood
+          POSTGRES_PASSWORD: gracewood_ci
+          POSTGRES_DB: gracewood_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gracewood -d gracewood_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://gracewood:gracewood_ci@localhost:5432/gracewood_test
+      PAYLOAD_SECRET: ci-test-secret-not-used-in-production
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      SEED_ADMIN_PASSWORD: GracewoodCI@2026!
+      NODE_OPTIONS: --no-deprecation
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Seed test database & media artwork
+        run: |
+          npm run seed
+          npm run seed:art
+
+      - name: Vitest — unit & integration suites
+        run: npm run test:int
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright — end-to-end suite
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
+
   docker:
     name: Build & push image to GHCR
     needs: checks
