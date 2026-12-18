@@ -75,7 +75,7 @@ export default async function GalleryPage({ searchParams }: Props) {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="See something you like?" title="Tell us which room caught your eye: we’ll recreate the look for your home." defaultCity="" />
+      <CtaBand eyebrow="See something you like?" title="Tell us which room caught your eye, and we’ll recreate the look for your home." defaultCity="" />
     </>
   )
 }

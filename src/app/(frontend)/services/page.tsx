@@ -51,7 +51,7 @@ export default async function ServicesPage() {
           <SectionHeading
             eyebrow="Our expertise"
             title="Six services that build your home"
-            description="Whether you are a homeowner planning interiors or an architect, builder or hotel sourcing precision components: we handle the full chain."
+            description="Whether you are a homeowner planning interiors or an architect, builder or hotel sourcing precision components, and we handle the full chain."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
@@ -68,7 +68,7 @@ export default async function ServicesPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Need components or a full interior?" title="Send us your drawings or requirements: we’ll quote in 48 hours." points={['CNC cutting from CAD files', 'Bulk orders for builders, hotels and offices', 'Factory-direct rates, itemised quotes']} />
+      <CtaBand eyebrow="Need components or a full interior?" title="Send us your drawings or requirements, and we’ll quote in 48 hours." points={['CNC cutting from CAD files', 'Bulk orders for builders, hotels and offices', 'Factory-direct rates, itemised quotes']} />
     </>
   )
 }

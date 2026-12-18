@@ -7,7 +7,7 @@ import { getSiteSettings } from '@/lib/data'
 import { waLink } from '@/lib/format'
 
 export const metadata: Metadata = {
-  title: 'Thank you: We’ve received your enquiry',
+  title: 'Thank you, we’ve received your enquiry',
   description: 'Your enquiry has been received by Gracewood Industry.',
   robots: { index: false, follow: false },
 }
@@ -20,7 +20,7 @@ export default async function ThankYouPage() {
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-success/10">
           <CheckCircle2 className="size-9 text-success" aria-hidden="true" />
         </span>
-        <h1 className="mt-6 font-display text-4xl text-ink md:text-5xl">Thank you: we’re on it.</h1>
+        <h1 className="mt-6 font-display text-4xl text-ink md:text-5xl">Thank you, we’re on it.</h1>
         <p className="mx-auto mt-4 max-w-lg text-lg text-body">
           Your enquiry has reached our design team. A Gracewood consultant will call or WhatsApp you within 5 minutes during business hours ({site.hours}).
         </p>

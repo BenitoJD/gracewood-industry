@@ -62,7 +62,7 @@ export default async function ModelPage({ params }: Props) {
       <Section tone="canvas" className="py-10 md:py-16">
         <Container className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Gallery */}
-          <div>
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-line">
               <SmartImage media={gallery[0]} label={product.name} seed={product.slug} sizes="(min-width: 1024px) 55vw, 100vw" priority />
             </div>
@@ -75,61 +75,10 @@ export default async function ModelPage({ params }: Props) {
                 ))}
               </div>
             ) : null}
-
-            {product.description ? (
-              <div className="mt-8">
-                <h2 className="font-display text-2xl text-ink">About this design</h2>
-                <p className="mt-3 text-[1.0625rem] leading-relaxed text-body">{product.description}</p>
-              </div>
-            ) : null}
-
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              {product.materials?.length ? (
-                <div className="rounded-card border border-line bg-card p-5">
-                  <h3 className="flex items-center gap-2 font-display text-lg text-ink">
-                    <Ruler className="size-4 text-brass-dark" aria-hidden="true" /> Materials
-                  </h3>
-                  <ul className="mt-3 space-y-1.5 text-sm text-body">
-                    {product.materials.map((m) => (
-                      <li key={m} className="flex items-start gap-2">
-                        <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /> {m}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-              {product.finishes?.length ? (
-                <div className="rounded-card border border-line bg-card p-5">
-                  <h3 className="font-display text-lg text-ink">Finishes available</h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {product.finishes.map((f) => (
-                      <Badge key={f} tone="sand" className="normal-case tracking-normal">
-                        {f}
-                      </Badge>
-                    ))}
-                  </div>
-                  <p className="mt-3 text-xs text-muted">Bring your own inspiration: we can match most laminate, veneer and PU shades.</p>
-                </div>
-              ) : null}
-            </div>
-
-            {product.specs?.length ? (
-              <div className="mt-6 overflow-hidden rounded-card border border-line bg-card">
-                <h3 className="border-b border-line bg-canvas/60 px-5 py-3.5 font-display text-lg text-ink">Specifications</h3>
-                <dl className="divide-y divide-line/70 text-sm">
-                  {product.specs.map((s, i) => (
-                    <div key={i} className="grid grid-cols-[130px_1fr] gap-4 px-5 py-3">
-                      <dt className="text-muted">{s.label}</dt>
-                      <dd className="font-medium text-ink">{s.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ) : null}
           </div>
 
           {/* Sticky purchase panel */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          <aside className="min-w-0 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <div className="rounded-card border border-line bg-card p-6 shadow-soft md:p-7">
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -179,10 +128,63 @@ export default async function ModelPage({ params }: Props) {
                 </ButtonLink>
               </div>
               <p className="mt-4 text-xs leading-relaxed text-muted">
-                Prices depend on dimensions, materials and hardware. Share your wall size and we’ll send a written quote: free.
+                Prices depend on dimensions, materials and hardware. Share your wall size and we’ll send a written quote, free.
               </p>
             </div>
           </aside>
+          {/* Details */}
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+            {product.description ? (
+              <div>
+                <h2 className="font-display text-2xl text-ink">About this design</h2>
+                <p className="mt-3 text-[1.0625rem] leading-relaxed text-body">{product.description}</p>
+              </div>
+            ) : null}
+
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {product.materials?.length ? (
+                <div className="rounded-card border border-line bg-card p-5">
+                  <h3 className="flex items-center gap-2 font-display text-lg text-ink">
+                    <Ruler className="size-4 text-brass-dark" aria-hidden="true" /> Materials
+                  </h3>
+                  <ul className="mt-3 space-y-1.5 text-sm text-body">
+                    {product.materials.map((m) => (
+                      <li key={m} className="flex items-start gap-2">
+                        <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /> {m}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {product.finishes?.length ? (
+                <div className="rounded-card border border-line bg-card p-5">
+                  <h3 className="font-display text-lg text-ink">Finishes available</h3>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {product.finishes.map((f) => (
+                      <Badge key={f} tone="sand" className="normal-case tracking-normal">
+                        {f}
+                      </Badge>
+                    ))}
+                  </div>
+                  <p className="mt-3 text-xs text-muted">Bring your own inspiration. We can match most laminate, veneer and PU shades.</p>
+                </div>
+              ) : null}
+            </div>
+
+            {product.specs?.length ? (
+              <div className="mt-6 overflow-hidden rounded-card border border-line bg-card">
+                <h3 className="border-b border-line bg-canvas/60 px-5 py-3.5 font-display text-lg text-ink">Specifications</h3>
+                <dl className="divide-y divide-line/70 text-sm">
+                  {product.specs.map((s, i) => (
+                    <div key={i} className="grid grid-cols-[130px_1fr] gap-4 px-5 py-3">
+                      <dt className="text-muted">{s.label}</dt>
+                      <dd className="font-medium text-ink">{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
+          </div>
         </Container>
       </Section>
 

@@ -84,7 +84,7 @@ export default async function FAQPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Still have a question?" title="Talk to a designer: no pressure, no obligation." />
+      <CtaBand eyebrow="Still have a question?" title="Talk to a designer, no pressure, no obligation." />
     </>
   )
 }

@@ -103,8 +103,8 @@ export default async function PackageDetailPage({ params }: Props) {
 
       <Section tone="canvas" className="py-10 md:py-16">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
-          {/* Left column */}
-          <div className="min-w-0">
+          {/* Overview */}
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             {pkg.description ? <p className="max-w-3xl text-lg leading-relaxed text-body">{pkg.description}</p> : null}
 
             {pkg.gallery && pkg.gallery.length > 1 ? (
@@ -119,9 +119,65 @@ export default async function PackageDetailPage({ params }: Props) {
                 ))}
               </div>
             ) : null}
+          </div>
 
+          {/* Right sticky card */}
+          <aside className="min-w-0 lg:sticky lg:top-36 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+            <div className="overflow-hidden rounded-card border border-line bg-card shadow-soft">
+              <div className="relative aspect-[16/10]">
+                <SmartImage media={pkg.heroImage} label={pkg.title} seed={pkg.slug} sizes="360px" />
+                {save ? <span className="absolute right-4 top-4 rounded-full bg-card px-3 py-1 text-xs font-bold text-evergreen shadow-soft">Save {save}%</span> : null}
+              </div>
+              <div className="p-5 md:p-6">
+                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-brass-dark">
+                  {pkg.eyebrow || 'Package'} <span className="text-muted/50">·</span> <span className="text-muted">{pkg.bhk}</span>
+                </div>
+                <h2 className="mt-1 font-display text-2xl text-ink">{pkg.title}</h2>
+                <div className="mt-4 flex items-baseline gap-3">
+                  <span className="font-display text-4xl text-evergreen" style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}>
+                    {formatLakh(pkg.offerPrice)}
+                  </span>
+                  <span className="text-sm text-muted line-through">{formatLakh(pkg.originalPrice)}</span>
+                </div>
+                <p className="mt-1 text-xs text-muted">Starting price · {includedCount} included items across {rooms.length} rooms</p>
+
+                <ul className="mt-4 space-y-1.5 text-sm text-body">
+                  <li className="flex items-center gap-2"><BadgeCheck className="size-4 text-success" aria-hidden="true" /> Free site measurement & 3D layouts</li>
+                  <li className="flex items-center gap-2"><BadgeCheck className="size-4 text-success" aria-hidden="true" /> Itemised written quote</li>
+                  <li className="flex items-center gap-2"><BadgeCheck className="size-4 text-success" aria-hidden="true" /> Own factory production & installation</li>
+                </ul>
+
+                <div className="mt-5 space-y-2.5">
+                  <ButtonLink href="#enquiry" variant="primary" size="lg" className="w-full">
+                    Get this package: exact quote
+                  </ButtonLink>
+                  <ButtonLink href={`/estimate?pkg=${pkg.slug}`} variant="outline" size="md" className="w-full">
+                    <Sparkles className="size-4" aria-hidden="true" /> Customise & estimate
+                  </ButtonLink>
+                  <a
+                    href={waLink(site.whatsappNumber, waMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control bg-whatsapp text-sm font-semibold text-white"
+                  >
+                    <MessageCircle className="size-4" aria-hidden="true" /> Ask on WhatsApp
+                  </a>
+                  <a href={`tel:${site.phoneE164}`} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control text-sm font-medium text-evergreen hover:bg-sand">
+                    <Phone className="size-4" aria-hidden="true" /> {site.phone}
+                  </a>
+                </div>
+                {pkg.videoUrl ? (
+                  <a href={pkg.videoUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-semibold text-evergreen link-underline">
+                    Watch the package walkthrough
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </aside>
+          {/* Rooms & inclusions */}
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2">
             {/* Rooms */}
-            <div className="mt-10 space-y-5">
+            <div className="space-y-5">
               {rooms.map((room, i) => {
                 const anchor = room.anchor || slugify(room.name || '')
                 const items = room.items || []
@@ -192,59 +248,6 @@ export default async function PackageDetailPage({ params }: Props) {
             ) : null}
           </div>
 
-          {/* Right sticky card */}
-          <aside className="min-w-0 lg:sticky lg:top-36 lg:self-start">
-            <div className="overflow-hidden rounded-card border border-line bg-card shadow-soft">
-              <div className="relative aspect-[16/10]">
-                <SmartImage media={pkg.heroImage} label={pkg.title} seed={pkg.slug} sizes="360px" />
-                {save ? <span className="absolute right-4 top-4 rounded-full bg-card px-3 py-1 text-xs font-bold text-evergreen shadow-soft">Save {save}%</span> : null}
-              </div>
-              <div className="p-5 md:p-6">
-                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-brass-dark">
-                  {pkg.eyebrow || 'Package'} <span className="text-muted/50">·</span> <span className="text-muted">{pkg.bhk}</span>
-                </div>
-                <h2 className="mt-1 font-display text-2xl text-ink">{pkg.title}</h2>
-                <div className="mt-4 flex items-baseline gap-3">
-                  <span className="font-display text-4xl text-evergreen" style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}>
-                    {formatLakh(pkg.offerPrice)}
-                  </span>
-                  <span className="text-sm text-muted line-through">{formatLakh(pkg.originalPrice)}</span>
-                </div>
-                <p className="mt-1 text-xs text-muted">Starting price · {includedCount} included items across {rooms.length} rooms</p>
-
-                <ul className="mt-4 space-y-1.5 text-sm text-body">
-                  <li className="flex items-center gap-2"><BadgeCheck className="size-4 text-success" aria-hidden="true" /> Free site measurement & 3D layouts</li>
-                  <li className="flex items-center gap-2"><BadgeCheck className="size-4 text-success" aria-hidden="true" /> Itemised written quote</li>
-                  <li className="flex items-center gap-2"><BadgeCheck className="size-4 text-success" aria-hidden="true" /> Own factory production & installation</li>
-                </ul>
-
-                <div className="mt-5 space-y-2.5">
-                  <ButtonLink href="#enquiry" variant="primary" size="lg" className="w-full">
-                    Get this package: exact quote
-                  </ButtonLink>
-                  <ButtonLink href={`/estimate?pkg=${pkg.slug}`} variant="outline" size="md" className="w-full">
-                    <Sparkles className="size-4" aria-hidden="true" /> Customise & estimate
-                  </ButtonLink>
-                  <a
-                    href={waLink(site.whatsappNumber, waMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control bg-whatsapp text-sm font-semibold text-white"
-                  >
-                    <MessageCircle className="size-4" aria-hidden="true" /> Ask on WhatsApp
-                  </a>
-                  <a href={`tel:${site.phoneE164}`} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control text-sm font-medium text-evergreen hover:bg-sand">
-                    <Phone className="size-4" aria-hidden="true" /> {site.phone}
-                  </a>
-                </div>
-                {pkg.videoUrl ? (
-                  <a href={pkg.videoUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-semibold text-evergreen link-underline">
-                    Watch the package walkthrough
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </aside>
         </Container>
       </Section>
 

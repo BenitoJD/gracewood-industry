@@ -31,8 +31,8 @@ export function BlogList({
         <Link
           href="/blog"
           className={cn(
-            'inline-flex h-9 items-center rounded-full border px-4 text-sm font-medium transition-colors',
-            !activeCategory ? 'border-evergreen bg-evergreen text-canvas' : 'border-line bg-card text-body hover:border-evergreen/40',
+            'inline-flex h-9 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
+            !activeCategory ? 'border-[#814882] bg-[#814882] text-white' : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
           )}
         >
           All articles
@@ -42,8 +42,8 @@ export function BlogList({
             key={c.id}
             href={`/blog/category/${c.slug}`}
             className={cn(
-              'inline-flex h-9 items-center rounded-full border px-4 text-sm font-medium transition-colors',
-              activeCategory === c.slug ? 'border-evergreen bg-evergreen text-canvas' : 'border-line bg-card text-body hover:border-evergreen/40',
+              'inline-flex h-9 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
+              activeCategory === c.slug ? 'border-[#814882] bg-[#814882] text-white' : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
             )}
           >
             {c.name}
@@ -67,7 +67,7 @@ export function BlogList({
             </div>
           ) : null}
           {rest.length ? (
-            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className={cn('mt-6 grid gap-6', rest.length <= 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3')}>
               {rest.map((p) => (
                 <PostCard key={p.id} post={p} />
               ))}

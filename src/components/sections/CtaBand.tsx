@@ -7,7 +7,7 @@ export async function CtaBand({
   id = 'callback',
   eyebrow = 'Let’s plan your home',
   title = 'Tell us about your space. We’ll take it from there.',
-  points = ['Free consultation and site measurement', 'Itemised written quote: no hidden charges', 'Factory-direct pricing, no middlemen'],
+  points = ['Free consultation and site measurement', 'Itemised written quote with no hidden charges', 'Factory-direct pricing, no middlemen'],
   defaultCity,
 }: {
   id?: string

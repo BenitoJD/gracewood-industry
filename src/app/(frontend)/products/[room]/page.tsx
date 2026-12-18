@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section, SectionHeading } from '@/components/ui/Section'
 import { getProductsByType, getRoomBySlug, getRooms, getTypesForRoom } from '@/lib/data'
+import { cn } from '@/lib/format'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 
 
@@ -40,6 +41,7 @@ export default async function RoomPage({ params }: Props) {
   const typeProducts = await Promise.all(
     types.slice(0, 6).map(async (t) => ({ type: t, products: (await getProductsByType(t.id)).slice(0, 3) })),
   )
+  const featured = typeProducts.flatMap(({ type, products }) => products.map((product) => ({ product, type })))
   const crumbs = [
     { name: 'Products', path: '/products' },
     { name: room.name || '', path: `/products/${room.slug}` },
@@ -108,24 +110,20 @@ export default async function RoomPage({ params }: Props) {
                 </Link>
               }
             />
-            <div className="space-y-10">
-              {typeProducts
-                .filter((tp) => tp.products.length > 0)
-                .map(({ type, products }) => (
-                  <div key={type.id}>
-                    <div className="mb-4 flex items-center justify-between gap-4">
-                      <h3 className="font-display text-2xl text-ink">{type.name}</h3>
-                      <Link href={`/products/${room.slug}/${type.slug}`} className="text-sm font-semibold text-evergreen link-underline">
-                        View all {type.name.toLowerCase()} →
-                      </Link>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-                      {products.map((p) => (
-                        <ProductCard key={p.id} product={p} href={`/products/${room.slug}/${type.slug}/${p.slug}`} />
-                      ))}
-                    </div>
+            <div className={cn('grid gap-x-6 gap-y-8', featured.length <= 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3')}>
+              {featured.map(({ product, type }) => (
+                <div key={product.id} className="flex h-full min-w-0 flex-col">
+                  <div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-2.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#818285]">{type.name}</p>
+                    <Link href={`/products/${room.slug}/${type.slug}`} className="shrink-0 text-[12.5px] font-semibold text-evergreen link-underline">
+                      View all →
+                    </Link>
                   </div>
-                ))}
+                  <div className="flex-1 [&>article]:h-full">
+                    <ProductCard product={product} href={`/products/${room.slug}/${type.slug}/${product.slug}`} />
+                  </div>
+                </div>
+              ))}
             </div>
           </Container>
         </Section>

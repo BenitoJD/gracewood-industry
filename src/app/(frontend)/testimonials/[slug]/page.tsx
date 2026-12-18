@@ -159,7 +159,7 @@ export default async function TestimonialDetailPage({ params }: Props) {
             <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
               <p className="eyebrow mb-2">Your home next?</p>
               <h2 className="font-display text-xl text-ink">Get a free estimate for your space</h2>
-              <p className="mt-2 text-sm text-body">Know your budget in under a minute: or talk to a designer.</p>
+              <p className="mt-2 text-sm text-body">Know your budget in under a minute, or talk to a designer.</p>
               <ButtonLink href="/estimate" variant="primary" size="md" className="mt-4 w-full">
                 Start free estimate
               </ButtonLink>

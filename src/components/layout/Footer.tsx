@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { getLocations, getRooms, getServices, getShowrooms, getSiteSettings, one } from '@/lib/data'
 import { waLink } from '@/lib/format'
+import { FooterAccordion } from './FooterAccordion'
 import { Logo } from './Logo'
 
 function prettyPhone(raw: string | null | undefined, fallback: string) {
@@ -128,7 +129,7 @@ export async function Footer() {
             Company Direct Showrooms
           </h2>
           <p className="mt-1 text-[11px] font-light uppercase tracking-[0.08em] text-[#818285] md:text-[12px]">
-            (*Our own factory &amp; experience centre: no franchise in India)
+            (*Our own factory &amp; experience centre. No franchise in India)
           </p>
           <div className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
             {entries.map((e) => (
@@ -156,10 +157,7 @@ export async function Footer() {
         </div>
 
         {/* Useful links */}
-        <div className="lg:col-span-3">
-          <h3 className="font-display text-[20px] font-light uppercase leading-tight tracking-[0.02em] text-[#4c4c4c] md:text-[22px]">
-            Useful Links
-          </h3>
+        <FooterAccordion title="Useful Links" className="lg:col-span-3">
           <ul className="mt-4 space-y-2 text-[13.5px] leading-snug md:mt-6 md:text-[14px]">
             {usefulLinks.map((l) => (
               <li key={l.href}>
@@ -169,13 +167,10 @@ export async function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </FooterAccordion>
 
         {/* Quick links */}
-        <div className="lg:col-span-3">
-          <h3 className="font-display text-[20px] font-light uppercase leading-tight tracking-[0.02em] text-[#4c4c4c] md:text-[22px]">
-            Quick Links
-          </h3>
+        <FooterAccordion title="Quick Links" className="lg:col-span-3">
           <ul className="mt-4 space-y-2 text-[13.5px] leading-snug md:mt-6 md:text-[14px]">
             {quickLinks.map((l) => (
               <li key={`${l.label}-${l.href}`}>
@@ -185,7 +180,7 @@ export async function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </FooterAccordion>
       </div>
 
       {/* Dark bottom bar */}

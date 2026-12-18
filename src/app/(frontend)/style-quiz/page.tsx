@@ -37,7 +37,7 @@ export default async function StyleQuizPage() {
             What’s your interior style? <em className="font-light italic text-brass-light">Find out in 60 seconds.</em>
           </>
         }
-        description="Six quick questions. No sign-up. Get your style mix, matching home tours and finish ideas: then send the result to us on WhatsApp or get a free estimate for your home."
+        description="Six quick questions. No sign-up. Get your style mix, matching home tours and finish ideas, then send the result to us on WhatsApp or get a free estimate for your home."
         crumbs={[{ name: 'Style quiz', path: '/style-quiz' }]}
       >
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-canvas/75">

@@ -46,7 +46,7 @@ export default async function OffersPage() {
             Clear packages. <em className="font-light italic text-brass-light">Honest prices.</em>
           </>
         }
-        description="Each package starts with the rooms and items most families need: then you make it yours. Remove what you don’t need for a credit, add products from our catalogue, and see your price change live in the estimator."
+        description="Each package starts with the rooms and items most families need, then you make it yours. Remove what you don’t need for a credit, add products from our catalogue, and see your price change live in the estimator."
         crumbs={crumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -100,7 +100,7 @@ export default async function OffersPage() {
           <SectionHeading
             eyebrow="Side by side"
             title="Compare the packages at a glance"
-            description="What changes between Craft, Signature and Signature Luxe: and what stays the same."
+            description="What changes between Craft, Signature and Signature Luxe, and what stays the same."
           />
           <div className="overflow-x-auto rounded-card border border-line bg-card">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
@@ -171,7 +171,7 @@ export default async function OffersPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="eyebrow mb-3">Made to fit you</p>
-            <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">A package is a starting point: not a cage</h2>
+            <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">A package is a starting point, not a cage</h2>
             <p className="mt-4 text-body">
               Every home is different. That’s why each package is fully customisable: adjust it in the estimator, or sit with our designer to plan it room by room.
             </p>
@@ -211,7 +211,7 @@ export default async function OffersPage() {
         </Section>
       ) : null}
 
-      <CtaBand eyebrow="Still comparing?" title="Let a designer price your exact layout: free." />
+      <CtaBand eyebrow="Still comparing?" title="Let a designer price your exact layout for free." />
     </>
   )
 }

@@ -79,7 +79,7 @@ export default function DesignAndBuildPage() {
             One team from first sketch <em className="font-light italic text-brass-light">to final handover.</em>
           </>
         }
-        description="Most projects fail in the gaps between the designer, the factory and the installer. In our Design ’N’ Build model there are no gaps: we design it, we make it, we fit it, and we stand behind it."
+        description="Most projects fail in the gaps between the designer, the factory and the installer. In our Design ’N’ Build model there are no gaps. We design it, we make it, we fit it, and we stand behind it."
         crumbs={[{ name: 'Design ’N’ Build', path: '/design-and-build' }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -181,7 +181,7 @@ export default function DesignAndBuildPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Start with a conversation" title="Tell us about your home: we’ll handle the rest, end to end." />
+      <CtaBand eyebrow="Start with a conversation" title="Tell us about your home, and we’ll handle the rest, end to end." />
     </>
   )
 }

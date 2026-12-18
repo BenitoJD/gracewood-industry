@@ -238,7 +238,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </Section>
       ) : null}
 
-      <CtaBand eyebrow="Want a home like this?" title={`Let’s plan your ${project.style?.toLowerCase() || 'dream'} home: starting with a free estimate.`} />
+      <CtaBand eyebrow="Want a home like this?" title={`Let’s plan your ${project.style?.toLowerCase() || 'dream'} home, starting with a free estimate.`} />
     </>
   )
 }

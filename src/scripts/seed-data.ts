@@ -675,7 +675,7 @@ export const SERVICES = [
     icon: 'assembly',
     sortOrder: 5,
     description:
-      'Our own trained technicians handle assembly and fitting at your home or site: no third-party contractors, no guesswork.',
+      'Our own trained technicians handle assembly and fitting at your home or site, with no third-party contractors and no guesswork.',
     features: [
       'On-site professional assembly at your home, office or site',
       'Expert hardware fitting: hinges, handles, runners and fixtures',
@@ -692,7 +692,7 @@ export const SERVICES = [
     icon: 'quality',
     sortOrder: 6,
     description:
-      'Quality is checked into the process: not inspected at the end. Every order passes through material intake, in-process and pre-dispatch checks.',
+      'Quality is checked into the process, not inspected at the end. Every order passes through material intake, in-process and pre-dispatch checks.',
     features: [
       'Multi-stage inspection at material intake, production and pre-delivery',
       'Dimensional accuracy checks against approved drawings',
@@ -717,7 +717,7 @@ export const LOCATIONS = [
     sortOrder: 1,
     tagline: 'Our home base: factory, experience centre and full installation team.',
     intro:
-      'Gracewood Industry is based in Chettikulam, Nagercoil. Visit our factory and experience centre to see materials, hardware and finishes up close: and watch your furniture being cut on our own CNC machines.',
+      'Gracewood Industry is based in Chettikulam, Nagercoil. Visit our factory and experience centre to see materials, hardware and finishes up close, and watch your furniture being cut on our own CNC machines.',
     description:
       'From compact 2BHK apartments to independent houses, we deliver complete home interiors across Nagercoil and nearby towns: with factory-direct pricing, itemised quotes and our own installation team.',
     whyChooseUs: [
@@ -805,7 +805,7 @@ export const PROJECTS = [
     challenge: 'A 3BHK with a narrow kitchen and three bedrooms that each needed full-height storage without making the rooms feel smaller.',
     approach:
       'We moved the kitchen to an L-shape with tall units on the short wall, used handle-less matte shutters, and took every wardrobe to the ceiling in light wood-grain finishes to bounce daylight around the rooms.',
-    outcome: 'Handed over in 41 working days including festival-week installation. The family moved in with only their sofa and mattress: everything else was factory-finished and fitted.',
+    outcome: 'Handed over in 41 working days including festival-week installation. The family moved in with only their sofa and mattress. Everything else was factory-finished and fitted.',
     materials: ['710-grade Gurjan plywood', 'Quartz countertop', 'Hettich soft-close hardware', 'Matte laminate & oak veneer'],
     isFeatured: true,
   },
@@ -1020,7 +1020,7 @@ export const BLOG_POSTS = [
       { h: 2, text: 'Island: the social kitchen' },
       { p: 'An island adds seating, prep space and a natural gathering point, but needs a generous floor area and careful planning of plumbing and electrics.' },
       { ul: ['Best for: villas and open-plan homes with at least 4–5 ft clearance around the island'] },
-      { p: 'Still deciding? Send us your kitchen measurements on WhatsApp and our designers will suggest the best layout for your space: free.' },
+      { p: 'Still deciding? Send us your kitchen measurements on WhatsApp and our designers will suggest the best layout for your space, free of charge.' },
     ]),
   },
   {
@@ -1051,7 +1051,7 @@ export const BLOG_POSTS = [
       { p: 'Automated edge banding gives every shelf and shutter a clean, sealed edge. Side boring drills hinge, dowel and fitting holes to exact alignment, so doors hang straight and drawers glide evenly.' },
       { h: 2, text: '5. Multi-stage quality checks' },
       { p: 'Every batch is checked at material intake, after machining and before dispatch. Only then is it packed, delivered and installed by our own assembly team.' },
-      { p: 'Want to see it in person? Visit our factory and experience centre in Chettikulam, Nagercoil: we are happy to show you around.' },
+      { p: 'Want to see it in person? Visit our factory and experience centre in Chettikulam, Nagercoil. We are happy to show you around.' },
     ]),
   },
 ]
@@ -1112,7 +1112,7 @@ export const PAGES = [
     eyebrow: 'Our story',
     heroHeading: 'Precision wood fabrication, built on trust.',
     heroSubheading:
-      'Gracewood Industry is a Nagercoil-based interior design and manufacturing company. We design, engineer and build custom home interiors at our own factory: and stand behind every piece we install.',
+      'Gracewood Industry is a Nagercoil-based interior design and manufacturing company. We design, engineer and build custom home interiors at our own factory, and stand behind every piece we install.',
     content: lexicalDoc([
       { p: 'Gracewood Industry began with a simple observation: homeowners were paying premium prices for furniture that was cut and assembled by third parties, with no one accountable when something went wrong.' },
       { p: 'So we built something different: a factory that designs, machines, finishes and installs its own work. Today, our team handles everything from the first design consultation to the final handover: CNC cutting, panel processing, furniture manufacturing, kitchen and wardrobes, assembly and quality control.' },
@@ -1176,7 +1176,7 @@ export const PAGES = [
     heroSubheading:
       'Most of Gracewood’s work comes from happy clients telling their friends and family. If someone you know is planning interiors, introduce us: we’ll take great care of them, and thank you for it.',
     content: lexicalDoc([
-      { p: 'Great homes are built on trust. When you refer a friend, relative or colleague who is planning home interiors, you’re vouching for our work: and we treat that trust seriously from the very first call.' },
+      { p: 'Great homes are built on trust. When you refer a friend, relative or colleague who is planning home interiors, you’re vouching for our work, and we treat that trust seriously from the very first call.' },
       { h: 2, text: 'How the referral programme works' },
       { ol: ['Share your referral’s name and phone number with us on WhatsApp or by phone: with their consent.', 'Our design consultant contacts them within 5 minutes during business hours, and arranges a free consultation and site measurement at their convenience.', 'Once their project is confirmed and booked, we arrange a thank-you reward for you and a welcome benefit for your referral.', 'We keep you posted at handover so you know your referral was looked after properly.'] },
       { h: 2, text: 'For architects, builders & interior partners' },
@@ -1185,7 +1185,7 @@ export const PAGES = [
       { h: 2, text: 'The fine print' },
       { ul: ['Reward amounts and partner terms are confirmed in writing at the time of referral: ask us for current terms.', 'The referral must be a new enquiry introduced before their first consultation with us.', 'Rewards are processed after the referred project is confirmed and the advance is received.', 'Referrals are always contacted only with the person’s consent.'] },
       { h: 2, text: 'How to send a referral' },
-      { p: 'WhatsApp us at +91 63740 43346 with your name, your referral’s name and phone number (after checking they’re happy to be contacted), and the rooms they’re planning. That’s it: we handle the rest.' },
+      { p: 'WhatsApp us at +91 63740 43346 with your name, your referral’s name and phone number (after checking they’re happy to be contacted), and the rooms they’re planning. That’s it. We handle the rest.' },
     ]),
   },
 ]

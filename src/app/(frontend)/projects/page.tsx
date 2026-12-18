@@ -63,7 +63,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
             Homes we’ve delivered: <em className="font-light italic text-brass-light">in their own words.</em>
           </>
         }
-        description="Every project below is a real home (shared with our clients’ consent). Open a case study to see the brief, materials, timeline and outcome: not just pretty photos."
+        description="Every project below is a real home (shared with our clients’ consent). Open a case study to see the brief, materials, timeline and outcome, not just pretty photos."
         crumbs={[{ name: 'Projects', path: '/projects' }]}
       />
 

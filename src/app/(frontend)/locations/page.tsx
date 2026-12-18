@@ -46,7 +46,7 @@ export default async function LocationsPage() {
             Factory in Nagercoil. <em className="font-light italic text-brass-light">Serving homes across the region.</em>
           </>
         }
-        description="Walk into our factory and experience centre in Chettikulam, Nagercoil: or book a free consultation and site measurement at your home."
+        description="Walk into our factory and experience centre in Chettikulam, Nagercoil, or book a free consultation and site measurement at your home."
         crumbs={[{ name: 'Locations', path: '/locations' }]}
       />
 

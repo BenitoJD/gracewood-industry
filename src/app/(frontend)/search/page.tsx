@@ -101,7 +101,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 <X className="size-6" aria-hidden="true" />
               </span>
               <h2 className="mt-4 font-display text-2xl text-ink">No matches for “{q}”</h2>
-              <p className="mt-2 text-body">Try a shorter or more general term: or explore one of these:</p>
+              <p className="mt-2 text-body">Try a shorter or more general term, or explore one of these:</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {SUGGESTIONS.map((s) => (
                   <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="inline-flex h-10 items-center rounded-full border border-line bg-canvas px-4 text-sm text-evergreen transition-colors hover:border-evergreen/50">
@@ -180,7 +180,7 @@ export default async function SearchPage({ searchParams }: Props) {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Didn’t find it?" title="Tell us what you’re planning: we’ll guide you." />
+      <CtaBand eyebrow="Didn’t find it?" title="Tell us what you’re planning, and we’ll guide you." />
     </>
   )
 }

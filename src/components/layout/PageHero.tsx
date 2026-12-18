@@ -53,7 +53,7 @@ export async function PageHero({
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-black/5" aria-hidden="true" />
 
-      <Container className="relative z-10 w-full pb-10 pt-[calc(var(--header-h)+34px)] md:pb-[70px] md:pt-[calc(var(--header-h)+64px)]">
+      <Container className="relative z-10 w-full pb-10 pt-[calc(var(--header-h)+34px)] max-lg:pr-[58px] md:pb-[70px] md:pt-[calc(var(--header-h)+64px)]">
         {crumbs?.length ? <Breadcrumbs items={crumbs} tone="dark" /> : null}
         {eyebrow ? (
           <p className="mt-5 text-[11px] font-normal uppercase tracking-[0.22em] text-white/80 md:mt-6 md:text-[12px]">{eyebrow}</p>

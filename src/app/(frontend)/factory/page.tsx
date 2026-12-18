@@ -135,7 +135,7 @@ export default async function FactoryPage() {
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="eyebrow mb-4 text-brass-light">Quality control</p>
-            <h2 className="font-display text-3xl text-canvas md:text-[2.6rem] md:leading-[1.08]">Checked at every stage: not just at the end</h2>
+            <h2 className="font-display text-3xl text-canvas md:text-[2.6rem] md:leading-[1.08]">Checked at every stage, not just at the end</h2>
             <p className="mt-5 text-canvas/70">
               Our quality process follows the order from the day material arrives to the day your home is handed over. If something is off by even a millimetre, it does not leave the factory.
             </p>

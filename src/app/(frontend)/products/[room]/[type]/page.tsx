@@ -132,7 +132,7 @@ export default async function TypePage({ params }: Props) {
       </Section>
 
       <div id="enquiry" className="scroll-mt-24">
-        <CtaBand eyebrow={`Need a custom ${type.name?.toLowerCase()}?`} title="Tell us your measurements: we’ll design around them." />
+        <CtaBand eyebrow={`Need a custom ${type.name?.toLowerCase()}?`} title="Tell us your measurements, and we’ll design around them." />
       </div>
     </>
   )

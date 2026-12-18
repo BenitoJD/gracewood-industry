@@ -85,7 +85,7 @@ export default async function EstimatePage({ searchParams }: Props) {
             Know your budget <em className="font-light italic text-brass-light">in under a minute.</em>
           </>
         }
-        description="Pick a package, tell us your home size and city, then add or remove items to make it yours. You’ll see an indicative price and EMI instantly: no phone number needed."
+        description="Pick a package, tell us your home size and city, then add or remove items to make it yours. You’ll see an indicative price and EMI instantly, with no phone number needed."
         crumbs={[{ name: 'Instant estimate', path: '/estimate' }]}
       >
         <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-canvas/75">
@@ -120,7 +120,7 @@ export default async function EstimatePage({ searchParams }: Props) {
             <div className="rounded-card border border-dashed border-line bg-card p-10 text-center">
               <Calculator className="mx-auto size-8 text-brass" aria-hidden="true" />
               <p className="mt-3 font-display text-2xl text-ink">The estimator is being updated</p>
-              <p className="mt-2 text-body">Please call {site.phone} for a quote: or try again shortly.</p>
+              <p className="mt-2 text-body">Please call {site.phone} for a quote, or try again shortly.</p>
             </div>
           )}
         </Container>

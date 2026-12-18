@@ -209,7 +209,7 @@ export default async function BlogPostPage({ params }: Props) {
               <p className="eyebrow mb-2">Keep reading</p>
               <h2 className="font-display text-3xl text-ink">Related articles</h2>
             </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className={related.length <= 2 ? 'grid gap-6 md:grid-cols-2' : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'}>
               {related.map((p) => (p ? <PostCard key={p.id} post={p} /> : null))}
             </div>
           </Container>
@@ -219,7 +219,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div className="hidden">
         <a href={waLink(site.whatsappNumber, site.whatsappMessage)}>WhatsApp</a>
       </div>
-      <CtaBand eyebrow="Planning a project?" title="Get a free estimate: or talk to a designer first." />
+      <CtaBand eyebrow="Planning a project?" title="Get a free estimate, or talk to a designer first." />
     </>
   )
 }

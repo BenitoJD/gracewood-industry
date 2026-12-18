@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: 'Contact Gracewood Industry: Free Consultation & Site Visit',
     description:
-      'Talk to a Gracewood design consultant. Call +91 63740 43346, WhatsApp us, or request a callback: we reply within 5 minutes during business hours.',
+      'Talk to a Gracewood design consultant. Call +91 63740 43346, WhatsApp us, or request a callback. We reply within 5 minutes during business hours.',
     path: '/contact',
   })
 }
@@ -27,7 +27,7 @@ export default async function ContactPage({ searchParams }: Props) {
   const [site, leadSettings, faqs, showrooms, locations] = await Promise.all([
     getSiteSettings(),
     getLeadSettings(),
-    getFAQs('general'),
+    getFAQs(),
     getShowrooms(),
     getLocations(),
   ])
@@ -162,7 +162,7 @@ export default async function ContactPage({ searchParams }: Props) {
             <div>
               <p className="eyebrow mb-3">Before you ask</p>
               <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">Quick answers</h2>
-              <p className="mt-4 text-body">Can’t find what you need? Call {site.phone}: a real person answers during business hours.</p>
+              <p className="mt-4 text-body">Can’t find what you need? Call {site.phone}. A real person answers during business hours.</p>
             </div>
             <Accordion items={generalFaqs.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))} name="contact-faq" />
           </Container>
