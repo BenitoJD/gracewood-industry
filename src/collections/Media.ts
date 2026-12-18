@@ -1,0 +1,50 @@
+import path from 'path'
+import { fileURLToPath } from 'url'
+import type { CollectionConfig } from 'payload'
+import { anyone, isAdminOrEditor } from '../access'
+
+const dirname = path.dirname(fileURLToPath(import.meta.url))
+
+export const Media: CollectionConfig = {
+  slug: 'media',
+  admin: {
+    group: 'Content',
+  },
+  access: {
+    read: anyone,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
+  },
+  upload: {
+    staticDir: path.resolve(dirname, '../../media'),
+    mimeTypes: ['image/*'],
+    imageSizes: [
+      { name: 'thumbnail', width: 400, height: 400, position: 'centre' },
+      { name: 'small', width: 640, withoutEnlargement: true },
+      { name: 'card', width: 960, withoutEnlargement: true },
+      { name: 'hero', width: 1600, withoutEnlargement: true },
+      { name: 'og', width: 1200, height: 630, position: 'centre', withoutEnlargement: false },
+    ],
+    adminThumbnail: 'thumbnail',
+    focalPoint: true,
+  },
+  fields: [
+    {
+      name: 'alt',
+      type: 'text',
+      required: true,
+      admin: { description: 'Describe the image for screen readers and search engines.' },
+    },
+    {
+      name: 'caption',
+      type: 'text',
+    },
+    {
+      name: 'tags',
+      type: 'text',
+      hasMany: true,
+      admin: { position: 'sidebar' },
+    },
+  ],
+}

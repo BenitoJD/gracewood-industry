@@ -1,0 +1,128 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
+import path from 'path'
+import type { Plugin } from 'payload'
+import { buildConfig } from 'payload'
+import { fileURLToPath } from 'url'
+import sharp from 'sharp'
+
+import { Applications } from './collections/Applications'
+import { Authors } from './collections/Authors'
+import { BlogCategories } from './collections/BlogCategories'
+import { BlogPosts } from './collections/BlogPosts'
+import { FAQs } from './collections/FAQs'
+import { GalleryAlbums } from './collections/GalleryAlbums'
+import { Jobs } from './collections/Jobs'
+import { LeadActivities } from './collections/LeadActivities'
+import { Leads } from './collections/Leads'
+import { Locations } from './collections/Locations'
+import { Media } from './collections/Media'
+import { Packages } from './collections/Packages'
+import { Pages } from './collections/Pages'
+import { PrivateFiles } from './collections/PrivateFiles'
+import { ProductCategories } from './collections/ProductCategories'
+import { Products } from './collections/Products'
+import { Projects } from './collections/Projects'
+import { Redirects } from './collections/Redirects'
+import { Services } from './collections/Services'
+import { Showrooms } from './collections/Showrooms'
+import { Testimonials } from './collections/Testimonials'
+import { Users } from './collections/Users'
+import { EstimatorSettings } from './globals/EstimatorSettings'
+import { LeadSettings } from './globals/LeadSettings'
+import { SiteSettings } from './globals/SiteSettings'
+import { migrations } from './migrations'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+const serverURL = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+
+const plugins: Plugin[] = []
+
+// Cloudflare R2 / S3-compatible storage. Enabled only when credentials are provided.
+// Local development stores uploads in /media on disk.
+if (
+  process.env.S3_BUCKET &&
+  process.env.S3_ENDPOINT &&
+  process.env.S3_ACCESS_KEY_ID &&
+  process.env.S3_SECRET_ACCESS_KEY
+) {
+  plugins.push(
+    s3Storage({
+      collections: { media: true },
+      bucket: process.env.S3_BUCKET,
+      config: {
+        endpoint: process.env.S3_ENDPOINT,
+        region: process.env.S3_REGION || 'auto',
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY_ID,
+          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY,
+        },
+      },
+    }),
+  )
+}
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+    meta: {
+      titleSuffix: ' · Gracewood Industry',
+    },
+  },
+  collections: [
+    // Content
+    Pages,
+    BlogPosts,
+    BlogCategories,
+    Authors,
+    Projects,
+    GalleryAlbums,
+    Testimonials,
+    FAQs,
+    Media,
+    // Catalog
+    Packages,
+    ProductCategories,
+    Products,
+    Services,
+    // Locations
+    Locations,
+    Showrooms,
+    // CRM
+    Leads,
+    LeadActivities,
+    // HR
+    Jobs,
+    Applications,
+    PrivateFiles,
+    // Settings
+    Redirects,
+    Users,
+  ],
+  globals: [SiteSettings, LeadSettings, EstimatorSettings],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || '',
+  serverURL,
+  cors: [serverURL],
+  csrf: [serverURL],
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URL || '',
+    },
+    // Dev: schema auto-push. Production: run committed migrations at boot (idempotent).
+    push: process.env.NODE_ENV !== 'production',
+    prodMigrations: migrations,
+  }),
+  sharp,
+  plugins,
+})

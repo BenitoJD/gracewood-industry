@@ -1,63 +1,104 @@
 # Gracewood Industry
 
-Premium home interior design & custom wood fabrication platform — built to match and improve on [dlifeinteriors.com](https://dlifeinteriors.com/).
+Premium home interior design & custom wood fabrication platform — matching everything on [dlifeinteriors.com](https://dlifeinteriors.com/) and doing it better.
 
-> **Status:** Planning — architecture, CMS schema and feature spec in progress.
+> **Status:** v1 implemented — full website, Payload CMS admin, lead CRM, estimator, style quiz, SEO (schema, sitemaps, redirects) and Docker/VPS deployment files.
 
-## What we're building
+## What's inside
 
-A single v1 release that combines D'LIFE-style consumer experience with Gracewood's real manufacturing depth (CNC fabrication, panel processing, custom furniture, Nagercoil factory):
-
-- **Marketing website** — home, packages/offers, products by room (kitchen, bedroom, living, dining), projects, gallery, testimonials, blog, city/location pages, showrooms, FAQ, careers, contact
-- **Offers & packages** — room-by-room inclusions, transparent pricing, comparison
-- **Lead capture** — Free Estimate, Callback, Contact, WhatsApp click-to-chat, click-to-call, sticky mobile CTA bar
-- **Admin panel & CRM** — Payload CMS for all content, leads pipeline with assignment, follow-ups and notifications
-- **SEO** — server-rendered pages, structured data, sitemaps, programmatic city × service landing pages
+- **Public website** — home, package offers + room-by-room detail pages, 3-level product catalog (rooms → types → models), projects with before/after case studies, faceted gallery, testimonials, blog with categories, city/location pages + showroom page, factory/quality page, services, about, careers with CV applications, contact, FAQ, HTML sitemap
+- **7 upgrades over D'LIFE**
+  1. **Instant Estimate + Build-My-Package + EMI** (`/estimate`) — pick a package, home size and city, add/remove items live, copy a shareable estimate link, WhatsApp handoff
+  2. **WhatsApp-first lead engine** — contextual prefilled messages, tracked CTA clicks, reply-time promise, spam protection (Turnstile + honeypot + rate limit)
+  3. **Style quiz → lookbook** (`/style-quiz`) — 6 questions, 6 styles, matching projects, shareable result
+  4. **Verified proof stack** — testimonials tied to delivered projects with verified badge, project case studies, trust stats register
+  5. **SEO engine** — per-template JSON-LD `@graph` (Organization, Product/Offer, Service, LocalBusiness, FAQPage, Article, JobPosting, BreadcrumbList), dynamic sitemap, robots, legacy redirects
+  6. **Location strategy** — city service-area pages + real showroom page with LocalBusiness schema and maps
+  7. **Performance & accessibility** — next/image AVIF/WebP, dynamic server rendering, reduced-motion support, keyboard-accessible lightbox/accordion/slider, semantic landmarks & skip link
+- **Admin & CRM** (`/admin`) — Payload CMS 3 with roles (admin, editor, sales, viewer): content collections, media library, packages/catalog, locations, leads pipeline (stages, priority, tags, assignment, follow-ups, activities, attribution, consent, duplicate detection, CSV-friendly admin), applications inbox with private CV storage
+- **Lead API** (`POST /api/leads`) — Zod validation, Turnstile verification (optional), rate limiting, Indian phone normalisation, duplicate detection, team email + auto-reply via Resend (log-only if not configured)
+- **Seed script** — admin user, settings, 3 packages with room-by-room inclusions, 6 rooms / 24 types / 12 models, 6 services, 4 locations + Nagercoil showroom, 3 sample projects, 2 gallery albums, 3 sample testimonials, 10 FAQs, 3 blog posts, 2 jobs, 3 CMS pages and redirects — with generated placeholder artwork (replace with real photos)
 
 ## Tech stack
 
 | Layer | Choice |
 |---|---|
-| Framework | Next.js (App Router) + TypeScript |
-| CMS / Admin | Payload CMS 3 (embedded in Next.js) |
-| Database | PostgreSQL |
-| UI | Tailwind CSS + shadcn/ui + motion |
-| Media | Sharp image pipeline + Cloudflare R2 |
-| Hosting | Ubuntu 24.04 VPS · Docker Compose · Caddy · Cloudflare |
-| CI/CD | GitHub Actions → GHCR → SSH deploy |
+| Framework | Next.js 16.4.6 (App Router, Turbopack) + TypeScript + React 19 |
+| CMS / Admin | Payload CMS 3.97 (embedded in Next.js) |
+| Database | PostgreSQL 18 (Drizzle adapter, committed migrations, `prodMigrations` at boot) |
+| UI | Tailwind CSS v4 + custom design system ("The Warm Modernist": Fraunces + Plus Jakarta Sans, evergreen/brass palette), lucide-react, motion |
+| Runtime | Node 26.15.1 LTS · Docker Compose · Caddy 2.11 · Cloudflare + R2 ready |
+| CI/CD | GitHub Actions (typecheck, lint, build, Docker image → GHCR) · `deploy/deploy.sh` |
+
+## Quick start (local)
+
+Requirements: **Node 26** (`^26.13.1`), **PostgreSQL 16+** running locally.
+
+```bash
+npm install
+cp .env.example .env         # set DATABASE_URL=postgres://localhost:5432/gracewood_app and PAYLOAD_SECRET
+createdb gracewood_app
+npm run dev                  # http://localhost:3000  ·  admin: http://localhost:3000/admin
+npm run seed                 # optional: admin user + sample content + placeholder media
+```
+
+Seeded admin (local only): `admin@gracewoodindustry.com` / `SEED_ADMIN_PASSWORD` (fallback `Gracewood@2026!`). Change it before exposing the server.
+
+### Useful scripts
+
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Dev server (schema auto-push to local Postgres) |
+| `npm run build` / `npm run start` | Production build & serve (build needs no database) |
+| `npm run seed` | Seed admin user + full sample content |
+| `npm run generate:types` / `generate:importmap` | Regenerate Payload types / admin import map |
+| `npm run lint` / `npx tsc --noEmit` | Lint & typecheck |
+| `npm run test:int` / `npm run test:e2e` | Vitest integration / Playwright E2E (6 tests) |
+
+## Deployment
+
+Single VPS stack (Ubuntu 24.04 + Docker Compose + Caddy):
+
+```bash
+cp .env.example .env   # production values — see docs/DEPLOYMENT.md
+docker compose up -d --build --wait
+docker compose --profile tools run --rm tools npm run seed   # optional first-time seed
+```
+
+Full runbook (server hardening, DNS/TLS, Cloudflare, migrations, backups/restore, updates, go-live checklist): **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
+## Documentation
+
+- **[Master Plan (v1)](docs/MASTER-PLAN.md)** — architecture, sitemap, parity checklist, differentiators, CRM flow, CMS schema, SEO plan, design system, roadmap
+- **[Deployment & Operations Runbook](docs/DEPLOYMENT.md)**
+- **Research reports** — 10 deep-dive audits in [`docs/research/`](docs/research/):
+  [01 Site audit](docs/research/01-site-page-audit.md) · [02 Lead capture](docs/research/02-lead-capture-audit.md) · [03 Offers & catalog](docs/research/03-offers-catalog-analysis.md) · [04 SEO & content](docs/research/04-seo-content-audit.md) · [05 Competitor benchmark](docs/research/05-competitor-benchmark.md) · [06 Portfolio & trust](docs/research/06-portfolio-trust-audit.md) · [07 Payload & CRM](docs/research/07-payload-crm-architecture.md) · [08 Infrastructure & security](docs/research/08-infrastructure-vps-security.md) · [09 UX & design system](docs/research/09-ux-design-brief.md) · [10 Product strategy](docs/research/10-product-strategy-v1.md)
+
+## Repository layout
+
+```
+src/
+  app/(frontend)/       Public website pages + globals.css
+  app/(payload)/        Payload admin + REST/GraphQL routes
+  app/api/              Custom APIs: /api/leads, /api/applications, /api/health
+  collections/          Payload collections (leads, packages, products, projects …)
+  globals/              Site Settings, Lead Settings, Estimator Settings
+  components/           Layout chrome, cards, forms, estimator, quiz, gallery, UI
+  lib/                  Data access, SEO/schema builders, formatting, quiz, email
+  scripts/              Seed script + placeholder image generator
+  migrations/           Committed Postgres migrations
+  proxy.ts              Legacy Firebase URL redirects
+deploy/                 backup.sh, deploy.sh
+docs/                   Master plan, deployment runbook, research reports
+```
 
 ## Brand details
 
-- **Business:** Gracewood Industry — precision wood fabrication, CNC technology & custom interiors
+- **Business:** Gracewood Industry — precision wood fabrication, CNC technology & custom home interiors
 - **Location:** 26J, Rajjakamangalam Road, Chettikulam, Nagercoil, Tamil Nadu, India
 - **Phone:** +91 63740 43346
 - **Email:** info.gracewoodindustry@gmail.com
 - **WhatsApp:** https://wa.me/916374043346
 - **Instagram:** [@gracewood_industry](https://www.instagram.com/gracewood_industry)
 - **Previous site:** https://grace-wood-industry-d2899.web.app/
-
-## Documentation
-
-- **[Master Plan (v1)](docs/MASTER-PLAN.md)** — architecture, sitemap, feature parity checklist, 7 differentiators, CRM flow, CMS schema, SEO plan, design system, deployment plan and build roadmap
-- **Research reports** — 10 deep-dive audits in [`docs/research/`](docs/research/):
-  - [01 Site & page audit](docs/research/01-site-page-audit.md)
-  - [02 Lead capture audit](docs/research/02-lead-capture-audit.md)
-  - [03 Offers & catalog analysis](docs/research/03-offers-catalog-analysis.md)
-  - [04 SEO & content audit](docs/research/04-seo-content-audit.md)
-  - [05 Competitor benchmark](docs/research/05-competitor-benchmark.md)
-  - [06 Portfolio & trust audit](docs/research/06-portfolio-trust-audit.md)
-  - [07 Payload CMS & CRM architecture](docs/research/07-payload-crm-architecture.md)
-  - [08 Infrastructure, VPS & security](docs/research/08-infrastructure-vps-security.md)
-  - [09 UX & design system brief](docs/research/09-ux-design-brief.md)
-  - [10 "Beat D'LIFE" v1 product strategy](docs/research/10-product-strategy-v1.md)
-
-## Repository layout
-
-```
-docs/        Master plan + research reports
-src/         Next.js app + Payload CMS (coming soon)
-```
-
-## Getting started
-
-Setup instructions will be added once scaffolding is in place.
+- **Domain:** gracewoodindustry.in

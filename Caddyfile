@@ -1,0 +1,22 @@
+{
+	email info.gracewoodindustry@gmail.com
+}
+
+www.gracewoodindustry.in {
+	redir https://gracewoodindustry.in{uri} permanent
+}
+
+gracewoodindustry.in {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	reverse_proxy app:3000
+}

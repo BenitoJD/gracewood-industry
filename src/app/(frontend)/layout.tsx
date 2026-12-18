@@ -1,0 +1,116 @@
+import type { Metadata, Viewport } from 'next'
+import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import React from 'react'
+import { Footer } from '@/components/layout/Footer'
+import { Header } from '@/components/layout/Header'
+import { MobileCtaBar } from '@/components/layout/MobileCtaBar'
+import { WhatsAppFloat } from '@/components/layout/WhatsAppFloat'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { getSiteSettings } from '@/lib/data'
+import { organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
+import './globals.css'
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-fraunces',
+  axes: ['SOFT', 'WONK', 'opsz'],
+})
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jakarta',
+})
+
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteSettings()
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: site.seo.defaultTitle || site.siteName,
+      template: site.seo.titleTemplate || `%s | ${site.siteName}`,
+    },
+    description: site.seo.defaultDescription || site.description,
+    applicationName: site.siteName,
+    authors: [{ name: site.siteName, url: SITE_URL }],
+    openGraph: {
+      type: 'website',
+      locale: 'en_IN',
+      siteName: site.siteName,
+      url: SITE_URL,
+      title: site.seo.defaultTitle || site.siteName,
+      description: site.seo.defaultDescription || site.description,
+    },
+    twitter: { card: 'summary_large_image' },
+    robots: { index: true, follow: true },
+  }
+}
+
+export const viewport: Viewport = {
+  themeColor: '#1F3A32',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const site = await getSiteSettings()
+  const graph = [organizationSchema(site), websiteSchema(site)]
+
+  return (
+    <html lang="en-IN" className={`${fraunces.variable} ${jakarta.variable}`}>
+      <body className="bg-canvas text-body antialiased">
+        <JsonLd id="site-schema" data={graph} />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-control focus:bg-evergreen focus:px-4 focus:py-2 focus:text-canvas"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        {/* spacer so the sticky mobile CTA bar never covers footer content */}
+        <div className="h-20 md:hidden" aria-hidden="true" />
+        <MobileCtaBar />
+        <WhatsAppFloat />
+        <Analytics site={site} />
+      </body>
+    </html>
+  )
+}
+
+function Analytics({ site }: { site: Awaited<ReturnType<typeof getSiteSettings>> }) {
+  const { ga4Id, gtmId, metaPixelId } = site.analytics
+  if (!ga4Id && !gtmId && !metaPixelId) return null
+  return (
+    <>
+      {ga4Id ? (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4Id}');`,
+            }}
+          />
+        </>
+      ) : null}
+      {gtmId ? (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`,
+          }}
+        />
+      ) : null}
+      {metaPixelId ? (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`,
+          }}
+        />
+      ) : null}
+    </>
+  )
+}
+
+export const dynamic = 'force-dynamic'

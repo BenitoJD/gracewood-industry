@@ -1,0 +1,34 @@
+import type { CollectionConfig } from 'payload'
+import { anyone, isAdminOrEditor } from '../access'
+import { seoField } from '../fields/seo'
+import { slugField } from '../fields/slug'
+import { revalidateAll } from '../lib/revalidate'
+
+export const Services: CollectionConfig = {
+  slug: 'services',
+  admin: {
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'icon', 'sortOrder', 'isActive'],
+    group: 'Catalog',
+    description: 'Factory / fabrication services (CNC Cutting, Panel Processing …).',
+  },
+  access: {
+    read: anyone,
+    create: isAdminOrEditor,
+    update: isAdminOrEditor,
+    delete: isAdminOrEditor,
+  },
+  hooks: revalidateAll('services'),
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    slugField('name'),
+    { name: 'tagline', type: 'text', required: true },
+    { name: 'icon', type: 'text', admin: { description: 'Icon key: cnc, panel, furniture, kitchen, assembly, quality' } },
+    { name: 'description', type: 'textarea' },
+    { name: 'heroImage', type: 'upload', relationTo: 'media' },
+    { name: 'features', type: 'text', hasMany: true, admin: { description: 'What we offer — bullet list.' } },
+    { name: 'sortOrder', type: 'number', defaultValue: 0, admin: { position: 'sidebar' } },
+    { name: 'isActive', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar' } },
+    seoField,
+  ],
+}

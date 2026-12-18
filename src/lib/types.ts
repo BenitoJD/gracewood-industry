@@ -1,0 +1,23 @@
+// Re-export Payload generated types under convenient names used by the app.
+export type {
+  Author,
+  BlogCategory,
+  BlogPost as Post,
+  EstimatorSetting,
+  Faq,
+  GalleryAlbum,
+  Job,
+  Lead,
+  LeadActivity,
+  Location,
+  Media,
+  Package as PackageDoc,
+  Page as PageDoc,
+  Product,
+  ProductCategory,
+  Project,
+  Service,
+  Showroom,
+  Testimonial,
+  User,
+} from '@/payload-types'

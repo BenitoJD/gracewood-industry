@@ -1,0 +1,672 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import { cache } from 'react'
+import type {
+  Author,
+  BlogCategory,
+  BlogPost,
+  EstimatorSetting,
+  Faq,
+  GalleryAlbum,
+  Job,
+  LeadSetting,
+  Location,
+  Media,
+  Package as PackageDoc,
+  Page as PageDoc,
+  Product,
+  ProductCategory,
+  Project,
+  Service,
+  Showroom,
+  Testimonial,
+} from '@/payload-types'
+import { normalizeMediaUrl } from './format'
+import { DEFAULT_WHATSAPP_MESSAGE, SITE_FALLBACK } from './site'
+
+/* ------------------------------------------------------------------ */
+/* helpers                                                             */
+/* ------------------------------------------------------------------ */
+
+export function one<T>(value: T | number | null | undefined): T | null {
+  return value && typeof value === 'object' ? (value as T) : null
+}
+
+export function many<T>(value: (T | number)[] | null | undefined): T[] {
+  if (!value) return []
+  return value.filter((v): v is T => Boolean(v) && typeof v === 'object')
+}
+
+export function mediaUrl(media: Media | number | null | undefined): string | null {
+  const m = one(media)
+  return m?.url ? normalizeMediaUrl(m.url) : null
+}
+
+export function mediaAlt(media: Media | number | null | undefined): string {
+  return one(media)?.alt || ''
+}
+
+async function db() {
+  return getPayload({ config })
+}
+
+const PUBLISHED = { _status: { equals: 'published' } }
+
+/* ------------------------------------------------------------------ */
+/* site settings                                                       */
+/* ------------------------------------------------------------------ */
+
+export type SiteSettingsView = {
+  siteName: string
+  tagline: string
+  description: string
+  logo: Media | null
+  phone: string
+  phoneE164: string
+  whatsappNumber: string
+  whatsappMessage: string
+  email: string
+  addressLines: string[]
+  mapsUrl: string
+  hours: string
+  instagram?: string
+  facebook?: string
+  youtube?: string
+  linkedin?: string
+  trustStats: { value: string; label: string; note?: string | null }[]
+  analytics: { ga4Id?: string | null; gtmId?: string | null; metaPixelId?: string | null }
+  seo: {
+    defaultTitle: string
+    titleTemplate: string
+    defaultDescription: string
+    defaultOgImage: Media | null
+  }
+}
+
+const FALLBACK_STATS = [
+  { value: '5+', label: 'Years of experience', note: 'Serving homes across Kanyakumari district' },
+  { value: '500+', label: 'Projects delivered', note: 'Homes, offices and commercial spaces' },
+  { value: '0.1mm', label: 'CNC precision', note: 'Cut, edged and bored on our own machines' },
+  { value: '100%', label: 'Factory-direct', note: 'No middlemen. No franchise markups.' },
+]
+
+export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
+  const fallback: SiteSettingsView = {
+    siteName: SITE_FALLBACK.name,
+    tagline: SITE_FALLBACK.tagline,
+    description: SITE_FALLBACK.description,
+    logo: null,
+    phone: SITE_FALLBACK.phoneDisplay,
+    phoneE164: SITE_FALLBACK.phoneE164,
+    whatsappNumber: SITE_FALLBACK.whatsappNumber,
+    whatsappMessage: DEFAULT_WHATSAPP_MESSAGE,
+    email: SITE_FALLBACK.email,
+    addressLines: [...SITE_FALLBACK.addressLines],
+    mapsUrl: SITE_FALLBACK.mapsUrl,
+    hours: SITE_FALLBACK.hours,
+    instagram: SITE_FALLBACK.instagram,
+    trustStats: FALLBACK_STATS,
+    analytics: {},
+    seo: {
+      defaultTitle: 'Gracewood Industry | Factory-Direct Home Interiors in Nagercoil',
+      titleTemplate: '%s | Gracewood Industry',
+      defaultDescription: SITE_FALLBACK.description,
+      defaultOgImage: null,
+    },
+  }
+
+  try {
+    const payload = await db()
+    const s = await payload.findGlobal({ slug: 'site-settings', depth: 1 })
+    return {
+      siteName: s.brand?.siteName || fallback.siteName,
+      tagline: s.brand?.tagline || fallback.tagline,
+      description: s.brand?.defaultDescription || fallback.description,
+      logo: one(s.brand?.logo) ?? null,
+      phone: s.contact?.primaryPhone || fallback.phone,
+      phoneE164: s.contact?.primaryPhoneE164 || fallback.phoneE164,
+      whatsappNumber: s.contact?.whatsappNumber || fallback.whatsappNumber,
+      whatsappMessage: s.contact?.whatsappMessage || fallback.whatsappMessage,
+      email: s.contact?.email || fallback.email,
+      addressLines: s.contact?.addressLines?.length ? s.contact.addressLines : fallback.addressLines,
+      mapsUrl: s.contact?.mapsUrl || fallback.mapsUrl,
+      hours: s.contact?.hours || fallback.hours,
+      instagram: s.socials?.instagram || undefined,
+      facebook: s.socials?.facebook || undefined,
+      youtube: s.socials?.youtube || undefined,
+      linkedin: s.socials?.linkedin || undefined,
+      trustStats: s.trustStats?.length
+        ? s.trustStats.map((t) => ({ value: t.value, label: t.label, note: t.note }))
+        : fallback.trustStats,
+      analytics: {
+        ga4Id: s.analytics?.ga4Id,
+        gtmId: s.analytics?.gtmId,
+        metaPixelId: s.analytics?.metaPixelId,
+      },
+      seo: {
+        defaultTitle: s.seo?.defaultTitle || fallback.seo.defaultTitle,
+        titleTemplate: s.seo?.titleTemplate || fallback.seo.titleTemplate,
+        defaultDescription: s.seo?.defaultDescription || fallback.seo.defaultDescription,
+        defaultOgImage: one(s.seo?.defaultOgImage) ?? null,
+      },
+    }
+  } catch (err) {
+    console.error('[data] getSiteSettings failed, using fallback', err)
+    return fallback
+  }
+})
+
+export const getLeadSettings = cache(async (): Promise<LeadSetting> => {
+  try {
+    const payload = await db()
+    return await payload.findGlobal({ slug: 'lead-settings', depth: 0 })
+  } catch {
+    return {
+      id: 0,
+      notificationEmails: ['info.gracewoodindustry@gmail.com'],
+      responseSlaMinutes: 5,
+      businessHours: 'Mon–Sat · 9:00 AM – 7:00 PM',
+      autoReplyText:
+        'Thank you for reaching out to Gracewood Industry. Our design consultant will call or WhatsApp you within 5 minutes during business hours.',
+      updatedAt: '',
+      createdAt: '',
+    } as LeadSetting
+  }
+})
+
+export const getEstimatorSettings = cache(async (): Promise<EstimatorSetting> => {
+  const defaults: EstimatorSetting = {
+    id: 0,
+    bhkOptions: [
+      { id: 'b1', label: '2BHK', factor: 1 },
+      { id: 'b2', label: '3BHK', factor: 1.35 },
+      { id: 'b3', label: '4BHK', factor: 1.75 },
+      { id: 'b4', label: 'Villa / Independent house', factor: 2.2 },
+    ],
+    cityOptions: [
+      { id: 'c1', name: 'Nagercoil', factor: 1 },
+      { id: 'c2', name: 'Kanyakumari', factor: 1.02 },
+      { id: 'c3', name: 'Tirunelveli', factor: 1.05 },
+      { id: 'c4', name: 'Thiruvananthapuram', factor: 1.12 },
+    ],
+    emi: { downPaymentPercent: 20, annualInterestRate: 12, tenureMonths: 36 },
+    disclaimer:
+      'Indicative estimate only. Final price depends on site measurement, material selection and actual scope. GST and statutory charges extra where applicable.',
+    whatsappTemplate:
+      'Hi Gracewood Industry, I built an estimate on your website — {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.',
+    updatedAt: '',
+    createdAt: '',
+  } as EstimatorSetting
+  try {
+    const payload = await db()
+    const s = await payload.findGlobal({ slug: 'estimator-settings', depth: 0 })
+    return {
+      ...defaults,
+      ...s,
+      bhkOptions: s.bhkOptions?.length ? s.bhkOptions : defaults.bhkOptions,
+      cityOptions: s.cityOptions?.length ? s.cityOptions : defaults.cityOptions,
+      emi: s.emi ?? defaults.emi,
+      disclaimer: s.disclaimer || defaults.disclaimer,
+      whatsappTemplate: s.whatsappTemplate || defaults.whatsappTemplate,
+    }
+  } catch {
+    return defaults
+  }
+})
+
+/* ------------------------------------------------------------------ */
+/* catalog                                                             */
+/* ------------------------------------------------------------------ */
+
+export const getPackages = cache(async (): Promise<PackageDoc[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'packages',
+      where: { isActive: { equals: true } },
+      sort: 'sortOrder',
+      limit: 20,
+      depth: 2,
+    })
+    return res.docs
+  } catch (err) {
+    console.error('[data] getPackages failed', err)
+    return []
+  }
+})
+
+export const getPackageBySlug = cache(async (slug: string): Promise<PackageDoc | null> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'packages',
+      where: { slug: { equals: slug }, isActive: { equals: true } },
+      limit: 1,
+      depth: 2,
+    })
+    return res.docs[0] ?? null
+  } catch {
+    return null
+  }
+})
+
+export const getRooms = cache(async (): Promise<ProductCategory[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'product-categories',
+      where: { isActive: { equals: true }, parent: { exists: false } },
+      sort: 'sortOrder',
+      limit: 50,
+      depth: 1,
+    })
+    // parent exists:false can be unreliable for unset relationships in some adapters — filter defensively
+    const rooms = res.docs.filter((c) => !c.parent)
+    return rooms.length ? rooms : res.docs
+  } catch (err) {
+    console.error('[data] getRooms failed', err)
+    return []
+  }
+})
+
+export const getAllCategories = cache(async (): Promise<ProductCategory[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'product-categories',
+      where: { isActive: { equals: true } },
+      sort: 'sortOrder',
+      limit: 200,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getRoomBySlug = cache(async (slug: string): Promise<ProductCategory | null> => {
+  const cats = await getAllCategories()
+  return cats.find((c) => c.slug === slug && !c.parent) ?? null
+})
+
+export const getTypeBySlugs = cache(
+  async (roomSlug: string, typeSlug: string): Promise<{ room: ProductCategory; type: ProductCategory } | null> => {
+    const cats = await getAllCategories()
+    const room = cats.find((c) => c.slug === roomSlug && !c.parent)
+    if (!room) return null
+    const type = cats.find((c) => c.slug === typeSlug && one(c.parent)?.id === room.id)
+    if (!type) return null
+    return { room, type }
+  },
+)
+
+export const getTypesForRoom = cache(async (roomId: number): Promise<ProductCategory[]> => {
+  const cats = await getAllCategories()
+  return cats.filter((c) => one(c.parent)?.id === roomId)
+})
+
+export const getProductsByType = cache(async (typeId: number): Promise<Product[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'products',
+      where: { isActive: { equals: true }, category: { equals: typeId } },
+      sort: 'sortOrder',
+      limit: 100,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getProductsByRoom = cache(async (roomId: number, typeIds: number[]): Promise<Product[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'products',
+      where: { isActive: { equals: true }, category: { in: typeIds } },
+      sort: 'sortOrder',
+      limit: 200,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    void roomId
+    return []
+  }
+})
+
+export const getAllProducts = cache(async (): Promise<Product[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'products',
+      where: { isActive: { equals: true } },
+      sort: 'sortOrder',
+      limit: 500,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getProductBySlugs = cache(
+  async (
+    roomSlug: string,
+    typeSlug: string,
+    modelSlug: string,
+  ): Promise<{
+    room: ProductCategory
+    type: ProductCategory
+    product: Product
+    siblings: Product[]
+  } | null> => {
+    const pair = await getTypeBySlugs(roomSlug, typeSlug)
+    if (!pair) return null
+    try {
+      const payload = await db()
+      const res = await payload.find({
+        collection: 'products',
+        where: { slug: { equals: modelSlug }, category: { equals: pair.type.id }, isActive: { equals: true } },
+        limit: 1,
+        depth: 2,
+      })
+      const product = res.docs[0]
+      if (!product) return null
+      const siblings = (await getProductsByType(pair.type.id)).filter((p) => p.id !== product.id)
+      return { ...pair, product, siblings }
+    } catch {
+      return null
+    }
+  },
+)
+
+export const getFeaturedProducts = cache(async (limit = 8): Promise<Product[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'products',
+      where: { isActive: { equals: true }, isFeatured: { equals: true } },
+      sort: 'sortOrder',
+      limit,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getServices = cache(async (): Promise<Service[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'services',
+      where: { isActive: { equals: true } },
+      sort: 'sortOrder',
+      limit: 30,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getServiceBySlug = cache(async (slug: string): Promise<Service | null> => {
+  const all = await getServices()
+  return all.find((s) => s.slug === slug) ?? null
+})
+
+/* ------------------------------------------------------------------ */
+/* portfolio & content                                                 */
+/* ------------------------------------------------------------------ */
+
+export const getProjects = cache(async (): Promise<Project[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'projects',
+      where: { isActive: { equals: true } },
+      sort: '-handoverDate',
+      limit: 100,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getProjectBySlug = cache(async (slug: string): Promise<Project | null> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'projects',
+      where: { slug: { equals: slug }, isActive: { equals: true } },
+      limit: 1,
+      depth: 2,
+    })
+    return res.docs[0] ?? null
+  } catch {
+    return null
+  }
+})
+
+export const getGalleryAlbums = cache(async (): Promise<GalleryAlbum[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'gallery-albums',
+      where: { isActive: { equals: true } },
+      sort: 'sortOrder',
+      limit: 50,
+      depth: 2,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'testimonials',
+      where: { isApproved: { equals: true } },
+      sort: '-createdAt',
+      limit: 100,
+      depth: 2,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getTestimonialBySlug = cache(async (slug: string): Promise<Testimonial | null> => {
+  const all = await getTestimonials()
+  return all.find((t) => t.slug === slug) ?? null
+})
+
+export const getBlogCategories = cache(async (): Promise<BlogCategory[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({ collection: 'blog-categories', sort: 'name', limit: 50, depth: 0 })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getBlogPosts = cache(
+  async (opts?: { limit?: number; page?: number; category?: string }): Promise<{
+    docs: BlogPost[]
+    totalDocs: number
+    totalPages: number
+    page: number
+  }> => {
+    const { limit = 9, page = 1, category } = opts ?? {}
+    try {
+      const payload = await db()
+      const where: Record<string, unknown> = { ...PUBLISHED }
+      if (category) {
+        const cats = await getBlogCategories()
+        const cat = cats.find((c) => c.slug === category)
+        if (cat) where.category = { equals: cat.id }
+      }
+      const res = await payload.find({
+        collection: 'blog-posts',
+        where: where as never,
+        sort: '-publishedAt',
+        limit,
+        page,
+        depth: 2,
+      })
+      return { docs: res.docs, totalDocs: res.totalDocs, totalPages: res.totalPages, page: res.page ?? page }
+    } catch {
+      return { docs: [], totalDocs: 0, totalPages: 0, page }
+    }
+  },
+)
+
+export const getPostBySlug = cache(async (slug: string): Promise<BlogPost | null> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'blog-posts',
+      where: { slug: { equals: slug }, ...PUBLISHED },
+      limit: 1,
+      depth: 2,
+    })
+    return res.docs[0] ?? null
+  } catch {
+    return null
+  }
+})
+
+export const getAuthorBySlug = cache(async (slug: string): Promise<Author | null> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({ collection: 'authors', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
+    return res.docs[0] ?? null
+  } catch {
+    return null
+  }
+})
+
+export const getFAQs = cache(async (category?: string): Promise<Faq[]> => {
+  try {
+    const payload = await db()
+    const where: Record<string, unknown> = { isActive: { equals: true } }
+    if (category) where.category = { equals: category }
+    const res = await payload.find({ collection: 'faqs', where: where as never, sort: 'sortOrder', limit: 100, depth: 0 })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getPageBySlug = cache(async (slug: string): Promise<PageDoc | null> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'pages',
+      where: { slug: { equals: slug }, isActive: { equals: true }, ...PUBLISHED },
+      limit: 1,
+      depth: 2,
+    })
+    return res.docs[0] ?? null
+  } catch {
+    return null
+  }
+})
+
+/* ------------------------------------------------------------------ */
+/* locations & careers                                                 */
+/* ------------------------------------------------------------------ */
+
+export const getLocations = cache(async (): Promise<Location[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'locations',
+      where: { isActive: { equals: true } },
+      sort: 'sortOrder',
+      limit: 100,
+      depth: 1,
+    })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getLocationBySlug = cache(async (slug: string): Promise<Location | null> => {
+  const all = await getLocations()
+  return all.find((l) => l.slug === slug) ?? null
+})
+
+export const getShowrooms = cache(async (locationId?: number): Promise<Showroom[]> => {
+  try {
+    const payload = await db()
+    const where: Record<string, unknown> = { isActive: { equals: true } }
+    if (locationId) where.location = { equals: locationId }
+    const res = await payload.find({ collection: 'showrooms', where: where as never, sort: 'sortOrder', limit: 50, depth: 2 })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getShowroomBySlug = cache(async (slug: string): Promise<Showroom | null> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({ collection: 'showrooms', where: { slug: { equals: slug }, isActive: { equals: true } }, limit: 1, depth: 2 })
+    return res.docs[0] ?? null
+  } catch {
+    return null
+  }
+})
+
+export const getJobs = cache(async (): Promise<Job[]> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({ collection: 'jobs', where: { isActive: { equals: true } }, sort: '-postedAt', limit: 100, depth: 0 })
+    return res.docs
+  } catch {
+    return []
+  }
+})
+
+export const getJobBySlug = cache(async (slug: string): Promise<Job | null> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({ collection: 'jobs', where: { slug: { equals: slug }, isActive: { equals: true } }, limit: 1, depth: 0 })
+    return res.docs[0] ?? null
+  } catch {
+    return null
+  }
+})
+
+export const getRedirectFor = cache(async (from: string): Promise<{ to: string; type: string } | null> => {
+  try {
+    const payload = await db()
+    const res = await payload.find({
+      collection: 'redirects',
+      where: { from: { equals: from }, isActive: { equals: true } },
+      limit: 1,
+      depth: 0,
+    })
+    const r = res.docs[0]
+    return r ? { to: r.to, type: r.type || '301' } : null
+  } catch {
+    return null
+  }
+})

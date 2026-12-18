@@ -1,0 +1,36 @@
+# syntax=docker/dockerfile:1
+
+# ---------- base ----------
+FROM node:26.15.1-slim AS base
+ENV NEXT_TELEMETRY_DISABLED=1
+WORKDIR /app
+
+# ---------- dependencies ----------
+FROM base AS deps
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci
+
+# ---------- builder (also used as one-off tools image for seeding) ----------
+FROM base AS builder
+ARG DATABASE_URL
+ARG PAYLOAD_SECRET
+ARG NEXT_PUBLIC_SITE_URL
+ENV DATABASE_URL=$DATABASE_URL \
+    PAYLOAD_SECRET=$PAYLOAD_SECRET \
+    NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
+    NODE_ENV=production
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+# ---------- runner ----------
+FROM base AS runner
+ENV NODE_ENV=production \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+RUN mkdir -p /app/media /app/private-files && chown -R node:node /app/media /app/private-files
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]

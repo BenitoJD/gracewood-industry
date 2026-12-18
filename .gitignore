@@ -41,3 +41,15 @@ next-env.d.ts
 
 # payload local uploads
 /media
+/private-files
+
+# server runtime data (docker compose bind/backup dirs)
+/data
+/backups
+/deploy/certs
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
