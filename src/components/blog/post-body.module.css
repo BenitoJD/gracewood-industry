@@ -1,0 +1,148 @@
+/* D'LIFE single-post body typography (scoped to the blog article card). */
+.body {
+  color: #4c4c4c;
+  font-size: 15px;
+  line-height: 25px;
+  text-align: justify;
+}
+
+.body :global(.prose-gracewood) {
+  color: #4c4c4c;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.body :global(.prose-gracewood) > * + * {
+  margin-top: 0;
+}
+
+.body :global(.prose-gracewood) p {
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #4c4c4c;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: justify;
+}
+
+.body :global(.prose-gracewood) img,
+.body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 22px;
+  border-radius: 0;
+}
+
+.body :global(.prose-gracewood) figure {
+  margin: 0 0 22px;
+  border-radius: 0;
+}
+
+.body :global(.prose-gracewood) h2,
+.body :global(.prose-gracewood) h3,
+.body :global(.prose-gracewood) h4,
+.body :global(.prose-gracewood) h5,
+.body :global(.prose-gracewood) h6 {
+  margin: 0;
+  padding: 10px 0 20px;
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: left;
+  text-transform: none;
+}
+
+.body :global(.prose-gracewood) a {
+  color: #814882;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.body :global(.prose-gracewood) strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+.body :global(.prose-gracewood) ul,
+.body :global(.prose-gracewood) ol {
+  margin-top: 0;
+  margin-bottom: 28px;
+  padding-left: 1.4rem;
+  text-align: left;
+}
+
+.body :global(.prose-gracewood) li + li {
+  margin-top: 0.35em;
+}
+
+.body :global(.prose-gracewood) blockquote {
+  margin: 0 0 28px;
+  border-left: 3px solid #814882;
+  padding-left: 1rem;
+  color: #814882;
+  font-size: 1rem;
+  line-height: 26px;
+  text-align: left;
+}
+
+.body :global(.prose-gracewood) table {
+  margin-bottom: 28px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (min-width: 576px) {
+  .body :global(.prose-gracewood) h2,
+  .body :global(.prose-gracewood) h3,
+  .body :global(.prose-gracewood) h4,
+  .body :global(.prose-gracewood) h5,
+  .body :global(.prose-gracewood) h6 {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .body {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .body :global(.prose-gracewood) p {
+    margin-bottom: 35px;
+  }
+}
+
+@media (min-width: 992px) {
+  .body :global(.prose-gracewood) h2,
+  .body :global(.prose-gracewood) h3,
+  .body :global(.prose-gracewood) h4,
+  .body :global(.prose-gracewood) h5,
+  .body :global(.prose-gracewood) h6 {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 33.6px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .body :global(.prose-gracewood) p {
+    margin-bottom: 40px;
+  }
+}
+
+@media (min-width: 1441px) {
+  .body {
+    font-size: 18px;
+    line-height: 30px;
+  }
+
+  .body :global(.prose-gracewood) h2,
+  .body :global(.prose-gracewood) h3,
+  .body :global(.prose-gracewood) h4,
+  .body :global(.prose-gracewood) h5,
+  .body :global(.prose-gracewood) h6 {
+    font-size: 24px;
+  }
+}

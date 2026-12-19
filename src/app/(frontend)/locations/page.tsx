@@ -1,17 +1,14 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { LocationCard } from '@/components/cards/Cards'
 import { PageHero } from '@/components/layout/PageHero'
-import { CtaBand } from '@/components/sections/CtaBand'
+import { BranchDirectory } from '@/components/locations/BranchDirectory'
+import { buildBranchEntries } from '@/components/locations/directoryData'
+import { ExperienceCentreCards } from '@/components/locations/ExperienceCentreCards'
+import { PlanningCta } from '@/components/locations/PlanningCta'
+import { DlHeading } from '@/components/locations/typography'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { ButtonLink } from '@/components/ui/Button'
-import { Container, Section, SectionHeading } from '@/components/ui/Section'
-import { SmartImage } from '@/components/ui/SmartImage'
-import { getLocations, getShowrooms, getSiteSettings } from '@/lib/data'
-import { waLink } from '@/lib/format'
+import { getGalleryAlbums, getLocations, getShowrooms, getSiteSettings, one } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata, localBusinessSchema } from '@/lib/seo'
-
 
 export async function generateMetadata(): Promise<Metadata> {
   const locations = await getLocations()
@@ -25,10 +22,38 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LocationsPage() {
-  const [locations, showrooms, site] = await Promise.all([getLocations(), getShowrooms(), getSiteSettings()])
+  const [locations, showrooms, site, albums] = await Promise.all([
+    getLocations(),
+    getShowrooms(),
+    getSiteSettings(),
+    getGalleryAlbums(),
+  ])
   const showroom = showrooms[0]
-  const serviceAreas = locations.filter((l) => l.isServiceArea !== false)
   const homeLocation = locations.find((l) => l.isServiceArea === false) || locations[0]
+  const showroomLocation = showroom ? one(showroom.location) : null
+  const showroomCityLocation =
+    showroomLocation && typeof showroomLocation === 'object'
+      ? locations.find((l) => l.id === showroomLocation.id) || homeLocation
+      : homeLocation
+
+  const interiorAlbum = albums.find((a) => a.albumType !== 'factory') || albums[0]
+  const heroImage =
+    one(showroom?.coverImage) ||
+    one(interiorAlbum?.images?.[0]?.image) ||
+    one(interiorAlbum?.cover) ||
+    one(homeLocation?.heroImage) ||
+    null
+
+  const branches = buildBranchEntries({
+    locations,
+    showrooms,
+    sitePhone: site.phone,
+    sitePhoneE164: site.phoneE164,
+    siteMapsUrl: site.mapsUrl,
+    siteHours: site.hours,
+  })
+
+  const introCopy = `Gracewood Industry is a factory-direct home interior company based in Chettikulam, Nagercoil. Our factory and experience centre sit under one roof, where you can see materials, hardware and finishes up close and watch furniture being cut on our own CNC machines. From here our designers and installation crew serve homes across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram. We do not run franchise showrooms: every project is handled by our own team, with itemised written quotes and the same factory-direct pricing. Scroll down to find your nearest branch, service area and map, or call or WhatsApp us at ${site.phone} to book a free consultation and site measurement.`
 
   return (
     <>
@@ -40,94 +65,57 @@ export default async function LocationsPage() {
         ]}
       />
       <PageHero
-        eyebrow="Locations"
+        ratio="contact"
         title={
           <>
-            Factory in Nagercoil. <em className="font-light italic text-brass-light">Serving homes across the region.</em>
+            <span className="border-b-2 border-white">Visit Our Factory</span>{' '}
+            <em>Across Tamil Nadu &amp; Kerala</em>
           </>
         }
-        description="Walk into our factory and experience centre in Chettikulam, Nagercoil, or book a free consultation and site measurement at your home."
-        crumbs={[{ name: 'Locations', path: '/locations' }]}
+        image={heroImage}
       />
 
-      {showroom ? (
-        <Section tone="canvas" className="py-12 md:py-16">
-          <Container>
-            <SectionHeading eyebrow="Visit us" title="Our factory & experience centre" description="See the machines, touch the materials and meet the people who will build your interiors." />
-            <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="relative aspect-[16/10] min-w-0 overflow-hidden rounded-panel border border-line">
-                <SmartImage media={showroom.coverImage} label={showroom.name} seed={showroom.slug} sizes="(min-width: 1024px) 55vw, 100vw" priority />
-              </div>
-              <div className="min-w-0 rounded-card border border-line bg-card p-6 md:p-8">
-                <h3 className="font-display text-2xl text-ink">{showroom.name}</h3>
-                <ul className="mt-5 space-y-3.5 text-[0.9375rem] text-body">
-                  <li className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 size-5 shrink-0 text-brass-dark" aria-hidden="true" />
-                    <span>{showroom.address}</span>
-                  </li>
-                  {showroom.phones?.map((p) => (
-                    <li key={p} className="flex items-center gap-3">
-                      <Phone className="size-5 shrink-0 text-brass-dark" aria-hidden="true" />
-                      <a href={`tel:${p.replace(/[^\d+]/g, '')}`} className="font-medium text-ink hover:text-evergreen">{p}</a>
-                    </li>
-                  ))}
-                  {showroom.email ? (
-                    <li className="flex items-center gap-3">
-                      <Mail className="size-5 shrink-0 text-brass-dark" aria-hidden="true" />
-                      <a href={`mailto:${showroom.email}`} className="min-w-0 break-all hover:text-evergreen">{showroom.email}</a>
-                    </li>
-                  ) : null}
-                  {showroom.hours ? (
-                    <li className="flex items-start gap-3">
-                      <Clock className="mt-0.5 size-5 shrink-0 text-brass-dark" aria-hidden="true" />
-                      <span className="whitespace-pre-line">{showroom.hours}</span>
-                    </li>
-                  ) : null}
-                </ul>
-                <div className="mt-6 flex flex-wrap gap-2.5">
-                  <ButtonLink href={showroom.mapsUrl || site.mapsUrl} variant="primary" size="md" external>
-                    <MapPin className="size-4" aria-hidden="true" /> Get directions
-                  </ButtonLink>
-                  <ButtonLink
-                    href={waLink(site.whatsappNumber, 'Hi Gracewood Industry, I would like to visit your factory and experience centre in Nagercoil.')}
-                    variant="whatsapp"
-                    size="md"
-                    external
-                  >
-                    <MessageCircle className="size-4" aria-hidden="true" /> Book a visit on WhatsApp
-                  </ButtonLink>
-                  <ButtonLink href={`/showrooms/${showroom.slug}`} variant="outline" size="md">
-                    Showroom details
-                  </ButtonLink>
-                </div>
-              </div>
-            </div>
-          </Container>
-        </Section>
-      ) : null}
+      <section className="bg-white pb-[28px] pt-[35px] min-[992px]:pb-[42px] min-[992px]:pt-[62px]">
+        <div className="container-page">
+          <DlHeading bold className="mb-[22px] min-[992px]:mb-[34px]">
+            Our Locations &amp; Experience Centre
+          </DlHeading>
+          <p className="mx-auto max-w-[1320px] text-justify font-display text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+            {introCopy}
+          </p>
+        </div>
+      </section>
 
-      {serviceAreas.length ? (
-        <Section tone="sand">
-          <Container>
-            <SectionHeading eyebrow="Service areas" title="We also deliver and install in" description="Same factory, same team, same transparent pricing: with free site measurement at your home." />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {serviceAreas.map((l) => (
-                <LocationCard key={l.id} location={l} />
+      {/* State tabs + branch cards (desktop) / accordion (mobile) */}
+      <BranchDirectory branches={branches} />
+
+      {showroom && showroomCityLocation ? (
+        <ExperienceCentreCards
+          city={showroomCityLocation.city}
+          location={showroomCityLocation}
+          showrooms={[showroom]}
+          nearestShowroom={showroom}
+          sitePhone={site.phone}
+          siteMapsUrl={site.mapsUrl}
+          visitHref="/contact#enquiry"
+          after={
+            <div className="mx-auto flex max-w-[1000px] flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-[#e2e2e2] pt-6">
+              <span className="text-[15px] text-[#4c4c4c]">Explore each location:</span>
+              {locations.map((l) => (
+                <Link
+                  key={l.id}
+                  href={`/locations/${l.slug}`}
+                  className="text-[15px] font-medium text-[#814882] hover:underline"
+                >
+                  {l.city}
+                </Link>
               ))}
             </div>
-            <p className="mt-6 text-sm text-muted">
-              Not sure if we cover your area?{' '}
-              <a href={waLink(site.whatsappNumber, 'Hi Gracewood Industry, do you serve my area?')} target="_blank" rel="noopener noreferrer" className="font-semibold text-evergreen link-underline">
-                Ask us on WhatsApp
-              </a>{' '}
-             : we’ll confirm the same day.
-            </p>
-          </Container>
-        </Section>
+          }
+        />
       ) : null}
 
-      <CtaBand eyebrow="Prefer we come to you?" title="Book a free consultation and site measurement at your home." />
-      <div className="hidden">{homeLocation ? <Link href={`/locations/${homeLocation.slug}`}>{homeLocation.city}</Link> : null}</div>
+      <PlanningCta />
     </>
   )
 }

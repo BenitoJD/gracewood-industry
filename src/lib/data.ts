@@ -74,7 +74,7 @@ export type SiteSettingsView = {
 const FALLBACK_STATS = [
   { value: '5+', label: 'Years of experience', note: 'Serving homes across Kanyakumari district' },
   { value: '500+', label: 'Projects delivered', note: 'Homes, offices and commercial spaces' },
-  { value: '0.1mm', label: 'CNC precision', note: 'Cut, edged and bored on our own machines' },
+  { value: '0.1 mm', label: 'CNC precision', note: 'Cut, edged and bored on our own machines' },
   { value: '100%', label: 'Factory-direct', note: 'No middlemen. No franchise markups.' },
 ]
 

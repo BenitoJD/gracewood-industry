@@ -31,24 +31,27 @@ export default async function StyleQuizPage() {
         data={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Style quiz', path: '/style-quiz' }])]}
       />
       <PageHero
-        eyebrow="Style quiz"
         title={
           <>
-            What’s your interior style? <em className="font-light italic text-brass-light">Find out in 60 seconds.</em>
+            <span className="border-b-2 border-white">What’s your interior style?</span>{' '}
+            <em>Find out in 60 seconds.</em>
           </>
         }
-        description="Six quick questions. No sign-up. Get your style mix, matching home tours and finish ideas, then send the result to us on WhatsApp or get a free estimate for your home."
-        crumbs={[{ name: 'Style quiz', path: '/style-quiz' }]}
-      >
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-canvas/75">
-          <span className="inline-flex items-center gap-1.5"><Clock className="size-4 text-brass-light" aria-hidden="true" /> Takes under a minute</span>
-          <span className="inline-flex items-center gap-1.5"><Palette className="size-4 text-brass-light" aria-hidden="true" /> 6 styles, 6 questions</span>
-          <span className="inline-flex items-center gap-1.5"><Sparkles className="size-4 text-brass-light" aria-hidden="true" /> Free, no login</span>
-        </div>
-      </PageHero>
+      />
 
       <Section tone="canvas" className="py-10 md:py-16">
         <Container>
+          <div className="mx-auto mb-10 max-w-3xl text-center">
+            <p className="text-[15px] leading-[24px] text-body min-[576px]:text-[16px] min-[576px]:leading-[26px]">
+              Six quick questions. No sign-up. Get your style mix, matching home tours and finish ideas, then send the
+              result to us on WhatsApp or get a free estimate for your home.
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-body">
+              <span className="inline-flex items-center gap-1.5"><Clock className="size-4 text-evergreen" aria-hidden="true" /> Takes under a minute</span>
+              <span className="inline-flex items-center gap-1.5"><Palette className="size-4 text-evergreen" aria-hidden="true" /> 6 styles, 6 questions</span>
+              <span className="inline-flex items-center gap-1.5"><Sparkles className="size-4 text-evergreen" aria-hidden="true" /> Free, no login</span>
+            </div>
+          </div>
           <StyleQuiz
             projects={quizProjects}
             whatsappNumber={site.whatsappNumber}

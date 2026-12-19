@@ -2,47 +2,63 @@
 
 import { Building2, Images, Menu, Tag } from 'lucide-react'
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
 import { Logo } from './Logo'
 
 /**
- * D'LIFE-style mobile bottom navigation: Company · Offers · raised center logo · Gallery · Menu.
- * 72px tall with 11px labels and a raised 72px circular logo button.
+ * D'LIFE fixedBottom: shown only below 468px — Company · Offers · raised center logo · Gallery · Menu.
  */
 export function MobileBottomNav() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const onMenuState = (e: Event) => {
+      const detail = (e as CustomEvent<{ open?: boolean }>).detail
+      setMenuOpen(Boolean(detail?.open))
+    }
+    window.addEventListener('gw:menu-state', onMenuState)
+    return () => window.removeEventListener('gw:menu-state', onMenuState)
+  }, [])
+
   const itemCls =
-    'flex h-full flex-col items-center justify-center gap-[7px] text-[11px] font-normal uppercase leading-none tracking-[0.01em] text-[#111] transition-colors duration-300 hover:text-[#814882]'
-  const iconCls = 'size-[25px] text-current transition-colors duration-300'
+    'flex h-full flex-col items-center justify-center gap-[6px] text-[11px] font-normal uppercase leading-none tracking-[0.01em] text-[#000] transition-colors duration-500 min-[370px]:gap-[10px] min-[400px]:text-[12px] hover:text-[#814882]'
+  const iconCls = 'size-[23px] text-current transition-colors duration-500 min-[370px]:size-[26px]'
 
   return (
-    <nav
-      aria-label="Mobile quick links"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#ececec] bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.1)] lg:hidden"
-    >
-      <div className="mx-auto grid h-[72px] max-w-lg grid-cols-5 items-stretch px-3 pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Mobile quick links" className="dl-bottom-bar fixed inset-x-0 bottom-0 z-[70] px-[15px] min-[468px]:hidden">
+      <div className="relative z-10 grid h-[calc(65px+env(safe-area-inset-bottom))] grid-cols-5 items-stretch min-[370px]:h-[calc(72px+env(safe-area-inset-bottom))] min-[400px]:h-[calc(78px+env(safe-area-inset-bottom))]">
         <Link href="/about" className={itemCls}>
-          <Building2 className={iconCls} strokeWidth={1.3} aria-hidden="true" />
+          <Building2 className={iconCls} strokeWidth={1.35} aria-hidden="true" />
           <span>Company</span>
         </Link>
         <Link href="/offers" className={itemCls}>
-          <Tag className={iconCls} strokeWidth={1.3} aria-hidden="true" />
+          <Tag className={iconCls} strokeWidth={1.35} aria-hidden="true" />
           <span>Offers</span>
         </Link>
         <Link href="/" aria-label="Gracewood Industry: Home" className="relative flex items-center justify-center">
-          <span className="absolute -top-[34px] grid size-[72px] place-items-center rounded-full border-[3px] border-white bg-white shadow-[0_0_20px_rgba(0,0,0,0.22)]">
-            <Logo href={null} size="mark" priority={false} />
+          <span className="absolute left-1/2 top-0 grid size-[65px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_0_20px_rgba(0,0,0,0.2)] min-[370px]:size-[72px] min-[400px]:size-[78px]">
+            <Logo
+              href={null}
+              size="mark"
+              priority={false}
+              className="size-[50px] min-[370px]:size-[56px] min-[400px]:size-[60px]"
+            />
           </span>
         </Link>
         <Link href="/gallery" className={itemCls}>
-          <Images className={iconCls} strokeWidth={1.3} aria-hidden="true" />
+          <Images className={iconCls} strokeWidth={1.35} aria-hidden="true" />
           <span>Gallery</span>
         </Link>
         <button
           type="button"
           aria-label="Open menu"
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          aria-controls="gw-mobile-drawer"
           onClick={() => window.dispatchEvent(new Event('gw:open-menu'))}
           className={itemCls}
         >
-          <Menu className={iconCls} strokeWidth={1.3} aria-hidden="true" />
+          <Menu className={iconCls} strokeWidth={1.35} aria-hidden="true" />
           <span>Menu</span>
         </button>
       </div>

@@ -23,10 +23,10 @@ export const PROCESS_STEPS = [
 
 export function ProcessSteps({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   return (
-    <ol className="grid gap-7 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-5 lg:gap-4">
+    <ol className="grid gap-7 min-[576px]:grid-cols-2 min-[576px]:gap-x-6 min-[992px]:grid-cols-5 min-[992px]:gap-4">
       {PROCESS_STEPS.map((step, i) => (
-        <li key={step.title} className={i === PROCESS_STEPS.length - 1 ? 'relative sm:col-span-2 lg:col-span-1' : 'relative'}>
-          <div className="flex items-center gap-3 lg:flex-col lg:items-start">
+        <li key={step.title} className={i === PROCESS_STEPS.length - 1 ? 'relative min-[576px]:col-span-2 min-[992px]:col-span-1' : 'relative'}>
+          <div className="flex items-center gap-3 min-[992px]:flex-col min-[992px]:items-start">
             <span
               className={
                 tone === 'dark'
@@ -37,10 +37,10 @@ export function ProcessSteps({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
               {i + 1}
             </span>
             {i < PROCESS_STEPS.length - 1 ? (
-              <span className={tone === 'dark' ? 'hidden h-px flex-1 bg-canvas/15 lg:block' : 'hidden h-px flex-1 bg-line lg:block'} aria-hidden="true" />
+              <span className={tone === 'dark' ? 'hidden h-px flex-1 bg-canvas/15 min-[992px]:block' : 'hidden h-px flex-1 bg-line min-[992px]:block'} aria-hidden="true" />
             ) : null}
           </div>
-          <h3 className={tone === 'dark' ? 'mt-3 font-display text-lg text-canvas lg:mt-4' : 'mt-3 font-display text-lg text-ink lg:mt-4'}>{step.title}</h3>
+          <h3 className={tone === 'dark' ? 'mt-3 font-display text-lg text-canvas min-[992px]:mt-4' : 'mt-3 font-display text-lg text-ink min-[992px]:mt-4'}>{step.title}</h3>
           <p className={tone === 'dark' ? 'mt-1.5 text-sm leading-relaxed text-canvas/65' : 'mt-1.5 text-sm leading-relaxed text-body'}>{step.description}</p>
         </li>
       ))}

@@ -8,7 +8,8 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getSiteSettings } from '@/lib/data'
 import { waLink } from '@/lib/format'
-import { organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
+import { mediaAlt, mediaOgUrl } from '@/lib/relations'
+import { absoluteUrl, DEFAULT_OG_IMAGE, organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
 const roboto = Roboto({
@@ -20,6 +21,8 @@ const roboto = Roboto({
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings()
+  const defaultOg = mediaOgUrl(site.seo.defaultOgImage) || DEFAULT_OG_IMAGE
+  const defaultOgAlt = mediaAlt(site.seo.defaultOgImage) || site.siteName
   return {
     metadataBase: new URL(SITE_URL),
     title: {
@@ -36,13 +39,9 @@ export async function generateMetadata(): Promise<Metadata> {
       url: SITE_URL,
       title: site.seo.defaultTitle || site.siteName,
       description: site.seo.defaultDescription || site.description,
+      images: [{ url: absoluteUrl(defaultOg), width: 1200, height: 630, alt: defaultOgAlt }],
     },
-    twitter: { card: 'summary_large_image' },
-    robots: { index: true, follow: true },
-    alternates: {
-      canonical: SITE_URL,
-      types: { 'application/rss+xml': `${SITE_URL}/feed.xml` },
-    },
+    twitter: { card: 'summary_large_image', images: [absoluteUrl(defaultOg)] },
   }
 }
 
@@ -69,8 +68,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        {/* spacer so the fixed mobile bottom nav never covers footer content */}
-        <div className="h-[74px] lg:hidden" aria-hidden="true" />
         <MobileBottomNav />
         <FixedRail
           whatsappHref={waLink(site.whatsappNumber, site.whatsappMessage)}

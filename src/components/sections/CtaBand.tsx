@@ -5,17 +5,19 @@ import { waLink } from '@/lib/format'
 
 export async function CtaBand({
   id = 'callback',
-  eyebrow = 'Let’s plan your home',
+  eyebrow,
   title = 'Tell us about your space. We’ll take it from there.',
   points = ['Free consultation and site measurement', 'Itemised written quote with no hidden charges', 'Factory-direct pricing, no middlemen'],
   defaultCity,
 }: {
   id?: string
+  /** Kept for call-site compatibility; D'LIFE-style sections do not render eyebrows. */
   eyebrow?: string
   title?: string
   points?: string[]
   defaultCity?: string
 }) {
+  void eyebrow
   const [site, leadSettings] = await Promise.all([getSiteSettings(), getLeadSettings()])
   return (
     <section id={id} className="relative isolate overflow-hidden bg-evergreen py-14 text-white md:py-20">
@@ -24,15 +26,16 @@ export async function CtaBand({
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-30" aria-hidden="true" />
-      <div className="container-page relative grid gap-10 lg:grid-cols-[1fr_460px] lg:items-center">
+      <div className="container-page relative grid gap-10 min-[992px]:grid-cols-[1fr_460px] min-[992px]:items-center min-[1024px]:pr-[120px]">
         <div>
-          <p className="eyebrow mb-3 text-brass">{eyebrow}</p>
-          <h2 className="max-w-xl text-display-md font-normal uppercase text-white">{title}</h2>
+          <h2 className="max-w-xl font-display text-[22px] font-bold leading-[28px] text-white min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px]">
+            {title}
+          </h2>
           <ul className="mt-6 space-y-3">
             {points.map((p) => (
               <li key={p} className="flex items-start gap-3 text-white/90">
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-white/15">
-                  <Check className="size-3 text-brass" aria-hidden="true" />
+                  <Check className="size-3 text-white" aria-hidden="true" />
                 </span>
                 {p}
               </li>
@@ -41,7 +44,7 @@ export async function CtaBand({
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={`tel:${site.phoneE164}`}
-              className="inline-flex h-11 items-center gap-2 rounded-control border border-white/40 px-5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+              className="inline-flex h-[45px] items-center gap-2 rounded-[8px] border border-white/50 px-5 text-[13px] font-medium text-white transition-colors hover:bg-white/10"
             >
               <Phone className="size-4" aria-hidden="true" /> {site.phone}
             </a>
@@ -49,7 +52,7 @@ export async function CtaBand({
               href={waLink(site.whatsappNumber, site.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-control bg-whatsapp px-5 text-sm font-semibold text-white"
+              className="inline-flex h-[45px] items-center gap-2 rounded-[8px] bg-whatsapp px-5 text-[13px] font-medium text-white"
             >
               <MessageCircle className="size-4" aria-hidden="true" /> Chat on WhatsApp
             </a>

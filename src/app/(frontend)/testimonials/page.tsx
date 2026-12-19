@@ -1,28 +1,76 @@
-import { MessageCircle, ShieldCheck } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
 import type { Metadata } from 'next'
-import { TestimonialCard } from '@/components/cards/Cards'
 import { PageHero } from '@/components/layout/PageHero'
-import { CtaBand } from '@/components/sections/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { ButtonLink } from '@/components/ui/Button'
-import { Container, Section } from '@/components/ui/Section'
-import { getSiteSettings, getTestimonials } from '@/lib/data'
-import { waLink } from '@/lib/format'
+import { sourceLabelFor, type TestimonialView } from '@/components/testimonials/TestimonialCard'
+import { TestimonialsListing } from '@/components/testimonials/TestimonialsListing'
+import { VideoTestimonials, type VideoShowcaseItem } from '@/components/testimonials/VideoTestimonials'
+import { Container, LineHeading } from '@/components/ui/Section'
+import { getPackages, getSiteSettings, getTestimonials, getVideos, one } from '@/lib/data'
+import { normalizeMediaUrl, waLink } from '@/lib/format'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
-
+import { youtubeId, youtubeThumb } from '@/lib/video'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: 'Client Reviews & Testimonials',
-    description: 'Read what families across Nagercoil, Kanyakumari and Tirunelveli say about working with Gracewood Industry.',
+    description: 'Read client feedback shared with Gracewood Industry across Nagercoil, Kanyakumari and Tirunelveli.',
     path: '/testimonials',
   })
 }
 
 export default async function TestimonialsPage() {
-  const [testimonials, site] = await Promise.all([getTestimonials(), getSiteSettings()])
-  const avg = testimonials.length ? testimonials.reduce((sum, t) => sum + (t.rating || 0), 0) / testimonials.length : 0
-  const verifiedCount = testimonials.filter((t) => t.verified).length
+  const [testimonials, videos, packages, site] = await Promise.all([
+    getTestimonials(),
+    getVideos(),
+    getPackages(),
+    getSiteSettings(),
+  ])
+
+  const list: TestimonialView[] = testimonials.map((t) => ({
+    id: t.id,
+    slug: t.slug,
+    authorName: t.authorName,
+    quote: t.quote,
+    rating: t.rating || 5,
+    city: t.city,
+    homeType: t.homeType,
+    sourceLabel: sourceLabelFor(t.source),
+    sourceUrl: t.sourceUrl,
+    photo: one(t.photo),
+    verified: t.verified,
+  }))
+
+  const videoItems: VideoShowcaseItem[] = []
+  for (const v of videos) {
+    if (v.orientation === 'portrait') continue
+    if ((v.source ?? 'youtube') === 'mp4' && v.videoUrl) {
+      videoItems.push({
+        id: v.id,
+        title: v.title,
+        description: v.description,
+        source: 'mp4',
+        videoUrl: normalizeMediaUrl(v.videoUrl) || v.videoUrl,
+        posterUrl: normalizeMediaUrl(v.posterUrl) || v.posterUrl || null,
+        duration: v.duration || null,
+      })
+      continue
+    }
+    const yt = youtubeId(v.youtubeUrl)
+    if (!yt) continue
+    videoItems.push({
+      id: v.id,
+      title: v.title,
+      description: v.description,
+      source: 'youtube',
+      youtubeId: yt,
+      posterUrl: youtubeThumb(yt),
+      duration: v.duration || null,
+    })
+  }
+
+  const bannerPkg = packages.find((p) => p.slug === 'signature-luxe') ?? packages[0]
+  const banner = one(bannerPkg?.heroImage)
 
   return (
     <>
@@ -33,66 +81,58 @@ export default async function TestimonialsPage() {
           { '@type': 'CollectionPage', name: 'Gracewood Industry Client Reviews' },
         ]}
       />
+
       <PageHero
-        eyebrow="Client stories"
+        eyebrow="Testimonials"
+        showBreadcrumbs={false}
+        showEyebrow={false}
+        showDescription={false}
+        image={banner}
         title={
           <>
-            Trusted in homes across <em className="font-light italic text-brass-light">Kanyakumari & Tirunelveli.</em>
+            <span className="border-b-2 border-white">Trusted in Homes Across</span>{' '}
+            <em>Kanyakumari &amp; Tirunelveli</em>
           </>
         }
-        description="We ask every client for honest feedback after handover: the good and the not-so-good: so we keep getting better."
-        crumbs={[{ name: 'Testimonials', path: '/testimonials' }]}
+      />
+
+      {videoItems.length ? <VideoTestimonials videos={videoItems} /> : null}
+
+      <section
+        className={
+          videoItems.length
+            ? 'bg-white pb-[30px] pt-0 min-[576px]:pb-[55px] min-[992px]:pb-20 min-[1441px]:pb-[105px]'
+            : 'bg-white pb-[30px] pt-11 min-[576px]:pb-[55px] min-[992px]:pb-20 min-[992px]:pt-[60px] min-[1441px]:pb-[105px]'
+        }
       >
-        {testimonials.length ? (
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-4xl text-brass-light">{avg.toFixed(1)}</span>
-              <span className="text-sm text-canvas/70">average rating</span>
-            </div>
-            <div className="text-sm text-canvas/70">
-              from <strong className="text-canvas">{testimonials.length}</strong> published review{testimonials.length === 1 ? '' : 's'}
-              {verifiedCount ? <> · {verifiedCount} verified after handover</> : null}
-            </div>
-          </div>
-        ) : null}
-      </PageHero>
+        {/* Full-bleed hairline heading */}
+        <div className="px-3">
+          <LineHeading as="h2" className="mb-4! min-[992px]:mb-10!">
+            <span className="font-medium min-[576px]:font-normal min-[992px]:font-light">
+              Customer <span className="font-medium">Testimonials</span>
+            </span>
+          </LineHeading>
+        </div>
 
-      <Section tone="canvas">
         <Container>
-          <div className="mb-8 flex flex-col gap-4 rounded-card border border-line bg-sand/60 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
-              <p className="text-sm leading-relaxed text-body">
-                <strong className="font-semibold text-ink">Verified reviews.</strong> Reviews marked “Verified client” are collected from delivered projects: linked to the actual home, city and package.
-              </p>
-            </div>
-            <ButtonLink
-              href={waLink(site.whatsappNumber, "Hi Gracewood Industry, I'm an existing client and would like to share my feedback about my project.")}
-              variant="whatsapp"
-              size="md"
-              external
-              className="shrink-0"
+          <TestimonialsListing testimonials={list} />
+
+          <div className="mt-9 flex flex-col items-center justify-center gap-2 text-center text-[14px] text-[#818285] min-[576px]:flex-row min-[576px]:gap-3">
+            <span>Client feedback shared with the Gracewood team.</span>
+            <a
+              href={waLink(
+                site.whatsappNumber,
+                "Hi Gracewood Industry, I'm an existing client and would like to share my feedback about my project.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#814882] transition-colors duration-300 hover:text-[#fcc524]"
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> Share your experience
-            </ButtonLink>
+              <MessageCircle className="size-4" aria-hidden="true" /> Share your experience on WhatsApp
+            </a>
           </div>
-
-          {testimonials.length ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {testimonials.map((t) => (
-                <TestimonialCard key={t.id} t={t} />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-card border border-dashed border-line bg-card p-10 text-center">
-              <p className="font-display text-2xl text-ink">Reviews coming soon</p>
-              <p className="mt-2 text-body">We’re collecting reviews from our recent clients: check back shortly.</p>
-            </div>
-          )}
         </Container>
-      </Section>
-
-      <CtaBand eyebrow="Ready to be our next happy client?" title="Start with a free consultation and itemised quote." />
+      </section>
     </>
   )
 }

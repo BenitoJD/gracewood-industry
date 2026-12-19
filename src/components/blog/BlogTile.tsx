@@ -1,0 +1,36 @@
+import Link from 'next/link'
+import { SmartImage } from '@/components/ui/SmartImage'
+import { formatDate } from '@/lib/format'
+import type { Post } from '@/lib/types'
+
+/** D'LIFE `.blogBox` — 192px overlay tile used in the pinned 3-up feature rows. */
+export function BlogTile({ post }: { post: Post }) {
+  return (
+    <Link
+      href={`/blog/${post.slug}`}
+      className="group relative flex h-[192px] items-end overflow-hidden bg-[#2b172c]"
+      aria-label={post.title}
+    >
+      <SmartImage
+        media={post.heroImage}
+        label={post.title}
+        seed={post.slug}
+        sizes="(min-width: 1200px) 280px, (min-width: 992px) 50vw, 100vw"
+        className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
+      />
+      <span
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/40 to-transparent"
+        aria-hidden="true"
+      />
+      <span className="relative z-10 flex w-full flex-wrap items-end gap-y-1.5 px-[18px] py-[14px]">
+        <span className="mb-1.5 line-clamp-2 w-full text-[16px] font-medium leading-[18px] text-white">{post.title}</span>
+        <span className="flex w-full items-center justify-between gap-3">
+          <span className="text-[13px] font-medium leading-5 text-[#c579c6]">{formatDate(post.publishedAt)}</span>
+          <span className="shrink-0 text-[12px] font-medium leading-5 text-white transition-colors duration-300 group-hover:text-[#c579c6]">
+            Read more
+          </span>
+        </span>
+      </span>
+    </Link>
+  )
+}

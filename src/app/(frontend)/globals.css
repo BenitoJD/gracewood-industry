@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../../../docs";
+@source not "../../../tests";
 
 @theme {
   /* Palette: D'LIFE-inspired: purple primary, warm yellow accent, neutral greys */
@@ -45,22 +47,71 @@
 }
 
 :root {
-  --page-gutter: clamp(0.9375rem, 3.2vw, 1.875rem);
-  --header-h: 68px;
+  --page-gutter: 1.25rem;
+  --header-h: 84px;
   --dl-purple: #814882;
   --dl-purple-dark: #2b172c;
   --dl-yellow: #fcc524;
 }
 
-@media (min-width: 380px) {
+@media (min-width: 576px) {
   :root {
-    --header-h: 84px;
+    --header-h: 95px;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 3.75rem;
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --header-h: 118px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --header-h: 125px;
+  }
+}
+
+@media (min-width: 1309px) {
+  :root {
+    --header-h: 99px;
+  }
+}
+
+@media (min-width: 1340px) {
   :root {
     --header-h: 101px;
+  }
+}
+
+@media (min-width: 1441px) {
+  :root {
+    --header-h: 100px;
+    --page-gutter: 6.25rem;
+  }
+}
+
+@media (min-width: 1551px) {
+  :root {
+    --header-h: 102px;
+  }
+}
+
+@media (min-width: 1681px) {
+  :root {
+    --header-h: 104px;
+  }
+}
+
+@media (min-width: 1760px) {
+  :root {
+    --header-h: 109px;
   }
 }
 
@@ -71,8 +122,27 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
+  }
+
+  @media (min-width: 992px) {
+    html {
+      scroll-padding-top: 60px;
+    }
+  }
+
+  /* Dedicated campaign landing pages (referrals) render their own header/footer, like D'LIFE Platinum. */
+  body:has(.referrals-landing) > header,
+  body:has(.referrals-landing) > footer,
+  body:has(.referrals-landing) > nav[aria-label='Mobile quick links'],
+  body:has(.referrals-landing) > div.fixed {
+    display: none;
+  }
+
+  body:has(.referrals-landing) > main {
+    padding-top: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -124,7 +194,12 @@
   :focus-visible {
     outline: 2px solid var(--color-evergreen);
     outline-offset: 2px;
-    border-radius: 4px;
+  }
+
+  .bg-evergreen :focus-visible,
+  [class*='bg-[#4c4c4c]'] :focus-visible,
+  [class*='bg-[#2b172c]'] :focus-visible {
+    outline-color: #fff;
   }
 
   input,
@@ -141,6 +216,14 @@
     list-style: none;
   }
 
+  /* Tailwind v4 preflight resets button cursor to default; D'LIFE keeps pointer on all interactive controls. */
+  button:not(:disabled),
+  [role='button'],
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
   img {
     max-width: 100%;
     height: auto;
@@ -148,9 +231,10 @@
 }
 
 @layer components {
+  /* D'LIFE .container: fluid full-width with 20px gutters <768, 60px ≥768, 100px ≥1441. */
   .container-page {
     width: 100%;
-    max-width: 1380px;
+    max-width: none;
     margin-inline: auto;
     padding-inline: var(--page-gutter);
   }
@@ -188,18 +272,24 @@
   /* D'LIFE centered section heading with hairline rule behind it */
   .dl-heading {
     position: relative;
-    margin-bottom: 1.75rem;
+    margin-bottom: 25px;
     text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .dl-heading {
+      margin-bottom: 35px;
+    }
   }
 
   .dl-heading::before {
     content: '';
     position: absolute;
-    left: 0;
-    right: 0;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
     top: 50%;
     height: 1px;
-    background: #e2e2e2;
+    background: rgba(112, 112, 112, 0.2);
     z-index: 0;
   }
 
@@ -207,15 +297,42 @@
     position: relative;
     z-index: 1;
     display: inline-block;
-    padding: 0 1.75rem;
+    padding: 0 20px;
     background: var(--dl-heading-bg, #fff);
     color: #000;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
-    line-height: 1.3;
+    font-size: 26px;
+    line-height: 28px;
     letter-spacing: 0;
     text-transform: uppercase;
+  }
+
+  @media (min-width: 468px) {
+    .dl-heading > span {
+      font-size: 28px;
+      line-height: normal;
+    }
+  }
+
+  @media (min-width: 576px) {
+    .dl-heading > span {
+      font-size: 30px;
+      padding: 0 30px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .dl-heading > span {
+      font-size: 28px;
+      padding: 0 40px;
+    }
+  }
+
+  @media (min-width: 1700px) {
+    .dl-heading > span {
+      font-size: 32px;
+    }
   }
 
   .dl-heading .accent {
@@ -237,9 +354,9 @@
     background: transparent;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 575px) {
     .dl-heading > span {
-      padding: 0 1rem;
+      padding: 0 20px;
     }
   }
 
@@ -298,18 +415,16 @@
 
   /* Fixed right rail glass card: D'LIFE: translucent glass with 30px blur */
   .dl-rail-glass {
-    background: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(30px);
     -webkit-backdrop-filter: blur(30px);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-right: 0;
-    border-radius: 8px 0 0 8px;
+    border: 0;
+    border-radius: 8px;
     transition: background-color 0.5s ease;
   }
 
   .dl-rail-glass.is-scrolled {
-    background: rgba(154, 109, 155, 0.82);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(154, 109, 155, 0.8);
   }
 
   /* D'LIFE .hoveranim: background sweeps in from left over 0.6s ease */
@@ -368,9 +483,9 @@
     transition: opacity 0.4s ease;
   }
 
-  .group:hover > .dl-nav-underline,
-  .group:focus-within > .dl-nav-underline,
-  .dl-nav-underline[data-active='true'] {
+  .group:hover .dl-nav-underline,
+  .group:focus-within .dl-nav-underline,
+  .group[data-open='true'] .dl-nav-underline {
     opacity: 1;
   }
 
@@ -379,11 +494,9 @@
     animation: heroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* D'LIFE sticky header entrance (desktop only: mobile header slides away on scroll) */
-  @media (min-width: 1024px) {
-    .header-sticky-in {
-      animation: fadeInDown 0.5s ease both;
-    }
+  /* D'LIFE sticky header entrance (all widths; header collapses at <468px) */
+  .header-sticky-in {
+    animation: fadeInDown 0.5s ease both;
   }
 
   /* D'LIFE inner banner caption: bold first line + light second line, all white */
@@ -396,9 +509,33 @@
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   }
 
-  /* D'LIFE drawer slide */
+  /* D'LIFE drawer slide (matches the inline transform on .dl-drawer-panel) */
   .dl-drawer-panel {
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.3s ease-out;
+  }
+
+  .dl-drawer-scroll {
+    padding-top: 0;
+  }
+
+  @media (max-height: 560px) {
+    .dl-drawer-scroll {
+      padding-top: 50px;
+      padding-bottom: 20px;
+    }
+  }
+
+  /* D'LIFE fixedBottom btm.svg silhouette: flat white bar with a raised hump behind the centre logo */
+  .dl-bottom-bar::before {
+    content: '';
+    position: absolute;
+    top: -18px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    background: url('/logo/btm-hump.svg') center bottom / 100% 100% no-repeat;
+    filter: drop-shadow(0 -2px 10px rgba(0, 0, 0, 0.08));
   }
 
   /* Snap rail: horizontal swipe rail on phones, 3-col grid on desktop */
@@ -475,6 +612,220 @@
   .link-underline:hover {
     color: var(--color-evergreen);
     text-decoration-color: var(--color-evergreen);
+  }
+
+  /* D'LIFE .HeadingSec.cntr.linez — inner-page section heading with hairline rule (hidden < 992) */
+  .dl-line-heading {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .dl-line-heading::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    top: 50%;
+    height: 1px;
+    transform: translateY(-50%);
+    background: #ddd;
+    z-index: 0;
+    display: none;
+  }
+
+  @media (min-width: 992px) {
+    .dl-line-heading::before {
+      display: block;
+    }
+  }
+
+  .dl-line-heading > .dl-line-heading-text,
+  .dl-line-heading > h1,
+  .dl-line-heading > h2,
+  .dl-line-heading > h3 {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    background: var(--dl-line-bg, #fff);
+    color: #000;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 28px;
+    padding: 0 12px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .dl-line-heading > .dl-line-heading-text strong,
+  .dl-line-heading > h1 strong,
+  .dl-line-heading > h2 strong,
+  .dl-line-heading > h3 strong {
+    font-weight: 700;
+  }
+
+  @media (min-width: 576px) {
+    .dl-line-heading {
+      margin-bottom: 2rem;
+    }
+
+    .dl-line-heading > .dl-line-heading-text,
+    .dl-line-heading > h1,
+    .dl-line-heading > h2,
+    .dl-line-heading > h3 {
+      font-size: 28px;
+      line-height: 34px;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .dl-line-heading {
+      margin-bottom: 45px;
+    }
+
+    .dl-line-heading > .dl-line-heading-text,
+    .dl-line-heading > h1,
+    .dl-line-heading > h2,
+    .dl-line-heading > h3 {
+      font-weight: 400;
+      font-size: 34px;
+      line-height: 38px;
+      padding: 0 18px;
+    }
+
+    .dl-line-heading.dl-line-heading-wide > .dl-line-heading-text,
+    .dl-line-heading.dl-line-heading-wide > h1,
+    .dl-line-heading.dl-line-heading-wide > h2,
+    .dl-line-heading.dl-line-heading-wide > h3 {
+      padding: 0 32px;
+    }
+  }
+
+  @media (min-width: 1441px) {
+    .dl-line-heading > .dl-line-heading-text,
+    .dl-line-heading > h1,
+    .dl-line-heading > h2,
+    .dl-line-heading > h3 {
+      font-size: 40px;
+      line-height: 45px;
+      padding: 0 22px;
+    }
+
+    .dl-line-heading.dl-line-heading-wide > .dl-line-heading-text,
+    .dl-line-heading.dl-line-heading-wide > h1,
+    .dl-line-heading.dl-line-heading-wide > h2,
+    .dl-line-heading.dl-line-heading-wide > h3 {
+      padding: 0 64px;
+    }
+  }
+
+  /* D'LIFE .MainBtn / .btn — primary purple action button with sweep hover */
+  .dl-btn-main {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-inline: auto;
+    height: 38px;
+    padding: 9px 15px;
+    border: 1px solid #814882;
+    border-radius: 5px;
+    background-color: #814882;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .dl-btn-main:hover,
+  .dl-btn-main:focus-visible {
+    color: #fff;
+  }
+
+  @media (min-width: 468px) {
+    .dl-btn-main {
+      height: 45px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .dl-btn-main {
+      padding: 9px 20px;
+    }
+  }
+
+  @media (min-width: 1681px) {
+    .dl-btn-main {
+      height: 50px;
+      font-size: 18px;
+    }
+  }
+
+  /* D'LIFE .loadBtn — pale lilac Load More button */
+  .dl-load-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    min-width: 142px;
+    height: 39px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 3px;
+    background-color: #f5eaf5;
+    color: #814882;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .dl-load-btn span {
+    padding-right: 12px;
+  }
+
+  @media (min-width: 992px) {
+    .dl-load-btn {
+      min-width: 144px;
+      height: 42px;
+      border-radius: 0;
+      font-size: 16px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .dl-load-btn {
+      min-width: 165px;
+      height: 43px;
+      font-size: 18px;
+    }
+
+    .dl-load-btn span {
+      padding-right: 25px;
+    }
+  }
+
+  @media (min-width: 1441px) {
+    .dl-load-btn {
+      min-width: 185px;
+      height: 45px;
+      font-size: 20px;
+    }
   }
 }
 

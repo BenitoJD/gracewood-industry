@@ -1,10 +1,28 @@
 'use client'
 
-import { ArrowUpRight, Play, X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import { InstagramIcon } from '@/components/ui/InstagramIcon'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+
+const PULSE_CSS = `
+@keyframes gwVideoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.gw-video-pulse{animation:gwVideoPulse 2s linear infinite}
+@media (prefers-reduced-motion: reduce){.gw-video-pulse{animation:none}}
+`
+
+const FRAME_CLASS =
+  'relative isolate h-[285px] w-full overflow-hidden bg-[#2b172c] text-white min-[575px]:h-[350px] min-[768px]:h-[450px] min-[992px]:h-[550px] min-[1200px]:h-[650px] min-[1390px]:h-[750px]'
+
+const PLAY_CIRCLE_CLASS =
+  'gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#814882] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]'
+
+const PLAY_TRIANGLE_CLASS =
+  'ml-[2px] h-auto w-[11px] fill-current min-[575px]:w-[12px] min-[992px]:w-[14px] min-[1200px]:w-[16px] min-[1390px]:w-[19px] min-[1681px]:w-[22px]'
+
+const WATCH_LABEL_CLASS =
+  "relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#814882] group-hover/play:after:bg-[#814882] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]"
 
 /**
  * Homepage "Watch Our Story" band powered by the latest landscape reel from @gracewood_industry.
@@ -42,42 +60,34 @@ export function HomeVideoBand({
 
   return (
     <>
-      <section aria-label="Gracewood videos" className="relative isolate h-[300px] overflow-hidden bg-[#2b172c] text-white md:h-[430px]">
-        {posterUrl ? (
-          <Image src={posterUrl} alt="" fill sizes="100vw" className="object-cover" />
-        ) : null}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/35" aria-hidden="true" />
+      <style>{PULSE_CSS}</style>
+      <section aria-label="Gracewood videos" className="relative bg-white">
+        <div className="container-page">
+          <div className={FRAME_CLASS}>
+            {posterUrl ? (
+              <Image src={posterUrl} alt="" fill sizes="(min-width: 1390px) 1320px, 100vw" className="object-cover" />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2b172c] via-[#5c345d] to-[#170d18]" aria-hidden="true" />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/25" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-[1140px] flex-col items-center justify-center px-5 pb-8 pt-4 text-center">
-          <button type="button" onClick={() => setOpen(true)} aria-label={`Play ${title}`} className="group/play flex flex-col items-center gap-4">
-            <span className="grid size-[74px] place-items-center rounded-full bg-white/95 text-[#814882] shadow-[0_8px_30px_rgba(0,0,0,0.32)] transition-all duration-300 group-hover/play:scale-110 group-hover/play:bg-[#fcc524] group-hover/play:text-[#2b172c] md:size-[88px]">
-              <Play className="ml-1 size-7 fill-current md:size-8" aria-hidden="true" />
-            </span>
-            <span className="text-[13px] font-medium uppercase tracking-[0.22em] md:text-[14px]">Watch Our Story</span>
-            <span className="hidden max-w-lg text-[13px] leading-relaxed text-white/75 sm:block md:text-[14px]">{title}</span>
-          </button>
-        </div>
-
-        <div className="absolute inset-x-4 bottom-4 z-10 flex flex-wrap items-center justify-start gap-2 text-[12px] md:inset-x-8 md:bottom-5">
-          {instagramUrl ? (
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1.5 text-white/90 backdrop-blur-sm transition-colors hover:bg-[#814882] hover:text-white"
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label={`Play ${title}`}
+              className="group/play absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-5 text-center"
             >
-              <InstagramIcon className="size-3.5" aria-hidden="true" /> @gracewood_industry
-            </a>
-          ) : null}
-          {duration ? (
-            <span className="rounded-full bg-black/40 px-2.5 py-1.5 leading-none text-white/85 backdrop-blur-sm">{duration}</span>
-          ) : null}
-          <Link
-            href="/videos"
-            className="inline-flex items-center gap-1 rounded-full bg-black/40 px-3 py-1.5 text-white/90 backdrop-blur-sm transition-colors hover:bg-[#814882] hover:text-white"
-          >
-            All videos <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </Link>
+              <span className={PLAY_CIRCLE_CLASS}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" className={PLAY_TRIANGLE_CLASS}>
+                  <path d="M6 3.5v17l14-8.5-14-8.5Z" />
+                </svg>
+              </span>
+              <span className={WATCH_LABEL_CLASS}>Watch Our Story</span>
+              {title ? (
+                <span className="mt-6 hidden max-w-lg text-[13px] leading-[normal] text-white/75 min-[576px]:block min-[768px]:text-[14px]">{title}</span>
+              ) : null}
+            </button>
+          </div>
         </div>
       </section>
 
@@ -107,7 +117,7 @@ export function HomeVideoBand({
               controls
               autoPlay
               playsInline
-              className="max-h-[76vh] w-full max-w-5xl rounded-[6px] bg-black object-contain shadow-[0_20px_60px_rgba(0,0,0,0.55)]"
+              className="aspect-video h-auto max-h-[76vh] w-full max-w-5xl rounded-[6px] bg-black object-contain shadow-[0_20px_60px_rgba(0,0,0,0.55)]"
             />
             <p className="mt-5 max-w-2xl text-center font-display text-[20px] font-medium leading-snug text-white md:text-[24px]">{title}</p>
             {description ? <p className="mt-2 max-w-2xl text-center text-[14px] leading-relaxed text-white/70">{description}</p> : null}
@@ -125,6 +135,7 @@ export function HomeVideoBand({
               <Link href="/videos" onClick={() => setOpen(false)} className="text-white underline underline-offset-4 hover:text-[#fcc524]">
                 All videos
               </Link>
+              {duration ? <span className="text-white/60">{duration}</span> : null}
             </div>
           </div>
         </div>

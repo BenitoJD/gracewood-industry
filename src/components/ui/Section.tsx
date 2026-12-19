@@ -29,6 +29,30 @@ export function Section({
   )
 }
 
+/** D'LIFE `.HeadingSec.cntr.linez` — centered heading sitting on a hairline rule. */
+export function LineHeading({
+  children,
+  className,
+  as: Tag = 'h2',
+  wide = false,
+  tone = 'white',
+}: {
+  children: ReactNode
+  className?: string
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'div'
+  wide?: boolean
+  tone?: 'white' | 'sand'
+}) {
+  return (
+    <div
+      className={cn('dl-line-heading', wide && 'dl-line-heading-wide', className)}
+      style={{ ['--dl-line-bg' as string]: tone === 'sand' ? '#f8f8f8' : '#fff' }}
+    >
+      <Tag className="dl-line-heading-text">{children}</Tag>
+    </div>
+  )
+}
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -38,6 +62,7 @@ export function SectionHeading({
   className,
   action,
 }: {
+  /** Accepted for call-site compatibility; D'LIFE-style section headings have no eyebrows. */
   eyebrow?: string
   title: ReactNode
   description?: ReactNode
@@ -46,6 +71,7 @@ export function SectionHeading({
   className?: string
   action?: ReactNode
 }) {
+  void eyebrow
   return (
     <div
       className={cn(
@@ -55,10 +81,16 @@ export function SectionHeading({
       )}
     >
       <div className={cn('max-w-3xl', align === 'center' && 'mx-auto')}>
-        {eyebrow ? <p className={cn('eyebrow mb-2.5 text-evergreen', tone === 'dark' && 'text-brass')}>{eyebrow}</p> : null}
-        <h2 className={cn('text-display-md font-normal uppercase', tone === 'dark' && 'text-white')}>{title}</h2>
+        <h2
+          className={cn(
+            'font-display text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px]',
+            tone === 'dark' && 'text-white',
+          )}
+        >
+          {title}
+        </h2>
         {description ? (
-          <p className={cn('mt-3 text-[15px] leading-relaxed md:text-base', tone === 'dark' ? 'text-white/70' : 'text-body')}>
+          <p className={cn('mt-3 text-[15px] leading-[22px] md:text-[16px] md:leading-[26px]', tone === 'dark' ? 'text-white/70' : 'text-body')}>
             {description}
           </p>
         ) : null}

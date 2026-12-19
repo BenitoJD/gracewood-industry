@@ -69,12 +69,12 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
             <span>{Math.round((current / QUIZ_QUESTIONS.length) * 100)}%</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-sand">
-            <div className="h-full rounded-full bg-brass transition-all duration-500" style={{ width: `${(current / QUIZ_QUESTIONS.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-evergreen transition-all duration-500" style={{ width: `${(current / QUIZ_QUESTIONS.length) * 100}%` }} />
           </div>
         </div>
         <h2 className="font-display text-2xl text-ink md:text-3xl">{q.question}</h2>
         {q.hint ? <p className="mt-2 text-sm text-body">{q.hint}</p> : null}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 min-[576px]:grid-cols-2">
           {q.options.map((opt, i) => (
             <button
               key={opt.label}
@@ -114,33 +114,33 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
       <div className="overflow-hidden rounded-card border border-evergreen/15 bg-evergreen-deep text-canvas shadow-overlay">
         <div className="grid gap-0 md:grid-cols-[1.25fr_1fr]">
           <div className="p-7 md:p-10">
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-brass-light">Your style match</p>
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/75">Your style match</p>
             <h2 className="mt-2 font-display text-4xl text-canvas md:text-5xl">{style.name}</h2>
-            <p className="mt-3 font-display text-xl text-brass-light">{style.tagline}</p>
+            <p className="mt-3 font-display text-xl text-white/75">{style.tagline}</p>
             <p className="mt-4 max-w-lg text-[0.9375rem] leading-relaxed text-canvas/75">{style.description}</p>
-            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-2 min-[576px]:grid-cols-2">
               {style.traits.map((t) => (
                 <li key={t} className="flex items-start gap-2 text-sm text-canvas/85">
-                  <Check className="mt-0.5 size-4 shrink-0 text-brass-light" aria-hidden="true" /> {t}
+                  <Check className="mt-0.5 size-4 shrink-0 text-white/75" aria-hidden="true" /> {t}
                 </li>
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <Button variant="brass" size="lg" onClick={() => setShowForm(true)}>
+              <Button variant="primary" size="lg" onClick={() => setShowForm(true)}>
                 Get this look: free estimate
               </Button>
               <a
                 href={waLink(whatsappNumber, `Hi Gracewood Industry, my style quiz result is ${style.name}. I'd like to discuss interiors in this style.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-control bg-whatsapp px-6 text-sm font-semibold text-white"
+                className="inline-flex h-[45px] items-center justify-center gap-2 rounded-[8px] bg-whatsapp px-5 text-[13px] font-medium text-white"
               >
                 <MessageCircle className="size-4" aria-hidden="true" /> Share on WhatsApp
               </a>
               <button
                 type="button"
                 onClick={restart}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-control border border-canvas/25 px-5 text-sm font-medium text-canvas transition-colors hover:bg-canvas/10"
+                className="inline-flex h-[45px] items-center justify-center gap-2 rounded-[8px] border border-white/25 px-5 text-[13px] font-medium text-canvas transition-colors hover:bg-canvas/10"
               >
                 <RotateCcw className="size-4" aria-hidden="true" /> Retake quiz
               </button>
@@ -170,10 +170,10 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
         <div>
           <div className="mb-4 flex items-end justify-between gap-4">
             <div>
-              <p className="eyebrow mb-2">Made for {style.name}</p>
+              
               <h3 className="font-display text-2xl text-ink md:text-3xl">Homes & ideas that match your taste</h3>
             </div>
-            <Link href="/projects" className="hidden text-sm font-semibold text-evergreen link-underline sm:block">
+            <Link href="/projects" className="hidden text-sm font-semibold text-evergreen link-underline min-[576px]:block">
               View all projects
             </Link>
           </div>
@@ -182,7 +182,7 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
               <Link
                 key={p.slug}
                 href={`/projects/${p.slug}`}
-                className="group flex items-center justify-between gap-4 rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-brass/50 hover:shadow-soft"
+                className="group flex items-center justify-between gap-4 rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-evergreen/50 hover:shadow-soft"
               >
                 <div>
                   <p className="text-xs font-medium text-muted">
@@ -190,7 +190,7 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
                   </p>
                   <p className="mt-1 font-display text-lg text-ink group-hover:text-evergreen">{p.title}</p>
                 </div>
-                <ArrowUpRight className="size-5 shrink-0 text-brass" aria-hidden="true" />
+                <ArrowUpRight className="size-5 shrink-0 text-evergreen" aria-hidden="true" />
               </Link>
             ))}
           </div>

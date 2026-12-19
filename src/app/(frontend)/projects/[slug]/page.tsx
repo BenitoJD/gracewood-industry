@@ -5,15 +5,16 @@ import { notFound } from 'next/navigation'
 import { ProjectCard, Stars } from '@/components/cards/Cards'
 import { PageHero } from '@/components/layout/PageHero'
 import { BeforeAfter } from '@/components/projects/BeforeAfter'
-import { CtaBand } from '@/components/sections/CtaBand'
+import { ProjectGallery, type ProjectGalleryItem } from '@/components/projects/ProjectGallery'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section, SectionHeading } from '@/components/ui/Section'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { getProjectBySlug, getProjects, mediaUrl, one } from '@/lib/data'
-import { formatDate } from '@/lib/format'
+import { cn, formatDate } from '@/lib/format'
 import { BUDGET_LABELS, PROPERTY_LABELS } from '@/lib/labels'
 import { breadcrumbSchema, buildMetadata, projectSchema } from '@/lib/seo'
+import { youtubeEmbed, youtubeId } from '@/lib/video'
 
 
 type Props = { params: Promise<{ slug: string }> }
@@ -55,6 +56,13 @@ export default async function ProjectDetailPage({ params }: Props) {
   const beforeUrl = mediaUrl(project.beforeImage)
   const afterUrl = mediaUrl(project.afterImage) || mediaUrl(project.heroImage)
   const gallery = (project.gallery || []).filter((g) => mediaUrl(g.image))
+  const galleryItems: ProjectGalleryItem[] = gallery.map((g, i) => ({
+    src: mediaUrl(g.image) as string,
+    alt: g.caption || g.room || `${project.title} interior ${i + 1}`,
+    caption: g.caption || null,
+    room: g.room || null,
+  }))
+  const ytId = youtubeId(project.videoUrl)
 
   const facts = [
     project.propertyType ? { icon: MapPin, label: 'Property', value: PROPERTY_LABELS[project.propertyType] || project.propertyType } : null,
@@ -72,26 +80,27 @@ export default async function ProjectDetailPage({ params }: Props) {
           projectSchema(project, `${process.env.NEXT_PUBLIC_SITE_URL || ''}/projects/${project.slug}`),
         ]}
       />
-      <PageHero
-        eyebrow={`${project.city} · ${project.style || 'Custom'} interiors${project.bhk ? ` · ${project.bhk}` : ''}`}
-        title={project.title}
-        description={project.challenge || project.outcome || undefined}
-        crumbs={crumbs}
-      >
-        {facts.length ? (
-          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {facts.map((f) => (
-              <div key={f.label} className="rounded-card border border-canvas/10 bg-canvas/[0.05] px-4 py-3">
-                <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-brass-light">{f.label}</dt>
-                <dd className="mt-1 text-sm font-medium text-canvas">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-      </PageHero>
+      <PageHero title={project.title} image={project.heroImage} />
 
-      <Section tone="canvas" className="py-10 md:py-16">
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+      {facts.length ? (
+        <section className="border-b border-[#ececec] bg-[#f8f8f8]">
+          <Container>
+            <dl className="grid grid-cols-2 md:grid-cols-4">
+              {facts.map((f) => (
+                <div key={f.label} className="border-[#e6e6e6] px-2 py-4 md:border-l md:px-6 md:py-5 md:first:border-l-0">
+                  <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#818285]">
+                    <f.icon className="size-3.5 text-[#814882]" aria-hidden="true" /> {f.label}
+                  </dt>
+                  <dd className="mt-1 text-[17px] font-medium text-[#212529] md:text-[19px]">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </section>
+      ) : null}
+
+      <Section tone="canvas" className="py-10 min-[992px]:py-16">
+        <Container className="grid gap-10 min-[992px]:grid-cols-[minmax(0,1fr)_320px]">
           <div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-panel">
               <SmartImage media={project.heroImage} label={project.title} seed={project.slug} sizes="(min-width: 1024px) 65vw, 100vw" priority />
@@ -101,19 +110,19 @@ export default async function ProjectDetailPage({ params }: Props) {
             <div className="mt-10 grid gap-8">
               {project.challenge ? (
                 <div>
-                  <p className="eyebrow mb-2">The brief</p>
+                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">The brief</h2>
                   <p className="text-[1.0625rem] leading-relaxed text-body">{project.challenge}</p>
                 </div>
               ) : null}
               {project.approach ? (
                 <div>
-                  <p className="eyebrow mb-2">Our approach</p>
+                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">Our approach</h2>
                   <p className="text-[1.0625rem] leading-relaxed text-body">{project.approach}</p>
                 </div>
               ) : null}
               {project.outcome ? (
-                <div className="rounded-card border-l-4 border-brass bg-sand/70 p-6">
-                  <p className="eyebrow mb-2">The result</p>
+                <div className="rounded-card border-l-4 border-[#814882] bg-sand/70 p-6">
+                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">The result</h2>
                   <p className="text-[1.0625rem] leading-relaxed text-ink">{project.outcome}</p>
                 </div>
               ) : null}
@@ -122,32 +131,42 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Before / After */}
             {beforeUrl && afterUrl ? (
               <div className="mt-10">
-                <p className="eyebrow mb-2">Before / after</p>
                 <h2 className="mb-4 font-display text-2xl text-ink">See the transformation</h2>
                 <BeforeAfter beforeSrc={beforeUrl} afterSrc={afterUrl} alt={project.title} />
               </div>
             ) : null}
 
-            {/* Gallery by room */}
-            {gallery.length ? (
+            {/* Walkthrough video */}
+            {project.videoUrl ? (
               <div className="mt-10">
-                <p className="eyebrow mb-2">Inside the home</p>
+                <h2 className="mb-4 font-display text-2xl text-ink">See the home on video</h2>
+                {ytId ? (
+                  <div className="relative aspect-video w-full overflow-hidden rounded-panel bg-black">
+                    <iframe
+                      src={youtubeEmbed(ytId)}
+                      title={`${project.title} walkthrough`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full"
+                    />
+                  </div>
+                ) : (
+                  <video
+                    src={project.videoUrl}
+                    poster={afterUrl || undefined}
+                    controls
+                    playsInline
+                    className="aspect-video w-full overflow-hidden rounded-panel bg-black object-cover"
+                  />
+                )}
+              </div>
+            ) : null}
+
+            {/* Gallery by room — D'LIFE-style click-to-zoom gallery */}
+            {galleryItems.length ? (
+              <div className="mt-10">
                 <h2 className="mb-4 font-display text-2xl text-ink">Room by room</h2>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {gallery.map((g, i) => (
-                    <figure key={i} className="overflow-hidden rounded-card border border-line bg-card">
-                      <div className="relative aspect-[4/3]">
-                        <SmartImage media={g.image} label={g.room || g.caption || project.title} seed={`${project.slug}-${i}`} sizes="(min-width: 640px) 35vw, 100vw" />
-                      </div>
-                      {(g.caption || g.room) && (
-                        <figcaption className="px-4 py-3 text-sm text-body">
-                          {g.room ? <span className="mr-1.5 font-semibold text-evergreen">{g.room} ·</span> : null}
-                          {g.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  ))}
-                </div>
+                <ProjectGallery items={galleryItems} />
               </div>
             ) : null}
 
@@ -156,19 +175,19 @@ export default async function ProjectDetailPage({ params }: Props) {
               <figure className="mt-10 rounded-card border border-line bg-card p-6 md:p-8">
                 <div className="flex items-center justify-between">
                   <Stars rating={testimonial.rating} />
-                  <Quote className="size-6 text-brass/60" aria-hidden="true" />
+                  <Quote className="size-6 text-[#814882]/40" aria-hidden="true" />
                 </div>
                 <blockquote className="mt-4 font-display text-xl leading-relaxed text-ink md:text-2xl">“{testimonial.quote}”</blockquote>
                 <figcaption className="mt-4 text-sm text-muted">
                   <span className="font-semibold text-ink">{testimonial.authorName}</span> · {[testimonial.homeType, testimonial.city].filter(Boolean).join(', ')}
-                  {testimonial.verified ? <span className="ml-2 rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success">Verified client</span> : null}
+                  {testimonial.verified ? <span className="ml-2 rounded-full bg-[#f5eaf5] px-2 py-0.5 text-xs font-medium text-[#814882]">Verified client</span> : null}
                 </figcaption>
               </figure>
             ) : null}
           </div>
 
           {/* Sidebar */}
-          <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+          <aside className="space-y-6 min-[992px]:sticky min-[992px]:top-[76px] min-[992px]:self-start">
             <div className="rounded-card border border-line bg-card p-6">
               <h2 className="font-display text-xl text-ink">Project snapshot</h2>
               <dl className="mt-4 space-y-2.5 text-sm">
@@ -181,11 +200,15 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {pkg ? (
                   <div className="flex justify-between gap-3">
                     <dt className="text-muted">Package</dt>
-                    <dd className="text-right font-medium text-evergreen"><Link href={`/offers/${pkg.slug}`} className="link-underline">{pkg.title}</Link></dd>
+                    <dd className="text-right font-medium text-evergreen">
+                      <Link href={`/offers/${pkg.slug}`} className="text-[#814882] transition-colors hover:text-[#fcc524]">
+                        {pkg.title}
+                      </Link>
+                    </dd>
                   </div>
                 ) : null}
               </dl>
-              <ButtonLink href="/estimate" variant="brass" size="md" className="mt-5 w-full">
+              <ButtonLink href="/estimate" variant="primary" size="md" className="mt-5 w-full">
                 Get a similar estimate
               </ButtonLink>
             </div>
@@ -196,7 +219,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <ul className="mt-3 space-y-2 text-sm text-body">
                   {project.scope.map((s) => (
                     <li key={s} className="flex items-start gap-2">
-                      <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /> {s}
+                      <Check className="mt-0.5 size-4 shrink-0 text-evergreen" aria-hidden="true" /> {s}
                     </li>
                   ))}
                 </ul>
@@ -224,12 +247,24 @@ export default async function ProjectDetailPage({ params }: Props) {
               eyebrow="More case studies"
               title="Explore other homes"
               action={
-                <Link href="/projects" className="inline-flex items-center gap-1 text-sm font-semibold text-evergreen link-underline">
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#814882] transition-colors hover:text-[#fcc524]"
+                >
                   All projects <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               }
             />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={cn(
+                'grid gap-6',
+                relatedProjects.length >= 3
+                  ? 'min-[992px]:grid-cols-3'
+                  : relatedProjects.length === 2
+                    ? 'min-[768px]:grid-cols-2'
+                    : '',
+              )}
+            >
               {relatedProjects.map((p) => (
                 <ProjectCard key={p.id} project={p} />
               ))}
@@ -237,8 +272,6 @@ export default async function ProjectDetailPage({ params }: Props) {
           </Container>
         </Section>
       ) : null}
-
-      <CtaBand eyebrow="Want a home like this?" title={`Let’s plan your ${project.style?.toLowerCase() || 'dream'} home, starting with a free estimate.`} />
     </>
   )
 }

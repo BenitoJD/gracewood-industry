@@ -1,8 +1,9 @@
 'use client'
 
-import { ChevronDown, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react'
+import { ChevronDown, ZoomIn } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Lightbox } from '@/components/gallery/Lightbox'
 import { cn } from '@/lib/format'
 
 export type GalleryImage = {
@@ -18,14 +19,24 @@ export type GalleryImage = {
 type Props = {
   images: GalleryImage[]
   initial?: { room?: string; style?: string; city?: string }
-  pageSize?: number
 }
 
-export function GalleryGrid({ images, initial, pageSize = 12 }: Props) {
+/** D'LIFE .galleryListing: 16 initial (4×4) / 6 mobile, +4 / +3 per Load More. */
+const INITIAL_DESKTOP = 16
+const INITIAL_MOBILE = 6
+const STEP_DESKTOP = 4
+const STEP_MOBILE = 3
+const DESKTOP_MQ = '(min-width: 992px)'
+
+export function GalleryGrid({ images, initial }: Props) {
   const [room, setRoom] = useState(initial?.room || '')
   const [style, setStyle] = useState(initial?.style || '')
   const [city, setCity] = useState(initial?.city || '')
-  const [visible, setVisible] = useState(pageSize)
+  // Deterministic SSR limits for both breakpoints. Extra server-rendered tiles stay in
+  // the DOM with CSS visibility classes (`hidden min-[992px]:block`), so mobile never
+  // collapses from 16 tiles to 6 after hydration.
+  const [limits, setLimits] = useState({ desktop: INITIAL_DESKTOP, mobile: INITIAL_MOBILE })
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [lightbox, setLightbox] = useState<number | null>(null)
 
   const facets = useMemo(() => {
@@ -33,6 +44,9 @@ export function GalleryGrid({ images, initial, pageSize = 12 }: Props) {
       Array.from(new Set(images.map((i) => i[key]).filter((v): v is string => Boolean(v)))).sort()
     return { room: uniq('room'), style: uniq('style'), city: uniq('city') }
   }, [images])
+
+  const hasFilters = facets.room.length > 1 || facets.style.length > 1 || facets.city.length > 1
+  const activeFilterCount = [room, style, city].filter(Boolean).length
 
   const filtered = useMemo(
     () =>
@@ -42,9 +56,11 @@ export function GalleryGrid({ images, initial, pageSize = 12 }: Props) {
     [images, room, style, city],
   )
 
+  const resetLimits = () => setLimits({ desktop: INITIAL_DESKTOP, mobile: INITIAL_MOBILE })
+
   const withReset = (setter: (v: string) => void) => (v: string) => {
     setter(v)
-    setVisible(pageSize)
+    resetLimits()
   }
 
   useEffect(() => {
@@ -57,41 +73,75 @@ export function GalleryGrid({ images, initial, pageSize = 12 }: Props) {
   }, [room, style, city])
 
   const close = useCallback(() => setLightbox(null), [])
-  const prev = useCallback(() => setLightbox((i) => (i === null ? i : (i - 1 + filtered.length) % filtered.length)), [filtered.length])
-  const next = useCallback(() => setLightbox((i) => (i === null ? i : (i + 1) % filtered.length)), [filtered.length])
 
-  useEffect(() => {
-    if (lightbox === null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close()
-      if (e.key === 'ArrowLeft') prev()
-      if (e.key === 'ArrowRight') next()
-    }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [lightbox, close, prev, next])
+  const lightboxItems = useMemo(
+    () =>
+      filtered.map((img) => ({
+        src: img.src,
+        alt: img.alt,
+        caption: img.caption || img.alt,
+        meta: [img.album, img.room, img.style, img.city].filter(Boolean).join(' · '),
+      })),
+    [filtered],
+  )
 
-  const active = lightbox !== null ? filtered[lightbox] : null
+  const needsDesktop = limits.desktop < filtered.length
+  const needsMobile = limits.mobile < filtered.length
+  const rendered = filtered.slice(0, Math.max(limits.desktop, limits.mobile))
+  const filteredLabel = room || style || city ? ' (filtered)' : ''
+
+  const loadMore = () => {
+    const desktop = window.matchMedia(DESKTOP_MQ).matches
+    setLimits((prev) =>
+      desktop
+        ? { ...prev, desktop: Math.min(filtered.length, prev.desktop + STEP_DESKTOP) }
+        : { ...prev, mobile: Math.min(filtered.length, prev.mobile + STEP_MOBILE) },
+    )
+  }
 
   return (
-    <div>
-      {/* Filters */}
-      <div className="space-y-2.5">
-        <FilterRow label="Room" options={facets.room} value={room} onChange={withReset(setRoom)} />
-        <FilterRow label="Style" options={facets.style} value={style} onChange={withReset(setStyle)} />
-        <FilterRow label="City" options={facets.city} value={city} onChange={withReset(setCity)} />
-      </div>
-      <p className="mt-4 text-[13px] text-[#818285]" aria-live="polite">
-        Showing {Math.min(visible, filtered.length)} of {filtered.length} photos
-        {room || style || city ? ' (filtered)' : ''}
-      </p>
+    <div id="interior-gallery" className="scroll-mt-[120px]">
+      {hasFilters ? (
+        <div className="mb-6">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((v) => !v)}
+              aria-expanded={filtersOpen}
+              aria-controls="gallery-filters"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-[#814882] bg-white px-3 text-[13px] font-medium text-[#814882] transition-colors hover:bg-[#f5eaf5] min-[992px]:hidden"
+            >
+              Filters{activeFilterCount ? ` (${activeFilterCount})` : ''}
+              <ChevronDown
+                className={cn('size-4 transition-transform duration-300', filtersOpen && 'rotate-180')}
+                aria-hidden="true"
+              />
+            </button>
+            <p className="text-[13px] text-[#818285] min-[992px]:ml-auto" aria-live="polite">
+              <span className="min-[992px]:hidden">
+                Showing {Math.min(limits.mobile, filtered.length)} of {filtered.length} photos{filteredLabel}
+              </span>
+              <span className="hidden min-[992px]:inline">
+                Showing {Math.min(limits.desktop, filtered.length)} of {filtered.length} photos{filteredLabel}
+              </span>
+            </p>
+          </div>
+          <div
+            id="gallery-filters"
+            className={cn(
+              'mt-3 flex flex-wrap items-start gap-x-6 gap-y-2.5 min-[992px]:mt-4',
+              filtersOpen ? 'flex' : 'hidden min-[992px]:flex',
+            )}
+          >
+            <FilterRow label="Room" options={facets.room} value={room} onChange={withReset(setRoom)} />
+            <FilterRow label="Style" options={facets.style} value={style} onChange={withReset(setStyle)} />
+            <FilterRow label="City" options={facets.city} value={city} onChange={withReset(setCity)} />
+          </div>
+        </div>
+      ) : null}
 
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-card border border-dashed border-line bg-card p-10 text-center">
+        <div className="rounded-card border border-dashed border-line bg-card p-10 text-center">
           <p className="font-display text-xl text-ink">No photos match those filters.</p>
           <button
             type="button"
@@ -99,80 +149,89 @@ export function GalleryGrid({ images, initial, pageSize = 12 }: Props) {
               setRoom('')
               setStyle('')
               setCity('')
-              setVisible(pageSize)
+              resetLimits()
             }}
-            className="mt-3 text-sm font-semibold text-evergreen link-underline"
+            className="mt-3 text-sm font-semibold text-[#814882] transition-colors hover:text-[#fcc524]"
           >
             Clear all filters
           </button>
         </div>
       ) : (
-        <ul className="mt-5 grid grid-cols-2 gap-[6px] md:grid-cols-4">
-          {filtered.slice(0, visible).map((img, i) => (
-            <li key={`${img.src}-${i}`}>
-              <button
-                type="button"
-                onClick={() => setLightbox(i)}
-                className="group relative block aspect-[6/5] w-full overflow-hidden bg-sand text-left"
-                aria-label={`Open photo: ${img.caption || img.alt}`}
+        <ul className="-mx-[3px] flex flex-wrap">
+          {rendered.map((img, i) => {
+            const showDesktop = i < limits.desktop
+            const showMobile = i < limits.mobile
+            return (
+              <li
+                key={`${img.src}-${i}`}
+                className={cn(
+                  'w-full p-[3px] min-[576px]:w-1/2 min-[768px]:w-1/3 min-[1200px]:w-1/4',
+                  showDesktop && showMobile
+                    ? ''
+                    : showDesktop
+                      ? 'hidden min-[992px]:block'
+                      : showMobile
+                        ? 'min-[992px]:hidden'
+                        : 'hidden',
+                )}
               >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="(min-width: 768px) 25vw, 50vw"
-                  className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
-                />
-                <span className="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
-                <span className="absolute left-1/2 top-1/2 grid size-[52px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/80 text-white opacity-0 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100">
-                  <ZoomIn className="size-[22px]" aria-hidden="true" />
-                </span>
-              </button>
-            </li>
-          ))}
+                <button
+                  type="button"
+                  onClick={() => setLightbox(i)}
+                  className="group relative block h-[270px] w-full overflow-hidden bg-sand text-left"
+                  aria-label={`Open photo: ${img.caption || img.alt}`}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(min-width: 1200px) 25vw, (min-width: 768px) 33vw, (min-width: 576px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
+                  />
+                  <span
+                    className="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-[600ms] group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                  <ZoomIn
+                    className="absolute left-1/2 top-1/2 size-[45px] -translate-x-1/2 -translate-y-1/2 stroke-[1.25] text-white opacity-0 transition-opacity duration-[600ms] group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
+            )
+          })}
         </ul>
       )}
 
-      {visible < filtered.length ? (
-        <div className="mt-8 flex justify-center md:justify-end">
+      {needsDesktop || needsMobile ? (
+        <div
+          className={cn(
+            'mt-5 justify-center min-[992px]:justify-end',
+            needsDesktop && needsMobile
+              ? 'flex'
+              : needsDesktop
+                ? 'hidden min-[992px]:flex'
+                : 'flex min-[992px]:hidden',
+          )}
+        >
           <button
             type="button"
-            onClick={() => setVisible((v) => v + pageSize)}
-            className="btn-sweep inline-flex h-[43px] min-w-[165px] items-center justify-center gap-1.5 rounded-[3px] bg-[#f5eaf5] px-5 text-[15px] font-medium text-[#814882] transition-colors duration-300 [--sweep-color:#996c9a] hover:text-white"
+            onClick={loadMore}
+            className="dl-load-btn btn-sweep [--sweep-color:#996c9a] hover:text-white"
           >
-            Load More <ChevronDown className="size-4" aria-hidden="true" />
+            <span>Load More</span>
+            <ChevronDown className="size-[13px] shrink-0 min-[1200px]:size-4" aria-hidden="true" />
           </button>
         </div>
       ) : null}
 
-      {/* Lightbox */}
-      {active ? (
-        <div className="fixed inset-0 z-[70] flex flex-col bg-evergreen-deep/97 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Photo viewer">
-          <div className="flex items-center justify-between px-4 py-3 text-canvas md:px-6">
-            <span className="text-xs text-canvas/60">
-              {(lightbox ?? 0) + 1} / {filtered.length}
-            </span>
-            <button type="button" onClick={close} autoFocus className="grid size-11 place-items-center rounded-control border border-canvas/20 text-canvas hover:bg-canvas/10" aria-label="Close photo viewer">
-              <X className="size-5" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="relative flex flex-1 items-center justify-center px-3 pb-3 md:px-16">
-            <button type="button" onClick={prev} className="absolute left-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white hover:bg-black/60 md:left-5" aria-label="Previous photo">
-              <ChevronLeft className="size-6" aria-hidden="true" />
-            </button>
-            <div className="relative flex h-full w-full items-center justify-center">
-              <Image key={active.src} src={active.src} alt={active.alt} fill sizes="100vw" className="object-contain" priority />
-            </div>
-            <button type="button" onClick={next} className="absolute right-2 z-10 grid size-11 place-items-center rounded-full bg-black/40 text-white hover:bg-black/60 md:right-5" aria-label="Next photo">
-              <ChevronRight className="size-6" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="px-5 pb-5 text-center md:px-10">
-            {active.caption ? <p className="font-display text-lg text-canvas">{active.caption}</p> : null}
-            <p className="mt-1 text-xs text-canvas/55">{[active.album, active.room, active.style, active.city].filter(Boolean).join(' · ')}</p>
-          </div>
-        </div>
-      ) : null}
+      <Lightbox
+        items={lightboxItems}
+        index={lightbox}
+        onClose={close}
+        onIndexChange={setLightbox}
+        label="Photo viewer"
+      />
     </div>
   )
 }
@@ -198,7 +257,9 @@ function FilterRow({
         aria-pressed={!value}
         className={cn(
           'h-9 rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
-          !value ? 'border-[#814882] bg-[#814882] text-white' : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
+          !value
+            ? 'border-[#814882] bg-[#814882] text-white'
+            : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
         )}
       >
         All
@@ -211,7 +272,9 @@ function FilterRow({
           aria-pressed={value === opt}
           className={cn(
             'h-9 rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
-            value === opt ? 'border-[#814882] bg-[#814882] text-white' : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
+            value === opt
+              ? 'border-[#814882] bg-[#814882] text-white'
+              : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
           )}
         >
           {opt}

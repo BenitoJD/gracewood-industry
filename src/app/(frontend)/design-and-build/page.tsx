@@ -1,13 +1,13 @@
-import { ArrowRight, Check, ClipboardList, Factory, Handshake, PencilRuler, Wrench } from 'lucide-react'
 import type { Metadata } from 'next'
-import { CtaBand } from '@/components/sections/CtaBand'
-import { PROCESS_STEPS, ProcessSteps } from '@/components/sections/ProcessSteps'
+import { DesignRow } from '@/components/dl/DesignRows'
+import { DesignSteps } from '@/components/dl/DesignSteps'
+import { DESIGN_STEPS } from '@/components/dl/designStepsData'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { ButtonLink } from '@/components/ui/Button'
-import { Reveal } from '@/components/ui/Reveal'
-import { Container, Section, SectionHeading } from '@/components/ui/Section'
+import { Container } from '@/components/ui/Section'
+import { getGalleryAlbums, getProjects, getServices, getShowrooms, getSiteSettings, one } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata, howToSchema } from '@/lib/seo'
+import type { Media } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,168 +20,215 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-const PILLARS = [
+const ROWS = [
   {
-    icon: PencilRuler,
+    key: 'design',
     title: 'Design',
-    tagline: 'Layouts that work for how you actually live',
-    points: ['Free consultation at home, at our centre or on WhatsApp', 'Site measurement and detailed drawings', '3D views, material and finish selection', 'Transparent, itemised quotation'],
+    bullets: [
+      'Free consultation at home, at our centre or on WhatsApp',
+      'Site measurement and detailed drawings',
+      '3D views, material and finish selection',
+      'Transparent, itemised quotation',
+    ],
+    ctaLabel: 'Meet Our Interior Designer',
+    background: 'sand' as const,
+    reverse: false,
   },
   {
-    icon: Factory,
+    key: 'production',
     title: 'Production',
-    tagline: 'Precision manufacturing at our own factory',
-    points: ['CAD drawings straight to the CNC router', 'Cold press lamination, nesting, edge banding and side boring', '710-grade Gurjan and BWP plywood options', 'Multi-stage quality checks before dispatch'],
+    bullets: [
+      'CAD drawings straight to the CNC router',
+      'Cold press lamination, nesting, edge banding and side boring',
+      '710-grade Gurjan and BWP plywood options',
+      'Multi-stage quality checks before dispatch',
+    ],
+    ctaLabel: 'Get Customized Home Interiors',
+    background: 'white' as const,
+    reverse: true,
   },
   {
-    icon: Wrench,
+    key: 'execution',
     title: 'Execution',
-    tagline: 'Delivered on time, fitted by our own team',
-    points: ['Factory-finished modules arrive ready to install', 'Assembly and hardware fitting by trained in-house technicians', 'Dust control, daily clean-up and site care', 'Fitment, alignment and finish checks at every step'],
+    bullets: [
+      'Factory-finished modules arrive ready to install',
+      'Assembly and hardware fitting by trained in-house technicians',
+      'Dust control, daily clean-up and site care',
+      'Fitment, alignment and finish checks at every step',
+    ],
+    ctaLabel: 'Plan an Interior Project',
+    background: 'sand' as const,
+    reverse: false,
   },
   {
-    icon: Handshake,
-    title: 'Handover',
-    tagline: 'A walkthrough, not a vanishing act',
-    points: ['Final walkthrough with a signed handover checklist', 'Warranty documents and care guide', '10-year warranty on woodwork', 'Lifetime service support from the same team'],
+    key: 'handover',
+    title: 'Project Handover',
+    bullets: [
+      'Final walkthrough with a signed handover checklist',
+      'Warranty documents and a care guide for every finish',
+      '10-year warranty on woodwork',
+      'Lifetime service support from the same team',
+      'One accountable contact from first sketch to final handover',
+    ],
+    ctaLabel: 'Deal Directly with the Company',
+    background: 'white' as const,
+    reverse: true,
   },
 ]
 
-const COMPARISON = [
-  { label: 'Accountability', integrated: 'One team owns design, production and installation', typical: 'Designer, contractor and carpenter blame each other' },
-  { label: 'Quality control', integrated: 'Checked on our own machines, before dispatch', typical: 'Cut and finished at unknown workshops' },
-  { label: 'Timeline', integrated: 'Factory scheduling keeps installation moving', typical: 'Delays whenever a vendor is late' },
-  { label: 'Pricing', integrated: 'Factory-direct, itemised and transparent', typical: 'Dealer margins and surprise extras' },
-  { label: 'After handover', integrated: 'Lifetime service support from the same team', typical: 'You chase whoever is still reachable' },
-]
+export default async function DesignAndBuildPage() {
+  const [albums, services, projects, showrooms, site] = await Promise.all([
+    getGalleryAlbums(),
+    getServices(),
+    getProjects(),
+    getShowrooms(),
+    getSiteSettings(),
+  ])
 
-export default function DesignAndBuildPage() {
+  const contact = {
+    phone: site.phone,
+    phoneE164: site.phoneE164,
+    whatsappNumber: site.whatsappNumber,
+  }
+
+  const serviceMedia = (slug: string): Media | null => {
+    const service = services.find((item) => item.slug === slug)
+    return service ? one(service.heroImage) : null
+  }
+  const projectMedia = (slug: string): Media | null => {
+    const project = projects.find((item) => item.slug === slug)
+    return project ? (one(project.heroImage) ?? one(project.afterImage)) : null
+  }
+  const showroomMedia = showrooms.map((showroom) => one(showroom.coverImage)).find((media): media is Media => Boolean(media)) ?? null
+  const interiorMedia = albums
+    .filter((album) => album.albumType !== 'factory')
+    .flatMap((album) => (album.images || []).map((img) => one(img.image)))
+    .filter((media): media is Media => Boolean(media))
+  const factoryMedia = albums
+    .filter((album) => album.albumType === 'factory')
+    .flatMap((album) => (album.images || []).map((img) => one(img.image)))
+    .filter((media): media is Media => Boolean(media))
+
+  const bannerImage =
+    projectMedia('chettikulam-courtyard-home') ?? serviceMedia('kitchen-wardrobes') ?? factoryMedia[0] ?? interiorMedia[0] ?? null
+
+  const rowImages: Record<string, { image: Media | number | null; alt: string; seed: string }> = {
+    design: {
+      image: showroomMedia ?? serviceMedia('kitchen-wardrobes') ?? projects[0]?.heroImage ?? null,
+      alt: 'Design consultation with material and finish samples',
+      seed: 'design-build-design',
+    },
+    production: {
+      image: serviceMedia('furniture-manufacturing') ?? factoryMedia[0] ?? null,
+      alt: 'Precision woodwork and furniture manufacturing at the Gracewood factory',
+      seed: 'design-build-production',
+    },
+    execution: {
+      image: serviceMedia('assembly') ?? serviceMedia('panel-processing') ?? factoryMedia[3] ?? null,
+      alt: 'Gracewood assembly team fitting factory-finished modules',
+      seed: 'design-build-execution',
+    },
+    handover: {
+      image: projectMedia('kanyakumari-coastal-retreat') ?? serviceMedia('kitchen-wardrobes') ?? projects[1]?.heroImage ?? null,
+      alt: 'A completed Gracewood home interior ready for handover',
+      seed: 'design-build-handover',
+    },
+  }
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || ''
+
   return (
     <>
       <JsonLd
         id="design-build-schema"
         data={[
-          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Design ’N’ Build', path: '/design-and-build' }]),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Design ’N’ Build', path: '/design-and-build' },
+          ]),
           {
             '@type': 'Service',
             name: 'Design ’N’ Build Home Interiors',
             serviceType: 'Design and build home interiors',
-            provider: { '@id': `${process.env.NEXT_PUBLIC_SITE_URL || ''}/#organization` },
-            areaServed: [{ '@type': 'City', name: 'Nagercoil' }, { '@type': 'City', name: 'Kanyakumari' }, { '@type': 'City', name: 'Tirunelveli' }, { '@type': 'City', name: 'Thiruvananthapuram' }],
+            provider: { '@id': `${siteUrl}/#organization` },
+            areaServed: [
+              { '@type': 'City', name: 'Nagercoil' },
+              { '@type': 'City', name: 'Kanyakumari' },
+              { '@type': 'City', name: 'Tirunelveli' },
+              { '@type': 'City', name: 'Thiruvananthapuram' },
+            ],
           },
-          howToSchema({ name: 'How the Gracewood Design ’N’ Build process works', steps: PROCESS_STEPS }),
+          howToSchema({
+            name: 'How the Gracewood Design ’N’ Build process works',
+            steps: DESIGN_STEPS.map((step) => ({ title: step.label, description: step.description })),
+          }),
         ]}
       />
+
+      {/* 1. Two-line title banner */}
       <PageHero
-        eyebrow="Design ’N’ Build"
+        image={bannerImage}
+        titleTag="div"
         title={
           <>
-            One team from first sketch <em className="font-light italic text-brass-light">to final handover.</em>
+            <span className="border-b-2 border-white">Design, Production &amp; Execution</span>{' '}
+            <em>By One Company</em>
           </>
         }
-        description="Most projects fail in the gaps between the designer, the factory and the installer. In our Design ’N’ Build model there are no gaps. We design it, we make it, we fit it, and we stand behind it."
-        crumbs={[{ name: 'Design ’N’ Build', path: '/design-and-build' }]}
+      />
+
+      {/* 2. Intro + 5-step strip */}
+      <section
+        id="DesignSec"
+        className="bg-white pb-[30px] pt-[35px] min-[576px]:pb-[60px] min-[576px]:pt-[45px] min-[992px]:pb-[90px] min-[992px]:pt-[60px] min-[1441px]:pb-[120px] min-[1441px]:pt-[75px]"
       >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/estimate" variant="brass" size="lg">
-            Get a free estimate
-          </ButtonLink>
-          <ButtonLink href="/contact" variant="outline" size="lg" className="border-canvas/30 text-canvas hover:bg-canvas hover:text-evergreen">
-            Talk to a designer
-          </ButtonLink>
-        </div>
-      </PageHero>
-
-      <Section tone="canvas">
         <Container>
-          <SectionHeading
-            eyebrow="Four pillars"
-            title="Design, production, execution, handover: under one roof"
-            description="Each stage is handled by Gracewood’s own people and checked before it moves to the next."
-          />
-          <div className="grid gap-5 md:grid-cols-2">
-            {PILLARS.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.05}>
-                <div className="flex h-full flex-col rounded-card border border-line bg-card p-6 md:p-8">
-                  <div className="flex items-center gap-4">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-card bg-evergreen text-brass-light">
-                      <p.icon className="size-6" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="font-display text-sm text-brass">0{i + 1}</p>
-                      <h3 className="font-display text-2xl text-ink">{p.title}</h3>
-                    </div>
-                  </div>
-                  <p className="mt-3 font-medium text-evergreen">{p.tagline}</p>
-                  <ul className="mt-4 space-y-2.5 text-[0.9375rem] text-body">
-                    {p.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5">
-                        <Check className="mt-1 size-4 shrink-0 text-success" aria-hidden="true" /> {pt}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
+          <div className="min-[1200px]:px-[75px] min-[1441px]:px-[125px]">
+            <div className="text-center">
+              <h1 className="mb-[15px] text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:mb-[22px] min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-[30px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[1441px]:mb-[38px]">
+                Design ’N’ Build
+              </h1>
+              <p className="text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:leading-[26px] min-[1200px]:text-base">
+                Complete customization by qualified and experienced interior designers is at the heart of Gracewood’s Design
+                ’N’ Build model. From sharp, focused space planning and interior design to furniture, furnishings and final
+                installation, we provide complete solutions for your home under one roof. Every project begins with a
+                conversation about how you live, followed by detailed drawings, 3D views and a transparent itemised
+                quotation. Once you approve the plan, our own factory produces every module and our in-house team fits and
+                finishes it, so nothing is lost between a designer, a contractor and a carpenter.
+              </p>
+            </div>
 
-      <Section tone="sand">
-        <Container>
-          <SectionHeading eyebrow="How it works" title="From brief to handover in five clear steps" align="center" />
-          <ProcessSteps />
-        </Container>
-      </Section>
-
-      <Section tone="canvas">
-        <Container>
-          <SectionHeading
-            eyebrow="Why it matters"
-            title="Integrated beats assembled: every time"
-            description="What changes when design and build live under the same roof."
-          />
-          <div className="overflow-x-auto rounded-card border border-line bg-card">
-            <table className="w-full min-w-[680px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-line bg-canvas">
-                  <th scope="col" className="w-44 px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted">What matters</th>
-                  <th scope="col" className="px-5 py-4 font-display text-lg text-evergreen">Gracewood Design ’N’ Build</th>
-                  <th scope="col" className="px-5 py-4 text-muted">Typical piecemeal approach</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARISON.map((row) => (
-                  <tr key={row.label} className="border-b border-line last:border-0">
-                    <th scope="row" className="px-5 py-4 font-medium text-ink">{row.label}</th>
-                    <td className="px-5 py-4">
-                      <span className="flex items-start gap-2 text-ink">
-                        <Check className="mt-1 size-4 shrink-0 text-success" aria-hidden="true" /> {row.integrated}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4 text-muted">{row.typical}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="mt-[55px] min-[576px]:mt-[65px] min-[992px]:mt-[75px] min-[1441px]:mt-[85px]">
+              <h2 className="mb-[30px] text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-[65px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px]">
+                100% Customized Home Interiors By Experts
+              </h2>
+            </div>
           </div>
-          <p className="mt-4 text-xs text-muted">On mobile, swipe the table sideways to compare.</p>
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-card border border-dashed border-brass/50 bg-sand/60 px-5 py-4 sm:flex-row sm:items-center md:px-6">
-            <p className="flex items-start gap-2.5 text-sm text-body">
-              <ClipboardList className="mt-0.5 size-5 shrink-0 text-brass-dark" aria-hidden="true" />
-              <span>
-                Prefer a ready-made starting point? Compare our <strong className="text-ink">Craft</strong>,{' '}
-                <strong className="text-ink">Signature</strong> and <strong className="text-ink">Signature Luxe</strong> packages.
-              </span>
-            </p>
-            <ButtonLink href="/offers" variant="primary" size="md" className="shrink-0">
-              View packages <ArrowRight className="size-4" aria-hidden="true" />
-            </ButtonLink>
-          </div>
+          <DesignSteps />
         </Container>
-      </Section>
+      </section>
 
-      <CtaBand eyebrow="Start with a conversation" title="Tell us about your home, and we’ll handle the rest, end to end." />
+      {/* 3. Alternating full-width rows */}
+      <div id="DesignListing">
+        {ROWS.map((row) => {
+          const media = rowImages[row.key]
+          return (
+            <DesignRow
+              key={row.key}
+              title={row.title}
+              bullets={row.bullets}
+              ctaLabel={row.ctaLabel}
+              interestLabel={`Design ’N’ Build: ${row.title}`}
+              image={media?.image ?? null}
+              imageAlt={media?.alt ?? row.title}
+              imageSeed={media?.seed ?? row.key}
+              reverse={row.reverse}
+              background={row.background}
+              contact={contact}
+            />
+          )
+        })}
+      </div>
     </>
   )
 }

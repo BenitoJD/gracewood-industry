@@ -67,17 +67,19 @@ describe('absoluteUrl / buildMetadata', () => {
     expect(m.robots).toBeUndefined()
     expect(m.openGraph?.url).toBe(`${SITE_URL}/offers`)
     expect((m.openGraph as { locale?: string })?.locale).toBe('en_IN')
-    expect((m.openGraph as { images?: { url: string; alt?: string }[] })?.images?.[0]).toEqual({
+    expect((m.openGraph as { images?: { url: string; alt?: string; width?: number; height?: number }[] })?.images?.[0]).toEqual({
       url: 'https://cdn.example.com/og.png',
       alt: 'OG alt',
+      width: 1200,
+      height: 630,
     })
     expect((m.twitter as { card?: string })?.card).toBe('summary_large_image')
   })
 
-  it('sets noindex when requested and omits images when none provided', () => {
+  it('sets noindex when requested and falls back to the default OG image when none provided', () => {
     const m = buildMetadata({ title: 'Search', path: '/search', noIndex: true })
     expect(m.robots).toEqual({ index: false, follow: false })
-    expect((m.openGraph as { images?: unknown })?.images).toBeUndefined()
+    expect((m.openGraph as { images?: { url: string }[] })?.images?.[0]?.url).toBe(`${SITE_URL}/og/gracewood-og.jpg`)
   })
 })
 

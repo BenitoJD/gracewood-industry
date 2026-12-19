@@ -104,16 +104,21 @@ test.describe('Lead forms & job applications', () => {
     expect(found.docs[0]?.priority).toBe('normal')
   })
 
-  test('product enquiry carries the product name into the lead', async ({ page }) => {
+  test('product enquiry modal carries the product name into the lead', async ({ page }) => {
     const phone = uniquePhone()
-    await page.goto('/products/kitchen/l-shape-kitchen/ivory-arch#product-enquiry', { waitUntil: 'networkidle' })
+    await page.goto('/products/kitchen/l-shape-kitchen/ivory-arch', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: /Talk to an Interior Design Consultant/i }).first().click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
     await page.waitForTimeout(1300)
-    const form = page.locator('#product-enquiry form')
+    const form = dialog.locator('form')
     await form.locator('input[name="name"]').fill(`${TEST_PREFIX} Product`)
     await form.locator('input[name="phone"]').fill(phone)
+    await form.locator('input[name="email"]').fill('qa-product@example.com')
+    await form.locator('input[name="city"]').fill('Nagercoil')
     await form.locator('input[name="consent"]').check()
     await form.locator('button[type="submit"]').click()
-    await expect(page.locator('#product-enquiry').getByText('Thank you, TST-QA!')).toBeVisible({ timeout: 15000 })
+    await expect(dialog.getByText('Thank you, TST-QA!')).toBeVisible({ timeout: 15000 })
 
     const payload = await testPayload()
     const found = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })

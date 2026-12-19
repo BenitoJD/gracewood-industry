@@ -1,20 +1,17 @@
-import { ArrowLeft, ArrowRight, Check, Clock, MessageCircle, Phone } from 'lucide-react'
+import { ArrowLeft, Check, MessageCircle } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PostCard } from '@/components/cards/Cards'
-import { CtaBand } from '@/components/sections/CtaBand'
+import { BlogSidebar } from '@/components/blog/BlogSidebar'
+import { BlogTile } from '@/components/blog/BlogTile'
+import postBody from '@/components/blog/post-body.module.css'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { RichText } from '@/components/seo/RichText'
 import { Accordion } from '@/components/ui/Accordion'
-import { Badge } from '@/components/ui/Badge'
-import { ButtonLink } from '@/components/ui/Button'
-import { Container, Section } from '@/components/ui/Section'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { getBlogPosts, getPostBySlug, getSiteSettings, many, one } from '@/lib/data'
-import { formatDate, initials, waLink } from '@/lib/format'
+import { getBlogCategories, getBlogPosts, getPackages, getPostBySlug, getSiteSettings, many, one } from '@/lib/data'
+import { formatDate, initials } from '@/lib/format'
 import { articleSchema, breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
-
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -39,7 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
-  const [post, site, latest] = await Promise.all([getPostBySlug(slug), getSiteSettings(), getBlogPosts({ limit: 4, page: 1 })])
+  const [post, site, latest, categories, packages] = await Promise.all([
+    getPostBySlug(slug),
+    getSiteSettings(),
+    getBlogPosts({ limit: 200, page: 1 }),
+    getBlogCategories(),
+    getPackages(),
+  ])
   if (!post) notFound()
 
   const category = one(post.category)
@@ -49,7 +52,13 @@ export default async function BlogPostPage({ params }: Props) {
     post.updatedAt && post.publishedAt && new Date(post.updatedAt).getTime() - new Date(post.publishedAt).getTime() > 24 * 60 * 60 * 1000
       ? post.updatedAt
       : null
-  const related = (post.relatedPosts?.length ? post.relatedPosts.map((r) => one(r)).filter(Boolean) : latest.docs.filter((p) => p.id !== post.id)).slice(0, 3)
+  const related = (
+    post.relatedPosts?.length
+      ? post.relatedPosts.map((r) => one(r)).filter(Boolean)
+      : latest.docs.filter((p) => p.id !== post.id)
+  )
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .slice(0, 2)
   const path = `/blog/${post.slug}`
   const crumbs = [
     { name: 'Blog', path: '/blog' },
@@ -71,74 +80,87 @@ export default async function BlogPostPage({ params }: Props) {
         ]}
       />
 
-      {/* Article header */}
-      <article>
-        <header className="relative overflow-hidden bg-evergreen-deep text-canvas">
-          <div className="pointer-events-none absolute -right-24 -top-24 size-[24rem] rounded-full bg-brass/15 blur-3xl" aria-hidden="true" />
-          <Container className="relative py-10 md:py-14">
-            <nav aria-label="Breadcrumb" className="text-xs text-canvas/55">
-              <Link href="/blog" className="hover:text-brass-light">Blog</Link>
-              {category ? (
-                <>
-                  {' '}/{' '}
-                  <Link href={`/blog/category/${category.slug}`} className="hover:text-brass-light">{category.name}</Link>
-                </>
-              ) : null}
-            </nav>
-            <h1 className="mt-4 max-w-4xl font-display text-[2rem] leading-[1.1] text-canvas sm:text-4xl md:text-[3rem]">{post.title}</h1>
-            {post.excerpt ? <p className="mt-4 max-w-2xl text-canvas/70 md:text-lg">{post.excerpt}</p> : null}
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-canvas/65">
-              {author ? (
-                <span className="inline-flex items-center gap-2">
-                  <span className="grid size-8 place-items-center rounded-full bg-brass/25 text-xs font-semibold text-brass-light">{initials(author.name)}</span>
-                  <span className="font-medium text-canvas/90">{author.name}</span>
-                </span>
-              ) : null}
-              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-              {updated ? <span className="text-brass-light">· Updated {formatDate(updated)}</span> : null}
-              {post.readTimeMinutes ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="size-4" aria-hidden="true" /> {post.readTimeMinutes} min read
-                </span>
-              ) : null}
-            </div>
-          </Container>
-        </header>
+      <article className="bg-[#f8f8f8] pb-[38px] pt-12 min-[576px]:pb-[60px] min-[576px]:pt-9 min-[992px]:pb-20 min-[992px]:pt-[73px] min-[1200px]:pt-[90px] min-[1441px]:pt-[92px]">
+        <div className="mx-auto w-full px-5 min-[768px]:px-[60px] min-[1441px]:px-[100px]">
+          <div className="grid min-[992px]:grid-cols-[minmax(0,1fr)_clamp(345px,32vw,429px)] min-[992px]:justify-center min-[992px]:gap-4">
+            <div className="min-w-0 bg-white px-3 pb-[15px] pt-[25px] min-[576px]:px-5 min-[576px]:pb-[25px] min-[576px]:pt-[30px] min-[992px]:self-start min-[992px]:px-[25px] min-[992px]:pb-[75px] min-[992px]:pl-7 min-[992px]:pt-[35px] min-[1200px]:pb-[95px] min-[1200px]:pl-9 min-[1200px]:pr-[29px] min-[1200px]:pt-10 min-[1441px]:px-[35px] min-[1441px]:pb-[110px] min-[1441px]:pl-[50px] min-[1441px]:pt-[45px]">
+              <nav aria-label="Breadcrumb" className="mb-3 text-[12px] leading-5 text-muted">
+                <Link href="/blog" className="transition-colors hover:text-[#814882]">
+                  Blog
+                </Link>
+                {category ? (
+                  <>
+                    {' / '}
+                    <Link href={`/blog/category/${category.slug}`} className="transition-colors hover:text-[#814882]">
+                      {category.name}
+                    </Link>
+                  </>
+                ) : null}
+              </nav>
 
-        <Section tone="canvas" className="py-10 md:py-14">
-          <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
-            <div className="min-w-0">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-panel">
-                <SmartImage media={post.heroImage} label={post.title} seed={post.slug} sizes="(min-width: 1024px) 65vw, 100vw" priority />
+              <div className="mb-[35px]">
+                <h1 className="mb-2.5 text-[22px] font-medium leading-[33.6px] text-[#232323] min-[576px]:mb-3.5 min-[576px]:text-[24px] min-[992px]:text-[27px] min-[992px]:font-normal min-[992px]:leading-[38.4px] min-[1441px]:text-[30px]">
+                  {post.title}
+                </h1>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <time dateTime={post.publishedAt} className="text-[18px] font-normal leading-[normal] text-[#814882]">
+                    {formatDate(post.publishedAt)}
+                  </time>
+                  <span className="flex flex-wrap items-center gap-x-2 text-[12px] leading-5 text-muted">
+                    {author ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="grid size-5 place-items-center rounded-full bg-[#f5eaf5] text-[9px] font-semibold text-[#814882]">
+                          {initials(author.name)}
+                        </span>
+                        {author.name}
+                      </span>
+                    ) : null}
+                    {post.readTimeMinutes ? <span>· {post.readTimeMinutes} min read</span> : null}
+                    {updated ? <span>· Updated {formatDate(updated)}</span> : null}
+                  </span>
+                </div>
               </div>
+
+              <div className="relative mb-[22px] aspect-[3/2] w-full overflow-hidden bg-[#f5f4f5]">
+                <SmartImage
+                  media={post.heroImage}
+                  label={post.title}
+                  seed={post.slug}
+                  sizes="(min-width: 992px) 810px, 100vw"
+                  priority
+                />
+              </div>
+
               {/* GEO: answer-first summary for readers and answer engines */}
               {post.quickAnswer ? (
-                <div className="mt-8 max-w-[68ch] rounded-card border-l-4 border-brass bg-sand/70 p-5 md:p-6">
-                  <p className="eyebrow mb-2">Quick answer</p>
-                  <p className="font-display text-xl leading-snug text-ink md:text-[1.35rem]">{post.quickAnswer}</p>
+                <div className="mb-6 border-l-4 border-[#814882] bg-sand/70 p-5 min-[992px]:p-6">
+                  <p className="mb-2 text-[13px] font-medium text-[#814882]">Quick answer</p>
+                  <p className="font-display text-lg leading-snug text-ink md:text-[1.25rem]">{post.quickAnswer}</p>
                 </div>
               ) : null}
               {post.keyTakeaways?.length ? (
-                <div className="mt-4 max-w-[68ch] rounded-card border border-line bg-card p-5 md:p-6">
+                <div className="mb-8 border border-line bg-white p-5 min-[992px]:p-6">
                   <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-muted">Key takeaways</p>
-                  <ul className="space-y-2 text-[0.9375rem] text-body">
+                  <ul className="space-y-2 text-[15px] leading-[24px] text-body">
                     {post.keyTakeaways.map((k) => (
                       <li key={k} className="flex items-start gap-2.5">
-                        <Check className="mt-1 size-4 shrink-0 text-success" aria-hidden="true" /> {k}
+                        <Check className="mt-1 size-4 shrink-0 text-evergreen" aria-hidden="true" /> {k}
                       </li>
                     ))}
                   </ul>
                 </div>
               ) : null}
 
-              <div className="mt-8 max-w-[68ch]">
+              <div className={postBody.body}>
                 <RichText data={post.content} />
               </div>
 
               {linkedFaqs.length ? (
-                <div className="mt-10 max-w-[68ch]">
-                  <h2 className="mb-4 font-display text-2xl text-ink">Frequently asked questions</h2>
+                <div className="mt-10">
+                  <h2 className="mb-5 text-[18px] font-normal leading-6 text-black min-[576px]:text-[20px] min-[992px]:text-[22px] min-[992px]:leading-[33.6px]">Frequently asked questions</h2>
                   <Accordion
+                    variant="dl"
+                    numbered
                     items={linkedFaqs.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))}
                     name="post-faq"
                   />
@@ -146,80 +168,42 @@ export default async function BlogPostPage({ params }: Props) {
               ) : null}
 
               {/* share */}
-              <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
-                <span className="text-sm font-medium text-ink">Found this useful? Share it:</span>
+              <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#e2e2e2] pt-6">
+                <span className="text-[14px] font-medium text-[#212529]">Found this useful? Share it:</span>
                 <a
                   href={`https://wa.me/?text=${shareText}%20${shareUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-whatsapp px-4 text-sm font-semibold text-white"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-whatsapp px-4 text-[13px] font-semibold text-white"
                 >
                   <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
                 </a>
-                <Link href="/blog" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium text-evergreen hover:bg-sand">
+                <Link
+                  href="/blog"
+                  className="inline-flex h-9 items-center gap-1.5 border border-[#814882] px-4 text-[13px] font-medium text-[#814882] transition-colors hover:bg-[#814882] hover:text-white"
+                >
                   <ArrowLeft className="size-4" aria-hidden="true" /> All articles
                 </Link>
               </div>
-            </div>
 
-            {/* Sidebar */}
-            <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-              <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
-                <p className="eyebrow mb-2">Free tool</p>
-                <h2 className="font-display text-xl text-ink">Know your budget before you call</h2>
-                <p className="mt-2 text-sm text-body">Pick a package, your home size and city: get an indicative price with EMI in under a minute.</p>
-                <ButtonLink href="/estimate" variant="primary" size="md" className="mt-4 w-full">
-                  Get a free estimate <ArrowRight className="size-4" aria-hidden="true" />
-                </ButtonLink>
-                <a href={`tel:${site.phoneE164}`} className="mt-3 inline-flex w-full items-center justify-center gap-2 text-sm font-medium text-evergreen hover:underline">
-                  <Phone className="size-4" aria-hidden="true" /> {site.phone}
-                </a>
-              </div>
-              {author ? (
-                <div className="rounded-card border border-line bg-card p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Written by</p>
-                  <div className="mt-3 flex items-center gap-3">
-                    <span className="grid size-11 place-items-center rounded-full bg-sand font-semibold text-evergreen">{initials(author.name)}</span>
-                    <div>
-                      <p className="font-medium text-ink">{author.name}</p>
-                      {author.role ? <p className="text-xs text-muted">{author.role}</p> : null}
-                    </div>
+              {related.length ? (
+                <div className="mt-10 border-t border-[#e2e2e2] pt-8">
+                  <h2 className="mb-5 text-[18px] font-normal leading-6 text-black min-[576px]:text-[20px] min-[992px]:text-[22px] min-[992px]:leading-[33.6px]">Related articles</h2>
+                  <div className={related.length === 1 ? 'grid grid-cols-1 gap-5 min-[576px]:max-w-[calc(50%-10px)]' : 'grid grid-cols-1 gap-5 min-[576px]:grid-cols-2'}>
+                    {related.map((p) => (
+                      <BlogTile key={p.id} post={p} />
+                    ))}
                   </div>
-                  {author.bio ? <p className="mt-3 text-sm leading-relaxed text-body">{author.bio}</p> : null}
                 </div>
               ) : null}
-              {category ? (
-                <div className="rounded-card border border-line bg-card p-6">
-                  <Badge tone="sand">{category.name}</Badge>
-                  {category.description ? <p className="mt-2 text-sm text-body">{category.description}</p> : null}
-                  <Link href={`/blog/category/${category.slug}`} className="mt-3 inline-flex text-sm font-semibold text-evergreen link-underline">
-                    More in {category.name} →
-                  </Link>
-                </div>
-              ) : null}
+            </div>
+
+            <aside className="hidden min-[992px]:sticky min-[992px]:top-[85px] min-[992px]:block min-[992px]:self-start">
+              <BlogSidebar categories={categories} posts={latest.docs} pkg={packages[0] ?? null} activeCategory={category?.slug} />
             </aside>
-          </Container>
-        </Section>
+          </div>
+        </div>
       </article>
-
-      {related.length ? (
-        <Section tone="sand">
-          <Container>
-            <div className="mb-8">
-              <p className="eyebrow mb-2">Keep reading</p>
-              <h2 className="font-display text-3xl text-ink">Related articles</h2>
-            </div>
-            <div className={related.length <= 2 ? 'grid gap-6 md:grid-cols-2' : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'}>
-              {related.map((p) => (p ? <PostCard key={p.id} post={p} /> : null))}
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      <div className="hidden">
-        <a href={waLink(site.whatsappNumber, site.whatsappMessage)}>WhatsApp</a>
-      </div>
-      <CtaBand eyebrow="Planning a project?" title="Get a free estimate, or talk to a designer first." />
     </>
   )
 }

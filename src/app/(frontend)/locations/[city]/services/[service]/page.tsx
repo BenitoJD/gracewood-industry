@@ -1,25 +1,31 @@
-import { ArrowRight, Check, Clock, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PackageCard } from '@/components/cards/Cards'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { PageHero } from '@/components/layout/PageHero'
+import {
+  processParagraphFor,
+  serviceFaqs,
+  serviceIntro,
+  serviceProcessSteps,
+  serviceSplitCopy,
+} from '@/components/locations/content'
+import { NumberedFaq } from '@/components/locations/NumberedFaq'
+import { PackageBand } from '@/components/locations/PackageBand'
+import { PlanningCta } from '@/components/locations/PlanningCta'
+import { ProcessStrip } from '@/components/locations/ProcessStrip'
+import { DlHeading } from '@/components/locations/typography'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { Accordion } from '@/components/ui/Accordion'
-import { ButtonLink } from '@/components/ui/Button'
-import { Container, Section, SectionHeading } from '@/components/ui/Section'
+import { SmartImage } from '@/components/ui/SmartImage'
 import {
   getFAQs,
   getLeadSettings,
   getLocations,
   getPackages,
   getServices,
-  getShowrooms,
   getSiteSettings,
-  one,
 } from '@/lib/data'
-import { waLink } from '@/lib/format'
 import { breadcrumbSchema, buildMetadata, faqSchema, serviceSchema } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -50,15 +56,13 @@ export default async function CityServicePage({ params }: Props) {
   const { location, service, locations, services } = await resolve(citySlug, serviceSlug)
   if (!location || !service) notFound()
 
-  const [site, leadSettings, allShowrooms, packages, faqs] = await Promise.all([
+  const [site, leadSettings, packages, faqs] = await Promise.all([
     getSiteSettings(),
     getLeadSettings(),
-    getShowrooms(),
     getPackages(),
     getFAQs('locations'),
   ])
 
-  const showrooms = allShowrooms.filter((s) => one(s.location)?.id === location.id)
   const localPhone = location.phone || site.phone
   const localPhoneE164 = localPhone.replace(/[^\d+]/g, '')
   const localWhatsapp = location.whatsapp || site.whatsappNumber
@@ -70,7 +74,19 @@ export default async function CityServicePage({ params }: Props) {
   ]
   const otherServices = services.filter((s) => s.id !== service.id)
   const otherCities = locations.filter((l) => l.id !== location.id)
-  const waMessage = `Hi Gracewood Industry, I'm interested in ${service.name} in ${location.city}. Please share the details.`
+
+  const pageFaqs = serviceFaqs({ service, location, dbFaqs: faqs, phone: localPhone })
+  const features = (service.features || []).filter(Boolean)
+  const included = features.length
+    ? features
+    : [
+        'Factory-direct pricing with no dealer margins',
+        `Free site measurement in ${location.city}`,
+        'Own CNC production and quality checks',
+        'Installation by our own trained crew',
+        '10-year woodwork warranty and lifetime service support',
+      ]
+  const splitMedia = service.heroImage || location.heroImage
 
   const serviceGraph = {
     ...serviceSchema({ name: service.name, slug: service.slug, tagline: service.tagline }, location.city || undefined),
@@ -91,190 +107,184 @@ export default async function CityServicePage({ params }: Props) {
         data={[
           breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
           serviceGraph,
-          ...(faqs.length ? [faqSchema(faqs)] : []),
+          faqSchema(pageFaqs.map((f) => ({ question: f.question, answer: typeof f.answer === 'string' ? f.answer : '' }))),
         ]}
       />
+
       <PageHero
-        eyebrow={`${location.city} · ${location.state}`}
-        title={`${service.name} in ${location.city}`}
-        description={`${service.tagline} Designed for ${location.city} homes, manufactured at our own factory and installed by our own team.`}
-        crumbs={crumbs}
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="#city-service-enquiry" variant="brass" size="lg">
-            Get a free quote
-          </ButtonLink>
-          <ButtonLink href={`tel:${localPhoneE164}`} variant="outline" size="lg" external className="border-canvas/30 text-canvas hover:bg-canvas hover:text-evergreen">
-            <Phone className="size-4" aria-hidden="true" /> {localPhone}
-          </ButtonLink>
-          <ButtonLink href={waLink(localWhatsapp, waMessage)} variant="whatsapp" size="lg" external>
-            <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
-          </ButtonLink>
+        ratio="city"
+        title={
+          <>
+            <span className="border-b-2 border-white">{service.name}</span>{' '}
+            <em>in {location.city}</em>
+          </>
+        }
+        image={splitMedia}
+      />
+
+      {/* Centered intro */}
+      <section className="bg-white pb-[16px] pt-[42px] min-[992px]:pb-[18px] min-[992px]:pt-[76px]">
+        <div className="container-page">
+          <DlHeading bold className="mb-[18px] min-[992px]:mb-[30px]">
+            {service.name} in {location.city}
+          </DlHeading>
+          <p className="mx-auto max-w-[1320px] text-justify font-display text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+            {serviceIntro(service, location)}
+          </p>
         </div>
-      </PageHero>
+      </section>
 
-      {/* Intro + capabilities */}
-      <Section tone="canvas" className="py-12 md:py-16">
-        <Container className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <p className="eyebrow mb-3">Overview</p>
-            <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">
-              {service.name} for {location.city} homes: factory-direct
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-body">
-              {location.intro} For {service.name.toLowerCase()}, our {location.city} team handles everything from the first measurement visit to final handover: {service.description || service.tagline}
-            </p>
-            {service.features?.length ? (
-              <div className="mt-7">
-                <h3 className="font-display text-xl text-ink">What’s included</h3>
-                <ul className="mt-4 grid gap-2.5 text-[0.9375rem] text-body sm:grid-cols-2">
-                  {service.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 rounded-card border border-line bg-card p-3.5">
-                      <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /> {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
+      {/* Split image + copy with purple-dot included list */}
+      <section className="bg-[#f8f8f8] pb-[40px] pt-[36px] min-[992px]:pb-[68px] min-[992px]:pt-[58px]">
+        <div className="container-page">
+          <div className="grid items-center gap-[26px] min-[992px]:grid-cols-2 min-[992px]:gap-[60px]">
+            <div className="relative order-1 aspect-[4/3] w-full overflow-hidden bg-[#e9e4ea]">
+              <SmartImage
+                media={splitMedia}
+                label={`${service.name} in ${location.city}`}
+                seed={`${service.slug}-${location.slug}`}
+                sizes="(min-width: 992px) 50vw, 100vw"
+              />
+            </div>
+            <div className="order-2 min-w-0">
+              <h3 className="mb-[10px] font-display text-[22px] font-medium leading-[24px] text-[#212529] min-[992px]:mb-[15px] min-[992px]:text-[33px] min-[992px]:font-normal min-[992px]:leading-[33.6px]">
+                {service.name} for {location.city} Homes
+              </h3>
+              <p className="text-left font-display text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-justify min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+                {serviceSplitCopy(service, location)}
+              </p>
 
-          <aside className="space-y-5">
-            {location.whyChooseUs?.length ? (
-              <div className="rounded-card border border-line bg-card p-6 md:p-7">
-                <h2 className="font-display text-2xl text-ink">Why {location.city} families choose Gracewood</h2>
-                <ul className="mt-4 space-y-3 text-[0.9375rem] text-body">
-                  {location.whyChooseUs.map((w) => (
-                    <li key={w} className="flex items-start gap-2.5">
-                      <Check className="mt-1 size-4 shrink-0 text-success" aria-hidden="true" /> {w}
-                    </li>
-                  ))}
-                </ul>
-                {location.areasServed?.length ? (
-                  <>
-                    <p className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-muted">Areas we cover in {location.city}</p>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {location.areasServed.map((a) => (
-                        <span key={a} className="rounded-full bg-sand px-3 py-1 text-sm text-evergreen">{a}</span>
-                      ))}
-                    </div>
-                  </>
-                ) : null}
-              </div>
-            ) : null}
-
-            {showrooms.length ? (
-              <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
-                <p className="eyebrow mb-2">Visit us</p>
-                {showrooms.map((s) => (
-                  <div key={s.id} className="mt-2 first:mt-0">
-                    <h3 className="font-display text-xl text-ink">{s.name}</h3>
-                    <ul className="mt-3 space-y-2 text-sm text-body">
-                      <li className="flex items-start gap-2.5"><MapPin className="mt-0.5 size-4 shrink-0 text-brass-dark" aria-hidden="true" /> {s.address}</li>
-                      {s.hours ? <li className="flex items-start gap-2.5"><Clock className="mt-0.5 size-4 shrink-0 text-brass-dark" aria-hidden="true" /><span className="whitespace-pre-line">{s.hours}</span></li> : null}
-                    </ul>
-                    <div className="mt-4 flex flex-wrap gap-2.5">
-                      <ButtonLink href={s.mapsUrl || site.mapsUrl} variant="primary" size="sm" external>Get directions</ButtonLink>
-                      <ButtonLink href={`/showrooms/${s.slug}`} variant="outline" size="sm">Showroom details</ButtonLink>
-                    </div>
-                  </div>
+              <h4 className="mt-[22px] text-[16px] font-medium leading-[22px] text-[#292929] min-[992px]:text-[18px]">What’s included</h4>
+              <ul className="mt-3 space-y-2.5">
+                {included.map((f) => (
+                  <li key={f} className="flex items-start gap-3 text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+                    <span className="mt-[8px] size-[6px] shrink-0 rounded-full bg-[#814882] min-[992px]:mt-[10px]" aria-hidden="true" />
+                    <span>{f}</span>
+                  </li>
                 ))}
+              </ul>
+
+              <div className="mt-[24px] min-[992px]:mt-[30px]">
+                <Link href="#city-service-enquiry" className="dl-btn-main btn-sweep mx-0">
+                  Get a Free Quote
+                </Link>
               </div>
-            ) : (
-              <div className="rounded-card border border-brass/40 bg-sand/70 p-6">
-                <p className="eyebrow mb-2">Free site visit</p>
-                <h3 className="font-display text-xl text-ink">We come to you in {location.city}</h3>
-                <p className="mt-2 text-sm text-body">Book a free consultation and site measurement at your home: see samples, layouts and an itemised quote before you decide.</p>
-                <ButtonLink href="#city-service-enquiry" variant="primary" size="md" className="mt-4">Book free site visit</ButtonLink>
-              </div>
-            )}
-          </aside>
-        </Container>
-      </Section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Process strip */}
+      <section className="bg-white pb-[34px] pt-[14px] min-[992px]:pb-[56px] min-[992px]:pt-[22px]">
+        <ProcessStrip
+          heading={`How Your ${service.name} Project Moves Forward`}
+          steps={serviceProcessSteps(service.slug)}
+          paragraph={processParagraphFor(location)}
+        />
+      </section>
 
       {/* Packages */}
-      {packages.length ? (
-        <Section tone="sand" className="py-12 md:py-16">
-          <Container>
-            <SectionHeading
-              eyebrow={`Popular in ${location.city}`}
-              title={`Packages for ${location.city} homes`}
-              description={`Indicative starting prices: your final ${service.name.toLowerCase()} quote follows a free site measurement in ${location.city}.`}
-              action={<ButtonLink href="/offers" variant="outline" size="md">Compare packages <ArrowRight className="size-4" aria-hidden="true" /></ButtonLink>}
-            />
-            <div className="snap-rail">
-              {packages.slice(0, 3).map((pkg) => (
-                <PackageCard key={pkg.id} pkg={pkg} featured={Boolean(pkg.badge)} />
-              ))}
-            </div>
-          </Container>
-        </Section>
+      <PackageBand
+        packages={packages}
+        city={location.city}
+        tone="sand"
+        subline={`Indicative starting prices for ${location.city} homes. Your final quote follows a free site measurement.`}
+      />
+
+      {/* FAQ */}
+      {pageFaqs.length ? (
+        <section className="bg-white pb-[50px] pt-[35px] min-[992px]:pb-[60px] min-[992px]:pt-[75px]">
+          <div className="container-page">
+            <NumberedFaq title="FAQ" name={`service-faq-${location.slug}-${service.slug}`} items={pageFaqs} />
+          </div>
+        </section>
       ) : null}
 
-      {/* FAQ + enquiry */}
-      <Section tone="canvas" id="city-service-enquiry" className="scroll-mt-24 py-12 md:py-20">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_460px] lg:items-start">
-          <div>
-            <p className="eyebrow mb-3">Questions from {location.city}</p>
-            <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">Good to know before you start</h2>
-            {faqs.length ? (
-              <Accordion className="mt-6" items={faqs.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))} name="city-service-faq" />
-            ) : (
-              <p className="mt-4 text-body">Call {localPhone} and we’ll answer any question about {service.name.toLowerCase()} in {location.city}.</p>
-            )}
-            <p className="mt-5 text-sm text-body">
-              More questions? <Link href="/faq" className="font-semibold text-evergreen link-underline">Read the full FAQ</Link>
+      {/* Enquiry form */}
+      <section id="city-service-enquiry" className="bg-[#f8f8f8] pb-[42px] pt-[40px] min-[992px]:pb-[66px] min-[992px]:pt-[62px]">
+        <div className="container-page">
+          <div className="mx-auto max-w-[920px]">
+            <DlHeading className="mb-[12px]">
+              Get a Free {service.name} Quote in {location.city}
+            </DlHeading>
+            <p className="mx-auto mb-[24px] max-w-2xl text-center text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:mb-[34px] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+              Share a few details: a {location.city} consultant will call you within {leadSettings.responseSlaMinutes || 5}{' '}
+              minutes during business hours.
             </p>
+            <LeadForm
+              source="contact"
+              defaultCity={location.city || ''}
+              interestLabel={`${service.name} in ${location.city}`}
+              snapshot={{ kind: 'city_service', city: location.city, service: service.name }}
+              submitLabel="Get my free quote"
+              slaMinutes={leadSettings.responseSlaMinutes || 5}
+              phone={localPhone}
+              phoneE164={localPhoneE164}
+              whatsappNumber={localWhatsapp}
+              turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+              className="rounded-[2px] border-[#e2e2e2] shadow-[0_2px_25px_rgba(0,0,0,0.07)]"
+            />
           </div>
-          <LeadForm
-            source="contact"
-            defaultCity={location.city || ''}
-            interestLabel={`${service.name} in ${location.city}`}
-            snapshot={{ kind: 'city_service', city: location.city, service: service.name }}
-            title={`Get a free ${service.name.toLowerCase()} quote in ${location.city}`}
-            subtitle={`Share a few details: a ${location.city} consultant will call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours.`}
-            submitLabel="Get my free quote"
-            slaMinutes={leadSettings.responseSlaMinutes || 5}
-            phone={localPhone}
-            phoneE164={localPhoneE164}
-            whatsappNumber={localWhatsapp}
-            turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-          />
-        </Container>
-      </Section>
+        </div>
+      </section>
 
       {/* Internal linking */}
-      <Section tone="sand" className="py-12 md:py-16">
-        <Container className="grid gap-10 lg:grid-cols-2">
+      <section className="border-t border-[#ededed] bg-white pb-[36px] pt-[36px] min-[992px]:pb-[52px] min-[992px]:pt-[54px]">
+        <div className="container-page grid gap-[30px] min-[992px]:grid-cols-2 min-[992px]:gap-[60px]">
           <div>
-            <h2 className="font-display text-2xl text-ink">Other services in {location.city}</h2>
-            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            <h2 className="mb-3 font-display text-[22px] font-medium leading-[24px] text-[#292929] min-[992px]:text-[24px] min-[992px]:leading-[28.8px]">
+              Other services in {location.city}
+            </h2>
+            <div className="grid gap-x-6 min-[576px]:grid-cols-2">
               {otherServices.map((s) => (
-                <Link key={s.id} href={`/locations/${location.slug}/services/${s.slug}`} className="group flex items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-brass/60 hover:text-evergreen">
-                  {s.name} in {location.city}
-                  <ArrowRight className="size-4 shrink-0 text-brass transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <Link
+                  key={s.id}
+                  href={`/locations/${location.slug}/services/${s.slug}`}
+                  className="group flex items-center justify-between gap-3 border-b border-[#e2e2e2] py-2.5 text-[15px] text-[#4c4c4c] transition-colors hover:text-[#814882]"
+                >
+                  <span>
+                    {s.name} in {location.city}
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-[#814882] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               ))}
             </div>
-            <Link href={`/locations/${location.slug}`} className="mt-4 inline-flex text-sm font-semibold text-evergreen link-underline">
+            <Link
+              href={`/locations/${location.slug}`}
+              className="mt-4 inline-flex text-[15px] font-medium text-[#814882] hover:underline"
+            >
               Home interiors in {location.city} →
             </Link>
           </div>
           <div>
-            <h2 className="font-display text-2xl text-ink">{service.name} in other cities</h2>
-            <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            <h2 className="mb-3 font-display text-[22px] font-medium leading-[24px] text-[#292929] min-[992px]:text-[24px] min-[992px]:leading-[28.8px]">
+              {service.name} in other cities
+            </h2>
+            <div className="grid gap-x-6 min-[576px]:grid-cols-2">
               {otherCities.map((l) => (
-                <Link key={l.id} href={`/locations/${l.slug}/services/${service.slug}`} className="group flex items-center justify-between gap-3 rounded-card border border-line bg-card px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-brass/60 hover:text-evergreen">
-                  {service.name} in {l.city}
-                  <ArrowRight className="size-4 shrink-0 text-brass transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <Link
+                  key={l.id}
+                  href={`/locations/${l.slug}/services/${service.slug}`}
+                  className="group flex items-center justify-between gap-3 border-b border-[#e2e2e2] py-2.5 text-[15px] text-[#4c4c4c] transition-colors hover:text-[#814882]"
+                >
+                  <span>
+                    {service.name} in {l.city}
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-[#814882] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               ))}
             </div>
-            <Link href={`/services/${service.slug}`} className="mt-4 inline-flex text-sm font-semibold text-evergreen link-underline">
+            <Link
+              href={`/services/${service.slug}`}
+              className="mt-4 inline-flex text-[15px] font-medium text-[#814882] hover:underline"
+            >
               About our {service.name} service →
             </Link>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
+
+      <PlanningCta id="callback" href="/estimate" />
     </>
   )
 }

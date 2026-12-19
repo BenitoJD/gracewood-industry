@@ -20,7 +20,7 @@ export function formatINR(value?: number | null, opts?: { compact?: boolean }): 
 export function formatLakh(value?: number | null): string {
   if (value === null || value === undefined || Number.isNaN(value)) return 'On request'
   const lakhs = value / 100000
-  const formatted = lakhs >= 100 ? lakhs.toFixed(0) : lakhs.toFixed(2).replace(/\.?0+$/, '')
+  const formatted = lakhs >= 100 ? lakhs.toFixed(0) : lakhs.toFixed(2)
   return `₹${formatted} Lac`
 }
 
@@ -92,10 +92,12 @@ export function normalizeMediaUrl(url?: string | null): string | null {
 
 export function initials(name?: string): string {
   if (!name) return 'G'
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((n) => n[0]?.toUpperCase())
-    .join('')
+  const parts = name
+    .replace(/[&]/g, ' ')
+    .split(/\s+/)
+    .map((p) => p.replace(/[^\p{L}\p{N}]/gu, ''))
+    .filter((p) => p && p.toLowerCase() !== 'and')
+  if (!parts.length) return 'G'
+  const firstTwo = parts.slice(0, 2).map((p) => p[0]?.toUpperCase() ?? '')
+  return firstTwo.join('') || 'G'
 }

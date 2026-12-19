@@ -66,81 +66,138 @@ test.describe('Responsive: no horizontal overflow on any device shape', () => {
 })
 
 test.describe('Responsive: header & sticky controls adapt to breakpoints', () => {
-  test('mobile bottom nav → desktop mega-menu switch at 1024px and search/menu controls stay inside the viewport', async ({ browser }) => {
-    for (const [w, h, mobileNav] of [
-      [280, 653, true],
-      [320, 568, true],
-      [390, 844, true],
-      [768, 1024, true],
-      [1024, 768, false],
-      [1440, 900, false],
+  test('bottom nav → sticky mobile header → desktop nav switch and menu controls stay inside the viewport', async ({ browser }) => {
+    for (const [w, h] of [
+      [280, 653],
+      [320, 568],
+      [390, 844],
+      [768, 1024],
+      [992, 900],
+      [1024, 768],
+      [1440, 900],
     ] as const) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } })
       const page = await ctx.newPage()
       await page.goto('/', { waitUntil: 'load' })
-      const menuBtn = page.getByRole('button', { name: 'Open menu' })
+      const menuBtn = page.locator('button[aria-label="Open menu"]:visible').first()
       const productsBtn = page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: /^Products/ })
+      const bottomNav = page.locator('nav[aria-label="Mobile quick links"]')
+      const belowDesktop = w < 992
+      const belowPhone = w < 468
 
-      if (mobileNav) {
-        await expect(menuBtn, `menu button visible at ${w}px`).toBeVisible()
+      await expect(menuBtn, `menu button visible at ${w}px`).toBeVisible()
+      const box = await menuBtn.boundingBox()
+      expect(box!.x + box!.width, `menu button fits at ${w}px`).toBeLessThanOrEqual(w)
+
+      if (belowPhone) {
+        await expect(bottomNav).toBeVisible()
+        await expect(bottomNav.getByRole('link', { name: 'Offers' })).toBeVisible()
+      } else {
+        await expect(bottomNav).toBeHidden()
+      }
+
+      if (belowDesktop) {
         await expect(productsBtn).toBeHidden()
-        const box = await menuBtn.boundingBox()
-        expect(box!.x + box!.width, `menu button fits at ${w}px`).toBeLessThanOrEqual(w)
-        await expect(page.locator('nav[aria-label="Mobile quick links"]')).toBeVisible()
-        await expect(page.locator('nav[aria-label="Mobile quick links"]').getByRole('link', { name: 'Offers' })).toBeVisible()
-        // D'LIFE mobile header shows only the logo block; search lives inside the slide-in menu drawer
+        // Mobile hamburger strip is a 60px column flush to the right edge at 469–991px
+        if (w >= 469) {
+          const strip = page.locator('header button[aria-controls="gw-mobile-drawer"]:visible').first()
+          const stripBox = await strip.boundingBox()
+          expect(Math.round(stripBox!.x + stripBox!.width), `burger strip reaches right edge at ${w}px`).toBe(w)
+          expect(Math.round(stripBox!.width)).toBe(60)
+        }
+      } else {
+        await expect(productsBtn).toBeVisible()
+        await expect(page.getByRole('link', { name: 'Free Estimate', exact: true })).toBeVisible()
+        // D'LIFE keeps search inside the slide-in menu drawer, not in the desktop top strip
         await expect(page.locator('header a[href="/search"]:visible')).toHaveCount(0)
-        await menuBtn.click()
+      }
+
+      await menuBtn.click()
+      if (belowDesktop) {
         const drawer = page.getByRole('dialog', { name: 'Menu' })
         await expect(drawer).toBeVisible()
-        const drawerSearch = drawer.locator('a[href="/search"]')
-        await expect(drawerSearch).toBeVisible()
-        const sBox = await drawerSearch.boundingBox()
-        expect(sBox!.x + sBox!.width, `drawer search fits at ${w}px`).toBeLessThanOrEqual(w)
-        await drawer.getByRole('button', { name: 'Close menu' }).click()
+        await expect(drawer.locator('a[href="/search"]')).toBeVisible()
+        const closeBtn = drawer.getByRole('button', { name: 'Close menu' })
+        await expect(closeBtn).toBeVisible()
+        const cBox = await closeBtn.boundingBox()
+        expect(cBox!.x + cBox!.width, `drawer close button fits at ${w}px`).toBeLessThanOrEqual(w)
+        await closeBtn.click()
         await expect(drawer).toBeHidden()
       } else {
-        // D'LIFE-style desktop header keeps a hamburger / side-menu trigger on the right of the nav
-        await expect(menuBtn, `desktop hamburger visible at ${w}px`).toBeVisible()
-        await expect(productsBtn).toBeVisible()
-        await expect(page.locator('nav[aria-label="Mobile quick links"]')).toBeHidden()
-        await expect(page.getByRole('link', { name: 'Free Estimate', exact: true })).toBeVisible()
-        const searchLink = page.locator('header a[href="/search"]:visible').first()
-        await expect(searchLink).toBeVisible()
-        const sBox = await searchLink.boundingBox()
-        expect(sBox!.x + sBox!.width, `search icon fits at ${w}px`).toBeLessThanOrEqual(w)
+        // Desktop hamburger opens the white utility dropdown under the nav, like D'LIFE
+        const util = page.locator('header nav[aria-label="Primary"] a[href="/faq"]:visible').first()
+        await expect(util).toBeVisible()
+        const uBox = await util.boundingBox()
+        expect(uBox!.x + uBox!.width, `utility dropdown fits at ${w}px`).toBeLessThanOrEqual(w)
+        await page.keyboard.press('Escape')
+        await expect(util).toBeHidden()
+        await expect(page.getByRole('dialog', { name: 'Menu' })).toBeHidden()
       }
       await ctx.close()
     }
   })
 
-  test('fixed mobile bottom nav & vertical Free Estimate tab show below 1024px and hide on desktop', async ({ browser }) => {
-    for (const [w, h, visible] of [
-      [390, 844, true],
-      [768, 1024, true],
-      [1440, 900, false],
+  test('fixed mobile bottom nav, mobile rail and desktop rail match the D’LIFE breakpoints', async ({ browser }) => {
+    for (const [w, h, navVisible, tabVisible, barHeight, glassW, glassH] of [
+      [390, 844, true, true, 72, 39, 104],
+      [430, 932, true, true, 78, 39, 104],
+      [768, 1024, false, true, 0, 54, 174],
+      [1440, 900, false, false, 0, 57, 154],
     ] as const) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h } })
       const page = await ctx.newPage()
       await page.goto('/', { waitUntil: 'load' })
       const nav = page.locator('nav[aria-label="Mobile quick links"]')
-      const estimateTab = page.locator('a[href="/estimate"][class*="vertical-rl"]')
-      if (visible) {
+      const estimateTab = page.locator('a[href="/estimate"][class*="vertical-lr"]')
+      if (navVisible) {
         await expect(nav).toBeVisible()
         await expect(nav.locator('a[href="/about"]')).toBeVisible()
         await expect(nav.locator('a[href="/offers"]')).toBeVisible()
         await expect(nav.locator('a[href="/gallery"]')).toBeVisible()
         await expect(nav.getByRole('button', { name: 'Open menu' })).toBeVisible()
-        await expect(estimateTab).toBeVisible()
+        const barBox = await nav.boundingBox()
+        expect(Math.round(barBox!.height), `bottom bar height at ${w}px`).toBe(barHeight)
+        const hump = await nav.evaluate((el) => getComputedStyle(el, '::before').backgroundImage)
+        expect(hump).toContain('btm-hump.svg')
         // The fixed bar stays anchored inside the viewport when scrolled to the footer
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
         await page.waitForTimeout(250)
-        const barBox = await nav.boundingBox()
-        expect(barBox!.y + barBox!.height).toBeLessThanOrEqual(h + 1)
+        const scrolledBarBox = await nav.boundingBox()
+        expect(scrolledBarBox!.y + scrolledBarBox!.height).toBeLessThanOrEqual(h + 1)
+        await page.evaluate(() => window.scrollTo(0, 0))
+        await page.waitForTimeout(150)
       } else {
         await expect(nav).toBeHidden()
+      }
+      if (tabVisible) {
+        await expect(estimateTab).toBeVisible()
+        const tabBox = await estimateTab.boundingBox()
+        expect(Math.round(tabBox!.width), `mobile estimate tab width at ${w}px`).toBe(w < 992 ? (w < 576 ? Math.round(glassW) : 54) : 0)
+      } else {
         await expect(estimateTab).toBeHidden()
       }
+
+      const glass = page.locator('.dl-rail-glass:visible').first()
+      await expect(glass).toBeVisible()
+      const railInfo = await glass.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        const cs = getComputedStyle(el)
+        return {
+          w: Math.round(r.width),
+          h: Math.round(r.height),
+          blur: cs.backdropFilter,
+          mail: Array.from(el.querySelectorAll('a')).some((a) => {
+            const b = a.getBoundingClientRect()
+            return a.getAttribute('href')?.startsWith('mailto:') && b.width > 0 && b.height > 0
+          }),
+        }
+      })
+      expect(railInfo.blur).toContain('blur(30px)')
+      expect(railInfo.w, `rail glass width at ${w}px`).toBe(glassW)
+      expect(railInfo.h, `rail glass height at ${w}px`).toBeLessThanOrEqual(glassH + 2)
+      expect(railInfo.h, `rail glass height at ${w}px`).toBeGreaterThanOrEqual(glassH - 2)
+      // Send Mail is present from 576px up (mobile band 576–991 and desktop rail)
+      expect(railInfo.mail, `rail Send Mail at ${w}px`).toBe(w >= 576)
       await ctx.close()
     }
   })

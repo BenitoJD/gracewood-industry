@@ -76,10 +76,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Products
   const catById = new Map(allCats.map((c) => [c.id, c]))
+  const typesWithProducts = new Set(
+    products.map((p) => one(p.category)?.id).filter((id): id is number => typeof id === 'number'),
+  )
   rooms.forEach((room) => {
     add(`/products/${room.slug}`, { lastmod: room.updatedAt, priority: 0.8 })
     allCats
-      .filter((c) => one(c.parent)?.id === room.id)
+      .filter((c) => one(c.parent)?.id === room.id && typesWithProducts.has(c.id))
       .forEach((type) => add(`/products/${room.slug}/${type.slug}`, { lastmod: type.updatedAt, priority: 0.7 }))
   })
   products.forEach((p) => {

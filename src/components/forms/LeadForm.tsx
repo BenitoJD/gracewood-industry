@@ -3,6 +3,7 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import Script from 'next/script'
 import { useEffect, useId, useRef, useState } from 'react'
+import { DL_ERROR_CLASS, DL_FIELD_CLASS, DL_SUBMIT_FULL_CLASS } from '@/components/dl/formTokens'
 import { Button } from '@/components/ui/Button'
 import { cn, waLink } from '@/lib/format'
 import { SITE_FALLBACK } from '@/lib/site'
@@ -63,6 +64,17 @@ const TIMELINE_OPTIONS = [
 ]
 
 const STEP_LABELS = ['Your project', 'Scope & budget', 'Contact details']
+
+type LeadErrorField = 'name' | 'phone' | 'email' | 'city' | 'consent'
+
+function errorFieldFor(message: string): LeadErrorField {
+  if (message.includes('city')) return 'city'
+  if (message.includes('name')) return 'name'
+  if (message.includes('mobile')) return 'phone'
+  if (message.includes('email')) return 'email'
+  if (message.includes('consent')) return 'consent'
+  return 'name'
+}
 
 type Values = {
   city: string
@@ -162,21 +174,49 @@ export function LeadForm({
     consent: false,
   })
   const [error, setError] = useState<string | null>(null)
+  const [errorField, setErrorField] = useState<LeadErrorField | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [result, setResult] = useState<{ reference: string } | null>(null)
   const startedAt = useRef<number>(0)
   const [formKey, setFormKey] = useState(0)
   const topRef = useRef<HTMLDivElement>(null)
+  const stepRef = useRef<HTMLDivElement>(null)
+  const successRef = useRef<HTMLHeadingElement>(null)
+  const stepMounted = useRef(false)
+  const errorId = `lead-error-${uid}`
 
   // Anti-spam timing: record when the form instance was first shown (never during render).
   useEffect(() => {
     startedAt.current = Date.now()
   }, [formKey])
 
+  // Announce step changes and move focus to the step indicator so keyboard/screen-reader users do not stay on the reused button.
+  useEffect(() => {
+    if (!stepMounted.current) {
+      stepMounted.current = true
+      return
+    }
+    stepRef.current?.focus({ preventScroll: true })
+  }, [step])
+
+  // Move focus to the success heading instead of letting it drop to <body>.
+  useEffect(() => {
+    if (result) successRef.current?.focus({ preventScroll: true })
+  }, [result])
+
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }))
     setError(null)
+    setErrorField(null)
   }
+
+  const fail = (message: string) => {
+    setError(message)
+    setErrorField(errorFieldFor(message))
+  }
+
+  const invalid = (field: LeadErrorField) => (errorField === field ? true : undefined)
+  const describedBy = (field: LeadErrorField) => (errorField === field ? errorId : undefined)
 
   const validateStep = (s: number): string | null => {
     if (isCompact) {
@@ -200,24 +240,28 @@ export function LeadForm({
   const next = () => {
     const err = validateStep(step)
     if (err) {
-      setError(err)
+      fail(err)
       return
     }
     setError(null)
+    setErrorField(null)
     setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1))
-    topRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    topRef.current?.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' })
   }
 
   const back = () => {
     setError(null)
+    setErrorField(null)
     setStep((s) => Math.max(s - 1, 0))
   }
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (submitting) return
     const err = validateStep(isCompact ? 0 : step)
     if (err) {
-      setError(err)
+      fail(err)
       return
     }
     if (!isCompact && step < STEP_LABELS.length - 1) {
@@ -230,6 +274,7 @@ export function LeadForm({
     const attr = readAttribution()
     setSubmitting(true)
     setError(null)
+    setErrorField(null)
     try {
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -275,6 +320,7 @@ export function LeadForm({
     setResult(null)
     setStep(0)
     setError(null)
+    setErrorField(null)
     setValues({
       city: defaultCity,
       projectType: 'apartment',
@@ -297,17 +343,17 @@ export function LeadForm({
     }. Please share the next steps.`
     return (
       <div id={id} className={cn('rounded-card border border-line bg-card p-6 text-center md:p-8', className)} role="status" aria-live="polite">
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-success/10">
-          <CheckCircle2 className="size-8 text-success" aria-hidden="true" />
+        <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#f5eaf5]">
+          <CheckCircle2 className="size-8 text-[#814882]" aria-hidden="true" />
         </span>
-        <h3 className="mt-4 font-display text-2xl text-ink">Thank you, {values.name.split(' ')[0] || 'there'}!</h3>
+        <h3 ref={successRef} tabIndex={-1} className="mt-4 font-display text-2xl text-ink outline-none">Thank you, {values.name.split(' ')[0] || 'there'}!</h3>
         <p className="mt-2 text-sm text-body">
           Your enquiry is in. Reference <strong className="text-ink">{result.reference}</strong>.
         </p>
         <p className="mx-auto mt-3 max-w-sm text-sm text-body">
           A Gracewood design consultant will call or WhatsApp you within <strong className="text-evergreen">{slaMinutes} minutes</strong> during business hours.
         </p>
-        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+        <div className="mt-6 flex flex-col gap-2.5 min-[576px]:flex-row min-[576px]:justify-center">
           <a
             href={waLink(whatsappNumber, waMessage)}
             target="_blank"
@@ -344,19 +390,24 @@ export function LeadForm({
 
       {!isCompact ? (
         <div className="mb-6">
-          <div className="mb-2 flex items-center justify-between text-xs font-medium text-muted">
+          <div
+            ref={stepRef}
+            tabIndex={-1}
+            aria-live="polite"
+            className="mb-2 flex items-center justify-between text-xs font-medium text-muted outline-none"
+          >
             <span>
               Step {step + 1} of {STEP_LABELS.length} · <span className="text-evergreen">{STEP_LABELS[step]}</span>
             </span>
             <span>{Math.round(progress)}%</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-sand">
-            <div className="h-full rounded-full bg-brass transition-all duration-500 ease-out" style={{ width: `${progress}%` }} />
+            <div className="h-full rounded-full bg-evergreen transition-all duration-500 ease-out" style={{ width: `${progress}%` }} />
           </div>
         </div>
       ) : null}
 
-      <form key={formKey} onSubmit={submit} noValidate>
+      <form key={formKey} onSubmit={submit} noValidate aria-busy={submitting}>
         {/* honeypot */}
         <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
           <label htmlFor={`website-${source}-${id ?? formKey}`}>Website</label>
@@ -364,7 +415,7 @@ export function LeadForm({
         </div>
 
         {isCompact ? (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 min-[576px]:grid-cols-2">
             <Field label="Your name" htmlFor={fid('name')} required>
               <input
                 id={fid('name')}
@@ -375,6 +426,8 @@ export function LeadForm({
                 value={values.name}
                 onChange={(e) => set('name', e.target.value)}
                 required
+                aria-invalid={invalid('name')}
+                aria-describedby={describedBy('name')}
               />
             </Field>
             <Field label="Mobile number" htmlFor={fid('phone')} required>
@@ -389,6 +442,8 @@ export function LeadForm({
                 value={values.phone}
                 onChange={(e) => set('phone', e.target.value)}
                 required
+                aria-invalid={invalid('phone')}
+                aria-describedby={describedBy('phone')}
               />
             </Field>
           </div>
@@ -406,6 +461,8 @@ export function LeadForm({
                 value={values.city}
                 onChange={(e) => set('city', e.target.value)}
                 required
+                aria-invalid={invalid('city')}
+                aria-describedby={describedBy('city')}
               />
             </Field>
             <Field label="What kind of property is it?" htmlFor={fid('project-type')}>
@@ -450,7 +507,7 @@ export function LeadForm({
         ) : null}
 
         {!isCompact && step === 2 ? (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 min-[576px]:grid-cols-2">
             <Field label="Your name" htmlFor={fid('name')} required>
               <input
                 id={fid('name')}
@@ -461,6 +518,8 @@ export function LeadForm({
                 value={values.name}
                 onChange={(e) => set('name', e.target.value)}
                 required
+                aria-invalid={invalid('name')}
+                aria-describedby={describedBy('name')}
               />
             </Field>
             <Field label="Mobile number" htmlFor={fid('phone')} required>
@@ -475,9 +534,11 @@ export function LeadForm({
                 value={values.phone}
                 onChange={(e) => set('phone', e.target.value)}
                 required
+                aria-invalid={invalid('phone')}
+                aria-describedby={describedBy('phone')}
               />
             </Field>
-            <Field label="Email" htmlFor={fid('email')} hint="Optional: for your estimate copy" className="sm:col-span-2">
+            <Field label="Email" htmlFor={fid('email')} hint="Optional: for your estimate copy" className="min-[576px]:col-span-2">
               <input
                 id={fid('email')}
                 name="email"
@@ -487,6 +548,8 @@ export function LeadForm({
                 placeholder="you@example.com"
                 value={values.email}
                 onChange={(e) => set('email', e.target.value)}
+                aria-invalid={invalid('email')}
+                aria-describedby={describedBy('email')}
               />
             </Field>
           </div>
@@ -507,59 +570,72 @@ export function LeadForm({
                 checked={values.consent}
                 onChange={(e) => set('consent', e.target.checked)}
                 className="mt-0.5 size-4 shrink-0 rounded border-line accent-evergreen"
+                aria-invalid={invalid('consent')}
+                aria-describedby={describedBy('consent')}
               />
               <span>
-                I agree to be contacted by Gracewood Industry about my enquiry (call, WhatsApp or email). My details are handled as per the{' '}
+                I agree to be contacted by Gracewood Industry about my enquiry by call, WhatsApp or email, and I accept the{' '}
                 <a href="/privacy-policy" className="link-underline text-evergreen" target="_blank" rel="noopener noreferrer">
                   privacy policy
                 </a>
-                . No spam.
+                . *
               </span>
             </label>
           </>
         ) : null}
 
         {error ? (
-          <p className="mt-4 rounded-control bg-error/10 px-3.5 py-2.5 text-sm font-medium text-error" role="alert">
+          <p id={errorId} className={cn(DL_ERROR_CLASS, 'mt-4')} role="alert">
             {error}
           </p>
         ) : null}
 
-        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-          {isCompact ? (
+        {isCompact ? (
+          <div className="mt-6 flex flex-col gap-4">
             <p className="flex items-start gap-1.5 text-xs text-muted">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
               <span>Reply within {slaMinutes} min during business hours</span>
             </p>
-          ) : step > 0 ? (
-            <Button type="button" variant="ghost" size="md" onClick={back} disabled={submitting}>
-              <ArrowLeft className="size-4" aria-hidden="true" /> Back
-            </Button>
-          ) : (
-            <p className="flex items-start gap-1.5 text-xs text-muted">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
-              <span>Free · No obligation · Reply within {slaMinutes} min</span>
-            </p>
-          )}
-
-          {isCompact || step === STEP_LABELS.length - 1 ? (
-            <Button type="submit" variant="brass" size="lg" disabled={submitting} className="w-full sm:w-auto">
+            <button type="submit" disabled={submitting} className={DL_SUBMIT_FULL_CLASS}>
               {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
-              {submitting ? 'Sending…' : submitLabel || (isCompact ? 'Request callback' : 'Get my free estimate')}
-            </Button>
-          ) : (
-            <Button type="button" variant="primary" size="lg" onClick={next} className="w-full sm:w-auto">
+              {submitting ? 'Sending…' : submitLabel || 'Request callback'}
+            </button>
+          </div>
+        ) : step === STEP_LABELS.length - 1 ? (
+          <div className="mt-6 flex flex-col gap-3">
+            <div>
+              <Button type="button" variant="ghost" size="md" onClick={back} disabled={submitting}>
+                <ArrowLeft className="size-4" aria-hidden="true" /> Back
+              </Button>
+            </div>
+            <button type="submit" disabled={submitting} className={DL_SUBMIT_FULL_CLASS}>
+              {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
+              {submitting ? 'Sending…' : submitLabel || 'Get my free estimate'}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-6 flex flex-col-reverse gap-3 min-[576px]:flex-row min-[576px]:items-center min-[576px]:justify-between">
+            {step > 0 ? (
+              <Button type="button" variant="ghost" size="md" onClick={back} disabled={submitting}>
+                <ArrowLeft className="size-4" aria-hidden="true" /> Back
+              </Button>
+            ) : (
+              <p className="flex items-start gap-1.5 text-xs text-muted">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
+                <span>Free · No obligation · Reply within {slaMinutes} min</span>
+              </p>
+            )}
+            <Button type="button" variant="primary" size="lg" onClick={next} className="w-full min-[576px]:w-auto">
               Continue <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
-          )}
-        </div>
+          </div>
+        )}
       </form>
     </div>
   )
 }
 
-const inputCls =
-  'h-12 w-full rounded-control border border-line bg-canvas/60 px-4 text-[0.9375rem] text-ink placeholder:text-muted/55 transition-colors focus:border-evergreen focus:bg-card focus:outline-none focus:ring-2 focus:ring-evergreen/15'
+const inputCls = DL_FIELD_CLASS
 
 function Field({
   label,
@@ -580,7 +656,7 @@ function Field({
     <div className={className}>
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
         <label htmlFor={htmlFor} className="text-sm font-medium text-ink">
-          {label} {required ? <span className="text-brass-dark">*</span> : null}
+          {label} {required ? <span className="text-[#814882]">*</span> : null}
         </label>
         {hint ? <span className="text-xs text-muted">{hint}</span> : null}
       </div>

@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { getRooms, one, searchSite } from '@/lib/data'
-import { formatLakh } from '@/lib/format'
+import { formatINR, formatLakh } from '@/lib/format'
 import { buildMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -41,55 +41,54 @@ export default async function SearchPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHero
-        eyebrow="Search"
-        title={q ? `Results for “${q}”` : 'What are you looking for?'}
-        description="Search our packages, products, projects, guides, services and locations."
-        crumbs={[{ name: 'Search', path: '/search' }]}
-      >
-        <form action="/search" method="get" role="search" className="flex max-w-xl flex-col gap-2.5 sm:flex-row">
-          <label htmlFor="site-search" className="sr-only">
-            Search Gracewood Industry
-          </label>
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-            <input
-              id="site-search"
-              name="q"
-              type="search"
-              defaultValue={q}
-              placeholder="Try “modular kitchen”, “2BHK package”, “Nagercoil”…"
-              className="h-12 w-full rounded-control border border-canvas/20 bg-canvas/10 pl-11 pr-4 text-[0.9375rem] text-canvas placeholder:text-canvas/45 focus:border-brass-light focus:outline-none focus:ring-2 focus:ring-brass/30"
-            />
-          </div>
-          <button type="submit" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-control bg-brass px-6 text-sm font-semibold text-evergreen-deep transition-colors hover:bg-brass-light">
-            Search
-          </button>
-        </form>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-canvas/50">Popular:</span>
-          {SUGGESTIONS.slice(0, 5).map((s) => (
-            <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="inline-flex h-9 items-center rounded-full border border-canvas/15 px-3.5 text-xs text-canvas/75 transition-colors hover:border-brass-light hover:text-brass-light">
-              {s}
-            </Link>
-          ))}
-        </div>
-      </PageHero>
+      <PageHero title={q ? `Results for “${q}”` : 'What are you looking for?'} />
 
       <Section tone="canvas">
         <Container>
+          <div className="mb-8 max-w-2xl">
+            <p className="text-[15px] leading-[24px] text-body min-[576px]:text-[16px] min-[576px]:leading-[26px]">
+              Search our packages, products, projects, guides, services and locations.
+            </p>
+            <form action="/search" method="get" role="search" className="mt-4 flex max-w-xl flex-col gap-2.5 min-[576px]:flex-row">
+              <label htmlFor="site-search" className="sr-only">
+                Search Gracewood Industry
+              </label>
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+                <input
+                  id="site-search"
+                  name="q"
+                  type="search"
+                  defaultValue={q}
+                  placeholder="Try “modular kitchen”, “2BHK package”, “Nagercoil”…"
+                  className="h-[45px] w-full rounded-[8px] border border-[#707070] bg-white pl-11 pr-4 text-[15px] text-ink placeholder:text-[#6c757d] focus:border-[#814882] focus:outline-none focus:ring-2 focus:ring-[#814882]/15"
+                />
+              </div>
+              <button type="submit" className="dl-btn-main btn-sweep shrink-0">
+                Search
+              </button>
+            </form>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="text-xs text-muted">Popular:</span>
+              {SUGGESTIONS.slice(0, 5).map((s) => (
+                <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="inline-flex h-9 items-center rounded-full border border-line px-3.5 text-xs text-body transition-colors hover:border-evergreen hover:text-evergreen">
+                  {s}
+                </Link>
+              ))}
+            </div>
+          </div>
           {!q || q.length < 2 ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 min-[576px]:grid-cols-2 min-[992px]:grid-cols-4">
               {[
                 { t: 'Browse packages', d: 'Compare Craft, Signature and Signature Luxe', href: '/offers' },
                 { t: 'Explore rooms', d: 'Kitchen, bedroom, living, dining and more', href: '/products' },
                 { t: 'See projects', d: 'Completed homes with real budgets & timelines', href: '/projects' },
                 { t: 'Read guides', d: 'Cost guides, kitchen layouts and how-tos', href: '/blog' },
               ].map((c) => (
-                <Link key={c.href} href={c.href} className="group rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-brass/60 hover:shadow-soft">
+                <Link key={c.href} href={c.href} className="group rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-evergreen/50 hover:shadow-soft">
                   <p className="font-display text-xl text-ink group-hover:text-evergreen">{c.t}</p>
                   <p className="mt-1 text-sm text-body">{c.d}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brass-dark">
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#814882]">
                     Open <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
                 </Link>
@@ -125,7 +124,7 @@ export default async function SearchPage({ searchParams }: Props) {
               {results.products.length ? (
                 <Group title="Products">
                   {results.products.map((p) => (
-                    <ResultRow key={p.id} href={productHref(p)} title={p.name} meta={p.startingPrice ? `From ${formatLakh(p.startingPrice)}` : 'Price on request'} desc={p.shortDescription} />
+                    <ResultRow key={p.id} href={productHref(p)} title={p.name} meta={p.startingPrice ? `From ${formatINR(p.startingPrice)}` : 'Price on request'} desc={p.shortDescription} />
                   ))}
                 </Group>
               ) : null}
@@ -168,8 +167,8 @@ export default async function SearchPage({ searchParams }: Props) {
           ) : null}
 
           {q && results && results.total === 0 ? (
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href="/estimate" variant="brass" size="lg">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 min-[576px]:flex-row">
+              <ButtonLink href="/estimate" variant="primary" size="lg">
                 Get a free estimate instead
               </ButtonLink>
               <ButtonLink href="/contact" variant="outline" size="lg">
@@ -191,7 +190,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   return (
     <div>
       <h2 className="mb-3 font-display text-2xl text-ink">{title}</h2>
-      <ul className="grid gap-3 sm:grid-cols-2">{children}</ul>
+      <ul className="grid gap-3 min-[576px]:grid-cols-2">{children}</ul>
     </div>
   )
 }
@@ -199,11 +198,11 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 function ResultRow({ href, title, meta, desc }: { href: string; title: string; meta?: string | null; desc?: string | null }) {
   return (
     <li>
-      <Link href={href} className="group flex h-full flex-col rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-brass/60 hover:shadow-soft">
-        {meta ? <span className="text-xs font-medium uppercase tracking-[0.08em] text-brass-dark">{meta}</span> : null}
+      <Link href={href} className="group flex h-full flex-col rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-evergreen/50 hover:shadow-soft">
+        {meta ? <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#814882]">{meta}</span> : null}
         <span className="mt-1 flex items-start justify-between gap-3">
           <span className="font-display text-lg leading-snug text-ink group-hover:text-evergreen">{title}</span>
-          <ArrowUpRight className="mt-1 size-4 shrink-0 text-brass transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          <ArrowUpRight className="mt-1 size-4 shrink-0 text-evergreen transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </span>
         {desc ? <span className="mt-1.5 line-clamp-2 text-sm text-body">{desc}</span> : null}
       </Link>

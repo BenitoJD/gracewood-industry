@@ -79,7 +79,7 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
           heading: b.heading || 'Package Offers',
           intro: b.intro,
           limit: b.limit ?? 3,
-          ctaLabel: b.ctaLabel || 'Compare All Packages',
+          ctaLabel: b.ctaLabel || '',
           ctaHref: b.ctaHref || '/offers',
         })
         break
@@ -111,7 +111,7 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
             body: r.body,
             image: one(r.image),
             imageCaption: r.imageCaption,
-            ctaLabel: r.ctaLabel || 'Book a Free Consultation',
+            ctaLabel: r.ctaLabel || null,
             ctaHref: r.ctaHref || '/contact',
           })),
         })
@@ -120,7 +120,7 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
         out.push({
           type: 'testimonials',
           countLabel: b.countLabel || null,
-          title: b.title || 'Satisfied Customers',
+          title: b.title || 'Projects Delivered',
           limit: b.limit ?? 6,
         })
         break
@@ -149,7 +149,7 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
           heading: b.heading || 'Latest Blogs',
           buttonLabel: b.buttonLabel || 'View All Blog',
           buttonHref: b.buttonHref || '/blog',
-          limit: b.limit ?? 3,
+          limit: b.limit ?? 5,
         })
         break
     }
@@ -158,11 +158,11 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
 }
 
 export const DEFAULT_PROCESS_STEPS: { title: string; icon: HomeStepIcon }[] = [
-  { title: 'Talk to our Interior Designer & Get an Estimate', icon: 'design' },
-  { title: 'Detailed Drawings & Approval', icon: 'drawing' },
-  { title: 'Production at Our Own Factory', icon: 'factory' },
-  { title: 'Material Delivery & Execution', icon: 'delivery' },
-  { title: 'On-Time Project Handover', icon: 'handover' },
+  { title: 'Talk to our Interior Designer\n& Get an Estimate', icon: 'design' },
+  { title: 'Detailed Drawing\nand Approval', icon: 'drawing' },
+  { title: 'Production at Own\nFactories', icon: 'factory' },
+  { title: 'Material Delivery\n& Execution', icon: 'delivery' },
+  { title: 'On Time Project\nHand Over', icon: 'handover' },
 ]
 
 /**
@@ -178,7 +178,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
         image: null,
         title: 'Factory-made interiors, built to fit your home.',
         badge: 'Starting at ₹5.65 Lac*',
-        note: '*T&C Apply',
+        note: '*T&C Apply · Starting prices exclude GST, electrical points and civil work.',
         href: '/offers',
       },
       {
@@ -195,6 +195,13 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
         note: 'Transparent factory-direct pricing with EMI options',
         href: '/estimate',
       },
+      {
+        image: null,
+        title: 'See how your interiors are made at our own CNC factory in Nagercoil.',
+        badge: 'Visit Our Factory',
+        note: 'Precision panel processing at 0.1 mm accuracy',
+        href: '/about',
+      },
     ],
   },
   { type: 'stats', heading: 'Professional Home Interior Design Company' },
@@ -203,7 +210,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
     heading: 'Package Offers',
     intro: null,
     limit: 3,
-    ctaLabel: 'Compare All Packages',
+    ctaLabel: '',
     ctaHref: '/offers',
   },
   { type: 'rooms', heading: 'What We Do', ctaLabel: 'Talk to Our Design Consultant', ctaHref: '/contact' },
@@ -211,7 +218,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
     type: 'process',
     headingPrefix: 'Project Completion in',
     headingAccent: '40 Working Days*',
-    note: '*Indicative timeline for standard 2BHK & 3BHK packages; final schedule depends on scope, site readiness and material selection.',
+    note: null,
     steps: DEFAULT_PROCESS_STEPS,
   },
   {
@@ -222,29 +229,29 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
         body: 'Gracewood Industry is a factory-direct home interior company in Chettikulam, Nagercoil, designing and building complete interiors across Nagercoil and the Kanyakumari district. From modular kitchens and fitted wardrobes to TV units, pooja units and full-home woodwork, every panel is cut on our own CNC machines to 0.1 mm precision.\n\nWith in-house design, manufacturing and installation, there are no middlemen and no franchise markups. You get a clear, itemised quote, factory-finished modules and one accountable team from the first site visit to final handover.',
         image: null,
         imageCaption: null,
-        ctaLabel: 'Book a Free Consultation',
+        ctaLabel: null,
         ctaHref: '/contact',
       },
       {
         heading: 'Custom-made Home Interiors',
         body: 'Every home is different, so every Gracewood interior is made to measure. Choose your layouts, materials, finishes and hardware: our designers turn them into detailed drawings and a transparent itemised quote before anything is cut.\n\nYour kitchen, wardrobes and furniture are then produced at our Nagercoil factory, quality-checked at every stage and installed by our own assembly team. One team, one clear process, from first sketch to handover.',
         image: null,
-        imageCaption: 'Own Factory. Own Team.',
+        imageCaption: null,
         ctaLabel: 'Book a Free Consultation',
         ctaHref: '/contact',
       },
     ],
   },
-  { type: 'testimonials', countLabel: null, title: 'Satisfied Customers', limit: 6 },
+  { type: 'testimonials', countLabel: '500+', title: 'Projects Delivered', limit: 6 },
   { type: 'video', enabled: true, video: null, description: null },
   {
     type: 'factory',
     heading: 'Large Modular Furniture Factories',
     body: 'At Gracewood, we design and manufacture high-quality furniture and interior modules at our own facility in Chettikulam, Nagercoil. Our factory is equipped for precise panel processing: cold press, nesting, edge banding and side boring: so every cabinet, wardrobe and kitchen unit is built to exact measurement.\n\nFrom raw board to finished module, our team runs multi-stage quality checks before dispatch. Because we control design, production and installation under one roof, your interiors are delivered on schedule and finished to last.',
-    checklist: ['0.1 mm CNC cutting precision', 'Own factory & installation team in Nagercoil', 'No middlemen. No franchise markups.'],
+    checklist: [],
     ctaLabel: 'Contact for Customized Home Interiors',
     ctaHref: '/contact',
     images: [],
   },
-  { type: 'blogs', heading: 'Latest Blogs', buttonLabel: 'View All Blog', buttonHref: '/blog', limit: 3 },
+  { type: 'blogs', heading: 'Latest Blogs', buttonLabel: 'View All Blog', buttonHref: '/blog', limit: 5 },
 ]

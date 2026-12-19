@@ -73,7 +73,7 @@ test.describe('Public site smoke tests', () => {
     await expect(page.getByRole('heading', { name: 'What We Do', exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Project Completion in 40 Working Days*' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Latest Blogs', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /Satisfied Customers/i })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Projects Delivered/i })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Large Modular Furniture Factories' })).toBeVisible()
   })
 
@@ -81,26 +81,30 @@ test.describe('Public site smoke tests', () => {
     await page.goto('/offers', { waitUntil: 'networkidle' })
     for (const t of ['Craft', 'Signature', 'Signature Luxe']) await expect(page.getByRole('heading', { name: t, exact: true }).first()).toBeVisible()
     await expect(page.locator('main')).toContainText('₹5.65 Lac')
-    await expect(page.locator('main')).toContainText('₹11.4 Lac')
-    await expect(page.locator('main')).toContainText('₹16.5 Lac')
+    await expect(page.locator('main')).toContainText('₹11.40 Lac')
+    await expect(page.locator('main')).toContainText('₹16.50 Lac')
     await expect(page.getByRole('heading', { name: 'Compare the packages at a glance' })).toBeVisible()
   })
 
   test('package detail shows room-by-room inclusions, sticky price card and enquiry form', async ({ page }) => {
     await page.goto('/offers/signature', { waitUntil: 'networkidle' })
     await expect(page.locator('h1')).toContainText('Signature')
-    await expect(page.locator('main')).toContainText('₹11.4 Lac')
+    await expect(page.locator('main')).toContainText('₹11.40 Lac')
     await expect(page.getByRole('heading', { name: 'Modular Kitchen' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Hettich soft-close hardware & accessories' }).or(page.getByText('Hettich soft-close hardware & accessories').first())).toBeVisible()
     await expect(page.locator('#enquiry form')).toBeVisible()
   })
 
-  test('product model page shows price, specs and enquiry form', async ({ page }) => {
+  test('product model page shows price, description and opens the enquiry modal', async ({ page }) => {
     await page.goto('/products/kitchen/l-shape-kitchen/ivory-arch', { waitUntil: 'networkidle' })
     await expect(page.locator('h1')).toContainText('Ivory Arch L-Shape Kitchen')
     await expect(page.locator('main')).toContainText('From ₹1,85,000')
-    await expect(page.getByRole('heading', { name: 'Specifications' })).toBeVisible()
-    await expect(page.locator('#product-enquiry form')).toBeVisible()
+    await page.getByRole('button', { name: /Talk to an Interior Design Consultant/i }).first().click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await expect(dialog.locator('form')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
   })
 
   test('estimate page renders the estimator', async ({ page }) => {
@@ -140,16 +144,19 @@ test.describe('Public site smoke tests', () => {
     await expect(page.locator('body')).toContainText('Signature')
 
     await page.goto('/testimonials/priya-karthik', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('Priya')
+    await expect(page.locator('h1').first()).toContainText('CUSTOMER TESTIMONIALS')
+    await expect(page.locator('main')).toContainText('Priya')
 
     await page.goto('/design-and-build', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('One team from first sketch')
+    await expect(page.locator('h1').first()).toContainText('Design ’N’ Build')
+    await expect(page.locator('main')).toContainText('Design, Production & Execution')
 
     await page.goto('/videos', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('in motion')
+    await expect(page.locator('h1').first()).toContainText('VIDEO GALLERY')
 
     await page.goto('/referrals', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('Know someone planning their home')
+    await expect(page.locator('h1').first()).toContainText('Refer a Friend')
+    await expect(page.locator('main')).toContainText('Know someone planning')
   })
 
   test('unknown routes return the branded 404 page with helpful links', async ({ page }) => {

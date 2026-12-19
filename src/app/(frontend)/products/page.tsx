@@ -1,18 +1,16 @@
-import { ArrowRight, Check, Sparkles } from 'lucide-react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import { PageHero } from '@/components/layout/PageHero'
-import { CtaBand } from '@/components/sections/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { ButtonLink } from '@/components/ui/Button'
-import { Reveal } from '@/components/ui/Reveal'
-import { Container, Section, SectionHeading } from '@/components/ui/Section'
-import { Placeholder } from '@/components/ui/SmartImage'
-import { getAllCategories, getRooms, mediaUrl, one } from '@/lib/data'
+import { Container } from '@/components/ui/Section'
+import { SmartImage } from '@/components/ui/SmartImage'
+import { ProductBanner } from '@/components/products/ProductBanner'
+import { ProductCtaButton } from '@/components/products/ProductCtaButton'
+import { RoomsMosaic, type RoomsMosaicMedia } from '@/components/products/RoomsMosaic'
+import { getInteriorMediaPool, pickMedia } from '@/components/products/bannerMedia'
+import { getProductCtaChannels } from '@/components/products/ctaConfig'
+import { HUB_BANNER, HUB_H1, HUB_INTRO, HUB_ROW1, HUB_ROW2 } from '@/components/products/copy'
+import { getProductsByType, getRooms, getTypeBySlugs } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata, itemListSchema } from '@/lib/seo'
-import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
-
+import type { Media } from '@/lib/types'
 
 export async function generateMetadata(): Promise<Metadata> {
   const rooms = await getRooms()
@@ -26,117 +24,134 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProductsPage() {
-  const [rooms, allCats] = await Promise.all([getRooms(), getAllCategories()])
-  const typeCounts = new Map<number, number>()
-  allCats.forEach((c) => {
-    const parent = one(c.parent)
-    if (parent) typeCounts.set(parent.id, (typeCounts.get(parent.id) || 0) + 1)
-  })
+  const [rooms, pool, channels, partitionPair] = await Promise.all([
+    getRooms(),
+    getInteriorMediaPool(),
+    getProductCtaChannels(),
+    getTypeBySlugs('living-room', 'living-dining-partition'),
+  ])
+  const partitionProducts = partitionPair ? await getProductsByType(partitionPair.type.id) : []
+  const roomBySlug = new Map(rooms.map((r) => [r.slug, r]))
+  const hero = (slug: string): Media | null => {
+    const img = roomBySlug.get(slug)?.heroImage
+    return img && typeof img === 'object' ? (img as Media) : null
+  }
+
+  const mosaicMedia: RoomsMosaicMedia = {
+    living: hero('living-room'),
+    bedroom: hero('bedroom'),
+    kitchen: hero('kitchen'),
+    partition: (partitionProducts[0]?.gallery?.[0] as Media | undefined) ?? hero('living-room'),
+    dining: hero('dining-room'),
+    kids: hero('kids-room'),
+  }
+
+  const bannerImage = pickMedia(pool, 'hub-banner', 0)
+  const row1Image = pickMedia(pool, 'hub-banner', 2)
+  const row2Image = pickMedia(pool, 'hub-banner', 5)
 
   return (
     <>
       <JsonLd
         id="products-schema"
         data={[
-          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Products', path: '/products' },
+          ]),
           itemListSchema(
             rooms.map((r) => ({ name: r.name || '', url: `/products/${r.slug}`, description: r.tagline })),
             'Custom-made interior rooms',
           ),
         ]}
       />
-      <PageHero
-        eyebrow="Custom-made interiors"
-        title={
-          <>
-            Made to measure. <em className="font-light italic text-brass-light">Made for your life.</em>
-          </>
-        }
-        description="Every Gracewood piece is drawn for your space, cut on our CNC machines and finished by hand. Browse by room, pick a design you love, and we’ll adapt dimensions, materials and finishes to fit."
-        crumbs={[{ name: 'Products', path: '/products' }]}
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/estimate" variant="brass" size="lg">
-            <Sparkles className="size-4" aria-hidden="true" /> Not sure where to start? Get an estimate
-          </ButtonLink>
-          <ButtonLink href="/offers" variant="outline" size="lg" className="border-canvas/30 text-canvas hover:bg-canvas hover:text-evergreen">
-            View package offers
-          </ButtonLink>
-        </div>
-      </PageHero>
 
-      <Section tone="canvas">
+      <ProductBanner variant="hub" strong={HUB_BANNER.strong} light={HUB_BANNER.light} image={bannerImage} seed="products-hub" />
+
+      {/* Intro + asymmetric room mosaic */}
+      <section className="bg-white pb-[60px] pt-[35px] min-[576px]:pb-[75px] min-[576px]:pt-[50px] min-[992px]:pb-[90px] min-[992px]:pt-[70px] min-[1441px]:pb-[105px] min-[1441px]:pt-[95px]">
         <Container>
-          <SectionHeading
-            eyebrow="Browse by room"
-            title="What would you like to make?"
-            description="Six rooms, 24 product types and a catalogue of designs, all customisable to your exact measurements."
-          />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {rooms.map((room, i) => (
-              <Reveal key={room.id} delay={i * 0.04}>
-                <Link href={`/products/${room.slug}`} className="group block">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-card">
-                    <div className="absolute inset-0">
-                      <Placeholder seed={room.slug} label={room.name} />
-                    </div>
-                    {mediaUrl(room.heroImage) ? (
-                      <Image
-                        src={mediaUrl(room.heroImage) as string}
-                        alt={room.heroImage && typeof room.heroImage === 'object' ? room.heroImage.alt || room.name || '' : room.name || ''}
-                        fill
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
-                    ) : null}
-                    <span className="absolute right-4 top-4 rounded-full bg-evergreen-deep/75 px-3 py-1 text-xs font-medium text-brass-light backdrop-blur">
-                      {typeCounts.get(room.id) || 0} types
-                    </span>
-                  </div>
-                  <div className="mt-4 flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="font-display text-2xl text-ink transition-colors group-hover:text-evergreen">{room.name}</h3>
-                      <p className="mt-1 text-sm text-body">{room.tagline}</p>
-                    </div>
-                    <ArrowUpRight className="mt-1 size-5 shrink-0 text-brass transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+          <h1 className="mb-[15px] text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:mb-[25px] min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-[35px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
+            {HUB_H1}
+          </h1>
+          <p className="text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">{HUB_INTRO}</p>
+
+          <div className="mt-[55px] min-[992px]:mt-[65px]">
+            <RoomsMosaic media={mosaicMedia} />
           </div>
         </Container>
-      </Section>
+      </section>
 
-      <Section tone="sand">
-        <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="eyebrow mb-3">Why custom-made</p>
-            <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">Furniture that fits your walls, not the other way round</h2>
-            <p className="mt-4 text-body">
-              Ready-made furniture leaves gaps, wastes height and rarely matches the rest of the room. Our pieces are drawn for your exact measurements and produced in our own factory.
-            </p>
-            <ButtonLink href="/estimate" variant="primary" size="lg" className="mt-6">
-              Start with an estimate <ArrowRight className="size-4" aria-hidden="true" />
-            </ButtonLink>
+      {/* Editorial row 1: image left, copy right, #f8f8f8 */}
+      <article className="bg-[#f8f8f8]">
+        <div className="relative h-[267px] w-full min-[576px]:h-[370px] min-[768px]:h-[430px] min-[1200px]:hidden">
+          <SmartImage media={row1Image} alt="" seed="hub-row-1-mobile" sizes="100vw" />
+        </div>
+        <Container>
+          <div className="flex flex-col pb-[42px] pt-[44px] min-[576px]:pb-[60px] min-[576px]:pt-[56px] min-[1200px]:flex-row min-[1200px]:pb-[90px] min-[1200px]:pt-[95px] min-[1441px]:pb-[105px] min-[1441px]:pt-[115px]">
+            <div className="hidden w-1/2 shrink-0 pr-14 min-[1200px]:block">
+              <div className="relative h-[613px] w-full overflow-hidden">
+                <SmartImage media={row1Image} alt="" seed="hub-row-1" sizes="(min-width: 1200px) 604px, 100vw" />
+              </div>
+            </div>
+            <div className="min-w-0 w-full min-[1200px]:w-1/2">
+              <h2 className="mb-[15px] w-fit text-[22px] font-normal leading-[28.8px] text-black min-[576px]:mb-[22px] min-[576px]:text-[26px] min-[992px]:mb-[28px] min-[992px]:text-[32px] min-[992px]:leading-[33.6px] min-[1441px]:mb-[35px] min-[1441px]:text-[37px] min-[1441px]:leading-[38.4px]">
+                {HUB_ROW1.heading}
+              </h2>
+              <ul className="mb-[28px] space-y-[10px] min-[576px]:mb-8 min-[992px]:mb-9 min-[1441px]:mb-10">
+                {HUB_ROW1.bullets.map((item) => (
+                  <li
+                    key={item}
+                    className="relative pl-5 text-[15px] leading-[30px] text-[#4c4c4c] before:absolute before:left-0 before:top-[11px] before:size-[7px] before:rounded-full before:bg-evergreen min-[576px]:text-[16px] min-[576px]:before:top-[8px] min-[992px]:text-[18px] min-[1441px]:text-[20px]"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex justify-center min-[1200px]:justify-start">
+                <ProductCtaButton
+                  label={HUB_ROW1.cta}
+                  interestLabel="Custom-made home interiors"
+                  channels={channels}
+                  className="mx-auto min-[1200px]:mx-0"
+                />
+              </div>
+            </div>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {[
-              'Floor-to-ceiling storage that uses every inch',
-              'Moisture-resistant 710 / BWP plywood options',
-              'Finishes, handles and hardware you choose',
-              'CNC-cut precision within 0.1 mm',
-              'Delivered and installed by our own team',
-              '10-year warranty on woodwork',
-            ].map((f) => (
-              <li key={f} className="flex items-start gap-2.5 rounded-card border border-line bg-card p-4 text-sm text-body">
-                <Check className="mt-0.5 size-4 shrink-0 text-brass-dark" aria-hidden="true" /> {f}
-              </li>
-            ))}
-          </ul>
         </Container>
-      </Section>
+      </article>
 
-      <CtaBand eyebrow="Have a floor plan?" title="Send it over, and we’ll suggest layouts for every room." points={['Free consultation over WhatsApp or at our Nagercoil centre', 'Room-by-room recommendations with indicative prices', 'No obligation, no pressure']} />
+      {/* Editorial row 2: copy left, image right, white */}
+      <article className="bg-white">
+        <div className="relative h-[260px] w-full min-[576px]:h-[370px] min-[768px]:h-[430px] min-[1200px]:hidden">
+          <SmartImage media={row2Image} alt="" seed="hub-row-2-mobile" sizes="100vw" />
+        </div>
+        <Container>
+          <div className="flex flex-col pb-[36px] pt-[40px] min-[576px]:pb-[60px] min-[576px]:pt-[56px] min-[1200px]:flex-row-reverse min-[1200px]:items-start min-[1200px]:pb-[100px] min-[1200px]:pt-[90px] min-[1441px]:pb-[110px] min-[1441px]:pt-[100px]">
+            <div className="hidden w-1/2 shrink-0 min-[1200px]:block">
+              <div className="relative h-[441px] w-full overflow-hidden">
+                <SmartImage media={row2Image} alt="" seed="hub-row-2" sizes="(min-width: 1200px) 660px, 100vw" />
+              </div>
+            </div>
+            <div className="min-w-0 w-full min-[1200px]:w-1/2 min-[1200px]:self-center min-[1200px]:pr-[70px]">
+              <h2 className="mb-[15px] w-fit text-[22px] font-normal leading-[28.8px] text-black min-[576px]:mb-[22px] min-[576px]:text-[26px] min-[992px]:mb-[28px] min-[992px]:text-[32px] min-[992px]:leading-[33.6px] min-[1441px]:mb-[35px] min-[1441px]:text-[37px] min-[1441px]:leading-[38.4px]">
+                {HUB_ROW2.heading}
+              </h2>
+              <p className="mb-[15px] text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:text-[16px] min-[576px]:leading-[26px] min-[992px]:mb-[30px]">
+                {HUB_ROW2.paragraph}
+              </p>
+              <div className="flex justify-center min-[1200px]:justify-start">
+                <ProductCtaButton
+                  label={HUB_ROW2.cta}
+                  interestLabel="Custom-made home interiors: designer consultation"
+                  channels={channels}
+                  className="mx-auto min-[1200px]:mx-0"
+                />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </article>
     </>
   )
 }

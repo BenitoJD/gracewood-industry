@@ -172,14 +172,14 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
 
   return (
     <div>
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid gap-8 min-[992px]:grid-cols-[minmax(0,1fr)_380px]">
       {/* ---------------- main column ---------------- */}
       <div className="min-w-0">
         {/* steps */}
         <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Estimate steps">
           {STEPS.map((label, i) => (
             <li key={label} className="flex flex-col gap-2">
-              <span className={cn('h-1.5 rounded-full transition-colors', i <= step ? 'bg-brass' : 'bg-line')} />
+              <span className={cn('h-1.5 rounded-full transition-colors', i <= step ? 'bg-evergreen' : 'bg-line')} />
               <span className={cn('text-xs font-medium', i <= step ? 'text-evergreen' : 'text-muted')}>
                 {i + 1}. {label}
               </span>
@@ -204,11 +204,11 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                     onClick={() => setPkgSlug(p.slug)}
                     className={cn(
                       'relative flex flex-col rounded-card border-2 bg-card p-5 text-left transition-all',
-                      active ? 'border-evergreen shadow-soft' : 'border-line hover:border-brass/60',
+                      active ? 'border-evergreen shadow-soft' : 'border-line hover:border-evergreen/60',
                     )}
                   >
                     <span className="flex items-center justify-between">
-                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-brass-dark">{p.eyebrow || p.bhk}</span>
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#814882]">{p.eyebrow || p.bhk}</span>
                       <span className={cn('grid size-5 place-items-center rounded-full border', active ? 'border-evergreen bg-evergreen text-canvas' : 'border-line')}>
                         {active ? <Check className="size-3" aria-hidden="true" /> : null}
                       </span>
@@ -219,7 +219,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                       <span className="font-display text-2xl text-evergreen">{formatLakh(p.offerPrice)}</span>
                       <span className="text-xs text-muted line-through">{formatLakh(p.originalPrice)}</span>
                     </span>
-                    {save ? <span className="mt-1 text-xs font-medium text-success">Save {save}% · {p.bhk}</span> : null}
+                    {save ? <span className="mt-1 text-xs font-medium text-evergreen">Save {save}% · {p.bhk}</span> : null}
                   </button>
                 )
               })}
@@ -325,7 +325,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                               aria-pressed={isRemoved}
                               className={cn(
                                 'inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-semibold transition-colors',
-                                isRemoved ? 'border-success/40 bg-success/10 text-success' : 'border-line text-body hover:border-error/40 hover:text-error',
+                                isRemoved ? 'border-evergreen/40 bg-[#f5eaf5] text-evergreen' : 'border-line text-body hover:border-error/40 hover:text-error',
                               )}
                             >
                               {isRemoved ? <Plus className="size-3.5" aria-hidden="true" /> : <Minus className="size-3.5" aria-hidden="true" />}
@@ -341,7 +341,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                         return (
                           <li key={key} className="flex items-center justify-between gap-3 py-3">
                             <span className="inline-flex items-center gap-2 text-sm text-body">
-                              <Sparkles className="size-3.5 text-brass" aria-hidden="true" />
+                              <Sparkles className="size-3.5 text-evergreen" aria-hidden="true" />
                               {item.name}
                               <span className="text-xs text-muted">optional</span>
                             </span>
@@ -351,7 +351,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                               aria-pressed={isAdded}
                               className={cn(
                                 'inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-semibold transition-colors',
-                                isAdded ? 'border-success/40 bg-success/10 text-success' : 'border-line text-evergreen hover:border-evergreen/40',
+                                isAdded ? 'border-evergreen/40 bg-[#f5eaf5] text-evergreen' : 'border-line text-evergreen hover:border-evergreen/40',
                               )}
                             >
                               {isAdded ? <Check className="size-3.5" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
@@ -368,7 +368,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                               {item.name}
                               {item.qty ? <span className="text-muted"> · {item.qty}</span> : null}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-xs font-medium text-success">
+                            <span className="inline-flex items-center gap-1 text-xs font-medium text-evergreen">
                               <Check className="size-3.5" aria-hidden="true" /> Included
                             </span>
                           </li>
@@ -393,10 +393,10 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
       </div>
 
       {/* ---------------- summary column ---------------- */}
-      <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+      <aside className="min-w-0 min-[992px]:sticky min-[992px]:top-[76px] min-[992px]:self-start">
         <div className="overflow-hidden rounded-card border border-evergreen/20 bg-evergreen-deep text-canvas shadow-overlay">
           <div className="border-b border-canvas/10 px-6 py-5">
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-brass-light">Your indicative estimate</p>
+            <p className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white/70">Your indicative estimate</p>
             <h3 className="mt-1 font-display text-2xl text-canvas">
               {pkg.title} <span className="text-canvas/60">· {bhk.label}</span>
             </h3>
@@ -405,14 +405,14 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
 
           <div className="px-6 py-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-display text-3xl leading-none text-canvas sm:text-4xl" style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}>
+              <span className="font-display text-3xl leading-none text-canvas min-[576px]:text-4xl" style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}>
                 {formatINR(calc.total)}
               </span>
               {calc.originalScaled > calc.total ? (
                 <span className="text-sm text-canvas/50 line-through">{formatINR(calc.originalScaled)}</span>
               ) : null}
             </div>
-            {calc.savings > 0 ? <p className="mt-1.5 text-xs font-medium text-brass-light">You save {formatINR(calc.savings)} on MRP</p> : null}
+            {calc.savings > 0 ? <p className="mt-1.5 text-xs font-medium text-white">You save {formatINR(calc.savings)} on MRP</p> : null}
 
             <dl className="mt-5 space-y-2 border-t border-canvas/10 pt-4 text-sm">
               <div className="flex justify-between gap-3 text-canvas/70">
@@ -424,13 +424,13 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
               {calc.credits.map((c) => (
                 <div key={c.key} className="flex justify-between gap-3 text-canvas/70">
                   <dt className="line-clamp-1">Remove {c.label}</dt>
-                  <dd className="shrink-0 tabular-nums text-brass-light">−{formatINR(c.amount)}</dd>
+                  <dd className="shrink-0 tabular-nums text-white/85">−{formatINR(c.amount)}</dd>
                 </div>
               ))}
               {calc.additions.map((c) => (
                 <div key={c.key} className="flex justify-between gap-3 text-canvas/70">
                   <dt className="line-clamp-1">Add {c.label}</dt>
-                  <dd className="shrink-0 tabular-nums text-brass-light">+{formatINR(c.amount)}</dd>
+                  <dd className="shrink-0 tabular-nums text-white/85">+{formatINR(c.amount)}</dd>
                 </div>
               ))}
               {calc.credits.length === 0 && calc.additions.length === 0 ? (
@@ -455,7 +455,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                 setShowForm(true)
                 setTimeout(() => document.getElementById('estimate-lead-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60)
               }}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-control bg-brass text-sm font-semibold text-evergreen-deep transition-colors hover:bg-brass-light"
+              className="dl-btn-main btn-sweep !w-full"
             >
               Get my exact quote
             </button>
@@ -463,16 +463,16 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
               href={waLink(whatsappNumber, waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control bg-whatsapp text-sm font-semibold text-white"
+              className="inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-[8px] bg-whatsapp text-[13px] font-medium text-white"
             >
               <MessageCircle className="size-4" aria-hidden="true" /> Share on WhatsApp
             </a>
             <button
               type="button"
               onClick={copyLink}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control border border-canvas/20 text-sm font-medium text-canvas transition-colors hover:bg-canvas/10"
+              className="inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-[8px] border border-white/25 text-[13px] font-medium text-canvas transition-colors hover:bg-canvas/10"
             >
-              {copied ? <CheckCircle2 className="size-4 text-brass-light" aria-hidden="true" /> : <Link2 className="size-4" aria-hidden="true" />}
+              {copied ? <CheckCircle2 className="size-4 text-white" aria-hidden="true" /> : <Link2 className="size-4" aria-hidden="true" />}
               {copied ? 'Link copied!' : 'Copy estimate link'}
             </button>
           </div>

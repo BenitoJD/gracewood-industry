@@ -49,9 +49,9 @@ const packagesBlock: Block = {
   labels: { singular: 'Package offers', plural: 'Package offers' },
   fields: [
     text('heading', 'Heading', { defaultValue: 'Package Offers', required: true }),
-    text('intro', 'Optional intro line'),
+    text('intro', 'Optional intro line (legacy — not shown on the homepage)'),
     { name: 'limit', type: 'number', label: 'Number of packages to show', defaultValue: 3, min: 1, max: 6 },
-    text('ctaLabel', 'Button label', { defaultValue: 'Compare All Packages' }),
+    text('ctaLabel', 'Button label (legacy — not shown on the homepage)', { defaultValue: '' }),
     text('ctaHref', 'Button link', { defaultValue: '/offers' }),
   ],
 }
@@ -95,9 +95,8 @@ const processBlock: Block = {
         },
       ],
     },
-    textarea('note', 'Small footnote', {
-      defaultValue:
-        '*Indicative timeline for standard 2BHK & 3BHK packages; final schedule depends on scope, site readiness and material selection.',
+    textarea('note', 'Small footnote (legacy — not shown on the homepage)', {
+      defaultValue: '',
     }),
   ],
 }
@@ -116,9 +115,11 @@ const editorialBlock: Block = {
       fields: [
         text('heading', 'Heading', { required: true }),
         textarea('body', 'Body text', { required: true, admin: { description: 'Separate paragraphs with a blank line.' } }),
-        { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo (4:3 works best)' },
-        text('imageCaption', 'Caption over photo', { admin: { description: 'Optional. Leave blank for a clean photo.' } }),
-        text('ctaLabel', 'Button label', { defaultValue: 'Book a Free Consultation' }),
+        { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo (895:680 landscape works best)' },
+        text('imageCaption', 'Caption over photo (legacy — not shown over the photo)', {
+          admin: { description: 'Kept for backwards compatibility. Photos now render clean without a caption overlay.' },
+        }),
+        text('ctaLabel', 'Button label (shown from the second row onwards)', { defaultValue: 'Book a Free Consultation' }),
         text('ctaHref', 'Button link', { defaultValue: '/contact' }),
       ],
     },
@@ -130,7 +131,7 @@ const testimonialsBlock: Block = {
   labels: { singular: 'Customer testimonials', plural: 'Customer testimonials' },
   fields: [
     text('countLabel', 'Highlighted prefix', { defaultValue: '500+', admin: { description: 'Shown in purple before the title, e.g. 500+' } }),
-    text('title', 'Title', { defaultValue: 'Satisfied Customers', required: true }),
+    text('title', 'Title', { defaultValue: 'Projects Delivered', required: true }),
     { name: 'limit', type: 'number', label: 'Maximum testimonials', defaultValue: 6, min: 1, max: 12 },
   ],
 }
@@ -162,7 +163,8 @@ const factoryBlock: Block = {
     {
       name: 'checklist',
       type: 'array',
-      label: 'Checklist points',
+      label: 'Checklist points (legacy — not shown on the homepage)',
+      admin: { description: 'Kept for backwards compatibility. The homepage renders the body copy with a Read more toggle instead.' },
       fields: [text('text', 'Point', { required: true })],
     },
     text('ctaLabel', 'Button label', { defaultValue: 'Contact for Customized Home Interiors' }),
@@ -188,7 +190,7 @@ const blogsBlock: Block = {
     text('heading', 'Heading', { defaultValue: 'Latest Blogs', required: true }),
     text('buttonLabel', 'Button label', { defaultValue: 'View All Blog' }),
     text('buttonHref', 'Button link', { defaultValue: '/blog' }),
-    { name: 'limit', type: 'number', label: 'Number of posts', defaultValue: 3, min: 1, max: 6 },
+    { name: 'limit', type: 'number', label: 'Number of posts', defaultValue: 5, min: 1, max: 6 },
   ],
 }
 

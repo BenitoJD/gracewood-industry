@@ -1,6 +1,5 @@
 'use client'
 
-import { Pause, Play } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { SmartImage } from '@/components/ui/SmartImage'
@@ -26,18 +25,12 @@ const FALLBACK_SLIDE: HeroSlide = {
 export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; autoplay?: boolean }) {
   const items = slides.length ? slides : [FALLBACK_SLIDE]
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(true)
-  const activePlaying = autoplay && playing
+  const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const pauseIfReduced = () => {
-      if (mq.matches) setPlaying(false)
-    }
-    const initial = window.setTimeout(pauseIfReduced, 0)
-    const onChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setPlaying(false)
-    }
+    const initial = window.setTimeout(() => setReduced(mq.matches), 0)
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches)
     mq.addEventListener('change', onChange)
     return () => {
       window.clearTimeout(initial)
@@ -46,10 +39,10 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
   }, [])
 
   useEffect(() => {
-    if (!activePlaying || items.length < 2) return
+    if (!autoplay || reduced || items.length < 2) return
     const id = window.setInterval(() => setIndex((i) => (i + 1) % items.length), 2500)
     return () => window.clearInterval(id)
-  }, [activePlaying, items.length])
+  }, [autoplay, reduced, items.length])
 
   const active = items[index] ?? items[0]
 
@@ -58,7 +51,7 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
       id="MainSlider"
       aria-roledescription="carousel"
       aria-label="Featured Gracewood interiors"
-      className="hero-under-header relative isolate h-[728px] max-h-[88svh] min-h-[500px] w-full overflow-hidden bg-[#2b172c] text-white lg:h-[78vh] lg:max-h-[760px] lg:min-h-[560px]"
+      className="hero-under-header relative isolate aspect-[15/28] w-full overflow-hidden bg-[#2b172c] text-white min-[468px]:aspect-[2560/1249]"
     >
       {items.map((s, i) => (
         <div
@@ -82,55 +75,53 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
         </div>
       ))}
 
-      {/* D'LIFE hero: light directional scrim (60% black fading to transparent) */}
-      <div className="absolute inset-0 z-[2] bg-gradient-to-r from-black/65 via-black/25 to-black/5" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 z-[2] h-1/2 bg-gradient-to-t from-black/55 via-black/10 to-transparent" aria-hidden="true" />
+      {/* D'LIFE hero: light legibility scrim (banner art is pre-graded) */}
+      <div className="absolute inset-0 z-[2] bg-gradient-to-r from-black/45 via-black/15 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 z-[2] h-1/2 bg-gradient-to-t from-black/35 via-black/5 to-transparent" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1140px] items-start px-5 pb-0 pt-[205px] sm:pt-[220px] lg:items-end lg:px-0 lg:pb-[145px] lg:pt-0">
-        <div key={index} className="hero-content-in w-full max-w-[800px]">
-          <h1 className="text-[34px] font-semibold leading-[1.12] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] sm:text-[44px] lg:text-[56px] lg:leading-[1.14] xl:text-[60px] xl:leading-[1.16]">
-            {active.title}
-          </h1>
-          {active.badge ? (
-            <div className="mt-5">
-              <Link
-                href={active.href}
-                className="inline-flex max-w-full items-center justify-center rounded-[8px] bg-[#fcc524] px-4 py-2 text-center text-[17px] font-medium leading-tight text-black shadow-[0_4px_16px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffd449] sm:px-5 sm:py-2.5 sm:text-[21px] lg:text-[24px]"
-              >
-                {active.badge}
-              </Link>
-              {active.note ? <p className="mt-2 text-[11px] text-white/85 sm:text-[12px]">{active.note}</p> : null}
-            </div>
-          ) : null}
+      <div className="container-page absolute inset-x-0 bottom-[45%] z-10 min-[468px]:bottom-[5%] min-[576px]:bottom-[55px] min-[768px]:bottom-[55px] min-[992px]:bottom-[75px] min-[1200px]:bottom-[125px] min-[1441px]:bottom-[165px]">
+        <div className="mx-auto w-full max-w-[1140px] pl-5 min-[576px]:pl-0 min-[1200px]:pl-[10px]">
+          <div className="w-full max-w-[800px]">
+            <h1 className="text-[29px] font-medium leading-[36px] text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.5)] [text-wrap:wrap] min-[468px]:text-[20px] min-[468px]:leading-[26px] min-[768px]:text-[29px] min-[768px]:leading-[36px] min-[992px]:text-[46px] min-[992px]:leading-[52px] min-[1200px]:text-[52px] min-[1200px]:leading-[56px] min-[1441px]:text-[60px] min-[1441px]:leading-[75px]">
+              {active.title}
+            </h1>
+            {active.badge ? (
+              <div className="mt-[28px] min-[992px]:mt-[30px]">
+                <Link
+                  href={active.href}
+                  className="inline-flex h-[38px] max-w-full items-center justify-center rounded-[5px] bg-[#fcc524] px-[14px] text-center text-[21px] font-medium leading-[1.2] text-black shadow-none transition-colors duration-300 hover:bg-[#ffd449] min-[468px]:h-[27px] min-[468px]:px-[10px] min-[468px]:text-[15px] min-[992px]:h-[34px] min-[992px]:px-[13px] min-[992px]:text-[21px] min-[1200px]:h-[37px] min-[1200px]:text-[24px]"
+                >
+                  {active.badge}
+                </Link>
+                {active.note ? (
+                  <p className="mt-[20px] text-[13px] leading-[normal] text-white/90">
+                    {/t&c\s*apply/i.test(active.note) && !/gst/i.test(active.note)
+                      ? `${active.note} · Starting prices exclude GST, electrical points and civil work.`
+                      : active.note}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
 
       {items.length > 1 ? (
-        <>
-          <div className="absolute inset-x-0 bottom-[50px] z-20 hidden items-center justify-center gap-[22px] min-[576px]:flex">
-            {items.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={i === index ? 'true' : undefined}
-                className={cn(
-                  'size-[10px] rounded-full border-0 p-0 transition-colors duration-300',
-                  i === index ? 'bg-[#814882]' : 'bg-white hover:bg-white/80',
-                )}
-              />
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={activePlaying ? 'Pause slideshow' : 'Play slideshow'}
-            className="absolute bottom-[42px] right-5 z-20 hidden size-9 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/55 min-[576px]:grid"
-          >
-            {activePlaying ? <Pause className="size-3.5" aria-hidden="true" /> : <Play className="size-3.5" aria-hidden="true" />}
-          </button>
-        </>
+        <div className="absolute inset-x-0 bottom-[50px] z-20 hidden items-center justify-center gap-[22px] min-[577px]:flex">
+          {items.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              aria-current={i === index ? 'true' : undefined}
+              className={cn(
+                'relative size-[10px] rounded-full border-0 p-0 transition-colors duration-300 after:absolute after:-inset-[7px] after:content-[""]',
+                i === index ? 'bg-[#814882]' : 'bg-white hover:bg-white/80',
+              )}
+            />
+          ))}
+        </div>
       ) : null}
     </section>
   )

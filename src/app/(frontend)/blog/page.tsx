@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { BlogList } from '@/components/blog/BlogList'
+import { BlogSidebar } from '@/components/blog/BlogSidebar'
 import { PageHero } from '@/components/layout/PageHero'
-import { CtaBand } from '@/components/sections/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { Container, Section } from '@/components/ui/Section'
-import { getBlogCategories, getBlogPosts } from '@/lib/data'
+import { Container } from '@/components/ui/Section'
+import { getBlogCategories, getBlogPosts, getPackages } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
-
 
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await getBlogPosts({ limit: 1, page: 1 })
@@ -21,8 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogIndexPage() {
-  const [posts, categories] = await Promise.all([getBlogPosts({ limit: 9, page: 1 }), getBlogCategories()])
+  const [posts, categories, packages] = await Promise.all([
+    getBlogPosts({ limit: 200, page: 1 }),
+    getBlogCategories(),
+    getPackages(),
+  ])
   if (posts.totalDocs === 0) notFound()
+
+  const sidebarPosts = posts.docs
+  const pkg = packages[0] ?? null
 
   return (
     <>
@@ -34,21 +40,34 @@ export default async function BlogIndexPage() {
         ]}
       />
       <PageHero
-        eyebrow="The Gracewood journal"
+        showBreadcrumbs={false}
+        showEyebrow={false}
+        showDescription={false}
         title={
           <>
-            Ideas, costs & craft: <em className="font-light italic text-brass-light">for real Indian homes.</em>
+            <strong className="border-b-2 border-white font-medium">Ideas, costs &amp; craft:</strong>{' '}
+            <em>for real Indian homes.</em>
           </>
         }
-        description="Honest guides written by our design and production team: what interiors really cost, which kitchen layout suits you, and how quality furniture is made."
         crumbs={[{ name: 'Blog', path: '/blog' }]}
       />
-      <Section tone="canvas">
+
+      <section className="bg-white py-12 min-[992px]:bg-[#f8f8f8] min-[992px]:pb-20 min-[992px]:pt-[50px]">
         <Container>
-          <BlogList posts={posts.docs} categories={categories} page={1} totalPages={posts.totalPages} />
+          <div className="grid gap-4 min-[992px]:grid-cols-[minmax(0,1fr)_clamp(345px,32vw,429px)] min-[992px]:justify-center">
+            <div className="min-w-0 bg-white min-[992px]:self-start min-[992px]:px-[25px] min-[992px]:pb-[60px] min-[992px]:pl-[18px] min-[992px]:pr-[25px] min-[992px]:pt-9">
+              <BlogList
+                posts={posts.docs}
+                mode="index"
+                title="Practical guides for Indian homes"
+              />
+            </div>
+            <aside className="hidden min-[992px]:sticky min-[992px]:top-[85px] min-[992px]:block min-[992px]:self-start">
+              <BlogSidebar categories={categories} posts={sidebarPosts} pkg={pkg} />
+            </aside>
+          </div>
         </Container>
-      </Section>
-      <CtaBand eyebrow="Reading is good. Estimating is better." title="Get a live estimate for your home in under a minute." />
+      </section>
     </>
   )
 }

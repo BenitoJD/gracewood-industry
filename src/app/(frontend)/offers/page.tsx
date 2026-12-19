@@ -1,17 +1,20 @@
-import { ArrowRight, Check, Sparkles } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { PackageCard } from '@/components/cards/Cards'
-import { PageHero } from '@/components/layout/PageHero'
+import { BuyDirectBadges } from '@/components/offers/BuyDirectBadges'
+import { OfferAnchorCard } from '@/components/offers/OfferAnchorCard'
+import { OffersBanner } from '@/components/offers/OffersBanner'
+import { PackageShowcase } from '@/components/offers/PackageShowcase'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
-import { Container, Section, SectionHeading } from '@/components/ui/Section'
-import { getFAQs, getPackages, getSiteSettings } from '@/lib/data'
-import { formatINR } from '@/lib/format'
+import { Container, LineHeading, Section } from '@/components/ui/Section'
+import { getFAQs, getGalleryAlbums, getPackages, getSiteSettings, one } from '@/lib/data'
+import { formatINR, savingPercent } from '@/lib/format'
 import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema } from '@/lib/seo'
+import type { PackageDoc } from '@/lib/types'
 
 export async function generateMetadata(): Promise<Metadata> {
   const packages = await getPackages()
@@ -24,8 +27,25 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
+function packageCounts(pkg: PackageDoc) {
+  let included = 0
+  let optional = 0
+  for (const room of pkg.rooms || []) {
+    for (const item of room.items || []) {
+      if (item.inclusionType === 'optional') optional += 1
+      else included += 1
+    }
+  }
+  return { included, optional }
+}
+
 export default async function OffersPage() {
-  const [packages, faqs, site] = await Promise.all([getPackages(), getFAQs('cost'), getSiteSettings()])
+  const [packages, faqs, site, albums] = await Promise.all([
+    getPackages(),
+    getFAQs('cost'),
+    getSiteSettings(),
+    getGalleryAlbums(),
+  ])
   const crumbs = [{ name: 'Package offers', path: '/offers' }]
   const graph: Record<string, unknown>[] = [
     breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
@@ -36,123 +56,164 @@ export default async function OffersPage() {
   ]
   if (faqs.length) graph.push(faqSchema(faqs))
 
+  // Deterministic wide banner: site hero image, falling back to the first interior gallery album.
+  const interiorAlbum = albums.find((a) => a.albumType === 'interior') ?? albums[0]
+  const banner =
+    site.heroImage ||
+    one(interiorAlbum?.cover) ||
+    one(interiorAlbum?.images?.[0]?.image) ||
+    one(packages[0]?.heroImage) ||
+    null
+
+  const savings = packages
+    .map((p) => savingPercent(p.originalPrice, p.offerPrice))
+    .filter((n): n is number => typeof n === 'number')
+  const maxSaving = savings.length ? Math.max(...savings) : 31
+
   return (
     <>
       <JsonLd id="offers-schema" data={graph} />
-      <PageHero
-        eyebrow="Package offers"
-        title={
-          <>
-            Clear packages. <em className="font-light italic text-brass-light">Honest prices.</em>
-          </>
-        }
-        description="Each package starts with the rooms and items most families need, then you make it yours. Remove what you don’t need for a credit, add products from our catalogue, and see your price change live in the estimator."
-        crumbs={crumbs}
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/estimate" variant="brass" size="lg">
-            <Sparkles className="size-4" aria-hidden="true" /> Build my package & get a live estimate
-          </ButtonLink>
-          <ButtonLink href="#compare" variant="outline" size="lg" className="border-canvas/30 text-canvas hover:bg-canvas hover:text-evergreen">
-            Compare packages
-          </ButtonLink>
-        </div>
-      </PageHero>
+      <OffersBanner media={banner} />
 
-      <Section tone="canvas">
-        <Container>
-          <div className="mb-9 text-center">
-            <h2 className="relative font-display text-[24px] font-normal leading-snug text-black md:text-[34px]">
-              <span className="absolute inset-x-0 top-1/2 h-px bg-[#e2e2e2]" aria-hidden="true" />
-              <span className="relative z-10 inline-block bg-white px-5">Premium Package Offers for Interior Design</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4c4c4c]">
-              Starting prices for the standard configuration. Every package can be tailored to your layout after a free site measurement.
-            </p>
-          </div>
+      <section
+        id="offers"
+        className="bg-white pb-[50px] pt-[35px] min-[576px]:pb-[70px] min-[576px]:pt-[45px] min-[992px]:pb-[85px] min-[992px]:pt-[60px] min-[1441px]:pb-[100px] min-[1441px]:pt-[75px]"
+      >
+        <div className="container-page">
+          <LineHeading as="h1" wide>
+            Premium Package Offers for Interior Design
+          </LineHeading>
+
+          {/* Mobile-only intro copy (desktop defers this to the Buy Direct block) */}
+          <p className="mx-auto max-w-[640px] text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:hidden">
+            Each Gracewood package starts with the rooms and items most families need, then you make it yours. Remove what you don’t need for a credit, add products from our catalogue, and see your price change live in the estimator.
+          </p>
+
           {packages.length ? (
             <>
-              <div className="snap-rail">
+              {/* Desktop-only top anchor cards */}
+              <div className="mt-[50px] hidden min-[992px]:block">
+                <div className="-m-2 flex flex-wrap">
+                  {packages.map((pkg, i) => (
+                    <div key={pkg.id} className="w-1/3 p-2">
+                      <Reveal delay={i * 0.08} className="h-full">
+                        <OfferAnchorCard pkg={pkg} href={`#${pkg.slug}`} />
+                      </Reveal>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Full-width package showpieces */}
+              <div className="mt-[35px] min-[992px]:mt-8">
                 {packages.map((pkg, i) => (
-                  <Reveal key={pkg.id} delay={i * 0.06} className="h-full">
-                    <PackageCard pkg={pkg} featured={Boolean(pkg.badge)} />
+                  <Reveal
+                    key={pkg.id}
+                    delay={i * 0.04}
+                    direction="fade"
+                    className={i < packages.length - 1 ? 'mb-[28px] min-[992px]:mb-[32px]' : undefined}
+                  >
+                    <PackageShowcase pkg={pkg} index={i} mode="listing" priority={i === 0} />
                   </Reveal>
                 ))}
               </div>
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-muted lg:hidden" aria-hidden="true">
-                <span className="inline-block h-px w-6 bg-brass" /> Swipe to compare packages
-              </p>
+
+              <BuyDirectBadges maxSaving={maxSaving} />
             </>
           ) : (
-            <p className="rounded-card border border-dashed border-line bg-card p-8 text-center text-body">
+            <p className="mt-8 text-center text-body">
               Packages are being updated. Call {site.phone} for the latest offers.
             </p>
           )}
-          <p className="mt-6 text-xs leading-relaxed text-muted">
-            Prices are indicative starting prices and exclude GST, electrical points and site-specific civil work. Offers are subject to site measurement and final scope confirmation. Hettich hardware carries the manufacturer’s warranty.
-          </p>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      {/* Compare table */}
+      {/* Compare table — Gracewood extra, kept below the D'LIFE-parity core */}
       <Section id="compare" tone="sand">
         <Container>
-          <SectionHeading
-            eyebrow="Side by side"
-            title="Compare the packages at a glance"
-            description="What changes between Craft, Signature and Signature Luxe, and what stays the same."
-          />
-          <div className="overflow-x-auto rounded-card border border-line bg-card">
+          <div className="mb-8 text-center md:mb-11">
+            <h2 className="text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4c4c4c]">
+              Compare the packages at a glance
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[24px] text-[#4c4c4c] min-[992px]:text-[16px]">
+              What changes between Craft, Signature and Signature Luxe, and what stays the same.
+            </p>
+          </div>
+          <div className="overflow-x-auto border border-line bg-white">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-line bg-canvas">
-                  <th scope="col" className="w-44 px-5 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted">Feature</th>
+                <tr className="border-b border-line bg-[#f4f2ee]">
+                  <th scope="col" className="w-44 px-5 py-4 text-xs font-medium uppercase tracking-[0.08em] text-[#4c4c4c]">
+                    Feature
+                  </th>
                   {packages.map((p) => (
                     <th key={p.id} scope="col" className="px-5 py-4">
-                      <span className="block font-display text-xl text-ink">{p.title}</span>
-                      <span className="mt-0.5 block text-xs font-medium text-muted">{p.bhk} · {p.tagline}</span>
+                      <span className="block text-[18px] font-bold uppercase tracking-[0.02em] text-[#814882]">{p.title}</span>
+                      <span className="mt-0.5 block text-xs font-normal text-[#4c4c4c]">
+                        {p.bhk} · {p.tagline}
+                      </span>
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-line">
-                  <th scope="row" className="px-5 py-4 font-medium text-ink">Offer price</th>
+                  <th scope="row" className="px-5 py-4 font-medium text-black">
+                    Offer price
+                  </th>
                   {packages.map((p) => (
                     <td key={p.id} className="px-5 py-4">
-                      <span className="font-display text-xl text-evergreen">{formatINR(p.offerPrice)}</span>{' '}
-                      <span className="text-xs text-muted line-through">{formatINR(p.originalPrice)}</span>
+                      <span className="text-[18px] font-semibold text-[#814882]">{formatINR(p.offerPrice)}</span>{' '}
+                      <span className="text-xs text-[#4c4c4c] line-through decoration-[#d80f0f] decoration-[1.5px]">
+                        {formatINR(p.originalPrice)}
+                      </span>
                     </td>
                   ))}
                 </tr>
                 <tr className="border-b border-line">
-                  <th scope="row" className="px-5 py-4 font-medium text-ink">Rooms covered</th>
+                  <th scope="row" className="px-5 py-4 font-medium text-black">
+                    Rooms covered
+                  </th>
                   {packages.map((p) => (
-                    <td key={p.id} className="px-5 py-4 text-body">{p.rooms?.length || 0} rooms</td>
-                  ))}
-                </tr>
-                <tr className="border-b border-line">
-                  <th scope="row" className="px-5 py-4 font-medium text-ink">Included items</th>
-                  {packages.map((p) => (
-                    <td key={p.id} className="px-5 py-4 text-body">
-                      {(p.rooms || []).reduce((sum, r) => sum + (r.items?.length || 0), 0)} items
+                    <td key={p.id} className="px-5 py-4 text-[#4c4c4c]">
+                      {p.rooms?.length || 0} rooms
                     </td>
                   ))}
                 </tr>
                 <tr className="border-b border-line">
-                  <th scope="row" className="px-5 py-4 font-medium text-ink">Best for</th>
+                  <th scope="row" className="px-5 py-4 font-medium text-black">
+                    Included items
+                  </th>
+                  {packages.map((p) => {
+                    const counts = packageCounts(p)
+                    return (
+                      <td key={p.id} className="px-5 py-4 text-[#4c4c4c]">
+                        {counts.included} included
+                        {counts.optional ? ` + ${counts.optional} optional add-ons` : ''}
+                      </td>
+                    )
+                  })}
+                </tr>
+                <tr className="border-b border-line">
+                  <th scope="row" className="px-5 py-4 font-medium text-black">
+                    Best for
+                  </th>
                   {packages.map((p) => (
-                    <td key={p.id} className="px-5 py-4 text-body">{p.people || '-'}</td>
+                    <td key={p.id} className="px-5 py-4 text-[#4c4c4c]">
+                      {p.people || '-'}
+                    </td>
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row" className="px-5 py-4 font-medium text-ink">Highlights</th>
+                  <th scope="row" className="px-5 py-4 font-medium text-black">
+                    Highlights
+                  </th>
                   {packages.map((p) => (
                     <td key={p.id} className="px-5 py-4">
                       <ul className="space-y-1.5">
                         {(p.highlights || []).map((h) => (
-                          <li key={h} className="flex items-start gap-1.5 text-body">
-                            <Check className="mt-0.5 size-3.5 shrink-0 text-brass-dark" aria-hidden="true" /> {h}
+                          <li key={h} className="flex items-start gap-1.5 text-[#4c4c4c]">
+                            <Check className="mt-0.5 size-3.5 shrink-0 text-[#814882]" aria-hidden="true" /> {h}
                           </li>
                         ))}
                       </ul>
@@ -162,33 +223,34 @@ export default async function OffersPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-xs text-muted">On mobile, swipe the table sideways to compare all three packages.</p>
+          <p className="mt-4 text-xs text-[#4c4c4c] md:hidden">On mobile, swipe the table sideways to compare all three packages.</p>
         </Container>
       </Section>
 
       {/* How customisation works */}
       <Section tone="canvas">
-        <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <Container className="grid gap-10 min-[992px]:grid-cols-[0.9fr_1.1fr] min-[992px]:items-start">
           <div>
-            <p className="eyebrow mb-3">Made to fit you</p>
-            <h2 className="font-display text-3xl text-ink md:text-[2.5rem] md:leading-[1.1]">A package is a starting point, not a cage</h2>
-            <p className="mt-4 text-body">
+            <h2 className="text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4c4c4c]">
+              A package is a starting point, not a cage
+            </h2>
+            <p className="mt-4 text-[15px] leading-[24px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
               Every home is different. That’s why each package is fully customisable: adjust it in the estimator, or sit with our designer to plan it room by room.
             </p>
             <ButtonLink href="/estimate" variant="primary" size="lg" className="mt-6">
               Customise in the estimator <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 min-[576px]:grid-cols-3">
             {[
               { t: 'Remove', d: 'Don’t need an item? Remove it and get a credit towards your total.' },
               { t: 'Add', d: 'Pick from optional add-ons or anything in our product catalogue.' },
               { t: 'Upgrade', d: 'Change materials, finishes, hardware or bed sizes: priced after measurement.' },
             ].map((c, i) => (
-              <div key={c.t} className="rounded-card border border-line bg-card p-5">
-                <span className="font-display text-sm text-brass">0{i + 1}</span>
-                <h3 className="mt-2 font-display text-xl text-ink">{c.t}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-body">{c.d}</p>
+              <div key={c.t} className="border border-line bg-white p-5">
+                <span className="text-[13px] font-medium text-[#814882]">0{i + 1}</span>
+                <h3 className="mt-2 text-[20px] font-medium text-black">{c.t}</h3>
+                <p className="mt-1.5 text-[15px] leading-[24px] text-[#4c4c4c]">{c.d}</p>
               </div>
             ))}
           </div>
@@ -197,12 +259,15 @@ export default async function OffersPage() {
 
       {faqs.length ? (
         <Section tone="sand">
-          <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <Container className="grid gap-10 min-[992px]:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="eyebrow mb-3">Pricing questions</p>
-              <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">What you should know before choosing a package</h2>
-              <p className="mt-4 text-body">Still unsure? Call {site.phone}: we’ll walk you through the numbers with no pressure.</p>
-              <Link href="/faq" className="mt-5 inline-flex text-sm font-semibold text-evergreen link-underline">
+              <h2 className="text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4c4c4c]">
+                What you should know before choosing a package
+              </h2>
+              <p className="mt-4 text-[15px] leading-[24px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+                Still unsure? Call {site.phone}: we’ll walk you through the numbers with no pressure.
+              </p>
+              <Link href="/faq" className="mt-5 inline-flex text-sm font-semibold text-[#814882] link-underline">
                 Read all FAQs
               </Link>
             </div>

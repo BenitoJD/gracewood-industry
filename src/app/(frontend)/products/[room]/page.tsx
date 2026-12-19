@@ -1,17 +1,15 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ProductCard } from '@/components/cards/Cards'
-import { PageHero } from '@/components/layout/PageHero'
-import { CtaBand } from '@/components/sections/CtaBand'
+import { BreadcrumbBar } from '@/components/layout/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { ButtonLink } from '@/components/ui/Button'
-import { Container, Section, SectionHeading } from '@/components/ui/Section'
+import { Container } from '@/components/ui/Section'
+import { ProductBanner } from '@/components/products/ProductBanner'
+import { ProductCtaButton } from '@/components/products/ProductCtaButton'
+import { TypeShowcase, type TypeShowcaseRow } from '@/components/products/TypeShowcase'
+import { getProductCtaChannels } from '@/components/products/ctaConfig'
+import { roomBannerCaption, roomIntro, typeIntro } from '@/components/products/copy'
 import { getProductsByType, getRoomBySlug, getRooms, getTypesForRoom } from '@/lib/data'
-import { cn } from '@/lib/format'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
-
 
 export async function generateStaticParams() {
   const rooms = await getRooms()
@@ -36,16 +34,18 @@ export default async function RoomPage({ params }: Props) {
   const { room: roomSlug } = await params
   const room = await getRoomBySlug(roomSlug)
   if (!room) notFound()
-  const types = await getTypesForRoom(room.id)
 
-  const typeProducts = await Promise.all(
-    types.slice(0, 6).map(async (t) => ({ type: t, products: (await getProductsByType(t.id)).slice(0, 3) })),
+  const [types, channels] = await Promise.all([getTypesForRoom(room.id), getProductCtaChannels()])
+  const rows: TypeShowcaseRow[] = await Promise.all(
+    types.map(async (type) => ({
+      type,
+      products: await getProductsByType(type.id),
+      intro: typeIntro(type, room.name),
+    })),
   )
-  const featured = typeProducts.flatMap(({ type, products }) => products.map((product) => ({ product, type })))
-  const crumbs = [
-    { name: 'Products', path: '/products' },
-    { name: room.name || '', path: `/products/${room.slug}` },
-  ]
+
+  const caption = roomBannerCaption(room)
+  const crumbs = [{ name: room.name || '', path: `/products/${room.slug}` }]
 
   return (
     <>
@@ -60,76 +60,46 @@ export default async function RoomPage({ params }: Props) {
           },
         ]}
       />
-      <PageHero eyebrow="Custom-made interiors" title={room.name || 'Products'} description={room.tagline} crumbs={crumbs}>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/estimate" variant="brass" size="lg">
-            Get a free estimate for your {room.name?.toLowerCase()}
-          </ButtonLink>
-          <ButtonLink href="/contact" variant="outline" size="lg" className="border-canvas/30 text-canvas hover:bg-canvas hover:text-evergreen">
-            Talk to a designer
-          </ButtonLink>
-        </div>
-      </PageHero>
 
-      <Section tone="canvas">
+      <ProductBanner
+        variant="category"
+        strong={caption.strong}
+        light={caption.light}
+        image={room.heroImage}
+        seed={`room-${room.slug}`}
+      />
+
+      <BreadcrumbBar items={crumbs} />
+
+      <section className="bg-white pb-[45px] pt-[35px]">
         <Container>
-          {room.description ? <p className="max-w-3xl text-lg leading-relaxed text-body">{room.description}</p> : null}
-
-          <SectionHeading className="mt-10" eyebrow="Types" title={`${room.name} designs we build`} description="Pick a type to see designs, materials and indicative prices." />
-          {types.length ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {types.map((t) => (
-                <Link
-                  key={t.id}
-                  href={`/products/${room.slug}/${t.slug}`}
-                  className="group flex items-start justify-between gap-4 rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-brass/60 hover:shadow-soft"
-                >
-                  <div>
-                    <h3 className="font-display text-xl text-ink group-hover:text-evergreen">{t.name}</h3>
-                    {t.tagline ? <p className="mt-1 text-sm text-body">{t.tagline}</p> : null}
-                  </div>
-                  <ArrowUpRight className="mt-1 size-5 shrink-0 text-brass transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <p className="text-body">Designs for this room are being added. Call us for options.</p>
-          )}
+          <h1 className="mb-[30px] text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
+            Custom-Made {room.name}
+          </h1>
+          <p className="text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+            {roomIntro(room)}
+          </p>
         </Container>
-      </Section>
 
-      {typeProducts.some((tp) => tp.products.length > 0) ? (
-        <Section tone="sand">
-          <Container>
-            <SectionHeading
-              eyebrow="Popular designs"
-              title={`Featured ${room.name?.toLowerCase()} designs`}
-              action={
-                <Link href="/gallery" className="inline-flex items-center gap-1 text-sm font-semibold text-evergreen link-underline">
-                  See finished projects <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              }
+        <TypeShowcase room={room} rows={rows} />
+
+        <Container>
+          {types.length === 0 ? (
+            <p className="mb-[30px] text-center text-[15px] leading-[24px] text-[#4c4c4c]">
+              Designs for this room are being added. Call us or share your floor plan and we will prepare options for your space.
+            </p>
+          ) : null}
+
+          <div className="flex justify-center">
+            <ProductCtaButton
+              label="Talk to our interior design expert"
+              interestLabel={`${room.name} interiors`}
+              snapshot={{ kind: 'room', room: room.name, slug: room.slug }}
+              channels={channels}
             />
-            <div className={cn('grid gap-x-6 gap-y-8', featured.length <= 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3')}>
-              {featured.map(({ product, type }) => (
-                <div key={product.id} className="flex h-full min-w-0 flex-col">
-                  <div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-2.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#818285]">{type.name}</p>
-                    <Link href={`/products/${room.slug}/${type.slug}`} className="shrink-0 text-[12.5px] font-semibold text-evergreen link-underline">
-                      View all →
-                    </Link>
-                  </div>
-                  <div className="flex-1 [&>article]:h-full">
-                    <ProductCard product={product} href={`/products/${room.slug}/${type.slug}/${product.slug}`} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
-      <CtaBand eyebrow={`Planning your ${room.name?.toLowerCase()}?`} title="Get a free design consultation and itemised quote." />
+          </div>
+        </Container>
+      </section>
     </>
   )
 }

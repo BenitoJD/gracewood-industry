@@ -1,118 +1,111 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import { PostCard } from '@/components/cards/Cards'
+import type { ReactNode } from 'react'
 import { cn } from '@/lib/format'
-import type { BlogCategory, Post } from '@/lib/types'
+import type { Post } from '@/lib/types'
+import { BlogRow } from './BlogRow'
+import { BlogTile } from './BlogTile'
+import { LoadMorePosts } from './LoadMorePosts'
 
+/**
+ * Blog listing in two D'LIFE modes:
+ * - `index`: desktop pinned 3 overlay tiles → 4 compact rows → next 3 tiles → load-more stream;
+ *   mobile single stacked list (6 initial, +2 per click).
+ * - `archive` (category / paginated): title + horizontal row list (2 columns ≥1200) + load-more.
+ */
 export function BlogList({
   posts,
-  categories,
-  page,
-  totalPages,
-  activeCategory,
-  basePath = '/blog',
-  showFeaturedOnFirstPage = true,
+  mode = 'index',
+  title,
+  titleAs = 'h2',
+  desktopOnlyPinned = true,
 }: {
   posts: Post[]
-  categories: BlogCategory[]
-  page: number
-  totalPages: number
-  activeCategory?: string
-  basePath?: string
-  showFeaturedOnFirstPage?: boolean
+  mode?: 'index' | 'archive'
+  title?: ReactNode
+  titleAs?: 'h1' | 'h2' | 'div'
+  desktopOnlyPinned?: boolean
 }) {
-  const featured = showFeaturedOnFirstPage && page === 1 && posts.length > 2 ? posts.find((p) => p.isFeatured) || posts[0] : null
-  const rest = featured ? posts.filter((p) => p.id !== featured.id) : posts
+  const TitleTag = titleAs
 
-  return (
-    <div>
-      {/* categories */}
-      <div className="flex flex-wrap gap-2">
-        <Link
-          href="/blog"
-          className={cn(
-            'inline-flex h-9 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
-            !activeCategory ? 'border-[#814882] bg-[#814882] text-white' : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
-          )}
-        >
-          All articles
-        </Link>
-        {categories.map((c) => (
-          <Link
-            key={c.id}
-            href={`/blog/category/${c.slug}`}
-            className={cn(
-              'inline-flex h-9 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
-              activeCategory === c.slug ? 'border-[#814882] bg-[#814882] text-white' : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
-            )}
-          >
-            {c.name}
-          </Link>
-        ))}
-      </div>
-
-      {posts.length === 0 ? (
-        <div className="mt-8 rounded-card border border-dashed border-line bg-card p-10 text-center">
-          <p className="font-display text-2xl text-ink">No articles here yet</p>
-          <p className="mt-2 text-body">New guides are on the way. In the meantime, browse the latest articles.</p>
-          <Link href="/blog" className="mt-4 inline-flex text-sm font-semibold text-evergreen link-underline">
+  if (!posts.length) {
+    return (
+      <div>
+        {title ? <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[25px] text-[#212529] min-[992px]:mb-0 min-[992px]:font-normal">{title}</TitleTag> : null}
+        <div className="py-12 text-center">
+          <p className="text-[22px] leading-[28px] text-[#212529]">No articles here yet</p>
+          <p className="mt-2 text-[15px] text-[#4c4c4c]">New guides are on the way. In the meantime, browse the latest articles.</p>
+          <Link href="/blog" className="mt-4 inline-flex text-[14px] font-medium text-[#814882] underline underline-offset-2">
             View all articles
           </Link>
         </div>
-      ) : (
-        <>
-          {featured ? (
-            <div className="mt-8">
-              <PostCard post={featured} featured />
-            </div>
-          ) : null}
-          {rest.length ? (
-            <div className={cn('mt-6 grid gap-6', rest.length <= 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3')}>
-              {rest.map((p) => (
-                <PostCard key={p.id} post={p} />
-              ))}
-            </div>
-          ) : null}
-        </>
-      )}
+      </div>
+    )
+  }
 
-      {totalPages > 1 ? (
-        <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Pagination">
-          {page > 1 ? (
-            <Link
-              href={page === 2 ? basePath : `${basePath}/page/${page - 1}`}
-              className="inline-flex h-10 items-center gap-1 rounded-control border border-line bg-card px-4 text-sm font-medium text-evergreen hover:border-evergreen/40"
-            >
-              <ChevronLeft className="size-4" aria-hidden="true" /> Newer
-            </Link>
-          ) : null}
-          {Array.from({ length: totalPages }).map((_, i) => {
-            const n = i + 1
-            const href = n === 1 ? basePath : `${basePath}/page/${n}`
-            return (
-              <Link
-                key={n}
-                href={href}
-                aria-current={n === page ? 'page' : undefined}
-                className={cn(
-                  'grid size-10 place-items-center rounded-control border text-sm font-semibold',
-                  n === page ? 'border-evergreen bg-evergreen text-canvas' : 'border-line bg-card text-body hover:border-evergreen/40',
-                )}
-              >
-                {n}
-              </Link>
-            )
-          })}
-          {page < totalPages ? (
-            <Link
-              href={`${basePath}/page/${page + 1}`}
-              className="inline-flex h-10 items-center gap-1 rounded-control border border-line bg-card px-4 text-sm font-medium text-evergreen hover:border-evergreen/40"
-            >
-              Older <ChevronRight className="size-4" aria-hidden="true" />
-            </Link>
-          ) : null}
-        </nav>
-      ) : null}
+  if (mode === 'archive') {
+    return (
+      <div>
+        {title ? (
+          <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[22px] text-[#212529] min-[992px]:mb-[35px] min-[992px]:text-[22px] min-[992px]:font-normal min-[992px]:leading-[25px]">
+            {title}
+          </TitleTag>
+        ) : null}
+        <LoadMorePosts posts={posts} />
+      </div>
+    )
+  }
+
+  const tiles1 = posts.slice(0, 3)
+  const rows1 = posts.slice(3, 7)
+  const tiles2 = posts.slice(7, 10)
+  const stream = posts.slice(10)
+
+  return (
+    <div>
+      {/* Desktop index: pinned tiles + 4 rows + next 3 tiles + load more stream */}
+      <div className={cn(desktopOnlyPinned && 'hidden min-[992px]:block')}>
+        {title ? (
+          <TitleTag className="mb-0 text-center text-[22px] font-normal leading-[25px] text-[#212529]">{title}</TitleTag>
+        ) : null}
+
+        {tiles1.length ? (
+          <div className="grid grid-cols-2 gap-x-[11px] gap-y-[11px] pb-[2px] pt-5 min-[1200px]:grid-cols-3 min-[1441px]:pb-8 min-[1441px]:pt-7">
+            {tiles1.map((post) => (
+              <BlogTile key={post.id} post={post} />
+            ))}
+          </div>
+        ) : null}
+
+        {rows1.length ? (
+          <div className="grid grid-cols-1 gap-x-3 gap-y-8 pb-4 pt-5 min-[1200px]:grid-cols-2">
+            {rows1.map((post) => (
+              <BlogRow key={post.id} post={post} />
+            ))}
+          </div>
+        ) : null}
+
+        {tiles2.length ? (
+          <div className="grid grid-cols-2 gap-x-[11px] gap-y-[11px] pb-[22px] pt-5 min-[1200px]:grid-cols-3 min-[1441px]:pb-8 min-[1441px]:pt-7">
+            {tiles2.map((post) => (
+              <BlogTile key={post.id} post={post} />
+            ))}
+          </div>
+        ) : null}
+
+        {stream.length ? (
+          <div className={cn(tiles1.length || rows1.length || tiles2.length ? 'pt-4' : 'pt-5')}>
+            <LoadMorePosts posts={stream} streamId="blog-stream-desktop" />
+          </div>
+        ) : null}
+      </div>
+
+      {/* Mobile index: single column cards, 6 initial + 2 per click */}
+      <div className="min-[992px]:hidden">
+        {title ? (
+          <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[22px] text-[#212529]">{title}</TitleTag>
+        ) : null}
+        <LoadMorePosts posts={posts} gridClassName="grid grid-cols-1 gap-y-8" streamId="blog-stream-mobile" />
+      </div>
     </div>
   )
 }

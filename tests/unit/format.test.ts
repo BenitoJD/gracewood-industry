@@ -33,8 +33,8 @@ describe('formatINR', () => {
 describe('formatLakh', () => {
   it('formats package prices the way offers show them', () => {
     expect(formatLakh(565000)).toBe('₹5.65 Lac')
-    expect(formatLakh(1140000)).toBe('₹11.4 Lac')
-    expect(formatLakh(1650000)).toBe('₹16.5 Lac')
+    expect(formatLakh(1140000)).toBe('₹11.40 Lac')
+    expect(formatLakh(1650000)).toBe('₹16.50 Lac')
     expect(formatLakh(12000000)).toBe('₹120 Lac')
     expect(formatLakh(null)).toBe('On request')
   })

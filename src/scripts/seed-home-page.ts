@@ -16,7 +16,7 @@ const sections = [
       {
         title: 'Factory-made interiors, built to fit your home.',
         badge: 'Starting at {lowestPrice}*',
-        note: '*T&C Apply',
+        note: '*T&C Apply · Starting prices exclude GST, electrical points and civil work.',
         href: '/offers',
       },
       {
@@ -31,6 +31,12 @@ const sections = [
         note: 'Transparent factory-direct pricing with EMI options',
         href: '/estimate',
       },
+      {
+        title: 'See how your interiors are made at our own CNC factory in Nagercoil.',
+        badge: 'Visit Our Factory',
+        note: 'Precision panel processing at 0.1 mm accuracy',
+        href: '/about',
+      },
     ],
   },
   { blockType: 'stats', heading: 'Professional Home Interior Design Company' },
@@ -38,7 +44,7 @@ const sections = [
     blockType: 'packages',
     heading: 'Package Offers',
     limit: 3,
-    ctaLabel: 'Compare All Packages',
+    ctaLabel: '',
     ctaHref: '/offers',
   },
   { blockType: 'rooms', heading: 'What We Do', ctaLabel: 'Talk to Our Design Consultant', ctaHref: '/contact' },
@@ -46,13 +52,13 @@ const sections = [
     blockType: 'process',
     headingPrefix: 'Project Completion in',
     headingAccent: '40 Working Days*',
-    note: '*Indicative timeline for standard 2BHK & 3BHK packages; final schedule depends on scope, site readiness and material selection.',
+    note: '',
     steps: [
-      { title: 'Talk to our Interior Designer & Get an Estimate', icon: 'design' },
-      { title: 'Detailed Drawings & Approval', icon: 'drawing' },
-      { title: 'Production at Our Own Factory', icon: 'factory' },
-      { title: 'Material Delivery & Execution', icon: 'delivery' },
-      { title: 'On-Time Project Handover', icon: 'handover' },
+      { title: 'Talk to our Interior Designer\n& Get an Estimate', icon: 'design' },
+      { title: 'Detailed Drawing\nand Approval', icon: 'drawing' },
+      { title: 'Production at Own\nFactories', icon: 'factory' },
+      { title: 'Material Delivery\n& Execution', icon: 'delivery' },
+      { title: 'On Time Project\nHand Over', icon: 'handover' },
     ],
   },
   {
@@ -61,33 +67,28 @@ const sections = [
       {
         heading: 'Contemporary Home Interior Designers and Contractors in Nagercoil',
         body: 'Gracewood Industry is a factory-direct home interior company in Chettikulam, Nagercoil, designing and building complete interiors across Nagercoil and the Kanyakumari district. From modular kitchens and fitted wardrobes to TV units, pooja units and full-home woodwork, every panel is cut on our own CNC machines to 0.1 mm precision.\n\nWith in-house design, manufacturing and installation, there are no middlemen and no franchise markups. You get a clear, itemised quote, factory-finished modules and one accountable team from the first site visit to final handover.',
-        ctaLabel: 'Book a Free Consultation',
+        ctaLabel: '',
         ctaHref: '/contact',
       },
       {
         heading: 'Custom-made Home Interiors',
         body: 'Every home is different, so every Gracewood interior is made to measure. Choose your layouts, materials, finishes and hardware: our designers turn them into detailed drawings and a transparent itemised quote before anything is cut.\n\nYour kitchen, wardrobes and furniture are then produced at our Nagercoil factory, quality-checked at every stage and installed by our own assembly team. One team, one clear process, from first sketch to handover.',
-        imageCaption: 'Own Factory. Own Team.',
         ctaLabel: 'Book a Free Consultation',
         ctaHref: '/contact',
       },
     ],
   },
-  { blockType: 'testimonials', countLabel: '', title: 'Satisfied Customers', limit: 6 },
+  { blockType: 'testimonials', countLabel: '500+', title: 'Projects Delivered', limit: 6 },
   { blockType: 'video', enabled: true, description: '' },
   {
     blockType: 'factory',
     heading: 'Large Modular Furniture Factories',
     body: 'At Gracewood, we design and manufacture high-quality furniture and interior modules at our own facility in Chettikulam, Nagercoil. Our factory is equipped for precise panel processing: cold press, nesting, edge banding and side boring: so every cabinet, wardrobe and kitchen unit is built to exact measurement.\n\nFrom raw board to finished module, our team runs multi-stage quality checks before dispatch. Because we control design, production and installation under one roof, your interiors are delivered on schedule and finished to last.',
-    checklist: [
-      { text: '0.1 mm CNC cutting precision' },
-      { text: 'Own factory & installation team in Nagercoil' },
-      { text: 'No middlemen. No franchise markups.' },
-    ],
+    checklist: [],
     ctaLabel: 'Contact for Customized Home Interiors',
     ctaHref: '/contact',
   },
-  { blockType: 'blogs', heading: 'Latest Blogs', buttonLabel: 'View All Blog', buttonHref: '/blog', limit: 3 },
+  { blockType: 'blogs', heading: 'Latest Blogs', buttonLabel: 'View All Blog', buttonHref: '/blog', limit: 5 },
 ]
 
 async function main() {

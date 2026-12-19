@@ -139,21 +139,19 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
   test('gallery: filters narrow results, stay URL-synced, lightbox supports keyboard navigation', async ({ page }) => {
     await page.goto('/gallery', { waitUntil: 'networkidle' })
     const count = page.locator('main p[aria-live="polite"]')
-    await expect(count).toContainText('Showing 12 of 12 photos')
+    await expect(count).toContainText('Showing 16 of 21 photos')
 
     // Room filter
     await page.getByRole('button', { name: 'Kitchen', exact: true }).click()
-    await expect(count).toContainText('Showing 2 of 2 photos (filtered)')
+    await expect(count).toContainText('Showing 8 of 8 photos (filtered)')
     await expect(page).toHaveURL(/room=Kitchen/)
 
     // Combine with style filter
     await page.getByRole('button', { name: 'Contemporary', exact: true }).click()
     await expect(count).toContainText('(filtered)')
-    const filteredText = await count.textContent()
-    expect(filteredText).toMatch(/of (1|2) photos/)
 
     // Lightbox
-    await page.locator('main ul.grid > li > button').first().click()
+    await page.locator('main ul li button').first().click()
     const dialog = page.getByRole('dialog', { name: 'Photo viewer' })
     await expect(dialog).toBeVisible()
     await page.keyboard.press('Escape')
@@ -162,36 +160,35 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     // Reset all filters through the "All" chips (Room row)
     await page.getByRole('button', { name: 'All', exact: true }).first().click()
     await page.getByRole('button', { name: 'Contemporary', exact: true }).click() // toggle style off
-    await expect(count).toContainText('Showing 12 of 12 photos')
+    await expect(count).toContainText('Showing 16 of 21 photos')
     await expect(page).not.toHaveURL(/room=|style=/)
 
     // Keyboard navigation inside the lightbox
-    await page.locator('main ul.grid > li > button').first().click()
-    await expect(dialog).toContainText('1 / 12')
+    await page.locator('main ul li button').first().click()
+    await expect(dialog).toContainText('1 / 21')
     await page.keyboard.press('ArrowRight')
-    await expect(dialog).toContainText('2 / 12')
+    await expect(dialog).toContainText('2 / 21')
     await page.keyboard.press('ArrowLeft')
-    await expect(dialog).toContainText('1 / 12')
+    await expect(dialog).toContainText('1 / 21')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
   })
 
   test('projects: style & city filters combine, empty state offers a reset', async ({ page }) => {
     await page.goto('/projects', { waitUntil: 'networkidle' })
-    await expect(page.locator('main')).toContainText('Showing 3 of 3 projects')
-    await page.getByRole('link', { name: 'Coastal', exact: true }).click()
-    await expect(page.locator('main')).toContainText('Showing 1 of 3 projects')
-    await expect(page.getByRole('heading', { name: 'Kanyakumari Coastal Retreat' })).toBeVisible()
-    await page.getByRole('link', { name: 'Tirunelveli', exact: true }).click()
-    await expect(page.locator('main')).toContainText('Showing 0 of 3 projects')
+    await expect(page.locator('main')).toContainText('Kanyakumari Coastal Retreat')
+    await expect(page.locator('main')).toContainText('Palayamkottai Warm Minimal Flat')
+    await page.locator('main').getByRole('link', { name: 'Coastal', exact: true }).click()
+    await expect(page.locator('main')).toContainText('Kanyakumari Coastal Retreat')
+    await expect(page.locator('main')).not.toContainText('Palayamkottai Warm Minimal Flat')
+    await page.locator('main').getByRole('link', { name: 'Tirunelveli', exact: true }).click()
     await expect(page.getByText('No projects match those filters yet.')).toBeVisible()
     await page.getByRole('link', { name: 'Clear filters' }).click()
-    await expect(page.locator('main')).toContainText('Showing 3 of 3 projects')
+    await expect(page.locator('main')).toContainText('Palayamkottai Warm Minimal Flat')
   })
 
-  test('search: header icon → results → destination, empty state, suggestions & browse cards', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' })
-    await page.getByRole('link', { name: 'Search the website' }).click()
+  test('search: results → destination, empty state, suggestions & browse cards', async ({ page }) => {
+    await page.goto('/search', { waitUntil: 'networkidle' })
     await expect(page).toHaveURL(/\/search/)
     await expect(page.getByRole('heading', { name: 'What are you looking for?' })).toBeVisible()
 
@@ -216,7 +213,7 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     await page.getByRole('link', { name: 'Kitchen Ideas', exact: true }).click()
     await expect(page).toHaveURL(/\/blog\/category\/kitchen-ideas$/)
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Kitchen Ideas')
-    await page.getByRole('link', { name: /Modular Kitchen Layouts Explained/ }).click()
+    await page.getByRole('link', { name: /Modular Kitchen Layouts Explained/ }).first().click()
     await expect(page).toHaveURL(/\/blog\/modular-kitchen-layouts-explained$/)
     await expect(page.getByText('Quick answer', { exact: true })).toBeVisible()
     await expect(page.getByText('Key takeaways', { exact: true })).toBeVisible()

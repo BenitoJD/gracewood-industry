@@ -609,7 +609,7 @@ export const SERVICES = [
     description:
       'Our multi-axis CNC routers deliver tight tolerances for clean, accurate cuts on every panel. Designs are imported directly from CAD files, so what you approve on screen is exactly what gets cut.',
     features: [
-      '0.1mm precision tolerance on every cut',
+      '0.1 mm precision tolerance on every cut',
       'Wide material range: plywood, MDF, particle board, laminates, acrylic and veneered panels',
       'CAD/CAM integration for exact replication of your drawings',
       'Optimised nesting layouts that minimise material wastage',
@@ -792,7 +792,7 @@ export const PROJECTS = [
   {
     title: 'The Chettikulam Courtyard Home',
     slug: 'chettikulam-courtyard-home',
-    client: 'The Arun family',
+    client: 'Private residence',
     city: 'Nagercoil',
     propertyType: 'apartment',
     bhk: '3BHK',
@@ -812,7 +812,7 @@ export const PROJECTS = [
   {
     title: 'Kanyakumari Coastal Retreat',
     slug: 'kanyakumari-coastal-retreat',
-    client: 'Mr. & Mrs. Fernandez',
+    client: 'Private residence',
     city: 'Kanyakumari',
     propertyType: 'villa',
     bhk: '3BHK',
@@ -832,7 +832,7 @@ export const PROJECTS = [
   {
     title: 'Palayamkottai Warm Minimal Flat',
     slug: 'palayamkottai-warm-minimal-flat',
-    client: 'Dr. Lakshmi S.',
+    client: 'Private residence',
     city: 'Tirunelveli',
     propertyType: 'apartment',
     bhk: '2BHK',

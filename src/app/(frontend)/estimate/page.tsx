@@ -14,7 +14,7 @@ import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const packages = await getPackages()
   return buildMetadata({
-    title: 'Instant Estimate: Build Your Home Interior Package & See the Price',
+    title: 'Instant Estimate: Build Your Package & Price',
     description:
       'Build your own interior package: choose a package, your home size and city, add or remove items and see an indicative price with EMI instantly. Free, no obligation.',
     path: '/estimate',
@@ -79,26 +79,29 @@ export default async function EstimatePage({ searchParams }: Props) {
         ]}
       />
       <PageHero
-        eyebrow="Instant estimate"
         title={
           <>
-            Know your budget <em className="font-light italic text-brass-light">in under a minute.</em>
+            <span className="border-b-2 border-white">Know your budget</span>{' '}
+            <em>in under a minute.</em>
           </>
         }
-        description="Pick a package, tell us your home size and city, then add or remove items to make it yours. You’ll see an indicative price and EMI instantly, with no phone number needed."
-        crumbs={[{ name: 'Instant estimate', path: '/estimate' }]}
-      >
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-canvas/75">
-          {['No login or phone number to see your price', 'Live add / remove customisation', 'Share on WhatsApp or get an exact quote'].map((t) => (
-            <li key={t} className="inline-flex items-center gap-1.5">
-              <Check className="size-4 text-brass-light" aria-hidden="true" /> {t}
-            </li>
-          ))}
-        </ul>
-      </PageHero>
+      />
 
-      <Section tone="canvas" className="py-10 md:py-16">
+      <Section tone="canvas" className="py-10 min-[576px]:py-16">
         <Container>
+          <div className="mx-auto mb-10 max-w-4xl text-center">
+            <p className="text-[15px] leading-[24px] text-body min-[576px]:text-[16px] min-[576px]:leading-[26px]">
+              Pick a package, tell us your home size and city, then add or remove items to make it yours. You’ll see an
+              indicative price and EMI instantly, with no phone number needed.
+            </p>
+            <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-body">
+              {['No login or phone number to see your price', 'Live add / remove customisation', 'Share on WhatsApp or get an exact quote'].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5">
+                  <Check className="size-4 text-evergreen" aria-hidden="true" /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
           {estimatorPackages.length ? (
             <Estimator
               packages={estimatorPackages}
@@ -118,7 +121,7 @@ export default async function EstimatePage({ searchParams }: Props) {
             />
           ) : (
             <div className="rounded-card border border-dashed border-line bg-card p-10 text-center">
-              <Calculator className="mx-auto size-8 text-brass" aria-hidden="true" />
+              <Calculator className="mx-auto size-8 text-evergreen" aria-hidden="true" />
               <p className="mt-3 font-display text-2xl text-ink">The estimator is being updated</p>
               <p className="mt-2 text-body">Please call {site.phone} for a quote, or try again shortly.</p>
             </div>
@@ -126,8 +129,8 @@ export default async function EstimatePage({ searchParams }: Props) {
         </Container>
       </Section>
 
-      <Section tone="sand" className="py-12 md:py-16">
-        <Container className="grid gap-10 lg:grid-cols-3">
+      <Section tone="sand" className="py-12 min-[576px]:py-16">
+        <Container className="grid gap-10 min-[992px]:grid-cols-3">
           {[
             { t: '1 · How the estimate is calculated', d: 'We start from the package offer price, adjust it for your home size and city, then add or subtract the items you customise. EMI is calculated on the balance after a standard down payment at indicative terms.' },
             { t: '2 · What’s not in the estimate', d: 'GST, electrical and plumbing points, civil work, wall putty/painting outside the listed scope and site-specific carpentry are not included. Your written quote lists every inclusion and exclusion clearly.' },
@@ -142,15 +145,16 @@ export default async function EstimatePage({ searchParams }: Props) {
       </Section>
 
       {faqList.length ? (
-        <Section tone="canvas" className="py-12 md:py-16">
-          <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <Section tone="canvas" className="py-12 min-[576px]:py-16">
+          <Container className="grid gap-10 min-[992px]:grid-cols-[0.8fr_1.2fr]">
             <div>
-              <p className="eyebrow mb-3">Pricing questions</p>
-              <h2 className="font-display text-3xl text-ink md:text-[2.4rem] md:leading-[1.1]">Good to know about our estimates</h2>
+              <h2 className="font-display text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px]">
+                Good to know about our estimates
+              </h2>
               <p className="mt-4 inline-flex items-center gap-2 text-sm text-body">
-                <ShieldCheck className="size-4 text-success" aria-hidden="true" /> No obligation · Free site measurement
+                <ShieldCheck className="size-4 text-evergreen" aria-hidden="true" /> No obligation · Free site measurement
               </p>
-              <Link href="/faq" className="mt-4 block text-sm font-semibold text-evergreen link-underline">
+              <Link href="/faq" className="mt-4 block text-sm font-semibold text-evergreen hover:text-[#fcc524]">
                 Read all FAQs
               </Link>
             </div>

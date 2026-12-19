@@ -2399,7 +2399,7 @@ export interface HomePage {
                   body: string;
                   image?: (number | null) | Media;
                   /**
-                   * Optional. Leave blank for a clean photo.
+                   * Kept for backwards compatibility. Photos now render clean without a caption overlay.
                    */
                   imageCaption?: string | null;
                   ctaLabel?: string | null;
@@ -2442,6 +2442,9 @@ export interface HomePage {
              * Separate paragraphs with a blank line.
              */
             body: string;
+            /**
+             * Kept for backwards compatibility. The homepage renders the body copy with a Read more toggle instead.
+             */
             checklist?:
               | {
                   text: string;

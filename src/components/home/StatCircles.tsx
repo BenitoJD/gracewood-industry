@@ -19,7 +19,7 @@ export function StatCircles({ stats }: { stats: Stat[] }) {
   }, [])
 
   useEffect(() => {
-    if (paused) return
+    if (paused || stats.length < 2) return
     const id = window.setInterval(() => {
       if (reduced.current) return
       setActive((a) => (a + 1) % Math.max(stats.length, 1))
@@ -31,7 +31,7 @@ export function StatCircles({ stats }: { stats: Stat[] }) {
 
   return (
     <ul
-      className="mx-auto mt-6 grid max-w-[1180px] grid-cols-2 justify-items-center gap-x-3 gap-y-5 min-[480px]:grid-cols-3 lg:mt-9 lg:flex lg:flex-nowrap lg:items-center lg:justify-between lg:gap-2"
+      className="mx-[-5px] my-[-5px] flex flex-wrap justify-center min-[1200px]:mx-[-14px] min-[1200px]:my-0 min-[1200px]:px-[110px] min-[1681px]:px-[180px] min-[1700px]:px-[235px]"
       onMouseLeave={() => setPaused(false)}
     >
       {stats.map((stat, i) => {
@@ -43,29 +43,31 @@ export function StatCircles({ stats }: { stats: Stat[] }) {
               setPaused(true)
               setActive(i)
             }}
-            className={cn(
-              'flex size-[108px] cursor-default flex-col items-center justify-center rounded-full border px-2 text-center transition-all duration-300 sm:size-[116px] lg:size-[116px] xl:size-[134px] 4xl:size-[148px]',
-              isActive
-                ? 'border-[#814882] bg-[#814882] text-white shadow-[0_10px_28px_rgba(129,72,130,0.25)]'
-                : 'border-[#e2e2e2] bg-white text-[#212529] hover:-translate-y-0.5 hover:border-[#814882]/40',
-            )}
+            className="flex w-1/3 cursor-default justify-center p-[5px] min-[576px]:w-1/4 min-[768px]:w-1/5 min-[992px]:w-1/6 min-[1200px]:px-[14px] min-[1200px]:py-0"
           >
-            <span
+            <div
               className={cn(
-                'text-[15px] font-medium uppercase leading-tight transition-colors duration-300 sm:text-[17px] xl:text-[20px]',
-                isActive ? 'text-white' : 'text-[#814882]',
+                'flex size-[104px] shrink-0 flex-col items-center justify-center rounded-full border border-[#e2e2e2] p-2 text-center transition-colors duration-300 min-[360px]:size-[110px] min-[390px]:size-[118px] min-[576px]:size-[134px] min-[1390px]:size-[138px]',
+                isActive ? 'bg-[#814882]' : 'bg-white',
               )}
             >
-              {stat.value}
-            </span>
-            <span
-              className={cn(
-                'mt-0.5 text-[11px] leading-tight transition-colors duration-300 sm:text-[12px] xl:text-[13px]',
-                isActive ? 'text-white' : 'text-black',
-              )}
-            >
-              {stat.label}
-            </span>
+              <span
+                className={cn(
+                  'mb-[4px] text-[14px] font-medium leading-[normal] transition-colors duration-300 min-[390px]:text-[15px] min-[576px]:text-[17px] min-[1390px]:text-[18px]',
+                  isActive ? 'text-white' : 'text-[#814882]',
+                )}
+              >
+                {stat.value}
+              </span>
+              <span
+                className={cn(
+                  'text-[12px] leading-[normal] transition-colors duration-300 min-[390px]:text-[13px] min-[1390px]:text-[14px]',
+                  isActive ? 'text-white' : 'text-black',
+                )}
+              >
+                {stat.label}
+              </span>
+            </div>
           </li>
         )
       })}

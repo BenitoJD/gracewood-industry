@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import { mediaAlt, mediaUrl, one } from './relations'
+import { mediaAlt, mediaOgUrl, one } from './relations'
 import type { SiteSettingsView } from './data'
 import type { Faq, GalleryAlbum, Location, Media, Post, Product, Project, Service, Showroom } from './types'
 
 export const SITE_URL = (process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
+export const DEFAULT_OG_IMAGE = '/og/gracewood-og.jpg'
 
 export function absoluteUrl(path = '/'): string {
   if (path.startsWith('http')) return path
@@ -21,7 +22,7 @@ export function buildMetadata(input: {
 }): Metadata {
   const { title, description, path, image, noIndex, type = 'website' } = input
   const desc = description || undefined
-  const img = mediaUrl(image)
+  const img = mediaOgUrl(image) || DEFAULT_OG_IMAGE
   return {
     title,
     description: desc,
@@ -34,13 +35,13 @@ export function buildMetadata(input: {
       siteName: 'Gracewood Industry',
       locale: 'en_IN',
       type,
-      images: img ? [{ url: absoluteUrl(img), alt: mediaAlt(image) || title }] : undefined,
+      images: [{ url: absoluteUrl(img), width: 1200, height: 630, alt: (image ? mediaAlt(image) : null) || title }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description: desc,
-      images: img ? [absoluteUrl(img)] : undefined,
+      images: [absoluteUrl(img)],
     },
   }
 }

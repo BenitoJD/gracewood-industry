@@ -1,15 +1,10 @@
-import { Phone } from 'lucide-react'
 import type { Metadata } from 'next'
-import { CtaBand } from '@/components/sections/CtaBand'
+import Link from 'next/link'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
-import { ButtonLink } from '@/components/ui/Button'
-import { Container, Section } from '@/components/ui/Section'
 import { getFAQs, getSiteSettings } from '@/lib/data'
-import { FAQ_CATEGORY_LABELS } from '@/lib/labels'
 import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
-
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -21,12 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function FAQPage() {
   const [faqs, site] = await Promise.all([getFAQs(), getSiteSettings()])
-  const groups = new Map<string, typeof faqs>()
-  faqs.forEach((f) => {
-    const key = f.category || 'general'
-    if (!groups.has(key)) groups.set(key, [])
-    groups.get(key)!.push(f)
-  })
 
   return (
     <>
@@ -38,53 +27,53 @@ export default async function FAQPage() {
         ]}
       />
       <PageHero
-        eyebrow="Help centre"
+        showBreadcrumbs={false}
+        showEyebrow={false}
+        showDescription={false}
         title={
           <>
-            Questions, answered <em className="font-light italic text-brass-light">honestly.</em>
+            <strong className="border-b-2 border-white font-medium">Questions, answered</strong>
+            <em>honestly.</em>
           </>
         }
-        description="Everything you might want to know before starting your interiors: costs, timelines, materials, warranty and where we work."
         crumbs={[{ name: 'FAQ', path: '/faq' }]}
       />
 
-      <Section tone="canvas">
-        <Container className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Topics</p>
-            <nav className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:gap-1" aria-label="FAQ topics">
-              {Array.from(groups.keys()).map((key) => (
-                <a
-                  key={key}
-                  href={`#faq-${key}`}
-                  className="inline-flex h-9 items-center rounded-full border border-line bg-card px-4 text-sm font-medium text-body transition-colors hover:border-evergreen hover:text-evergreen lg:border-transparent lg:bg-transparent lg:px-2"
-                >
-                  {FAQ_CATEGORY_LABELS[key] || key}
-                </a>
-              ))}
-            </nav>
-            <div className="mt-6 hidden rounded-card border border-line bg-card p-5 lg:block">
-              <p className="font-display text-lg text-ink">Still stuck?</p>
-              <p className="mt-1 text-sm text-body">Call us: we’ll walk you through it.</p>
-              <ButtonLink href={`tel:${site.phoneE164}`} variant="outline" size="md" className="mt-3 w-full" external>
-                <Phone className="size-4" aria-hidden="true" /> {site.phone}
-              </ButtonLink>
-            </div>
-          </aside>
+      <section className="bg-white py-[46px] pb-[50px] min-[576px]:pb-[55px] min-[576px]:pt-[50px] min-[992px]:pb-[60px] min-[992px]:pt-[75px]">
+        <div className="mx-auto w-full max-w-[1275px] px-5">
+          <h2 className="mb-3 text-center text-[22px] font-bold leading-7 text-black min-[576px]:mb-[25px] min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-[30px] min-[993px]:text-left min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
+            FAQ’s
+          </h2>
 
-          <div className="space-y-10">
-            {Array.from(groups.entries()).map(([key, list]) => (
-              <div key={key} id={`faq-${key}`} className="scroll-mt-28">
-                <h2 className="mb-4 font-display text-2xl text-ink md:text-3xl">{FAQ_CATEGORY_LABELS[key] || key}</h2>
-                <Accordion items={list.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))} name={`faq-${key}`} defaultFirst={key === Array.from(groups.keys())[0]} />
-              </div>
-            ))}
-            {faqs.length === 0 ? <p className="text-body">FAQs are being updated. Please call {site.phone} for any questions.</p> : null}
+          {faqs.length ? (
+            <Accordion
+              variant="dl"
+              numbered
+              name="faq"
+              defaultFirst
+              items={faqs.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))}
+              className="mb-[30px] min-[576px]:mb-[35px] min-[992px]:mb-10 min-[1441px]:mb-[45px]"
+            />
+          ) : (
+            <p className="text-body">
+              FAQs are being updated. Please call{' '}
+              <a href={`tel:${site.phoneE164}`} className="text-[#814882] underline">
+                {site.phone}
+              </a>{' '}
+              for any questions.
+            </p>
+          )}
+
+          <div className="flex justify-center">
+            <Link
+              href="/contact#enquiry"
+              className="btn-sweep dl-btn-main mx-auto mb-0 hidden min-h-[45px] min-w-[304px] items-center justify-center rounded-lg px-5 text-[13px] font-medium min-[577px]:inline-flex"
+            >
+              Contact a Design Consultant for More Details
+            </Link>
           </div>
-        </Container>
-      </Section>
-
-      <CtaBand eyebrow="Still have a question?" title="Talk to a designer, no pressure, no obligation." />
+        </div>
+      </section>
     </>
   )
 }

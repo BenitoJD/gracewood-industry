@@ -1,21 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ProjectCard } from '@/components/cards/Cards'
 import { PageHero } from '@/components/layout/PageHero'
-import { CtaBand } from '@/components/sections/CtaBand'
+import { ProjectFilters, type ProjectFilterGroup } from '@/components/projects/ProjectFilters'
+import { ProjectShowcase, type ShowcaseProject } from '@/components/projects/ProjectShowcase'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { Container, Section } from '@/components/ui/Section'
-import { getProjects } from '@/lib/data'
-import { cn } from '@/lib/format'
+import { Container } from '@/components/ui/Section'
+import { getProjects, mediaUrl } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
-
 
 export async function generateMetadata(): Promise<Metadata> {
   const projects = await getProjects()
   return buildMetadata({
-    title: 'Completed Projects: Home Interiors Case Studies',
+    title: 'Project Case Studies: Home Interior Design Concepts',
     description:
-      'Explore Gracewood Industry home interior projects across Nagercoil, Kanyakumari and Tirunelveli: scope, materials, timelines and real outcomes.',
+      'Explore Gracewood Industry home interior case studies across Nagercoil, Kanyakumari and Tirunelveli: design concepts, materials, planned timelines and details.',
     path: '/projects',
     image: projects[0]?.heroImage,
   })
@@ -47,99 +45,124 @@ export default async function ProjectsPage({ searchParams }: Props) {
     return qs ? `/projects?${qs}` : '/projects'
   }
 
+  const filterGroups: ProjectFilterGroup[] = [
+    {
+      label: 'Style',
+      allHref: buildHref({ style: undefined }),
+      allActive: !sp.style,
+      options: styles.map((opt) => ({
+        label: opt,
+        href: buildHref({ style: sp.style === opt ? undefined : opt }),
+        active: sp.style === opt,
+      })),
+    },
+    {
+      label: 'City',
+      allHref: buildHref({ city: undefined }),
+      allActive: !sp.city,
+      options: cities.map((opt) => ({
+        label: opt,
+        href: buildHref({ city: sp.city === opt ? undefined : opt }),
+        active: sp.city === opt,
+      })),
+    },
+    {
+      label: 'Size',
+      allHref: buildHref({ bhk: undefined }),
+      allActive: !sp.bhk,
+      options: bhks.map((opt) => ({
+        label: opt,
+        href: buildHref({ bhk: sp.bhk === opt ? undefined : opt }),
+        active: sp.bhk === opt,
+      })),
+    },
+  ]
+
+  const showcase: ShowcaseProject[] = filtered.map((p) => {
+    const urls = [
+      mediaUrl(p.heroImage),
+      mediaUrl(p.afterImage),
+      ...(p.gallery || []).map((g) => mediaUrl(g.image)),
+    ].filter((u): u is string => Boolean(u))
+    const unique = Array.from(new Set(urls))
+    return {
+      id: p.id,
+      slug: p.slug,
+      title: p.title,
+      city: p.city,
+      images: unique.map((src, i) => ({ src, alt: `${p.title} interior ${i + 1}` })),
+    }
+  })
+
   return (
     <>
       <JsonLd
         id="projects-schema"
         data={[
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }]),
-          { '@type': 'CollectionPage', name: 'Gracewood Industry Projects', description: 'Completed home interior projects across Tamil Nadu and Kerala.' },
+          {
+            '@type': 'CollectionPage',
+            name: 'Gracewood Industry Projects',
+            description: 'Completed home interior projects across Tamil Nadu and Kerala.',
+          },
         ]}
       />
       <PageHero
-        eyebrow="Completed projects"
+        titleTag="div"
         title={
           <>
-            Homes we’ve delivered, <em className="font-light italic text-brass-light">in their own words.</em>
+            <span className="border-b-2 border-white">Timely Project Completion</span>{' '}
+            <em>Ensuring Satisfaction</em>
           </>
         }
-        description="Every project below is a real home (shared with our clients’ consent). Open a case study to see the brief, materials, timeline and outcome, not just pretty photos."
-        crumbs={[{ name: 'Projects', path: '/projects' }]}
       />
 
-      <Section tone="canvas">
-        <Container>
-          <div className="space-y-3">
-            <FilterRow label="Style" options={styles} active={sp.style} buildHref={(v) => buildHref({ style: v })} paramKey="style" />
-            <FilterRow label="City" options={cities} active={sp.city} buildHref={(v) => buildHref({ city: v })} paramKey="city" />
-            <FilterRow label="Size" options={bhks} active={sp.bhk} buildHref={(v) => buildHref({ bhk: v })} paramKey="bhk" />
-          </div>
-          <p className="mt-5 text-sm text-muted">
-            Showing {filtered.length} of {projects.length} projects
+      <section className="bg-white pt-[35px] min-[992px]:pt-[70px]">
+        <Container className="mb-6 min-[992px]:mb-0">
+          <h1 className="mb-[25px] text-center text-[22px] font-bold leading-[28px] text-black min-[992px]:mb-[35px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px]">
+            {projects.length} Project Case Studies Across Tamil Nadu &amp; Kerala
+          </h1>
+          <p className="mx-auto max-w-[1320px] text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:text-base min-[576px]:leading-[26px]">
+            The case studies below show how we plan compact 2BHK apartments, spacious independent houses and coastal
+            villas, handling design, factory production and installation under one roof so interiors are delivered on
+            time and finished to last. Each concept is planned around how a family lives, manufactured on our own CNC
+            lines in Nagercoil and installed by our in-house team. Open a case study to see the brief, materials, planned
+            timeline and design approach, then book a free consultation to start planning yours. Images are design
+            visuals; final finishes and site conditions may vary. You can also filter the showcase by style, city or home
+            size to find a concept close to your own plan.
           </p>
-
-          {filtered.length ? (
-            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((p) => (
-                <ProjectCard key={p.id} project={p} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-6 rounded-card border border-dashed border-line bg-card p-10 text-center">
-              <p className="font-display text-xl text-ink">No projects match those filters yet.</p>
-              <Link href="/projects" className="mt-3 inline-flex text-sm font-semibold text-evergreen link-underline">
-                Clear filters
-              </Link>
-            </div>
-          )}
+          <div className="mt-8 flex justify-center">
+            <Link href="/contact#enquiry" className="dl-btn-main btn-sweep [--sweep-color:#996c9a]">
+              Get a Free Design Consultation
+            </Link>
+          </div>
         </Container>
-      </Section>
+      </section>
 
-      <CtaBand eyebrow="Your home next?" title="Let’s design a home you’ll want to show off too." />
+      {filtered.length ? (
+        <>
+          {styles.length > 1 || cities.length > 1 || bhks.length > 1 ? (
+            <ProjectFilters
+              groups={filterGroups}
+              activeCount={[sp.style, sp.city, sp.bhk].filter(Boolean).length}
+            />
+          ) : null}
+          <ProjectShowcase projects={showcase} />
+        </>
+      ) : (
+        <Container className="pb-16">
+          <div className="rounded-card border border-dashed border-line bg-card p-10 text-center">
+            <p className="font-display text-xl text-ink">No projects match those filters yet.</p>
+            <Link
+              href="/projects"
+              className="mt-3 inline-flex text-sm font-semibold text-[#814882] transition-colors hover:text-[#fcc524]"
+            >
+              Clear filters
+            </Link>
+          </div>
+        </Container>
+      )}
     </>
-  )
-}
-
-function FilterRow({
-  label,
-  options,
-  active,
-  buildHref,
-  paramKey,
-}: {
-  label: string
-  options: string[]
-  active?: string
-  buildHref: (value: string | undefined) => string
-  paramKey: string
-}) {
-  if (!options.length) return null
-  void paramKey
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="w-14 shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-muted">{label}</span>
-      <Link
-        href={buildHref(undefined)}
-        className={cn(
-          'inline-flex h-9 items-center rounded-full border px-3.5 text-sm font-medium transition-colors',
-          !active ? 'border-evergreen bg-evergreen text-canvas' : 'border-line bg-card text-body hover:border-evergreen/40',
-        )}
-      >
-        All
-      </Link>
-      {options.map((opt) => (
-        <Link
-          key={opt}
-          href={buildHref(active === opt ? undefined : opt)}
-          className={cn(
-            'inline-flex h-9 items-center rounded-full border px-3.5 text-sm font-medium transition-colors',
-            active === opt ? 'border-evergreen bg-evergreen text-canvas' : 'border-line bg-card text-body hover:border-evergreen/40',
-          )}
-        >
-          {opt}
-        </Link>
-      ))}
-    </div>
   )
 }
 

@@ -1,14 +1,16 @@
-import { ArrowRight, Check } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AutoRail } from '@/components/home/AutoRail'
+import { Fragment, type ReactNode } from 'react'
+import { BlogCarousel } from '@/components/home/BlogCarousel'
 import { CompletionSteps } from '@/components/home/CompletionSteps'
 import { HeroSlider, type HeroSlide } from '@/components/home/HeroSlider'
 import { HomeVideoBand } from '@/components/home/HomeVideoBand'
+import { ReadMoreText } from '@/components/home/ReadMoreText'
 import { StatCircles } from '@/components/home/StatCircles'
 import { TestimonialCarousel } from '@/components/home/TestimonialCarousel'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
+import { Price } from '@/components/ui/Price'
 import { Reveal } from '@/components/ui/Reveal'
 import { SmartImage } from '@/components/ui/SmartImage'
 import {
@@ -23,7 +25,7 @@ import {
   getVideos,
   one,
 } from '@/lib/data'
-import { cn, formatDate, formatLakh, initials, normalizeMediaUrl, savingPercent } from '@/lib/format'
+import { cn, formatLakh, initials, normalizeMediaUrl } from '@/lib/format'
 import { DEFAULT_HOME_BLOCKS, normalizeHomeBlocks, type HomeBlock } from '@/lib/home'
 import { buildMetadata, itemListSchema } from '@/lib/seo'
 
@@ -39,12 +41,59 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const dynamic = 'force-dynamic'
 
+/**
+ * D'LIFE `.btn` sizing ladder (1px purple border, no tracking): 38px/12px/r5/p9x15 base,
+ * 45px/13px/r8/p9x10 at ≥468, p9x20 at ≥992. Implemented as caller classes on the shared Button.
+ */
+const HOME_CTA_CLASS =
+  'h-[38px] !rounded-[5px] border border-evergreen px-[15px] py-[9px] text-[12px] tracking-normal min-[468px]:h-[45px] min-[468px]:!rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5'
+
 function paragraphs(body?: string | null): string[] {
   if (!body) return []
   return body
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean)
+}
+
+/** D'LIFE blog date format: "December 18, 2026". */
+function formatBlogDate(value?: string | Date | null): string {
+  if (!value) return ''
+  const d = typeof value === 'string' ? new Date(value) : value
+  if (Number.isNaN(d.getTime())) return ''
+  return new Intl.DateTimeFormat('en-US', { month: 'long', day: '2-digit', year: 'numeric' }).format(d)
+}
+
+/**
+ * D'LIFE `.MainHead.center`: full-bleed 1px hairline behind a white-backed centered heading.
+ * Placed outside `.container-page` so the rule spans the whole viewport.
+ */
+function CenterHead({
+  id,
+  className,
+  variant = 'default',
+  children,
+}: {
+  id?: string
+  className?: string
+  variant?: 'default' | 'process'
+  children: ReactNode
+}) {
+  const headingClass =
+    variant === 'process'
+      ? 'relative z-[1] mx-auto w-fit max-w-[calc(100%_-_16px)] bg-white px-5 text-center text-[22px] font-normal uppercase leading-[28px] text-black [text-wrap:wrap] min-[468px]:px-[25px] min-[468px]:text-[28px] min-[468px]:leading-[normal] min-[576px]:px-[30px] min-[576px]:text-[30px] min-[1200px]:px-10 min-[1200px]:text-[40px] min-[1700px]:text-[40px]'
+      : 'relative z-[1] mx-auto w-fit max-w-[calc(100%_-_16px)] bg-white px-5 text-center text-[26px] font-normal uppercase leading-[28px] text-black [text-wrap:wrap] min-[468px]:px-[25px] min-[468px]:text-[28px] min-[468px]:leading-[normal] min-[576px]:px-[30px] min-[576px]:text-[30px] min-[1200px]:px-10 min-[1200px]:text-[28px] min-[1700px]:text-[32px]'
+  return (
+    <div className={cn('relative text-center', className)}>
+      <span
+        aria-hidden="true"
+        className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-[rgba(112,112,112,0.2)]"
+      />
+      <h2 id={id} className={headingClass}>
+        {children}
+      </h2>
+    </div>
+  )
 }
 
 export default async function HomePage() {
@@ -54,7 +103,7 @@ export default async function HomePage() {
     getRooms(),
     getProjects(),
     getTestimonials(),
-    getBlogPosts({ limit: 4 }),
+    getBlogPosts({ limit: 12 }),
     getGalleryAlbums(),
     getVideos(),
     getHomePage(),
@@ -63,7 +112,6 @@ export default async function HomePage() {
   // Homepage layout comes from Admin → Content → Home Page (block builder); fall back to the built-in layout.
   const savedBlocks = normalizeHomeBlocks(homeDoc)
   const blocks: HomeBlock[] = savedBlocks.length ? savedBlocks : DEFAULT_HOME_BLOCKS
-  const hasDefaultEditorial = !savedBlocks.length
 
   const roomBySlug = (slug: string) => rooms.find((r) => r.slug === slug)
   const kitchen = roomBySlug('kitchen') ?? rooms[0]
@@ -80,7 +128,9 @@ export default async function HomePage() {
   const lowestLabel = formatLakh(cheapest?.offerPrice ?? 565000)
   const applyTokens = (value?: string | null) => (value ? value.replace(/\{lowestPrice\}/g, lowestLabel) : value)
 
-  const projectsStat = site.trustStats.find((s) => /project/i.test(s.label))?.value || '500+'
+  const projectFact = site.trustStats.find((s) => /project/i.test(s.label))
+  const projectsStat = projectFact?.value || '500+'
+  const projectsLabel = projectFact?.label || 'Projects delivered'
   const stats = [...site.trustStats]
   const extras = [
     { value: '40 Days', label: 'Project completion', note: null as string | null },
@@ -96,13 +146,18 @@ export default async function HomePage() {
     null
   const instagramUrl = site.instagram || 'https://www.instagram.com/gracewood_industry/'
 
-  const heroFallbackImages = [interiorImage ?? site.heroImage, site.heroImage ?? one(kitchen?.heroImage), one(kitchen?.heroImage) ?? site.heroImage]
+  const heroFallbackImages = [
+    interiorImage ?? site.heroImage,
+    site.heroImage ?? one(kitchen?.heroImage),
+    one(kitchen?.heroImage) ?? site.heroImage,
+    factoryImages[0] ?? site.heroImage ?? one(bedroom?.heroImage),
+  ]
   const defaultSlides: HeroSlide[] = [
     {
       image: heroFallbackImages[0],
       title: 'Factory-made interiors, built to fit your home.',
       badge: `Starting at ${lowestLabel}*`,
-      note: '*T&C Apply',
+      note: '*T&C Apply · Starting prices exclude GST, electrical points and civil work.',
       href: '/offers',
     },
     {
@@ -118,6 +173,13 @@ export default async function HomePage() {
       badge: 'Get a Free Estimate',
       note: 'Transparent factory-direct pricing with EMI options',
       href: '/estimate',
+    },
+    {
+      image: heroFallbackImages[3],
+      title: 'See how your interiors are made at our own CNC factory in Nagercoil.',
+      badge: 'Visit Our Factory',
+      note: 'Precision panel processing at 0.1 mm accuracy',
+      href: '/about',
     },
   ]
 
@@ -146,36 +208,107 @@ export default async function HomePage() {
     }))
   }
 
+  const uniformTileTitle =
+    'text-[28px] min-[390px]:text-[32px] min-[468px]:text-[46px] min-[576px]:text-[52px] min-[768px]:text-[64px] min-[992px]:text-[80px] min-[1700px]:text-[97px] font-black uppercase leading-[normal] tracking-normal text-white [text-shadow:none]'
   const mosaic = [
     {
       room: kitchen,
       label: 'Kitchen',
       slug: 'kitchen',
-      cls: 'col-span-2 h-[210px] sm:h-[270px] lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:h-auto',
-      titleCls: 'text-[34px] sm:text-[46px] lg:text-[54px] xl:text-[64px]',
+      cls: 'col-span-2 h-[195px] min-[768px]:h-[320px] min-[1681px]:h-[380px]',
+      titleCls: uniformTileTitle,
     },
     {
       room: bedroom,
       label: 'Bedroom',
       slug: 'bedroom',
-      cls: 'h-[156px] sm:h-[196px] lg:col-start-1 lg:row-start-2 lg:h-auto',
-      titleCls: 'text-[24px] sm:text-[32px] lg:text-[36px] xl:text-[44px]',
+      cls: 'h-[155px] min-[768px]:h-[320px] min-[1681px]:h-[380px]',
+      titleCls: uniformTileTitle,
     },
     {
       room: living,
       label: 'Living',
       slug: 'living-room',
-      cls: 'h-[156px] sm:h-[196px] lg:col-start-2 lg:row-start-2 lg:h-auto',
-      titleCls: 'text-[24px] sm:text-[32px] lg:text-[36px] xl:text-[44px]',
+      cls: 'h-[155px] min-[768px]:h-[320px] min-[1681px]:h-[380px]',
+      titleCls: uniformTileTitle,
     },
     {
       room: dining,
       label: 'Dining',
       slug: 'dining-room',
-      cls: 'col-span-2 h-[210px] sm:h-[270px] lg:col-span-1 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:h-auto',
-      titleCls: 'text-[34px] sm:text-[46px] lg:text-[52px] xl:text-[64px]',
+      cls: 'h-[195px] min-[768px]:h-[275px] min-[1200px]:h-[646px] min-[1681px]:h-[766px]',
+      titleCls: uniformTileTitle,
     },
   ]
+
+  const renderTile = (tile: (typeof mosaic)[number], i: number) => (
+    <Reveal
+      key={tile.slug}
+      direction="up"
+      delay={i * 0.1}
+      distance={70}
+      duration={0.65}
+      className={cn('group relative overflow-hidden bg-white', tile.cls)}
+    >
+      <Link href={`/products/${tile.slug}`} className="relative block h-full w-full">
+        <span className="absolute inset-0 block transition-all duration-500 ease-out group-hover:scale-110 group-hover:opacity-20">
+          <SmartImage
+            media={tile.room?.heroImage}
+            label={tile.room?.name ?? tile.label}
+            seed={tile.slug}
+            sizes="(min-width: 1200px) 55vw, 100vw"
+          />
+        </span>
+        <span
+          className={cn(
+            'pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center transition-colors duration-500 group-hover:text-[#814882]',
+            tile.titleCls,
+          )}
+        >
+          {tile.label}
+        </span>
+      </Link>
+    </Reveal>
+  )
+
+  const editorialBlock = blocks.find((b): b is Extract<HomeBlock, { type: 'editorial' }> => b.type === 'editorial')
+  const editorialIntroRow = editorialBlock?.rows[0] ?? null
+  const firstRoomsIndex = blocks.findIndex((b) => b.type === 'rooms')
+  const editorialIntro = editorialIntroRow ? (
+    <section
+      key={`editorial-intro-${firstRoomsIndex}`}
+      aria-label="About Gracewood Industry"
+      className="bg-[#f8f8f8] min-[468px]:hidden"
+    >
+      <div className="container-page">
+        <div className="flex flex-col">
+          <Reveal direction="up" distance={70} duration={0.7} className="pb-[20px] pt-[40px]">
+            <h2 className="mb-[35px] w-full text-center text-[22px] font-semibold uppercase leading-[18px] text-[#4c4c4c] [text-wrap:wrap]">
+              {editorialIntroRow.heading}
+            </h2>
+            <ReadMoreText
+              paragraphs={paragraphs(editorialIntroRow.body)}
+              wrapperClassName="[&>p+p]:mt-[10px]"
+              collapsedClassName="line-clamp-6"
+              expandedClassName="[&>p+p]:mt-[10px]"
+              paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4c4c4c] [text-wrap:wrap]"
+              buttonClassName="mt-0 block self-start"
+            />
+          </Reveal>
+          <Reveal direction="up" delay={0.12} distance={80} duration={0.75} className="pb-[30px]">
+            <div className="relative aspect-[1280/618] w-full overflow-hidden bg-[#2b172c]">
+              <SmartImage
+                media={editorialIntroRow.image ?? interiorImage}
+                label={editorialIntroRow.heading}
+                seed="editorial-intro"
+                sizes="100vw"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  ) : null
 
   const homeGraph: Record<string, unknown>[] = [
     itemListSchema(
@@ -191,172 +324,163 @@ export default async function HomePage() {
 
       case 'stats':
         return (
-          <section key={`stats-${index}`} aria-labelledby="home-stats-heading" className="bg-white pb-4 pt-9 md:pb-5 md:pt-12">
+          <section
+            key={`stats-${index}`}
+            aria-labelledby="home-stats-heading"
+            className="bg-white pb-[14px] pt-10 min-[576px]:pb-[35px] min-[576px]:pt-[55px]"
+          >
+            <h2
+              id="home-stats-heading"
+              className="mx-auto mb-[25px] w-full px-5 text-center text-[18px] font-normal uppercase leading-[28px] text-black min-[468px]:text-[28px] min-[468px]:leading-[normal] min-[768px]:mb-[35px] min-[1200px]:px-10"
+            >
+              {block.heading}
+            </h2>
             <div className="container-page">
-              <Reveal direction="up" distance={40} duration={0.6}>
-                <h2
-                  id="home-stats-heading"
-                  className="text-center font-display text-[21px] font-normal uppercase leading-tight text-black sm:text-[25px] lg:text-[28px]"
-                >
-                  {block.heading}
-                </h2>
-              </Reveal>
               <StatCircles stats={stats.slice(0, 6)} />
             </div>
           </section>
         )
 
-      case 'packages':
+      case 'packages': {
         if (!packages.length) return null
         return (
-          <section key={`packages-${index}`} id="offers" aria-labelledby="offers-heading" className="bg-white pb-8 pt-8 md:pb-11 md:pt-10">
+          <section key={`packages-${index}`} id="offers" aria-labelledby="offers-heading" className="bg-white pb-[15px] pt-[14px] min-[576px]:pb-10 min-[576px]:pt-[35px]">
+            <CenterHead id="offers-heading" className="mb-5 min-[768px]:mb-[45px]">
+              {block.heading}
+            </CenterHead>
             <div className="container-page">
-              <Reveal direction="up" distance={50} duration={0.6}>
-                <h2 id="offers-heading" className="dl-heading">
-                  <span>{block.heading}</span>
-                </h2>
-              </Reveal>
-              {block.intro ? (
-                <p className="mx-auto -mt-2 mb-7 max-w-2xl text-center text-[14px] leading-relaxed text-[#4c4c4c]">{applyTokens(block.intro)}</p>
-              ) : null}
-              <AutoRail className="lg:gap-7">
-                {packages.slice(0, block.limit).map((pkg, i) => {
-                  const save = savingPercent(pkg.originalPrice, pkg.offerPrice)
-                  return (
-                    <Reveal key={pkg.id} direction="up" delay={i * 0.12} distance={70} duration={0.65} className="h-full">
-                      <Link
-                        href={`/offers/${pkg.slug}`}
-                        className="group flex h-full flex-col bg-white shadow-[0_3px_25px_rgba(0,0,0,0.1)] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.16)]"
-                      >
-                        <div className="pack-shine relative aspect-[536/358] overflow-hidden bg-[#2b172c]">
-                          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
-                            <SmartImage
-                              media={pkg.heroImage}
-                              label={pkg.title}
-                              seed={pkg.slug}
-                              sizes="(min-width: 1024px) 33vw, 84vw"
-                            />
-                          </div>
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
-                          <div className="absolute inset-x-0 bottom-0 z-10 mx-auto flex min-h-[84px] w-fit min-w-[210px] max-w-[84%] flex-col items-center justify-center bg-white/70 px-5 py-2.5 text-center uppercase text-black">
-                            {pkg.eyebrow ? <span className="text-[13px] font-light leading-snug sm:text-[15px]">{pkg.eyebrow}</span> : null}
-                            <h3 className="mt-0.5 text-[23px] font-medium leading-tight tracking-[0.01em] text-black sm:text-[27px]">{pkg.title}</h3>
-                          </div>
-                        </div>
-                        <div className="flex flex-1 flex-col px-4 pb-6 pt-5 text-center">
-                          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                            <span className="text-[13px] uppercase tracking-[0.04em] text-[#4c4c4c] xl:text-[15px]">Offer</span>
-                            <span className="text-[18px] text-[#4c4c4c] line-through decoration-1 xl:text-[21px]">{formatLakh(pkg.originalPrice)}</span>
-                            <span className="text-[22px] font-semibold text-[#814882] xl:text-[25px]">{formatLakh(pkg.offerPrice)}*</span>
-                          </div>
-                          <p className="mt-2 text-[13.5px] leading-relaxed text-[#4c4c4c]">{pkg.tagline}</p>
-                          <p className="mt-1 text-[12px] text-[#818285]">
-                            {pkg.bhk}
-                            {pkg.people ? ` · ${pkg.people}` : ''}
-                            {save ? ` · Save ${save}%` : ''}
-                          </p>
-                          <span className="mt-4 inline-flex items-center justify-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-[#814882]">
-                            View Package <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                          </span>
-                        </div>
-                      </Link>
-                    </Reveal>
-                  )
-                })}
-              </AutoRail>
-              {block.ctaLabel ? (
-                <Reveal direction="up" delay={0.15} distance={40} duration={0.55} className="mt-7 flex justify-center">
-                  <Link
-                    href={block.ctaHref || '/offers'}
-                    className="inline-flex h-11 items-center justify-center rounded-[8px] border border-evergreen px-6 text-[13px] font-medium uppercase tracking-[0.06em] text-evergreen transition-all duration-300 hover:bg-evergreen hover:text-white"
-                  >
-                    {block.ctaLabel}
-                  </Link>
-                </Reveal>
-              ) : null}
-            </div>
-          </section>
-        )
-
-      case 'rooms':
-        return (
-          <section key={`rooms-${index}`} id="what-we-do" aria-labelledby="what-we-do-heading" className="bg-white pb-10 pt-6 md:pb-14 md:pt-8">
-            <div className="container-page">
-              <Reveal direction="up" distance={50} duration={0.6}>
-                <h2 id="what-we-do-heading" className="dl-heading">
-                  <span>{block.heading}</span>
-                </h2>
-              </Reveal>
-              <div className="grid grid-cols-2 gap-[6px] lg:h-[640px] lg:grid-cols-3 lg:grid-rows-2 xl:h-[700px]">
-                {mosaic.map((tile, i) => (
+              <div className="grid grid-cols-1 min-[769px]:grid-cols-2 min-[992px]:grid-cols-3 min-[992px]:gap-3">
+                {packages.slice(0, block.limit).map((pkg, i) => (
                   <Reveal
-                    key={tile.slug}
+                    key={pkg.id}
                     direction="up"
-                    delay={i * 0.1}
+                    delay={i * 0.12}
                     distance={70}
                     duration={0.65}
-                    className={cn('group relative overflow-hidden bg-white', tile.cls)}
+                    className="h-full py-[10px] min-[769px]:p-[10px] min-[992px]:p-0"
                   >
-                    <Link href={`/products/${tile.slug}`} className="relative block h-full w-full">
-                      <span className="absolute inset-0 transition-all duration-500 ease-out group-hover:scale-110 group-hover:opacity-20">
+                    <Link
+                      href={`/offers/${pkg.slug}`}
+                      className="group flex h-full flex-col bg-white text-center text-black"
+                    >
+                      <div className="pack-shine relative h-[258px] overflow-hidden bg-[#2b172c] after:bg-[linear-gradient(to_right,rgba(255,255,255,0)_0%,rgba(255,255,255,0.5)_100%)] min-[576px]:h-[266px] min-[992px]:h-[280px] min-[1441px]:h-[335px] min-[1600px]:h-[355px]">
                         <SmartImage
-                          media={tile.room?.heroImage}
-                          label={tile.room?.name ?? tile.label}
-                          seed={tile.slug}
-                          sizes="(min-width: 1024px) 55vw, 100vw"
+                          media={pkg.heroImage}
+                          label={pkg.title}
+                          seed={pkg.slug}
+                          sizes="(min-width: 992px) 33vw, (min-width: 769px) 50vw, 100vw"
                         />
-                      </span>
-                      <span
-                        className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent transition-opacity duration-500 group-hover:opacity-0"
-                        aria-hidden="true"
-                      />
-                      <span
-                        className={cn(
-                          'absolute inset-0 flex items-center justify-center px-3 text-center font-display font-black uppercase tracking-[0.03em] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.45)] transition-all duration-500 group-hover:text-[#814882] group-hover:drop-shadow-none',
-                          tile.titleCls,
-                        )}
-                      >
-                        {tile.label}
-                      </span>
+                        <div className="absolute inset-x-0 bottom-0 z-10 mx-auto flex min-h-[80px] w-fit min-w-[192px] max-w-[92%] items-center justify-center bg-white/65 px-[13px] pb-[10px] pt-[18px] text-center uppercase text-black min-[576px]:min-h-[100px] min-[576px]:min-w-[235px] min-[992px]:min-h-[110px] min-[992px]:min-w-[265px]">
+                          <div className="flex flex-col items-center py-1">
+                            {pkg.eyebrow ? (
+                              <div className="text-[17px] font-normal leading-[normal] min-[576px]:text-[20px] min-[992px]:text-[23px] min-[1200px]:text-[26px]">
+                                {pkg.eyebrow}
+                              </div>
+                            ) : null}
+                            <h3 className="text-[23px] font-black leading-[normal] text-black min-[576px]:text-[26px] min-[992px]:text-[30px] min-[1200px]:text-[35px]">
+                              {pkg.title}
+                            </h3>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="relative px-[15px] pb-[28px] pt-[22px] text-center before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:h-[225px] before:shadow-[0_3px_25px_rgba(0,0,0,0.1)] before:content-[''] min-[992px]:pb-[35px] min-[992px]:pt-[25px]">
+                        <div className="relative mb-[5px] flex items-center justify-center">
+                          <span className="mr-[15px] text-[14px] uppercase leading-[normal] text-[#4c4c4c] min-[576px]:text-[17px] min-[1200px]:text-[15px] min-[1441px]:text-[17px]">
+                            Offer
+                          </span>
+                          <div className="flex items-center">
+                            <Price
+                              value={pkg.originalPrice}
+                              className="relative mr-[17px] text-[17px] text-[#4c4c4c] after:absolute after:left-0 after:top-1/2 after:h-[2px] after:w-full after:-translate-y-1/2 after:rotate-[10deg] after:bg-[#d80f0f] after:content-[''] min-[576px]:text-[20px] min-[992px]:text-[23px] min-[1200px]:text-[22px] min-[1441px]:text-[26px]"
+                              unitClassName="ml-2 text-[11px] min-[576px]:text-[13px] min-[992px]:text-[15px] min-[1200px]:text-[17px]"
+                            />
+                            <Price
+                              value={pkg.offerPrice}
+                              unitSuffix="*"
+                              className="text-[21px] font-semibold text-[#814882] min-[576px]:text-[24px] min-[992px]:text-[27px] min-[1200px]:text-[25px] min-[1441px]:text-[31px]"
+                              unitClassName="ml-2 font-normal text-[14px] min-[576px]:text-[16px] min-[992px]:text-[19px] min-[1200px]:text-[21px]"
+                            />
+                          </div>
+                        </div>
+                        {pkg.tagline ? (
+                          <p className="m-0 text-[12px] uppercase leading-[normal] text-black min-[576px]:text-[13px] min-[992px]:text-[14px] min-[1441px]:text-[16px]">
+                            {pkg.tagline}
+                          </p>
+                        ) : null}
+                      </div>
                     </Link>
                   </Reveal>
                 ))}
               </div>
-              {block.ctaLabel ? (
-                <Reveal direction="up" delay={0.1} distance={40} duration={0.55} className="mt-7 flex justify-center md:mt-8">
-                  <ButtonLink
-                    href={block.ctaHref || '/contact'}
-                    variant="primary"
-                    className="h-auto min-h-[42px] max-w-full whitespace-normal px-5 py-2.5 text-center text-[13px] leading-snug"
-                  >
-                    {block.ctaLabel}
-                  </ButtonLink>
-                </Reveal>
-              ) : null}
             </div>
           </section>
+        )
+      }
+
+      case 'rooms':
+        return (
+          <Fragment key={`rooms-${index}`}>
+            {index === firstRoomsIndex ? editorialIntro : null}
+            <section
+              id="what-we-do"
+              aria-labelledby="what-we-do-heading"
+              className="bg-white pb-5 pt-[25px] min-[576px]:pb-[30px] min-[576px]:pt-[45px]"
+            >
+              <CenterHead id="what-we-do-heading" className="mb-[25px] min-[768px]:mb-[70px]">
+                {block.heading}
+              </CenterHead>
+              <div className="container-page">
+                <div className="grid grid-cols-1 gap-[3px] min-[576px]:gap-[6px] min-[1200px]:grid-cols-[calc(70%_-_3px)_calc(30%_-_3px)]">
+                  <div className="grid grid-cols-2 gap-[3px] min-[576px]:gap-[6px]">{mosaic.slice(0, 3).map(renderTile)}</div>
+                  {renderTile(mosaic[3], 3)}
+                </div>
+                {block.ctaLabel ? (
+                  <Reveal direction="up" delay={0.1} distance={40} duration={0.55} className="mt-[15px] flex justify-center min-[468px]:mt-[35px]">
+                    <ButtonLink href={block.ctaHref || '/contact'} variant="primary" className={HOME_CTA_CLASS}>
+                      {block.ctaLabel}
+                    </ButtonLink>
+                  </Reveal>
+                ) : null}
+              </div>
+            </section>
+          </Fragment>
         )
 
       case 'process':
         return (
-          <section key={`process-${index}`} aria-labelledby="completion-heading" className="bg-white pb-10 pt-6 md:pb-14 md:pt-8">
-            <div className="container-page">
-              <Reveal direction="up" distance={50} duration={0.6}>
-                <h2 id="completion-heading" className="dl-heading dl-heading-lg">
-                  <span>
-                    {block.headingPrefix}{' '}
-                    {block.headingAccent ? <span className="accent">{block.headingAccent}</span> : null}
-                  </span>
-                </h2>
-              </Reveal>
-              <Reveal direction="up" distance={60} duration={0.65}>
-                <CompletionSteps steps={block.steps} />
-              </Reveal>
-              {block.note ? (
-                <Reveal direction="up" delay={0.1} distance={30} duration={0.5}>
-                  <p className="mt-6 text-center text-[11px] text-[#818285]">{block.note}</p>
-                </Reveal>
+          <section
+            key={`process-${index}`}
+            aria-labelledby="completion-heading"
+            className="bg-white pb-[25px] pt-[20px] min-[576px]:pb-[45px] min-[576px]:pt-[30px]"
+          >
+            <CenterHead
+              id="completion-heading"
+              variant="process"
+              className="mb-[25px] min-[768px]:mb-[35px]"
+            >
+              {block.headingPrefix}{' '}
+              {block.headingAccent ? (
+                <span className="block font-semibold text-[#814882] min-[576px]:inline-block min-[576px]:font-normal">
+                  {block.headingAccent.replace(/\*$/, '')}
+                  {/\*$/.test(block.headingAccent) ? (
+                    <>
+                      <span
+                        className="cursor-help"
+                        title="Applies to standard 2BHK home interiors; final duration depends on scope, site readiness and approvals."
+                      >
+                        *
+                      </span>
+                      <span className="sr-only">
+                        {' '}
+                        Applies to standard 2BHK home interiors; final duration depends on scope, site readiness and approvals.
+                      </span>
+                    </>
+                  ) : null}
+                </span>
               ) : null}
+            </CenterHead>
+            <div className="container-page">
+              <CompletionSteps steps={block.steps} />
             </div>
           </section>
         )
@@ -364,59 +488,77 @@ export default async function HomePage() {
       case 'editorial':
         if (!block.rows.length) return null
         return (
-          <section key={`editorial-${index}`} aria-label="About Gracewood Industry" className="bg-white py-8 md:py-12">
-            <div className="container-page space-y-10 md:space-y-16">
-              {block.rows.map((row, i) => {
-                const imageLeft = i % 2 === 1
-                const img = row.image ?? (imageLeft ? editorialFactoryImage : interiorImage)
-                const caption = row.imageCaption || (hasDefaultEditorial && imageLeft ? 'Own Factory. Own Team.' : null)
-                const textCol = (
-                  <Reveal key="text" direction="up" distance={80} duration={0.7}>
-                    <h2 className="dl-heading-left">{row.heading}</h2>
-                    <div className="mt-4 space-y-4 text-[14.5px] leading-[1.78] text-[#4c4c4c] md:text-[15px]">
-                      {paragraphs(row.body).map((p, pi) => (
-                        <p key={pi}>{p}</p>
-                      ))}
-                    </div>
-                    {row.ctaLabel ? (
-                      <ButtonLink href={row.ctaHref || '/contact'} variant="primary" className="mt-6 h-[42px] px-6 text-[13px]">
-                        {row.ctaLabel}
-                      </ButtonLink>
-                    ) : null}
-                  </Reveal>
-                )
-                const imageCol = (
-                  <Reveal
-                    key="image"
-                    direction="up"
-                    delay={0.12}
-                    distance={90}
-                    duration={0.75}
-                    className={cn('group relative aspect-[4/3] overflow-hidden', caption ? 'bg-[#2b172c]' : 'bg-sand')}
-                  >
-                    <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-                      <SmartImage
-                        media={img}
-                        label={caption || row.heading}
-                        seed={imageLeft ? 'editorial-factory' : 'editorial-interiors'}
-                        sizes="(min-width: 1024px) 55vw, 100vw"
+          <section key={`editorial-${index}`} aria-label="About Gracewood Industry" className="bg-[#f8f8f8]">
+            {block.rows.map((row, i) => {
+              const imageLeft = i % 2 === 1
+              const img = row.image ?? (imageLeft ? editorialFactoryImage : interiorImage)
+              const bodyParagraphs = paragraphs(row.body)
+              const textCol = (
+                <Reveal
+                  key="text"
+                  direction="up"
+                  distance={70}
+                  duration={0.7}
+                  className={cn(
+                    'flex w-full flex-col justify-center pt-[40px] pb-[45px] min-[468px]:py-[45px] min-[1200px]:w-1/2 min-[1200px]:py-[25px]',
+                    imageLeft ? 'min-[1200px]:pl-[60px]' : 'min-[1200px]:pr-[60px]',
+                  )}
+                >
+                  <h2 className="mb-[25px] w-full text-center text-[26px] font-normal uppercase leading-[28px] text-black [text-wrap:wrap] min-[468px]:text-[28px] min-[468px]:leading-[normal] min-[576px]:text-left min-[768px]:mb-[35px]">
+                    {row.heading}
+                  </h2>
+                  {i === 0 ? (
+                    <ReadMoreText
+                      paragraphs={bodyParagraphs}
+                      wrapperClassName="min-[576px]:[&>p+p]:mt-[10px] min-[1200px]:pr-3"
+                      collapsedClassName="line-clamp-6 min-[576px]:line-clamp-none"
+                      expandedClassName="[&>p+p]:mt-[10px]"
+                      paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4c4c4c] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
+                      buttonClassName="mt-0 block self-start min-[576px]:hidden"
+                    />
+                  ) : (
+                    <>
+                      <ReadMoreText
+                        paragraphs={bodyParagraphs}
+                        wrapperClassName="min-[1200px]:max-h-[130px] min-[1200px]:overflow-y-auto min-[1200px]:pr-[12px] min-[1200px]:[&>p+p]:mt-0"
+                        collapsedClassName="line-clamp-6 min-[1200px]:line-clamp-none"
+                        expandedClassName="[&>p+p]:mt-[10px] min-[1200px]:[&>p+p]:mt-0"
+                        paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4c4c4c] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
+                        buttonClassName="mt-0 block self-start min-[1200px]:hidden"
                       />
-                    </div>
-                    {caption ? (
-                      <>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" aria-hidden="true" />
-                        <p className="absolute inset-x-0 bottom-5 px-5 text-center text-[20px] font-semibold uppercase tracking-[0.03em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] md:bottom-7 md:text-[27px]">
-                          {caption}
-                        </p>
-                      </>
-                    ) : null}
-                  </Reveal>
-                )
-                return (
-                  <div
-                    key={i}
-                    className={cn('grid items-center gap-7 lg:gap-14', imageLeft ? 'lg:grid-cols-[1.06fr_0.94fr]' : 'lg:grid-cols-[0.94fr_1.06fr]')}
-                  >
+                      {row.ctaLabel ? (
+                        <ButtonLink
+                          href={row.ctaHref || '/contact'}
+                          variant="primary"
+                          className={cn(HOME_CTA_CLASS, 'mt-[25px] self-center min-[468px]:mt-[35px] min-[992px]:mt-[55px] min-[1200px]:self-start')}
+                        >
+                          {row.ctaLabel}
+                        </ButtonLink>
+                      ) : null}
+                    </>
+                  )}
+                </Reveal>
+              )
+              const imageCol = (
+                <Reveal
+                  key="image"
+                  direction="up"
+                  delay={0.12}
+                  distance={80}
+                  duration={0.75}
+                  className="relative aspect-[895/680] max-h-[260px] w-full overflow-hidden bg-[#2b172c] max-[467px]:hidden min-[992px]:max-h-[450px] min-[1200px]:max-h-none min-[1200px]:w-1/2"
+                >
+                  <SmartImage
+                    media={img}
+                    label={row.heading}
+                    seed={imageLeft ? 'editorial-factory' : 'editorial-interiors'}
+                    sizes="(min-width: 1200px) 50vw, 100vw"
+                  />
+                </Reveal>
+              )
+              return (
+                <div key={i} className={cn('container-page', i === 0 && 'max-[467px]:hidden')}>
+                  <div className="flex flex-wrap items-center">
                     {imageLeft ? (
                       <>
                         {imageCol}
@@ -429,26 +571,32 @@ export default async function HomePage() {
                       </>
                     )}
                   </div>
-                )
-              })}
-            </div>
+                </div>
+              )
+            })}
           </section>
         )
 
       case 'testimonials': {
         const items = testimonialItemsFor(block.limit)
         if (!items.length) return null
+        const legacyCustomerClaim = !block.countLabel && /^satisfied\s+customers$/i.test(block.title)
+        const customerPrefix = legacyCustomerClaim ? projectsStat : block.countLabel || projectsStat
+        const customerTitle = legacyCustomerClaim ? projectsLabel : block.title
         return (
-          <section key={`testimonials-${index}`} aria-labelledby="customers-heading" className="bg-white py-8 md:py-14">
+          <section
+            key={`testimonials-${index}`}
+            aria-labelledby="customers-heading"
+            className="bg-white pb-[45px] pt-[45px] min-[575px]:pb-[65px] min-[575px]:pt-[65px] min-[992px]:pb-[100px] min-[992px]:pt-[90px]"
+          >
             <div className="container-page">
-              <Reveal direction="up" distance={50} duration={0.6}>
-                <h2
-                  id="customers-heading"
-                  className="text-center font-display text-[24px] font-normal uppercase leading-tight text-black sm:text-[28px] lg:text-[31px]"
-                >
-                  <span className="font-medium text-[#814882]">{block.countLabel || projectsStat}</span> {block.title}
-                </h2>
-              </Reveal>
+              <h2
+                id="customers-heading"
+                className="mb-[25px] text-center text-[22px] font-normal uppercase leading-[28px] text-black [text-wrap:wrap] min-[468px]:text-[25px] min-[468px]:leading-[normal] min-[575px]:text-[28px] min-[768px]:mb-[35px] min-[768px]:text-[32px] min-[992px]:text-[36px] min-[1200px]:text-[40px]"
+              >
+                <span className="block font-normal text-[#814882] min-[576px]:inline">{customerPrefix}</span>{' '}
+                {customerTitle}
+              </h2>
               <TestimonialCarousel items={items} />
             </div>
           </section>
@@ -474,22 +622,37 @@ export default async function HomePage() {
         }
         if (!videos.length) return null
         return (
-          <section key={`video-${index}`} aria-label="Gracewood videos" className="relative isolate h-[260px] overflow-hidden bg-[#2b172c] md:h-[400px]">
-            <div className="absolute inset-0">
-              <SmartImage
-                media={factoryImages[1] ?? factoryImages[0] ?? interiorImage}
-                label="Inside the Gracewood factory"
-                seed="video-band"
-                sizes="100vw"
-              />
+          <section key={`video-${index}`} aria-label="Gracewood videos" className="relative bg-white">
+            <div className="container-page">
+              <div className="relative isolate h-[285px] w-full overflow-hidden bg-[#2b172c] text-white min-[575px]:h-[350px] min-[768px]:h-[450px] min-[992px]:h-[550px] min-[1200px]:h-[650px] min-[1390px]:h-[750px]">
+                <div className="absolute inset-0">
+                  <SmartImage
+                    media={factoryImages[1] ?? factoryImages[0] ?? interiorImage}
+                    label="Inside the Gracewood factory"
+                    seed="video-band"
+                    sizes="(min-width: 1390px) 1320px, 100vw"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
+                <Link
+                  href="/videos"
+                  className="group/play absolute inset-0 z-10 flex flex-col items-center justify-center px-5 text-center"
+                >
+                  <span className="gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#814882] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="ml-[2px] h-auto w-[11px] fill-current min-[575px]:w-[12px] min-[992px]:w-[14px] min-[1200px]:w-[16px] min-[1390px]:w-[19px] min-[1681px]:w-[22px]"
+                    >
+                      <path d="M6 3.5v17l14-8.5-14-8.5Z" />
+                    </svg>
+                  </span>
+                  <span className="relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#814882] group-hover/play:after:bg-[#814882] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]">
+                    Watch Our Story
+                  </span>
+                </Link>
+              </div>
             </div>
-            <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
-            <Link href="/videos" className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-white">
-              <span className="grid size-[74px] place-items-center rounded-full bg-white/95 text-[#814882] shadow-[0_8px_30px_rgba(0,0,0,0.3)] transition-transform hover:scale-105">
-                <span className="ml-1 block size-0 border-y-[10px] border-l-[16px] border-y-transparent border-l-[#814882]" aria-hidden="true" />
-              </span>
-              <span className="text-[13px] font-medium uppercase tracking-[0.22em]">Watch Our Story</span>
-            </Link>
           </section>
         )
       }
@@ -499,126 +662,129 @@ export default async function HomePage() {
         const pics = custom.length
           ? custom
           : [
-              { image: factoryImages[0] ?? one(kitchen?.heroImage) ?? null, caption: 'Unit 1 · CNC' },
-              { image: factoryImages[1] ?? one(bedroom?.heroImage) ?? null, caption: 'Unit 2 · Assembly' },
+              { image: factoryImages[0] ?? one(kitchen?.heroImage) ?? null, caption: 'Production Unit - 1' },
+              { image: factoryImages[1] ?? one(bedroom?.heroImage) ?? null, caption: 'Production Unit - 2' },
             ]
         return (
-          <section key={`factory-${index}`} aria-labelledby="factory-heading" className="bg-[#f8f8f8] py-11 md:py-20">
-            <div className="container-page grid items-center gap-9 lg:grid-cols-12 lg:gap-10">
-              <Reveal direction="up" distance={80} duration={0.7} className="lg:col-span-5">
-                <h2 id="factory-heading" className="dl-heading-left">
-                  {block.heading}
-                </h2>
-                <div className="mt-4 space-y-4 text-[14px] leading-[1.78] text-[#4c4c4c] md:text-[15px]">
-                  {paragraphs(block.body).map((p, pi) => (
-                    <p key={pi}>{p}</p>
-                  ))}
-                </div>
-                {block.checklist.length ? (
-                  <ul className="mt-5 space-y-2.5 text-[14px] text-[#4c4c4c]">
-                    {block.checklist.map((t) => (
-                      <li key={t} className="flex items-start gap-2.5">
-                        <Check className="mt-1 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
-                        <span>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-                {block.ctaLabel ? (
-                  <ButtonLink
-                    href={block.ctaHref || '/contact'}
-                    variant="primary"
-                    className="mt-6 h-auto min-h-[42px] max-w-full whitespace-normal px-5 py-2.5 text-center text-[13px] leading-snug"
+          <section
+            key={`factory-${index}`}
+            aria-labelledby="factory-heading"
+            className="bg-[#f8f8f8] py-[45px] min-[575px]:py-[65px] min-[992px]:py-[95px] min-[1200px]:pb-[120px] min-[1200px]:pt-[105px]"
+          >
+            <div className="container-page">
+              <div className="grid items-center gap-y-[20px] min-[992px]:grid-cols-[541fr_721fr] min-[992px]:gap-x-[58px] min-[992px]:gap-y-0">
+                <Reveal direction="up" distance={70} duration={0.7}>
+                  <h2
+                    id="factory-heading"
+                    className="mb-[10px] text-center text-[24px] font-normal uppercase leading-[normal] text-black [text-wrap:wrap] min-[575px]:mb-[15px] min-[575px]:text-left min-[575px]:text-[27px] min-[992px]:mb-[22px] min-[992px]:text-[29px] min-[1200px]:mb-[30px] min-[1200px]:text-[33px] min-[1681px]:text-[37px]"
                   >
-                    {block.ctaLabel}
-                  </ButtonLink>
-                ) : null}
-              </Reveal>
+                    {block.heading}
+                  </h2>
+                  <ReadMoreText
+                    paragraphs={paragraphs(block.body)}
+                    collapsedClassName="line-clamp-6 overflow-hidden"
+                    expandedClassName="[&>p+p]:mt-[5px]"
+                    paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4c4c4c] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
+                    buttonClassName="mt-[5px] block"
+                  />
+                  {block.ctaLabel ? (
+                    <div className="mt-[25px] flex justify-center min-[468px]:mt-[35px] min-[576px]:justify-start min-[992px]:mt-[55px]">
+                      <ButtonLink href={block.ctaHref || '/contact'} variant="primary" className={HOME_CTA_CLASS}>
+                        {block.ctaLabel}
+                      </ButtonLink>
+                    </div>
+                  ) : null}
+                </Reveal>
 
-              <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:col-span-7">
-                {pics.slice(0, 2).map((pic, i) => (
-                  <Reveal
-                    key={i}
-                    direction="up"
-                    delay={0.12 + i * 0.12}
-                    distance={90}
-                    duration={0.75}
-                    className={cn(
-                      'group relative aspect-square overflow-hidden bg-white shadow-[0_6px_24px_rgba(0,0,0,0.08)]',
-                      i === 1 && 'mt-6 lg:mt-10',
-                    )}
-                  >
-                    <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]">
+                <div className="grid grid-cols-1 gap-[3px] min-[576px]:grid-cols-2 min-[576px]:gap-[10px] min-[992px]:gap-[20px]">
+                  {pics.slice(0, 2).map((pic, i) => (
+                    <Reveal
+                      key={i}
+                      direction="up"
+                      delay={0.12 + i * 0.12}
+                      distance={80}
+                      duration={0.75}
+                      className="group relative aspect-square w-full overflow-hidden bg-white"
+                    >
                       <SmartImage
                         media={pic.image}
-                        label={pic.caption || (i === 0 ? 'CNC production unit' : 'Assembly and finishing unit')}
+                        label={pic.caption || (i === 0 ? 'Production unit 1' : 'Production unit 2')}
                         seed={`factory-unit-${i}`}
-                        sizes="(min-width: 1024px) 28vw, 50vw"
+                        sizes="(min-width: 992px) 28vw, (min-width: 576px) 50vw, 100vw"
+                        className="object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.08]"
                       />
-                    </div>
-                    {pic.caption ? (
-                      <>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" aria-hidden="true" />
-                        <p className="absolute bottom-3 right-4 text-[10px] font-medium uppercase tracking-[0.16em] text-white md:text-[12px]">
+                      {pic.caption ? (
+                        <span className="pointer-events-none absolute bottom-[19px] right-[26px] text-right text-[12px] font-normal leading-none text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.85),0_0_8px_rgba(0,0,0,0.55)] min-[768px]:bottom-[28px] min-[768px]:right-[38px] min-[768px]:text-[14px]">
                           {pic.caption}
-                        </p>
-                      </>
-                    ) : null}
-                  </Reveal>
-                ))}
+                        </span>
+                      ) : null}
+                    </Reveal>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
         )
       }
 
-      case 'blogs':
-        if (!blog.docs.length) return null
+      case 'blogs': {
+        const docs = blog.docs.slice(0, Math.max(5, block.limit))
+        if (!docs.length) return null
+        const cards = docs.map((post, i) => (
+          <Reveal key={post.id} direction="up" delay={Math.min(i, 4) * 0.1} distance={70} duration={0.65} className="h-full">
+            <Link href={`/blog/${post.slug}`} className="group block h-full">
+              <div className="relative h-[180px] overflow-hidden bg-sand min-[768px]:h-[210px] min-[1200px]:h-[255px]">
+                <SmartImage
+                  media={post.heroImage}
+                  label={post.title}
+                  seed={post.slug}
+                  sizes="(min-width: 992px) 33vw, (min-width: 576px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.08]"
+                />
+              </div>
+              <h3 className="mb-2 mt-3 line-clamp-2 text-[16px] font-normal leading-[normal] text-[#1c1c1c] [text-wrap:wrap] min-[768px]:mb-3 min-[768px]:mt-4 min-[768px]:text-[18px] min-[1200px]:mb-[18px] min-[1200px]:mt-6 min-[1200px]:text-[20px] min-[1441px]:mb-[26px] min-[1441px]:mt-[34px] min-[1441px]:text-[22px] min-[1681px]:mb-[32px] min-[1681px]:mt-[42px] min-[1681px]:text-[24px]">
+                {post.title}
+              </h3>
+              <div className="flex items-center justify-between border-t border-[#e6e6e6] pt-2 min-[768px]:pt-2.5 min-[1200px]:pt-[15px] min-[1441px]:pt-5">
+                <span className="text-[13px] leading-[normal] text-[#814882] min-[768px]:text-[14px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1681px]:text-[18px]">
+                  {formatBlogDate(post.publishedAt)}
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+        ))
         return (
-          <section key={`blogs-${index}`} aria-labelledby="blogs-heading" className="bg-white py-11 md:py-20">
+          <section
+            key={`blogs-${index}`}
+            aria-labelledby="blogs-heading"
+            className="bg-white py-[45px] min-[575px]:py-[60px] min-[992px]:pb-[90px] min-[992px]:pt-[75px]"
+          >
             <div className="container-page">
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-4 overflow-x-clip md:mb-9">
-                <Reveal direction="right" distance={80} duration={0.65}>
-                  <h2 id="blogs-heading" className="dl-heading-left">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 overflow-x-clip min-[575px]:mb-[22px] min-[992px]:mb-[30px]">
+                <Reveal direction="up" distance={40} duration={0.65}>
+                  <h2
+                    id="blogs-heading"
+                    className="text-[24px] font-normal uppercase leading-[normal] text-black [text-wrap:wrap] min-[468px]:text-[28px] min-[575px]:text-[32px] min-[992px]:text-[36px] min-[1200px]:text-[40px] min-[1200px]:whitespace-nowrap"
+                  >
                     {block.heading}
                   </h2>
                 </Reveal>
                 {block.buttonLabel ? (
-                  <Reveal direction="left" distance={80} duration={0.65}>
-                    <Link href={block.buttonHref || '/blog'} className="dl-outline-btn">
+                  <Reveal direction="up" distance={40} duration={0.65}>
+                    <Link
+                      href={block.buttonHref || '/blog'}
+                      className="btn-sweep inline-flex h-[30px] min-w-[104px] items-center justify-center border-2 border-[#bbb] bg-transparent px-3 text-[12px] leading-none text-black transition-colors duration-300 [--sweep-color:#f3e7f3] hover:border-[#814882] hover:text-[#814882] min-[575px]:h-[38px] min-[575px]:min-w-[128px] min-[575px]:px-4 min-[575px]:text-[14px] min-[992px]:h-[45px] min-[992px]:min-w-[148px] min-[992px]:px-5 min-[992px]:text-[16px]"
+                    >
                       {block.buttonLabel}
                     </Link>
                   </Reveal>
                 ) : null}
               </div>
-              <AutoRail>
-                {blog.docs.slice(0, block.limit).map((post, i) => (
-                  <Reveal key={post.id} direction="up" delay={i * 0.12} distance={70} duration={0.65} className="h-full">
-                    <Link href={`/blog/${post.slug}`} className="group block h-full">
-                      <div className="relative aspect-[16/10] overflow-hidden bg-sand">
-                        <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.08]">
-                          <SmartImage
-                            media={post.heroImage}
-                            label={post.title}
-                            seed={post.slug}
-                            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                          />
-                        </div>
-                      </div>
-                      <h3 className="mt-4 text-[16px] font-normal leading-snug text-[#1c1c1c] transition-colors duration-300 group-hover:text-[#814882] lg:text-[19px]">
-                        {post.title}
-                      </h3>
-                      <div className="mt-3 flex items-center justify-between border-t border-[#e6e6e6] pt-3 text-[12.5px] text-[#4c4c4c]">
-                        <span>{formatDate(post.publishedAt)}</span>
-                        {post.readTimeMinutes ? <span>{post.readTimeMinutes} min read</span> : null}
-                      </div>
-                    </Link>
-                  </Reveal>
-                ))}
-              </AutoRail>
+              <BlogCarousel items={cards} />
             </div>
           </section>
         )
+      }
     }
   }
 
