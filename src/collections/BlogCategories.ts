@@ -1,9 +1,11 @@
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdminOrEditor } from '../access'
 import { slugField } from '../fields/slug'
+import { revalidateAll } from '../lib/revalidate'
 
 export const BlogCategories: CollectionConfig = {
   slug: 'blog-categories',
+  hooks: revalidateAll('blog-categories'),
   labels: { singular: 'Blog Category', plural: 'Blog Categories' },
   admin: {
     useAsTitle: 'name',

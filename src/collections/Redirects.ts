@@ -1,8 +1,10 @@
 import type { CollectionConfig } from 'payload'
 import { isAdminOrEditor } from '../access'
+import { revalidateAll } from '../lib/revalidate'
 
 export const Redirects: CollectionConfig = {
   slug: 'redirects',
+  hooks: revalidateAll('redirects'),
   admin: {
     useAsTitle: 'from',
     defaultColumns: ['from', 'to', 'type'],

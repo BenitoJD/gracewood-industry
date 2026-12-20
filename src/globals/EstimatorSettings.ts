@@ -1,8 +1,10 @@
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdminOrEditor } from '../access'
+import { revalidateGlobalAll } from '../lib/revalidate'
 
 export const EstimatorSettings: GlobalConfig = {
   slug: 'estimator-settings',
+  hooks: revalidateGlobalAll(),
   label: 'Estimator Settings',
   admin: {
     group: 'Settings',

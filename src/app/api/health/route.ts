@@ -13,11 +13,14 @@ export const runtime = 'nodejs'
  * - 200 when the app can serve content
  */
 const NO_STORE = { 'Cache-Control': 'no-store' }
+type PoolLike = { query: (sql: string) => Promise<unknown> }
 
 export async function GET() {
   try {
     const payload = await getPayload({ config })
-    await payload.count({ collection: 'packages' })
+    const pool = (payload.db as unknown as { pool?: PoolLike }).pool
+    if (pool) await pool.query('SELECT 1')
+    else await payload.count({ collection: 'packages' })
     return NextResponse.json(
       { status: 'ok', service: 'gracewood-industry', time: new Date().toISOString() },
       { headers: NO_STORE },

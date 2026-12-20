@@ -35,7 +35,11 @@ ENV NODE_ENV=production \
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 COPY --from=builder --chown=node:node /app/public ./public
-RUN mkdir -p /app/media /app/private-files && chown -R node:node /app/media /app/private-files
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl \
+ && rm -rf /var/lib/apt/lists/* \
+ && mkdir -p /app/media /app/private-files \
+ && chown -R node:node /app/media /app/private-files
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]

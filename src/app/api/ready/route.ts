@@ -10,6 +10,23 @@ const DRAIN_FILE = process.env.DRAIN_FILE || '/tmp/draining'
 const PROMOTION_GATE_FILE = process.env.PROMOTION_GATE_FILE || '/app/gate/draining'
 const NO_STORE = { 'Cache-Control': 'no-store' }
 
+type PoolLike = { query: (sql: string) => Promise<unknown> }
+
+// Cache a successful DB probe briefly so frequent Caddy health checks don't hit Postgres/Payload
+// every time. On failure the next probe retries immediately.
+let dbReady = { ok: false, checkedAt: 0 }
+
+async function isDbReady(): Promise<boolean> {
+  const now = Date.now()
+  if (dbReady.ok && now - dbReady.checkedAt < 10_000) return true
+  const payload = await getPayload({ config })
+  const pool = (payload.db as unknown as { pool?: PoolLike }).pool
+  if (pool) await pool.query('SELECT 1')
+  else await payload.count({ collection: 'packages' })
+  dbReady = { ok: true, checkedAt: Date.now() }
+  return true
+}
+
 /**
  * Readiness endpoint used by Caddy's active load-balancer health checks.
  * - 503 while the old slot is draining (/tmp/draining)
@@ -25,10 +42,10 @@ export async function GET() {
     return NextResponse.json({ status: 'awaiting-promotion' }, { status: 503, headers: NO_STORE })
   }
   try {
-    const payload = await getPayload({ config })
-    await payload.count({ collection: 'packages' })
+    await isDbReady()
     return NextResponse.json({ status: 'ready' }, { headers: NO_STORE })
   } catch (err) {
+    dbReady = { ok: false, checkedAt: Date.now() }
     return NextResponse.json(
       { status: 'error', error: err instanceof Error ? err.message : 'unavailable' },
       { status: 503, headers: NO_STORE },

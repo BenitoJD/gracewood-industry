@@ -8,20 +8,13 @@ import { cn } from '@/lib/format'
 import { Logo } from './Logo'
 
 export type HeaderRoom = { name: string; slug: string; tagline?: string | null }
-export type HeaderPackage = { title: string; slug: string; bhk: string; offerPrice: number }
 export type HeaderLocation = { city: string; slug: string; state?: string | null; phone?: string | null }
 
 export type HeaderProps = {
-  siteName: string
   phone: string
   phoneE164: string
-  whatsappHref: string
-  email: string
-  hours: string
-  addressLines: string[]
   tickerCities: string[]
   rooms: HeaderRoom[]
-  packages: HeaderPackage[]
   locations: HeaderLocation[]
 }
 

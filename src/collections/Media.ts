@@ -2,11 +2,13 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdminOrEditor } from '../access'
+import { revalidateAll } from '../lib/revalidate'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  hooks: revalidateAll('media'),
   admin: {
     group: 'Content',
   },

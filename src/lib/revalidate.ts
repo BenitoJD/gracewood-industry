@@ -1,7 +1,14 @@
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterChangeHook } from 'payload'
+import { CMS_CACHE_TAG } from './cache'
 
 function safeRevalidate() {
+  try {
+    // { expire: 0 } = the next request revalidates immediately instead of serving stale content.
+    revalidateTag(CMS_CACHE_TAG, { expire: 0 })
+  } catch {
+    // revalidateTag throws outside a request scope (e.g. seed scripts): safe to ignore
+  }
   try {
     revalidatePath('/', 'layout')
   } catch {
@@ -10,8 +17,8 @@ function safeRevalidate() {
 }
 
 /**
- * Revalidate the whole frontend on content changes. ISR + full-layout invalidation keeps the
- * site simple and correct; refine to per-route invalidation if traffic grows.
+ * Revalidate the cached data layer + frontend on content changes. The CMS data cache uses the
+ * `cms` tag; full-layout path invalidation keeps the site simple and correct.
  * Seed scripts call the Local API with `context: { disableRevalidate: true }`.
  */
 export function revalidateAll(collection: string): {
@@ -20,7 +27,6 @@ export function revalidateAll(collection: string): {
 } {
   const afterChange: CollectionAfterChangeHook = ({ doc, context }) => {
     if (context?.disableRevalidate) return doc
-    if (doc && typeof doc.isActive === 'boolean' && doc.isActive === false) return doc
     safeRevalidate()
     return doc
   }

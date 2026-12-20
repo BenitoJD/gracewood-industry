@@ -1,8 +1,10 @@
 import type { GlobalConfig } from 'payload'
 import { isAdminOrEditor } from '../access'
+import { revalidateGlobalAll } from '../lib/revalidate'
 
 export const LeadSettings: GlobalConfig = {
   slug: 'lead-settings',
+  hooks: revalidateGlobalAll(),
   label: 'Lead Settings',
   admin: {
     group: 'Settings',

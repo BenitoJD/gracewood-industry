@@ -230,7 +230,8 @@ export const getPackages = cache(async (): Promise<PackageDoc[]> => {
       where: { isActive: { equals: true } },
       sort: 'sortOrder',
       limit: 20,
-      depth: 2,
+      pagination: false,
+      depth: 1,
     })
     return res.docs
   } catch (err) {
@@ -246,7 +247,8 @@ export const getPackageBySlug = cache(async (slug: string): Promise<PackageDoc |
       collection: 'packages',
       where: { slug: { equals: slug }, isActive: { equals: true } },
       limit: 1,
-      depth: 2,
+      pagination: false,
+      depth: 1,
     })
     return res.docs[0] ?? null
   } catch {
@@ -262,6 +264,7 @@ export const getRooms = cache(async (): Promise<ProductCategory[]> => {
       where: { isActive: { equals: true }, parent: { exists: false } },
       sort: 'sortOrder',
       limit: 50,
+      pagination: false,
       depth: 1,
     })
     // parent exists:false can be unreliable for unset relationships in some adapters: filter defensively
@@ -281,6 +284,7 @@ export const getAllCategories = cache(async (): Promise<ProductCategory[]> => {
       where: { isActive: { equals: true } },
       sort: 'sortOrder',
       limit: 200,
+      pagination: false,
       depth: 1,
     })
     return res.docs
@@ -318,6 +322,7 @@ export const getProductsByType = cache(async (typeId: number): Promise<Product[]
       where: { isActive: { equals: true }, category: { equals: typeId } },
       sort: 'sortOrder',
       limit: 100,
+      pagination: false,
       depth: 1,
     })
     return res.docs
@@ -334,6 +339,7 @@ export const getProductsByRoom = cache(async (roomId: number, typeIds: number[])
       where: { isActive: { equals: true }, category: { in: typeIds } },
       sort: 'sortOrder',
       limit: 200,
+      pagination: false,
       depth: 1,
     })
     return res.docs
@@ -352,6 +358,7 @@ export const getAllProducts = cache(async (): Promise<Product[]> => {
       sort: 'sortOrder',
       limit: 500,
       // depth 2: product → category (type) → parent (room), needed to build /products/room/type/model URLs
+      pagination: false,
       depth: 2,
     })
     return res.docs
@@ -379,6 +386,7 @@ export const getProductBySlugs = cache(
         collection: 'products',
         where: { slug: { equals: modelSlug }, category: { equals: pair.type.id }, isActive: { equals: true } },
         limit: 1,
+        pagination: false,
         depth: 2,
       })
       const product = res.docs[0]
@@ -399,6 +407,7 @@ export const getFeaturedProducts = cache(async (limit = 8): Promise<Product[]> =
       where: { isActive: { equals: true }, isFeatured: { equals: true } },
       sort: 'sortOrder',
       limit,
+      pagination: false,
       depth: 1,
     })
     return res.docs
@@ -415,6 +424,7 @@ export const getServices = cache(async (): Promise<Service[]> => {
       where: { isActive: { equals: true } },
       sort: 'sortOrder',
       limit: 30,
+      pagination: false,
       depth: 1,
     })
     return res.docs
@@ -440,6 +450,7 @@ export const getProjects = cache(async (): Promise<Project[]> => {
       where: { isActive: { equals: true } },
       sort: '-handoverDate',
       limit: 100,
+      pagination: false,
       depth: 1,
     })
     return res.docs
@@ -455,6 +466,7 @@ export const getProjectBySlug = cache(async (slug: string): Promise<Project | nu
       collection: 'projects',
       where: { slug: { equals: slug }, isActive: { equals: true } },
       limit: 1,
+      pagination: false,
       depth: 2,
     })
     return res.docs[0] ?? null
@@ -471,7 +483,8 @@ export const getGalleryAlbums = cache(async (): Promise<GalleryAlbum[]> => {
       where: { isActive: { equals: true } },
       sort: 'sortOrder',
       limit: 50,
-      depth: 2,
+      pagination: false,
+      depth: 1,
     })
     return res.docs
   } catch {
@@ -487,6 +500,7 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
       where: { isApproved: { equals: true } },
       sort: '-createdAt',
       limit: 100,
+      pagination: false,
       depth: 2,
     })
     return res.docs
@@ -503,7 +517,7 @@ export const getTestimonialBySlug = cache(async (slug: string): Promise<Testimon
 export const getBlogCategories = cache(async (): Promise<BlogCategory[]> => {
   try {
     const payload = await db()
-    const res = await payload.find({ collection: 'blog-categories', sort: 'name', limit: 50, depth: 0 })
+    const res = await payload.find({ collection: 'blog-categories', sort: 'name', limit: 50, pagination: false, depth: 0 })
     return res.docs
   } catch {
     return []
@@ -548,6 +562,7 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPost | null
       collection: 'blog-posts',
       where: { slug: { equals: slug }, ...PUBLISHED },
       limit: 1,
+      pagination: false,
       depth: 2,
     })
     return res.docs[0] ?? null
@@ -559,7 +574,7 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPost | null
 export const getAuthorBySlug = cache(async (slug: string): Promise<Author | null> => {
   try {
     const payload = await db()
-    const res = await payload.find({ collection: 'authors', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
+    const res = await payload.find({ collection: 'authors', where: { slug: { equals: slug } }, limit: 1, pagination: false, depth: 1 })
     return res.docs[0] ?? null
   } catch {
     return null
@@ -571,7 +586,7 @@ export const getFAQs = cache(async (category?: string): Promise<Faq[]> => {
     const payload = await db()
     const where: Record<string, unknown> = { isActive: { equals: true } }
     if (category) where.category = { equals: category }
-    const res = await payload.find({ collection: 'faqs', where: where as never, sort: 'sortOrder', limit: 100, depth: 0 })
+    const res = await payload.find({ collection: 'faqs', where: where as never, sort: 'sortOrder', limit: 100, pagination: false, depth: 0 })
     return res.docs
   } catch {
     return []
@@ -585,6 +600,7 @@ export const getPageBySlug = cache(async (slug: string): Promise<PageDoc | null>
       collection: 'pages',
       where: { slug: { equals: slug }, isActive: { equals: true }, ...PUBLISHED },
       limit: 1,
+      pagination: false,
       depth: 2,
     })
     return res.docs[0] ?? null
@@ -605,6 +621,7 @@ export const getLocations = cache(async (): Promise<Location[]> => {
       where: { isActive: { equals: true } },
       sort: 'sortOrder',
       limit: 100,
+      pagination: false,
       depth: 1,
     })
     return res.docs
@@ -623,7 +640,7 @@ export const getShowrooms = cache(async (locationId?: number): Promise<Showroom[
     const payload = await db()
     const where: Record<string, unknown> = { isActive: { equals: true } }
     if (locationId) where.location = { equals: locationId }
-    const res = await payload.find({ collection: 'showrooms', where: where as never, sort: 'sortOrder', limit: 50, depth: 2 })
+    const res = await payload.find({ collection: 'showrooms', where: where as never, sort: 'sortOrder', limit: 50, pagination: false, depth: 2 })
     return res.docs
   } catch {
     return []
@@ -633,7 +650,7 @@ export const getShowrooms = cache(async (locationId?: number): Promise<Showroom[
 export const getShowroomBySlug = cache(async (slug: string): Promise<Showroom | null> => {
   try {
     const payload = await db()
-    const res = await payload.find({ collection: 'showrooms', where: { slug: { equals: slug }, isActive: { equals: true } }, limit: 1, depth: 2 })
+    const res = await payload.find({ collection: 'showrooms', where: { slug: { equals: slug }, isActive: { equals: true } }, limit: 1, pagination: false, depth: 2 })
     return res.docs[0] ?? null
   } catch {
     return null
@@ -643,7 +660,7 @@ export const getShowroomBySlug = cache(async (slug: string): Promise<Showroom | 
 export const getJobs = cache(async (): Promise<Job[]> => {
   try {
     const payload = await db()
-    const res = await payload.find({ collection: 'jobs', where: { isActive: { equals: true } }, sort: '-postedAt', limit: 100, depth: 0 })
+    const res = await payload.find({ collection: 'jobs', where: { isActive: { equals: true } }, sort: '-postedAt', limit: 100, pagination: false, depth: 0 })
     return res.docs
   } catch {
     return []
@@ -653,7 +670,7 @@ export const getJobs = cache(async (): Promise<Job[]> => {
 export const getJobBySlug = cache(async (slug: string): Promise<Job | null> => {
   try {
     const payload = await db()
-    const res = await payload.find({ collection: 'jobs', where: { slug: { equals: slug }, isActive: { equals: true } }, limit: 1, depth: 0 })
+    const res = await payload.find({ collection: 'jobs', where: { slug: { equals: slug }, isActive: { equals: true } }, limit: 1, pagination: false, depth: 0 })
     return res.docs[0] ?? null
   } catch {
     return null
@@ -668,6 +685,7 @@ export const getVideos = cache(async (): Promise<Video[]> => {
       where: { isActive: { equals: true } },
       sort: 'sortOrder',
       limit: 100,
+      pagination: false,
       depth: 1,
     })
     return res.docs
@@ -731,6 +749,7 @@ export const getRedirectFor = cache(async (from: string): Promise<{ to: string; 
       collection: 'redirects',
       where: { from: { equals: from }, isActive: { equals: true } },
       limit: 1,
+      pagination: false,
       depth: 0,
     })
     const r = res.docs[0]

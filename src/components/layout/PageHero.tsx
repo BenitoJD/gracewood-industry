@@ -67,14 +67,17 @@ export async function PageHero({
   titleTag?: 'h1' | 'h2' | 'div' | 'p'
   className?: string
 }) {
-  const albums = await getGalleryAlbums()
+  const explicitBanner = one(image)
+  const explicitMobile = one(mobileImage)
+  // Only fetch the gallery banner pool when the page doesn't supply an explicit hero image.
+  const albums = explicitBanner ? [] : await getGalleryAlbums()
   const interior = albums.filter((a) => a.albumType !== 'factory').flatMap((a) => (a.images || []).map((i) => one(i.image)))
   const factory = albums.filter((a) => a.albumType === 'factory').flatMap((a) => (a.images || []).map((i) => one(i.image)))
   const seed = (crumbs?.[crumbs.length - 1]?.name || eyebrow || (typeof title === 'string' ? title : '') || 'Gracewood') + ''
   const allowFactory = /factor|career|job|service|design|machine|cnc|process/i.test(seed)
   const pool = (allowFactory ? [...interior, ...factory] : interior.length ? interior : factory).filter((m): m is Media => Boolean(m))
-  const banner = one(image) ?? pickBannerImage(pool, seed)
-  const bannerMobile = one(mobileImage) ?? banner
+  const banner = explicitBanner ?? pickBannerImage(pool, seed)
+  const bannerMobile = explicitMobile ?? banner
 
   const isPlain = variant === 'plain'
   const isImageOnly = variant === 'imageOnly'

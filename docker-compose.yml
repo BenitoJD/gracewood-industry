@@ -37,16 +37,10 @@ x-app-base: &app-base
   logging: *default-logging
   healthcheck:
     # /api/health verifies Payload + Postgres (Caddy's /api/ready additionally honours drain/gate markers)
-    test:
-      [
-        'CMD',
-        'node',
-        '-e',
-        "fetch('http://127.0.0.1:3000/api/health',{signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
-      ]
-    interval: 10s
-    timeout: 10s
-    retries: 6
+    test: ['CMD', 'curl', '-fsS', '--max-time', '5', 'http://127.0.0.1:3000/api/health']
+    interval: 20s
+    timeout: 6s
+    retries: 3
     start_period: 25s
 
 services:

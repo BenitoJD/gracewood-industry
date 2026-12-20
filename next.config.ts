@@ -8,8 +8,15 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // Caddy already compresses responses (zstd/gzip) at the edge; avoid double compression CPU in Node.
+  compress: false,
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // WebP-only: AVIF encoding takes ~30s per image on the 1 vCPU VPS (vs ~0.6s for WebP),
+    // which made Next's optimizer time out and fall back to unoptimized originals.
+    formats: ['image/webp'],
+    minimumCacheTTL: 2592000,
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
+    imageSizes: [64, 96, 128, 256, 384],
     localPatterns: [
       // Payload local disk uploads (development)
       { pathname: '/api/media/file/**' },
@@ -36,6 +43,14 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
+      },
+      {
+        source: '/logo/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/og/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
       },
     ]
   },

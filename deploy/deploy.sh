@@ -117,7 +117,7 @@ for _ in $(seq 1 30); do
       const base = 'http://127.0.0.1:3000'
       const h = await fetch(base + '/api/health', { signal: AbortSignal.timeout(8000) })
       if (!h.ok) process.exit(1)
-      const pages = [['/', 'Gracewood'], ['/offers', 'Clear packages'], ['/products', 'Gracewood'], ['/admin/login', 'Gracewood']]
+      const pages = [['/', 'Gracewood'], ['/offers', 'Premium Package Offers'], ['/products', 'Gracewood'], ['/admin/login', 'Gracewood']]
       for (const [path, needle] of pages) {
         const r = await fetch(base + path, { signal: AbortSignal.timeout(20000) })
         if (!r.ok) process.exit(1)
@@ -177,7 +177,7 @@ if [ "$FIRST_DEPLOY" = "0" ] && [ -n "$OLD" ] && [ "$OLD" != "$TARGET" ]; then
   if docker compose ps --status running --services 2>/dev/null | grep -qx "app_$OLD"; then
     echo "==> Draining app_$OLD (/api/ready → 503) so Caddy removes it from rotation"
     docker compose exec -T "app_$OLD" sh -c 'touch /tmp/draining' 2>/dev/null || true
-    sleep 6   # health_interval 2s → the 503 probe removes the slot from round-robin
+    sleep 35  # health_interval 10s × health_fails 3 → up to ~30s for the 503 probe to remove the slot from round-robin
     echo "==> Stopping app_$OLD"
     docker compose stop "app_$OLD" >/dev/null
   fi
@@ -188,8 +188,8 @@ docker image prune -af --filter 'until=168h' >/dev/null 2>&1 || true
 
 # ---------------------------------------------------------------- post-deploy verification through test proxy (if running)
 if docker compose --profile test ps --status running --services 2>/dev/null | grep -qx caddy_test; then
-  for _ in $(seq 1 15); do
-    if curl -fsS -m 5 http://127.0.0.1:8080/api/health >/dev/null 2>&1 && curl -fsS -m 20 http://127.0.0.1:8080/offers 2>/dev/null | grep -q 'Clear packages'; then
+  for _ in $(seq 1 30); do
+    if curl -fsS -m 5 http://127.0.0.1:8080/api/health >/dev/null 2>&1 && curl -fsS -m 20 http://127.0.0.1:8080/offers 2>/dev/null | grep -q 'Premium Package Offers'; then
       echo "==> Verification proxy OK (app_$TARGET)"
       break
     fi

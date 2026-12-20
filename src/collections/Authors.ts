@@ -1,9 +1,11 @@
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdminOrEditor } from '../access'
 import { slugField } from '../fields/slug'
+import { revalidateAll } from '../lib/revalidate'
 
 export const Authors: CollectionConfig = {
   slug: 'authors',
+  hooks: revalidateAll('authors'),
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'role'],

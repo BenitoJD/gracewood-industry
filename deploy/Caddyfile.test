@@ -3,6 +3,9 @@
 #   docker compose --profile test up -d caddy_test
 {
 	auto_https off
+	log {
+		level WARN
+	}
 }
 
 :8080 {
@@ -13,10 +16,10 @@
 		lb_try_duration 8s
 		lb_try_interval 250ms
 		health_uri /api/ready
-		health_interval 1s
-		health_timeout 2s
+		health_interval 10s
+		health_timeout 10s
 		health_status 200
-		health_fails 1
+		health_fails 3
 		health_passes 1
 	}
 }
