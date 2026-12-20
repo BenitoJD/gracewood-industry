@@ -33,6 +33,10 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOSTNAME=0.0.0.0
 COPY --from=builder --chown=node:node /app/.next/standalone ./
+# Next ships its own optional sharp 0.35.x; its linux-x64 binary requires x86-64-v2 and fails on
+# budget KVM CPUs (image optimizer silently falls back to full-size originals). Remove it so the
+# optimizer resolves the project's working root sharp 0.33.5 instead.
+RUN rm -rf /app/node_modules/next/node_modules/sharp /app/node_modules/next/node_modules/@img
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 COPY --from=builder --chown=node:node /app/public ./public
 RUN apt-get update \
