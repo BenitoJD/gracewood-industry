@@ -15,7 +15,7 @@
 | Benchmark | https://dlifeinteriors.com/ (WordPress, 873 sitemap URLs, 3 packages, 350 product models, 335 posts, 86 testimonials, 21 location pages) |
 | Stack | **Next.js 16.5.3 (App Router) + Payload CMS 3.97.0 + PostgreSQL 18.7** + Tailwind CSS v4 + shadcn/ui + motion |
 | Runtime | Node 26.15.1 LTS · Docker Compose · Caddy 2.11.9 · Cloudflare (Full strict, WAF, Turnstile) · R2 |
-| VPS | User's box: **6 vCPU / 12 GB RAM / 150 GB NVMe / 8 TB / 1 dedicated IP**: exceeds requirement (min 2 vCPU / 8 GB / 100 GB). OS: Ubuntu 24.04 LTS. Region: India (Mumbai/Bangalore) else Singapore |
+| VPS | Production VPS: **1 vCPU / 2 GB RAM / 30 GB NVMe / 1 TB bandwidth / 1 dedicated IP** (`203.57.85.247`). OS: Ubuntu 24.04 LTS. Region: India |
 | Repo | https://github.com/BenitoJD/gracewood-industry |
 
 **Reference monthly cost (minimum spec, Hostinger KVM 2 Mumbai):** ≈ ₹1,320 / $14 (VPS ₹943, domain ₹86, R2 ₹153, Zoho Mail ₹139, Cloudflare/monitoring free). See [08-infrastructure-vps-security.md](research/08-infrastructure-vps-security.md).
@@ -250,7 +250,7 @@ backup      host timer: pg_dump -Fc + media sync → Cloudflare R2
 - **Go-live checklist:** origin locked to Cloudflare, admin behind Access + 2FA, lead form E2E test (Turnstile → DB → email → WhatsApp), SPF/DKIM/DMARC, sitemap/robots/GSC/GA4, alerts + restore test, mobile CWV pass, publish→revalidation verified.
 - Full detail: [08-infrastructure-vps-security.md](research/08-infrastructure-vps-security.md).
 
-**Note on the shared VPS spec (6 vCPU / 12 GB / 150 GB NVMe / 8 TB / dedicated IP):** approved and over-provisioned for v1: it can host production + staging + Postgres + Redis + Umami + Uptime Kuma comfortably. Confirm **region = India (Mumbai/Bangalore)** or Singapore, provider reputation/backups, and order **Ubuntu 24.04 LTS**.
+**Note on the current VPS spec (1 vCPU / 2 GB RAM / 30 GB NVMe / 1 TB bandwidth / dedicated IP):** production runs Caddy + blue/green Next.js/Payload + PostgreSQL + MinIO with 2 GB swap and CMS data caching; builds run in GitHub Actions. Region: India.
 
 ---
 

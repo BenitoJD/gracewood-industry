@@ -19,8 +19,8 @@ Repo deployment files: `Dockerfile`, `docker-compose.yml`, `Caddyfile`, `deploy/
 
 ## 0. Prerequisites
 
-- VPS with **Ubuntu 24.04 LTS** (this deployment: `103.194.228.105`, 6 vCPU / 12 GB RAM / 145 GB disk, India)
-- Domain DNS pointing at the VPS: `A gracewoodindustry.in → 103.194.228.105` and `A www.gracewoodindustry.in → 103.194.228.105` (DNS-only / grey cloud; Caddy issues Let's Encrypt certificates automatically)
+- VPS with **Ubuntu 24.04 LTS** (this deployment: `203.57.85.247`, 1 vCPU / 2 GB RAM / 30 GB NVMe, India)
+- Domain DNS pointing at the VPS: `A gracewoodindustry.in → 203.57.85.247` and `A www.gracewoodindustry.in → 203.57.85.247` (DNS-only / grey cloud; Caddy issues Let's Encrypt certificates automatically)
 - GitHub repo `BenitoJD/gracewood-industry` (public; GHCR package must be **public** or the VPS must be logged in to `ghcr.io`)
 - Optional: Resend account (lead emails), Cloudflare Turnstile keys, Cloudflare proxy/CDN
 
@@ -47,10 +47,10 @@ ufw default deny incoming && ufw default allow outgoing
 ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw allow 443/udp
 ufw --force enable
 
-# 5. Brute-force protection + automatic security updates + 4 GB swap
+# 5. Brute-force protection + automatic security updates + 2 GB swap
 systemctl enable --now fail2ban
 dpkg-reconfigure -f noninteractive unattended-upgrades
-fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
 echo '/swapfile none swap sw 0 0' >> /etc/fstab
 
 # 6. Docker Engine + Compose plugin (official repo)
@@ -110,9 +110,9 @@ R2_BACKUP_REMOTE=
 
 ### 2.1 DNS & HTTPS
 
-- Point `A` records for `gracewoodindustry.in` and `www.gracewoodindustry.in` at `103.194.228.105` (DNS-only; Caddy issues Let's Encrypt certificates automatically and `www` redirects to the apex). Until DNS propagates, Caddy retries ACME and the site is reachable only through the verification proxy (§2.5).
+- Point `A` records for `gracewoodindustry.in` and `www.gracewoodindustry.in` at `203.57.85.247` (DNS-only; Caddy issues Let's Encrypt certificates automatically and `www` redirects to the apex). Until DNS propagates, Caddy retries ACME and the site is reachable only through the verification proxy (§2.5).
 - If you later enable **Cloudflare proxy (orange cloud)**, switch Caddy to a Cloudflare Origin Certificate under SSL/TLS → Origin Server (Full (strict) mode).
-- To verify the app before public DNS is live, use the local verification proxy: `curl -fsS http://127.0.0.1:8080/api/health` on the VPS (or `ssh -L 8080:127.0.0.1:8080 deploy@103.194.228.105`).
+- To verify the app before public DNS is live, use the local verification proxy: `curl -fsS http://127.0.0.1:8080/api/health` on the VPS (or `ssh -L 8080:127.0.0.1:8080 deploy@203.57.85.247`).
 
 ### 2.2 Create the MinIO bucket user (once, after first start)
 
@@ -130,7 +130,7 @@ docker run --rm --network gracewood_internal --env-file .env \
   '
 ```
 
-MinIO Console (loopback only): `ssh -L 9001:127.0.0.1:9001 deploy@103.194.228.105` → http://localhost:9001 (log in with `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD`).
+MinIO Console (loopback only): `ssh -L 9001:127.0.0.1:9001 deploy@203.57.85.247` → http://localhost:9001 (log in with `MINIO_ROOT_USER` / `MINIO_ROOT_PASSWORD`).
 
 ### 2.3 GitHub Actions setup (zero-downtime pipeline)
 
@@ -142,7 +142,7 @@ Repository configuration (already set for this repo):
 
 | Secret / variable | Value |
 |---|---|
-| Secret `VPS_HOST` | `103.194.228.105` |
+| Secret `VPS_HOST` | `203.57.85.247` |
 | Secret `VPS_USER` | `deploy` |
 | Secret `VPS_SSH_KEY` | private SSH key whose public key is in `/home/deploy/.ssh/authorized_keys` |
 | Variable `NEXT_PUBLIC_SITE_URL` | `https://gracewoodindustry.in` |
@@ -249,7 +249,7 @@ docker compose exec -T postgres dropdb -U gracewood gracewood_restore_test
 - GA4 / GTM / Meta Pixel IDs → Admin → Site Settings → Analytics & marketing
 
 **Go-live checklist**
-- [ ] DNS `A` records for `gracewoodindustry.in` + `www` point to `103.194.228.105`; `https://gracewoodindustry.in` loads with a valid certificate; `www` redirects to apex
+- [ ] DNS `A` records for `gracewoodindustry.in` + `www` point to `203.57.85.247`; `https://gracewoodindustry.in` loads with a valid certificate; `www` redirects to apex
 - [ ] `/api/health` returns 200 over HTTPS; `/api/ready` returns 200
 - [ ] `/admin` login works; admin password changed; editor/sales accounts created
 - [ ] Media upload in Admin → stored in MinIO bucket `gracewood-media` and served at `https://gracewoodindustry.in/media/<filename>` (check `curl -I`)

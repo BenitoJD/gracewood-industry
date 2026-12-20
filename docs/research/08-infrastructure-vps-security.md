@@ -2,7 +2,7 @@
 
 > Research report received 2026-12-18. Versions verified Dec 18, 2026.
 
-**Summary:** Buy Hostinger KVM 2, Mumbai (2 vCPU / 8 GB / 100 GB NVMe): minimum viable spec; CI does builds. User's box (6 vCPU / 12 GB / 150 GB NVMe / 8 TB / dedicated IP) exceeds this comfortably. Ubuntu 24.04 LTS; Docker Compose (Caddy, Next.js + Payload standalone, PostgreSQL 18.7); GitHub Actions → GHCR → SSH; Cloudflare + R2. All-in ≈ **₹1,320/mo (~$14)** on the minimum spec.
+**Summary:** Buy Hostinger KVM 2, Mumbai (2 vCPU / 8 GB / 100 GB NVMe): minimum viable spec; CI does builds. The current production VPS (1 vCPU / 2 GB RAM / 30 GB NVMe / 1 TB bandwidth / dedicated IP) runs the full stack with CI builds and caching. Ubuntu 24.04 LTS; Docker Compose (Caddy, Next.js + Payload standalone, PostgreSQL 18.7); GitHub Actions → GHCR → SSH; Cloudflare + R2. All-in ≈ **₹1,320/mo (~$14)** on the minimum spec.
 
 ## 1. Verified versions (Dec 18, 2026)
 
