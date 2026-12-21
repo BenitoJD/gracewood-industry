@@ -355,7 +355,7 @@ describe('Openverse image sourcing', () => {
       }
       throw new Error(`Unexpected fetch: ${url}`)
     })
-    const service = createImageService({}, { fetch: fetchMock as unknown as typeof fetch })
+    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'openverse' }, { fetch: fetchMock as unknown as typeof fetch })
     const image = await service.findImage({ query: 'warm wood kitchen', alt: 'Warm kitchen', caption: 'Kitchen' })
     expect(image).not.toBeNull()
     expect(image?.mimeType).toBe('image/jpeg')
@@ -393,7 +393,89 @@ describe('Openverse image sourcing', () => {
       }
       return new Response('<html>not an image</html>', { headers: { 'content-type': 'text/html' } })
     })
-    const service = createImageService({}, { fetch: fetchMock as unknown as typeof fetch })
+    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'openverse' }, { fetch: fetchMock as unknown as typeof fetch })
     expect(await service.findImage({ query: 'x', alt: 'x', caption: 'x' })).toBeNull()
+  })
+})
+
+describe('Gracewood photo library image sourcing', () => {
+  it('serves relevant real Gracewood library photos with credit, license and source metadata', async () => {
+    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'gracewood' })
+    const image = await service.findImage({
+      query: 'CNC nesting machine cutting plywood panels',
+      alt: 'CNC nesting at Gracewood',
+      caption: 'Panel batch',
+    })
+    expect(image).not.toBeNull()
+    expect(image?.filename).toMatch(/^agent-gracewood-[a-z0-9-]+-[a-f0-9]{8}\.jpg$/)
+    expect(image?.mimeType).toBe('image/jpeg')
+    expect(image?.buffer.length).toBeGreaterThan(1000)
+    expect(image?.credit).toContain('/ Pexels')
+    expect(image?.license).toBe('Pexels Free License')
+    expect(image?.sourceUrl).toContain('pexels.com/photo/')
+    expect(image?.alt).toBe('CNC nesting at Gracewood')
+    expect(image?.caption).toBe('Panel batch')
+  })
+
+  it('matches specific process queries to the right local photo and honours exclusions', async () => {
+    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'gracewood' })
+    const cutList = await service.findImage({ query: 'carpenter reviewing a cut list and drawings', alt: 'a', caption: 'c' })
+    expect(cutList?.filename).toContain('blog-cut-list')
+
+    const edges = await service.findImage({ query: 'moisture resistant plywood sheet edges', alt: 'a', caption: 'c' })
+    expect(edges?.filename).toContain('bwp-moisture-resistant-shutter-2')
+
+    const boring = await service.findImage({ query: 'CNC boring machine drilling hinge holes in a panel', alt: 'a', caption: 'c' })
+    expect(boring?.filename).toContain('hinge-bored-wardrobe-side-1')
+
+    const excluded = await service.findImage({
+      query: 'carpenter reviewing a cut list and drawings',
+      alt: 'a',
+      caption: 'c',
+      excludeUrls: [cutList!.sourceUrl],
+    })
+    expect(excluded?.sourceUrl ?? null).not.toBe(cutList!.sourceUrl)
+  })
+
+  it('falls back to Openverse when no local photo matches and skips images when disabled or library-only finds nothing', async () => {
+    const imageBytes = Buffer.alloc(1500, 5)
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.includes('api.openverse.org')) {
+        return new Response(
+          JSON.stringify({
+            results: [
+              {
+                url: 'https://images.example.com/fallback.jpg',
+                foreign_landing_url: 'https://example.com/photos/fallback',
+                creator: 'Fallback Photographer',
+                provider: 'openverse',
+                license: 'cc0',
+                license_version: '1.0',
+                filetype: 'jpg',
+                width: 1600,
+              },
+            ],
+          }),
+          { headers: { 'content-type': 'application/json' } },
+        )
+      }
+      if (url === 'https://images.example.com/fallback.jpg') {
+        return new Response(imageBytes, { headers: { 'content-type': 'image/jpeg' } })
+      }
+      throw new Error(`Unexpected fetch: ${url}`)
+    })
+    const service = createImageService(
+      { AGENT_IMAGE_PROVIDER: 'gracewood', AGENT_PHOTO_LIBRARY_DIR: '/tmp/gracewood-missing-photo-library' },
+      { fetch: fetchMock as unknown as typeof fetch },
+    )
+    const image = await service.findImage({ query: 'no local match here', alt: 'a', caption: 'c' })
+    expect(image?.credit).toContain('Fallback Photographer')
+    expect(image?.sourceUrl).toBe('https://example.com/photos/fallback')
+
+    const libraryOnly = createImageService({ AGENT_IMAGE_PROVIDER: 'library' })
+    expect(await libraryOnly.findImage({ query: 'zzzzzz unknown', alt: 'x', caption: 'x' })).toBeNull()
+    const disabled = createImageService({ AGENT_IMAGE_PROVIDER: 'none' })
+    expect(await disabled.findImage({ query: 'x', alt: 'x', caption: 'x' })).toBeNull()
   })
 })

@@ -29,15 +29,22 @@ export async function generatePlan(
   for (let attempt = 0; attempt < PLAN_ATTEMPTS; attempt++) {
     let user = basePrompt
     if (attempt > 0) {
-      user += `\n\nYour previous reply was invalid (${lastError}). Reply again with ONLY a valid JSON object matching the exact shape.`
+      user += `\n\nYour previous reply was invalid or cut off (${lastError}). Reply again with ONLY a small valid JSON object matching the exact shape. Do not repeat the prompt or explain.`
     }
-    const raw = await llm.generate({
-      step: 'plan',
-      system: AGENT_SYSTEM_PROMPT,
-      user,
-      temperature: 0.45,
-      maxTokens: 1200,
-    })
+    let raw = ''
+    try {
+      raw = await llm.generate({
+        step: 'plan',
+        system: AGENT_SYSTEM_PROMPT,
+        user,
+        temperature: 0.45,
+        // Reasoning models (e.g. deepseek-v4.1-flash) spend part of this budget on hidden reasoning tokens.
+        maxTokens: 4096,
+      })
+    } catch (error) {
+      lastError = errorMessage(error)
+      continue
+    }
     try {
       return parseTopicPlan(raw)
     } catch (error) {
@@ -68,15 +75,22 @@ export async function generateArticle(
   for (let attempt = 0; attempt < WRITE_ATTEMPTS; attempt++) {
     let user = basePrompt
     if (attempt > 0) {
-      user += `\n\nYour previous reply was invalid (${lastError}). Reply again with ONLY the valid JSON object matching the exact shape.`
+      user += `\n\nYour previous reply was invalid or cut off (${lastError}). Reply again with the complete valid JSON object only (no markdown, no commentary). Keep the article within 950-1400 words so the JSON fits comfortably.`
     }
-    const raw = await llm.generate({
-      step: 'write',
-      system: AGENT_SYSTEM_PROMPT,
-      user,
-      temperature: 0.75,
-      maxTokens: 6000,
-    })
+    let raw = ''
+    try {
+      raw = await llm.generate({
+        step: 'write',
+        system: AGENT_SYSTEM_PROMPT,
+        user,
+        temperature: 0.75,
+        // Leave headroom for reasoning tokens on thinking models before the long JSON article.
+        maxTokens: 12000,
+      })
+    } catch (error) {
+      lastError = errorMessage(error)
+      continue
+    }
     try {
       const article = parseGeneratedArticle(raw)
       const words = countWordsInBlocks(article.blocks)

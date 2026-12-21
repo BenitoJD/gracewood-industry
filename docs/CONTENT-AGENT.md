@@ -15,7 +15,7 @@ Code lives in `src/agent/`:
 | 1. Web research | `research.ts` | Queries Google News/Trends RSS (plus optional Tavily or Brave Search API if keys are configured), dedupes signals, fetches top article pages and extracts readable text (SSRF-guarded, timeouts, size limits) |
 | 2. Topic planning | `prompts.ts`, `generate.ts`, `schema.ts` | LLM picks one timely angle for Indian homeowners, avoiding existing posts; validated with Zod (2 attempts) |
 | 3. Article writing | `prompts.ts`, `generate.ts` | LLM writes a 950–1400 word, human-sounding article with SEO fields, quick answer, key takeaways and structured blocks (callout, list, quote, CTA banner). No fabricated stats/quotes; retried if schema or length fails |
-| 4. Images | `images.ts` | Searches **Openverse** (free, no API key) for CC0 / Public Domain Mark photos by default, downloads the file, stores alt/caption/credit/license/source URL on the Media record. Falls back gracefully if no image is found |
+| 4. Images | `images.ts` | Picks a relevant real workshop photo from the Gracewood photo library (`public/cnc/real-photos` + `manifest.json`) with alt/caption/credit/license/source URL; falls back to Openverse (CC0 / Public Domain Mark, no API key) or skips gracefully if no image is found |
 | 5. Lexical content | `lexical.ts` | Converts structured blocks into Payload Lexical JSON using the shared content blocks from `src/blocks/` (Callout, Key takeaways, Image with caption, Pull quote, CTA banner) |
 | 6. Draft + audit | `store.ts`, `pipeline.ts` | Creates a **draft** Blog Post (`aiGenerated: true`, `aiSources`, hero image, inline image, category, author), logs an `agent-runs` record, and enforces one draft per day by default |
 
@@ -74,9 +74,9 @@ AGENT_LLM_MODEL=gpt-4o-mini
 TAVILY_API_KEY=
 BRAVE_SEARCH_API_KEY=
 
-# Images (Openverse needs no key; set provider=none to skip images)
-AGENT_IMAGE_PROVIDER=openverse
-AGENT_IMAGE_LICENSES=cc0,pdm                       # comma-separated Openverse license codes
+# Images: curated Gracewood real-photo library first, Openverse fallback (both need no key; provider=none skips images)
+AGENT_IMAGE_PROVIDER=gracewood
+AGENT_IMAGE_LICENSES=cc0,pdm                       # comma-separated Openverse fallback license codes
 
 # Optional overrides
 AGENT_TIMEZONE=Asia/Kolkata                        # day boundary for "one draft per day"
@@ -86,7 +86,7 @@ AGENT_RSS_FEEDS=https://example.com/feed.xml
 ```
 
 - **LLM:** works with OpenCode Go and Command Code presets from the admin settings, or any provider exposing an OpenAI-compatible `/chat/completions` endpoint via env/custom settings; `response_format` is retried automatically without it if a provider rejects JSON mode. For OpenRouter you can add optional `AGENT_LLM_SITE_URL` / `AGENT_LLM_APP_NAME` headers.
-- **Images & licensing:** defaults to CC0 + Public Domain Mark so commercial use needs no attribution; credit is still stored/displayed. If you allow `by`/`by-sa`, attribution is included in the inline caption and hero credit line.
+- **Images & licensing:** matches draft image queries to the real CNC/workshop photo library already used on the site (`public/cnc/real-photos`, credits and licenses in `manifest.json`), then falls back to Openverse with CC0 + Public Domain Mark defaults so commercial use needs no extra licence. Credit is stored/displayed on the Media record and post; inline captions include the photo credit.
 - **Pi.dev note:** Pi (`pi.dev`) is an open-source *coding-agent harness* (CLI/SDK), not a hosted search/writing API - it still needs a model provider and web-search extension. This pipeline implements the same research → write → draft workflow directly inside the app, so it can run unattended on your VPS/cron without a terminal agent. If you specifically want Pi later, it can be run from the `tools` container or as a separate worker calling the same Payload draft API.
 
 ---

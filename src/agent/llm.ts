@@ -18,7 +18,10 @@ export function llmModelFromEnv(env: AgentEnv = process.env): string {
 }
 
 type ChatCompletionResponse = {
-  choices?: { message?: { content?: string | { type?: string; text?: string }[] } }[]
+  choices?: {
+    finish_reason?: string
+    message?: { content?: string | { type?: string; text?: string }[]; reasoning_content?: string }
+  }[]
 }
 
 function extractContent(payload: ChatCompletionResponse): string {
@@ -201,7 +204,13 @@ export function createLlmClient(config: ResolvedLlmConfig): LlmClient {
         throw new Error(`LLM returned a non-JSON HTTP response: ${text.slice(0, 300)}`)
       }
       const content = extractContent(parsed).trim()
-      if (!content) throw new Error('LLM returned an empty response')
+      if (!content) {
+        const finishReason = parsed.choices?.[0]?.finish_reason
+        if (finishReason === 'length') {
+          throw new Error('LLM ran out of output tokens before returning an answer (finish_reason: length). Increase the token budget or pick a faster non-reasoning model in AI Agent Settings.')
+        }
+        throw new Error('LLM returned an empty response')
+      }
       return content
     },
   }
