@@ -56,6 +56,7 @@ test.describe('Public site smoke tests', () => {
   test('homepage renders brand title, hero, navigation and job-work structured sections', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     await expect(page).toHaveTitle(/Gracewood Industry/)
+    await expect(page.locator('header a[aria-label="Gracewood Industry: Home"]').first()).toContainText(/Gracewood\s*Industry/i)
     await expect(page.locator('h1').first()).toContainText('You design it. We machine it.')
     for (const heading of [
       /B2B CNC job work & panel processing/i,

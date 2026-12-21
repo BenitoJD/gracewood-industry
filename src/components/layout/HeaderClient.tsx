@@ -488,24 +488,33 @@ export function HeaderClient(props: HeaderProps) {
                 : 'h-[84px] w-[152px] min-[576px]:h-[95px] min-[576px]:w-[175px] min-[992px]:h-auto min-[992px]:w-[130px] min-[1200px]:w-[160px] min-[1441px]:w-[200px]',
             )}
           >
-            <Link href="/" aria-label="Gracewood Industry: Home" className="flex h-full w-full items-center justify-center">
+            <Link
+              href="/"
+              aria-label="Gracewood Industry: Home"
+              className="flex h-full w-full items-center justify-center gap-[6px] px-1.5 min-[576px]:gap-[8px] min-[992px]:gap-[4px] min-[992px]:px-1 min-[1200px]:gap-[6px] min-[1200px]:px-2 min-[1441px]:gap-[8px]"
+            >
               <Logo
                 tone="purple"
-                variant="wordmark"
+                variant="mark"
                 href={null}
                 priority
-                className={cn(
-                  'min-[992px]:hidden',
-                  scrolled ? 'w-[115px] min-[769px]:w-[125px]' : 'w-[120px] min-[576px]:w-[135px]',
-                )}
+                className="size-[36px] min-[576px]:size-[44px] min-[992px]:hidden"
               />
               <Logo
                 tone="white"
-                variant="wordmark"
+                variant="mark"
                 href={null}
                 priority
-                className="hidden w-[110px] min-[992px]:inline-flex min-[1200px]:w-[130px] min-[1441px]:w-[155px]"
+                className="hidden size-[32px] min-[992px]:inline-flex min-[1200px]:size-[40px] min-[1441px]:size-[52px]"
               />
+              <span className="flex min-w-0 flex-col items-start justify-center whitespace-nowrap leading-none">
+                <span className="text-[12px] font-bold uppercase leading-none tracking-[0.04em] text-[#1f3d30] min-[576px]:text-[13px] min-[992px]:text-[10px] min-[992px]:text-white min-[1200px]:text-[12px] min-[1441px]:text-[15px]">
+                  Gracewood
+                </span>
+                <span className="mt-[2px] text-[7.5px] font-semibold uppercase leading-none tracking-[0.22em] text-[#1f3d30]/80 min-[576px]:text-[8.5px] min-[992px]:text-[7px] min-[992px]:text-[#d9a441] min-[1200px]:mt-[3px] min-[1200px]:text-[8.5px] min-[1441px]:mt-[4px] min-[1441px]:text-[10px]">
+                  Industry
+                </span>
+              </span>
             </Link>
           </div>
 
