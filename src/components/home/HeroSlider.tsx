@@ -28,6 +28,7 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
   // made the browser eagerly download every hidden hero image (2+ MB of PNG fallbacks on the old optimizer).
   const [{ index, mounted }, setSlide] = useState<{ index: number; mounted: number[] }>({ index: 0, mounted: [0] })
   const [reduced, setReduced] = useState(false)
+  const [engaged, setEngaged] = useState(false)
 
   const goTo = (next: number) =>
     setSlide((prev) => ({
@@ -35,16 +36,23 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
       mounted: prev.mounted.includes(next) ? prev.mounted : [...prev.mounted, next],
     }))
 
-  // Warm the next slide after the initial paint so autoplay transitions stay smooth without competing with LCP.
+  // Start autoplay only after the visitor interacts (scroll, tap, key press). A hidden carousel image
+  // painting at 2.5s used to become the new LCP entry on slow/cold image caches.
   useEffect(() => {
-    if (items.length < 2) return
-    const next = (index + 1) % items.length
-    if (mounted.includes(next)) return
-    const id = window.setTimeout(() => {
-      setSlide((prev) => (prev.mounted.includes(next) ? prev : { ...prev, mounted: [...prev.mounted, next] }))
-    }, 1800)
-    return () => window.clearTimeout(id)
-  }, [index, items.length, mounted])
+    if (engaged) return
+    const engage = () => setEngaged(true)
+    const opts = { once: true, passive: true } as const
+    window.addEventListener('pointerdown', engage, opts)
+    window.addEventListener('keydown', engage, { once: true })
+    window.addEventListener('scroll', engage, opts)
+    window.addEventListener('wheel', engage, opts)
+    return () => {
+      window.removeEventListener('pointerdown', engage)
+      window.removeEventListener('keydown', engage)
+      window.removeEventListener('scroll', engage)
+      window.removeEventListener('wheel', engage)
+    }
+  }, [engaged])
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -57,8 +65,19 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
     }
   }, [])
 
+  // Once engaged, warm the next slide so autoplay transitions stay smooth.
   useEffect(() => {
-    if (!autoplay || reduced || items.length < 2) return
+    if (!engaged || items.length < 2) return
+    const next = (index + 1) % items.length
+    if (mounted.includes(next)) return
+    const id = window.setTimeout(() => {
+      setSlide((prev) => (prev.mounted.includes(next) ? prev : { ...prev, mounted: [...prev.mounted, next] }))
+    }, 250)
+    return () => window.clearTimeout(id)
+  }, [engaged, index, items.length, mounted])
+
+  useEffect(() => {
+    if (!autoplay || reduced || !engaged || items.length < 2) return
     const id = window.setInterval(() => {
       setSlide((prev) => {
         const next = (prev.index + 1) % items.length
@@ -69,7 +88,7 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
       })
     }, 2500)
     return () => window.clearInterval(id)
-  }, [autoplay, reduced, items.length])
+  }, [autoplay, reduced, engaged, items.length])
 
   const active = items[index] ?? items[0]
 
