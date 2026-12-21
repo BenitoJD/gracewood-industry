@@ -97,7 +97,7 @@ export async function GET() {
     `- [Services](${SITE_URL}/services): CNC cutting and nesting, cold press lamination, edge banding, side boring, complete panel processing and quality control and packing.`,
     `- [Projects](${SITE_URL}/projects): Job-work batch case studies with scope, materials, sheets and turnaround.`,
     `- [Gallery](${SITE_URL}/gallery): Machined components and factory photos filterable by process, finish and city.`,
-    `- [Video gallery](${SITE_URL}/videos): CNC routing, sheet setup, cold press lamination, edge banding and side boring clips, including Gracewood shop-floor walkthroughs and licensed CNC studio films with sound.`,
+    `- [Video gallery](${SITE_URL}/videos): Real reels from our Chettikulam shop floor — CNC cutting, precision boring, edge banding, custom panel batches and Onam 2026 at the workshop, with sound.`,
     `- [Testimonials](${SITE_URL}/testimonials): Trade partner reviews.`,
     `- [Factory & quality](${SITE_URL}/factory): Machines, process and quality checks at our Nagercoil job-work factory.`,
     `- [Factory, pickup & service areas](${SITE_URL}/locations): Our single Nagercoil factory and pickup point, directions, visit guide and pickup/delivery coverage.`,

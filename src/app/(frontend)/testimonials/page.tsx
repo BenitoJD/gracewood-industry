@@ -9,7 +9,6 @@ import { getPackages, getSiteSettings, getTestimonials, getVideos, one } from '@
 import { normalizeMediaUrl, waLink } from '@/lib/format'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 import { youtubeId, youtubeThumb } from '@/lib/video'
-import { videoCreditFor } from '@/lib/video-credits'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
@@ -44,9 +43,6 @@ export default async function TestimonialsPage() {
 
   const videoItems: VideoShowcaseItem[] = []
   for (const v of videos) {
-    if (v.orientation === 'portrait') continue
-    // The testimonials reel strip stays limited to Gracewood-owned shop-floor clips.
-    if (videoCreditFor(v.slug)?.credit) continue
     if ((v.source ?? 'youtube') === 'mp4' && v.videoUrl) {
       videoItems.push({
         id: v.id,
@@ -55,6 +51,7 @@ export default async function TestimonialsPage() {
         source: 'mp4',
         videoUrl: normalizeMediaUrl(v.videoUrl) || v.videoUrl,
         posterUrl: normalizeMediaUrl(v.posterUrl) || v.posterUrl || null,
+        orientation: v.orientation === 'portrait' ? 'portrait' : 'landscape',
         duration: v.duration || null,
       })
       continue
@@ -68,6 +65,7 @@ export default async function TestimonialsPage() {
       source: 'youtube',
       youtubeId: yt,
       posterUrl: youtubeThumb(yt),
+      orientation: 'landscape',
       duration: v.duration || null,
     })
   }

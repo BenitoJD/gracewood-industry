@@ -136,17 +136,17 @@ describe('POST /api/leads: creation flow', () => {
 
     const activities = await payload.find({ collection: 'lead-activities', where: { lead: { equals: data.id } }, depth: 0 })
     expect(activities.totalDocs).toBeGreaterThanOrEqual(1)
-    expect(activities.docs.some((a) => a.kind === 'system' && /Lead received via Instant estimate/.test(a.body || ''))).toBe(true)
+    expect(activities.docs.some((a) => a.kind === 'system' && /Lead received via Job-work estimate/.test(a.body || ''))).toBe(true)
   })
 
   it('links package interest and defaults interestLabel to the package title', async () => {
-    const pkgs = await payload.find({ collection: 'packages', where: { slug: { equals: 'craft' } }, limit: 1, depth: 0 })
-    const craft = pkgs.docs[0]
-    const { status, data } = await call(validBody({ source: 'package_enquiry', packageInterest: craft.id }))
+    const pkgs = await payload.find({ collection: 'packages', where: { slug: { equals: 'complete-panel-kit' } }, limit: 1, depth: 0 })
+    const pkg = pkgs.docs[0]
+    const { status, data } = await call(validBody({ source: 'package_enquiry', packageInterest: pkg.id }))
     expect(status).toBe(200)
     const lead = await payload.findByID({ collection: 'leads', id: data.id, depth: 0 })
-    expect(lead.packageInterest).toBe(craft.id)
-    expect(lead.interestLabel).toBe(craft.title)
+    expect(lead.packageInterest).toBe(pkg.id)
+    expect(lead.interestLabel).toBe(pkg.title)
   })
 
   it('flags a repeat enquiry from the same phone as a possible duplicate', async () => {

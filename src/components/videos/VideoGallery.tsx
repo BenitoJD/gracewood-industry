@@ -21,6 +21,7 @@ export type VideoItem = {
   orientation: 'landscape' | 'portrait'
   duration?: string | null
   credit?: string | null
+  creditKind?: 'own' | 'licensed' | null
   sourceUrl?: string | null
   projectSlug?: string | null
   packageSlug?: string | null
@@ -212,9 +213,9 @@ export function VideoGallery({
                       className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/5 transition-colors duration-500 group-hover:bg-black/15"
                       aria-hidden="true"
                     />
-                    {v.credit ? (
+                    {v.credit && v.creditKind ? (
                       <span className="absolute left-3 top-3 z-10 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                        Licensed film
+                        {v.creditKind === 'licensed' ? 'Licensed film' : 'Gracewood original'}
                       </span>
                     ) : null}
                     <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-sm">
@@ -316,9 +317,9 @@ export function VideoGallery({
                     />
                   ) : null}
                   <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10 transition-colors duration-500 group-hover:bg-black/20" aria-hidden="true" />
-                  {v.credit ? (
+                  {v.credit && v.creditKind ? (
                     <span className="absolute left-2 top-2 z-10 rounded-full bg-black/65 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-sm">
-                      Licensed film
+                      {v.creditKind === 'licensed' ? 'Licensed film' : 'Gracewood original'}
                     </span>
                   ) : null}
                   <DurationBadge duration={v.duration} />

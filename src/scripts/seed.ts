@@ -5,6 +5,7 @@ import path from 'path'
 import { getPayload } from 'payload'
 import config from '../payload.config'
 import { renderSeedPhoto } from './refresh-cnc-media'
+import { syncVideos } from './video-sync'
 import * as D from './seed-data'
 
 const ctx = { disableRevalidate: true }
@@ -408,17 +409,10 @@ async function main() {
   }
 
   /* ------------------------------ videos ---------------------------- */
-  const existingVideos = await payload.count({ collection: 'videos' })
-  if (existingVideos.totalDocs === 0) {
-    for (const v of D.VIDEOS) {
-      await payload.create({
-        collection: 'videos',
-        context: ctx,
-        data: { ...v, isActive: true } as never,
-      })
-    }
-    console.log(`   · ${D.VIDEOS.length} videos`)
-  }
+  const videoResult = await syncVideos(payload)
+  console.log(
+    `   · ${videoResult.total} videos synced (${videoResult.created} created, ${videoResult.updated} updated, ${videoResult.deleted} removed)`,
+  )
 
   /* ------------------------------- FAQs ----------------------------- */
   const existingFaqs = await payload.count({ collection: 'faqs' })

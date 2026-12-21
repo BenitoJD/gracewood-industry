@@ -14,6 +14,7 @@ export type VideoShowcaseItem = {
   youtubeId?: string | null
   videoUrl?: string | null
   posterUrl?: string | null
+  orientation?: 'landscape' | 'portrait'
   duration?: string | null
 }
 
@@ -197,7 +198,10 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
                 controls
                 autoPlay
                 playsInline
-                className="max-h-[76vh] w-full max-w-5xl rounded-[6px] bg-black object-contain shadow-[0_20px_60px_rgba(0,0,0,0.55)]"
+                className={cn(
+                  'max-h-[76vh] rounded-[6px] bg-black object-contain shadow-[0_20px_60px_rgba(0,0,0,0.55)]',
+                  playing.orientation === 'portrait' ? 'h-auto w-auto max-w-[92vw]' : 'w-full max-w-5xl',
+                )}
               />
             ) : playing.youtubeId ? (
               <div className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-[6px] bg-black shadow-[0_20px_60px_rgba(0,0,0,0.55)]">

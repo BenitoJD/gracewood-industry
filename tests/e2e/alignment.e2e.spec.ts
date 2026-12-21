@@ -6,7 +6,7 @@ const BASE = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000'
 test.describe('Visual alignment contract', () => {
   test('page content always clears the fixed rail across breakpoints', async ({ browser }) => {
     test.setTimeout(180000)
-    const routes = ['/', '/offers', '/contact', '/blog', '/blog/home-interior-cost-nagercoil-2026', '/factory', '/about', '/locations', '/showrooms/nagercoil']
+    const routes = ['/', '/offers', '/contact', '/blog', '/blog/cnc-job-work-rates-nagercoil-2026', '/factory', '/about', '/locations', '/showrooms/nagercoil']
     for (const width of [390, 576, 768, 1024, 1440]) {
       const ctx = await browser.newContext({ viewport: { width, height: width > 1000 ? 900 : 844 } })
       const page = await ctx.newPage()
@@ -155,8 +155,8 @@ test.describe('Visual alignment contract', () => {
   test('product model CTAs share canonical height and mobile job CTAs are centered in their cards', async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
     const page = await ctx.newPage()
-    await page.goto(`${BASE}/products/kitchen/l-shape-kitchen/ivory-arch`, { waitUntil: 'load' })
-    const buttons = await page.locator('.border-t button, .border-t a').filter({ hasText: /Get exact price|WhatsApp/ }).evaluateAll((els) =>
+    await page.goto(`${BASE}/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter`, { waitUntil: 'load' })
+    const buttons = await page.locator('.border-t button, .border-t a').filter({ hasText: /Get a Quote|WhatsApp/ }).evaluateAll((els) =>
       els.map((el) => {
         const r = el.getBoundingClientRect()
         return { h: Math.round(r.height), y: Math.round(r.y) }

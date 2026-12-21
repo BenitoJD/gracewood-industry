@@ -11,7 +11,6 @@ import { getGalleryAlbums, getSiteSettings, getShowrooms, getVideos, one } from 
 import { breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
 import type { Media } from '@/lib/types'
 import { youtubeId, youtubeThumb } from '@/lib/video'
-import { videoCreditFor } from '@/lib/video-credits'
 
 function isoDuration(duration?: string | null): string | undefined {
   if (!duration) return undefined
@@ -31,9 +30,9 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Video Gallery: CNC Routing, Nesting & Shop-Floor Films',
+    title: 'Video Gallery: Inside Our CNC, Boring & Edge-Banding Floor',
     description:
-      'Watch CNC routing, sheet setup, cold press lamination, edge banding, side boring and labelled packing clips: Gracewood shop-floor walkthroughs and licensed CNC studio films with sound.',
+      'Watch real reels from Gracewood Industry in Chettikulam, Nagercoil: CNC cutting, precision boring, automatic edge banding, custom panel batches and Onam 2026 at the workshop.',
     path: '/videos',
   })
 }
@@ -64,7 +63,7 @@ export default async function VideosPage() {
     const projectSlug = one(v.project)?.slug
     const packageSlug = one(v.packageRef)?.slug
     if ((v.source ?? 'youtube') === 'mp4' && v.videoUrl) {
-      const provenance = videoCreditFor(v.slug)
+      const instagramUrl = v.instagramUrl || null
       items.push({
         id: v.id,
         title: v.title,
@@ -73,11 +72,12 @@ export default async function VideosPage() {
         source: 'mp4',
         videoUrl: normalizeMediaUrl(v.videoUrl) || v.videoUrl,
         posterUrl: normalizeMediaUrl(v.posterUrl) || v.posterUrl || null,
-        instagramUrl: v.instagramUrl || null,
+        instagramUrl,
         orientation: v.orientation === 'portrait' ? 'portrait' : 'landscape',
         duration: v.duration || null,
-        credit: provenance?.credit || null,
-        sourceUrl: provenance?.sourceUrl || null,
+        credit: instagramUrl ? 'Gracewood Industry original reel' : null,
+        creditKind: instagramUrl ? 'own' : null,
+        sourceUrl: instagramUrl,
         projectSlug,
         packageSlug,
       })
@@ -160,9 +160,8 @@ export default async function VideosPage() {
             VIDEO GALLERY
           </LineHeading>
           <p className="mx-auto mb-[30px] max-w-3xl text-center text-[15px] leading-[24px] text-body min-[576px]:mb-[36px] min-[576px]:text-[16px] min-[576px]:leading-[26px] min-[992px]:mb-[44px] min-[1200px]:mb-[50px]">
-            Short films from our Chettikulam floor and licensed CNC studio clips, sound-designed for Gracewood, show
-            cutting, sheet setup, lamination, edge banding, side boring and labelled packing in action. Every clip has
-            sound on.
+            Real reels filmed on our Chettikulam job-work floor: CNC cutting and nesting, precision boring,
+            automatic edge banding, custom panel batches and Onam 2026 with the team. Every clip has sound on.
           </p>
           {items.length ? (
             <>

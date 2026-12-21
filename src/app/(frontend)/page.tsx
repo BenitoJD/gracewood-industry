@@ -142,6 +142,7 @@ export default async function HomePage() {
   const stats = site.trustStats.length ? [...site.trustStats] : fallbackStats
 
   const featuredMp4 =
+    videos.find((v) => v.source === 'mp4' && v.videoUrl && v.isFeatured) ??
     videos.find((v) => v.source === 'mp4' && v.videoUrl && (v.orientation ?? 'landscape') === 'landscape') ??
     videos.find((v) => v.source === 'mp4' && v.videoUrl) ??
     null
@@ -616,6 +617,7 @@ export default async function HomePage() {
               videoUrl={normalizeMediaUrl(video.videoUrl) || video.videoUrl || ''}
               instagramUrl={video.instagramUrl || instagramUrl}
               duration={video.duration}
+              orientation={video.orientation === 'portrait' ? 'portrait' : 'landscape'}
             />
           )
         }

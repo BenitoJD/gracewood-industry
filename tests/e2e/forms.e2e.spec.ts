@@ -16,20 +16,23 @@ test.describe('Lead forms & job applications', () => {
     const name = `${TEST_PREFIX} Contact`
     await page.goto('/contact?utm_source=e2e&utm_medium=playwright&utm_campaign=qa-suite', { waitUntil: 'networkidle' })
     const form = page.locator('#contact-form')
-    await expect(form).toContainText('Tell us about your project')
+    await expect(form).toContainText('Send your cut list for a quote')
+    await expect(form).toContainText('Step 1 of 3')
 
-    // Step 1: city is required
+    // Step 1: city is required, then pick the job type and batch size chips
+    await form.locator('input[name="city"]').fill('')
     await form.getByRole('button', { name: /^Continue/ }).click()
     await expect(form.getByRole('alert')).toContainText('Please enter your city or town')
 
     await form.locator('input[name="city"]').fill('Nagercoil')
-    await form.getByRole('button', { name: '3BHK', exact: true }).click()
+    await form.getByRole('button', { name: 'Complete panel kit', exact: true }).click()
+    await form.getByRole('button', { name: '11–25 sheets', exact: true }).click()
     await form.getByRole('button', { name: /^Continue/ }).click()
 
-    // Step 2: chips + message
+    // Step 2: order value band, timeline and cut-list notes
     await expect(form).toContainText('Step 2 of 3')
-    await form.getByRole('button', { name: '₹10–15 Lac', exact: true }).click()
-    await form.getByRole('button', { name: '1–3 months', exact: true }).click()
+    await form.getByRole('button', { name: '₹50,000–₹1 Lakh', exact: true }).click()
+    await form.getByRole('button', { name: '1–3 weeks', exact: true }).click()
     await form.locator('textarea[name="message"]').fill('E2E automated enquiry: please ignore.')
     await form.getByRole('button', { name: /^Continue/ }).click()
 
@@ -46,7 +49,7 @@ test.describe('Lead forms & job applications', () => {
     await form.locator('input[name="phone"]').fill(phone)
     await form.locator('input[name="email"]').fill('not-an-email')
     await form.locator('button[type="submit"]').click()
-    await expect(form.getByRole('alert')).toContainText('valid email')
+    await expect(form.getByRole('alert')).toContainText('valid email address')
 
     await form.locator('input[name="email"]').fill('qa-contact@example.com')
     await form.locator('button[type="submit"]').click()
@@ -68,6 +71,7 @@ test.describe('Lead forms & job applications', () => {
     expect(lead.name).toBe(name)
     expect(lead.email).toBe('qa-contact@example.com')
     expect(lead.city).toBe('Nagercoil')
+    expect(lead.projectType).toBe('villa')
     expect(lead.bhk).toBe('3BHK')
     expect(lead.budget).toBe('10-15l')
     expect(lead.timeline).toBe('1-3-months')
@@ -106,8 +110,8 @@ test.describe('Lead forms & job applications', () => {
 
   test('product enquiry modal carries the product name into the lead', async ({ page }) => {
     const phone = uniquePhone()
-    await page.goto('/products/kitchen/l-shape-kitchen/ivory-arch', { waitUntil: 'networkidle' })
-    await page.getByRole('button', { name: /Talk to an Interior Design Consultant/i }).first().click()
+    await page.goto('/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: /Get a Quote for This Component/i }).first().click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
     await page.waitForTimeout(1300)
@@ -123,16 +127,16 @@ test.describe('Lead forms & job applications', () => {
     const payload = await testPayload()
     const found = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
     expect(found.docs[0]?.source).toBe('product_enquiry')
-    expect(found.docs[0]?.interestLabel).toContain('Ivory Arch')
+    expect(found.docs[0]?.interestLabel).toContain('Pressed Laminate Kitchen Shutter')
   })
 
-  test('/contact?package=signature pre-fills the package context and links the lead to the package', async ({ page }) => {
+  test('/contact?package=complete-panel-kit pre-fills the package context and links the lead to the package', async ({ page }) => {
     const phone = uniquePhone()
-    await page.goto('/contact?package=signature', { waitUntil: 'networkidle' })
+    await page.goto('/contact?package=complete-panel-kit', { waitUntil: 'networkidle' })
     const form = page.locator('#contact-form')
-    await expect(form).toContainText('Get the Signature package: exact quote')
+    await expect(form).toContainText('Get the Complete Panel Kit job-work quote')
     await expect(form.locator('input[name="city"]')).toHaveValue('Nagercoil')
-    await expect(form.getByRole('button', { name: '3BHK', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(form.getByRole('button', { name: '11–25 sheets', exact: true })).toHaveAttribute('aria-pressed', 'true')
 
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window
     await fillFullLeadForm(form, { name: `${TEST_PREFIX} Package`, phone })
@@ -143,12 +147,12 @@ test.describe('Lead forms & job applications', () => {
     const found = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
     const lead = found.docs[0]
     expect(lead.source).toBe('package_enquiry')
-    expect(lead.interestLabel).toMatch(/^Signature \(3BHK\)/)
+    expect(lead.interestLabel).toMatch(/^Complete Panel Kit \(10\+ sheets\)/)
     expect(typeof lead.packageInterest === 'number' || typeof (lead.packageInterest as { id?: number })?.id === 'number').toBe(true)
   })
 
   test('careers page: application requires consent, accepts a PDF CV and stores it privately', async ({ page }) => {
-    await page.goto('/careers/interior-design-consultant', { waitUntil: 'networkidle' })
+    await page.goto('/careers/cnc-machine-operator', { waitUntil: 'networkidle' })
     await page.waitForTimeout(1300)
     const form = page.locator('#apply form')
     await form.locator('input[name="name"]').fill(`${TEST_PREFIX} Applicant`)

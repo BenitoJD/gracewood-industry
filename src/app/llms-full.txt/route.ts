@@ -19,7 +19,6 @@ import { formatINR, formatDate } from '@/lib/format'
 import { lexicalToText } from '@/lib/lexical-text'
 import { FAQ_CATEGORY_LABELS, PROPERTY_LABELS } from '@/lib/labels'
 import { SITE_URL } from '@/lib/seo'
-import { videoCreditFor } from '@/lib/video-credits'
 import type { ProductCategory } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -137,7 +136,7 @@ export async function GET() {
   out.push(`- Services hub: ${SITE_URL}/services: CNC cutting and nesting, cold press lamination, edge banding, side boring, complete panel processing, quality control and packing.`)
   out.push(`- Projects / job-work case studies: ${SITE_URL}/projects: batch size in sheets, processes, materials, turnaround and outcome.`)
   out.push(`- Gallery: ${SITE_URL}/gallery: machined components, job-work batches and factory photos filterable by process, finish and city.`)
-  out.push(`- Video gallery: ${SITE_URL}/videos: CNC routing, sheet setup, shop-floor walkthroughs, licensed CNC studio films with sound, job-work batch tours and trade tips.`)
+  out.push(`- Video gallery: ${SITE_URL}/videos: real reels filmed on Gracewood's Chettikulam, Nagercoil floor — CNC cutting and nesting, precision boring, automatic edge banding, custom panel batches and Onam 2026 at the workshop, with sound.`)
   out.push(`- Factory & quality: ${SITE_URL}/factory: machines, process and quality checks at the Nagercoil job-work factory.`)
   out.push(`- Factory, pickup & service areas hub: ${SITE_URL}/locations: single factory and pickup point, visit guide and pickup/delivery coverage.`)
   out.push(`- Factory & Pickup Point, Nagercoil: ${SITE_URL}/showrooms/nagercoil: address, hours, directions, visit guide and pickup counter details.`)
@@ -314,7 +313,7 @@ export async function GET() {
         .filter(Boolean)
         .join(' · ')
       out.push(
-        `- ${video.title}${meta ? ` (${meta})` : ''}${video.description ? `: ${video.description}` : ''}${videoCreditFor(video.slug)?.credit ? ` Credit: ${videoCreditFor(video.slug)!.credit}` : ''}`,
+        `- ${video.title}${meta ? ` (${meta})` : ''}${video.description ? `: ${video.description}` : ''}${video.instagramUrl ? ` Original reel: ${video.instagramUrl}` : ''}`,
       )
     }
     out.push('')

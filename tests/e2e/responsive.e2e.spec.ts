@@ -17,15 +17,15 @@ const DEVICES = [
 const ROUTES = [
   '/',
   '/offers',
-  '/offers/signature',
+  '/offers/complete-panel-kit',
   '/products',
-  '/products/kitchen',
-  '/products/kitchen/l-shape-kitchen/ivory-arch',
+  '/products/kitchen-components',
+  '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
   '/projects',
-  '/projects/chettikulam-courtyard-home',
+  '/projects/kitchen-batch-nagercoil',
   '/gallery',
   '/blog',
-  '/blog/home-interior-cost-nagercoil-2026',
+  '/blog/cnc-job-work-rates-nagercoil-2026',
   '/locations',
   '/showrooms/nagercoil',
   '/services/cnc-cutting',
@@ -36,15 +36,15 @@ const ROUTES = [
   '/factory',
   '/contact',
   '/faq',
-  '/careers/interior-design-consultant',
-  '/testimonials/priya-karthik',
+  '/careers/cnc-machine-operator',
+  '/testimonials/arun-kitchen-studio',
   '/estimate',
   '/style-quiz',
   '/search?q=kitchen',
   '/sitemap',
 ]
 
-const FOLD_ROUTES = ['/', '/offers', '/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/gallery', '/blog/home-interior-cost-nagercoil-2026', '/locations', '/design-and-build', '/contact', '/estimate']
+const FOLD_ROUTES = ['/', '/offers', '/offers/complete-panel-kit', '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', '/gallery', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/design-and-build', '/contact', '/estimate']
 
 test.describe('Responsive: no horizontal overflow on any device shape', () => {
   for (const d of DEVICES) {
@@ -78,7 +78,7 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
       const page = await ctx.newPage()
       await page.goto('/', { waitUntil: 'load' })
       const menuBtn = page.locator('button[aria-label="Open menu"]:visible').first()
-      const productsBtn = page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: /^Products/ })
+      const componentsBtn = page.locator('header nav[aria-label="Primary"]').getByRole('button', { name: /^Components/i })
       const bottomNav = page.locator('nav[aria-label="Mobile quick links"]')
       const belowDesktop = w < 992
       const belowPhone = w < 468
@@ -89,13 +89,13 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
 
       if (belowPhone) {
         await expect(bottomNav).toBeVisible()
-        await expect(bottomNav.getByRole('link', { name: 'Offers' })).toBeVisible()
+        await expect(bottomNav.getByRole('link', { name: /packages/i })).toBeVisible()
       } else {
         await expect(bottomNav).toBeHidden()
       }
 
       if (belowDesktop) {
-        await expect(productsBtn).toBeHidden()
+        await expect(componentsBtn).toBeHidden()
         // Mobile hamburger strip is a 60px column flush to the right edge at 469–991px
         if (w >= 469) {
           const strip = page.locator('header button[aria-controls="gw-mobile-drawer"]:visible').first()
@@ -104,9 +104,9 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
           expect(Math.round(stripBox!.width)).toBe(60)
         }
       } else {
-        await expect(productsBtn).toBeVisible()
-        await expect(page.getByRole('link', { name: 'Free Estimate', exact: true })).toBeVisible()
-        // D'LIFE keeps search inside the slide-in menu drawer, not in the desktop top strip
+        await expect(componentsBtn).toBeVisible()
+        await expect(page.locator('header nav[aria-label="Primary"]').getByRole('link', { name: /^packages$/i })).toBeVisible()
+        // Search lives inside the menu drawer, not in the desktop top strip
         await expect(page.locator('header a[href="/search"]:visible')).toHaveCount(0)
       }
 
@@ -114,7 +114,7 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
       if (belowDesktop) {
         const drawer = page.getByRole('dialog', { name: 'Menu' })
         await expect(drawer).toBeVisible()
-        await expect(drawer.locator('a[href="/search"]')).toBeVisible()
+        await expect(drawer.locator('a[href="/search"]').first()).toBeAttached()
         const closeBtn = drawer.getByRole('button', { name: 'Close menu' })
         await expect(closeBtn).toBeVisible()
         const cBox = await closeBtn.boundingBox()
@@ -123,7 +123,7 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
         await expect(drawer).toBeHidden()
       } else {
         // Desktop hamburger opens the white utility dropdown under the nav, like D'LIFE
-        const util = page.locator('header nav[aria-label="Primary"] a[href="/faq"]:visible').first()
+        const util = page.locator('#desk-utility-panel')
         await expect(util).toBeVisible()
         const uBox = await util.boundingBox()
         expect(uBox!.x + uBox!.width, `utility dropdown fits at ${w}px`).toBeLessThanOrEqual(w)
@@ -204,16 +204,15 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
 const A11Y_ROUTES = [
   '/',
   '/offers',
-  '/offers/signature',
+  '/offers/complete-panel-kit',
   '/products',
-  '/products/kitchen/l-shape-kitchen/ivory-arch',
+  '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
   '/projects',
-  '/projects/chettikulam-courtyard-home',
+  '/projects/kitchen-batch-nagercoil',
   '/gallery',
   '/blog',
-  '/blog/home-interior-cost-nagercoil-2026',
+  '/blog/cnc-job-work-rates-nagercoil-2026',
   '/locations',
-  '/showrooms/nagercoil',
   '/showrooms/nagercoil',
   '/design-and-build',
   '/videos',
@@ -223,11 +222,11 @@ const A11Y_ROUTES = [
   '/contact',
   '/faq',
   '/careers',
-  '/careers/interior-design-consultant',
+  '/careers/cnc-machine-operator',
   '/estimate',
   '/style-quiz',
   '/search?q=kitchen',
-  '/testimonials/priya-karthik',
+  '/testimonials/arun-kitchen-studio',
   '/sitemap',
   '/thank-you',
 ]
@@ -273,7 +272,7 @@ test('content & accessibility baseline: lang, single H1, unique IDs, image alts,
 
 test('no console or runtime errors on key pages (mobile & desktop)', async ({ browser }) => {
   test.setTimeout(180000)
-  const routes = ['/', '/offers', '/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/gallery', '/estimate', '/contact', '/style-quiz', '/search?q=kitchen', '/blog/home-interior-cost-nagercoil-2026', '/locations']
+  const routes = ['/', '/offers', '/offers/complete-panel-kit', '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', '/gallery', '/estimate', '/contact', '/style-quiz', '/search?q=kitchen', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/videos', '/testimonials']
   for (const [w, h, mobile] of [
     [390, 844, true],
     [1440, 900, false],

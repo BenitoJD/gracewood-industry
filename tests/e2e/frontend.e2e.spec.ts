@@ -3,24 +3,23 @@ import { expect, test } from '@playwright/test'
 const PUBLIC_ROUTES = [
   '/',
   '/offers',
-  '/offers/craft',
-  '/offers/signature',
-  '/offers/signature-luxe',
+  '/offers/cut-and-nest',
+  '/offers/complete-panel-kit',
+  '/offers/production-partner',
   '/products',
-  '/products/kitchen',
-  '/products/bedroom',
-  '/products/kitchen/l-shape-kitchen',
-  '/products/kitchen/l-shape-kitchen/ivory-arch',
+  '/products/kitchen-components',
+  '/products/wardrobe-components',
+  '/products/kitchen-components/kitchen-shutters',
+  '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
   '/projects',
-  '/projects/chettikulam-courtyard-home',
-  '/projects/kanyakumari-coastal-retreat',
+  '/projects/kitchen-batch-nagercoil',
+  '/projects/wardrobe-batch-kanyakumari',
   '/gallery',
   '/testimonials',
-  '/testimonials/priya-karthik',
+  '/testimonials/arun-kitchen-studio',
   '/blog',
-  '/blog/modular-kitchen-layouts-explained',
-  '/blog/home-interior-cost-nagercoil-2026',
-  '/blog/category/kitchen-ideas',
+  '/blog/cnc-job-work-rates-nagercoil-2026',
+  '/blog/category/rates-quotes',
   '/locations',
   '/showrooms/nagercoil',
   '/services',
@@ -34,7 +33,6 @@ const PUBLIC_ROUTES = [
   '/contact',
   '/faq',
   '/careers',
-  '/careers/interior-design-consultant',
   '/careers/cnc-machine-operator',
   '/estimate',
   '/style-quiz',
@@ -55,45 +53,50 @@ test.describe('Public site smoke tests', () => {
     }
   })
 
-  test('homepage renders brand title, hero, navigation and D’LIFE-style structured sections', async ({ page }) => {
+  test('homepage renders brand title, hero, navigation and job-work structured sections', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     await expect(page).toHaveTitle(/Gracewood Industry/)
-    await expect(page.locator('h1').first()).toContainText('Factory-made interiors')
-    await expect(page.getByRole('heading', { name: 'Professional Home Interior Design Company' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Package Offers', exact: true })).toBeVisible()
-    for (const t of ['Craft', 'Signature', 'Signature Luxe']) {
-      await expect(page.getByRole('heading', { name: t, exact: true }).first()).toBeVisible()
+    await expect(page.locator('h1').first()).toContainText('You design it. We machine it.')
+    for (const heading of [
+      /B2B CNC job work & panel processing/i,
+      /Job-work packages/i,
+      /What we machine/i,
+      /500\+ jobs machined/i,
+      /Inside our nagercoil job-work factory/i,
+      /Trade guides & job-work notes/i,
+    ]) {
+      await expect(page.getByRole('heading', { name: heading }).first(), `home heading ${heading}`).toBeVisible()
     }
-    await expect(page.getByRole('heading', { name: 'What We Do', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Project Completion in 40 Working Days*' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Latest Blogs', exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: /Projects Delivered/i })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Large Modular Furniture Factories' })).toBeVisible()
+    for (const pkg of ['Cut & Nest', 'Complete Panel Kit', 'Production Partner']) {
+      await expect(page.getByText(pkg, { exact: true }).first(), `home package ${pkg}`).toBeVisible()
+    }
   })
 
-  test('offers page lists all three packages with prices and comparison table', async ({ page }) => {
+  test('offers page lists all three job-work packages with prices and comparison table', async ({ page }) => {
     await page.goto('/offers', { waitUntil: 'networkidle' })
-    for (const t of ['Craft', 'Signature', 'Signature Luxe']) await expect(page.getByRole('heading', { name: t, exact: true }).first()).toBeVisible()
-    await expect(page.locator('main')).toContainText('₹5.65 Lac')
-    await expect(page.locator('main')).toContainText('₹11.40 Lac')
-    await expect(page.locator('main')).toContainText('₹16.50 Lac')
-    await expect(page.getByRole('heading', { name: 'Compare the packages at a glance' })).toBeVisible()
+    for (const pkg of ['Cut & Nest', 'Complete Panel Kit', 'Production Partner']) {
+      await expect(page.getByRole('heading', { name: new RegExp(pkg.replace('&', '&'), 'i') }).first(), `offers ${pkg}`).toBeVisible()
+    }
+    await expect(page.locator('main')).toContainText('₹450')
+    await expect(page.locator('main')).toContainText('₹1,250')
+    await expect(page.locator('main')).toContainText('₹1,100')
+    await expect(page.getByRole('heading', { name: 'Compare the job-work packages at a glance' })).toBeVisible()
   })
 
-  test('package detail shows room-by-room inclusions, sticky price card and enquiry form', async ({ page }) => {
-    await page.goto('/offers/signature', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1')).toContainText('Signature')
-    await expect(page.locator('main')).toContainText('₹11.40 Lac')
-    await expect(page.getByRole('heading', { name: 'Modular Kitchen' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Hettich soft-close hardware & accessories' }).or(page.getByText('Hettich soft-close hardware & accessories').first())).toBeVisible()
+  test('package detail shows scope inclusions, sticky price card and enquiry form', async ({ page }) => {
+    await page.goto('/offers/complete-panel-kit', { waitUntil: 'networkidle' })
+    await expect(page.locator('h1')).toContainText('Complete Panel Kit')
+    await expect(page.locator('main')).toContainText('₹1,250')
+    await expect(page.getByRole('heading', { name: 'CNC Cutting & Nesting' })).toBeVisible()
+    await expect(page.getByText('Cold press lamination, single face').first()).toBeVisible()
     await expect(page.locator('#enquiry form')).toBeVisible()
   })
 
-  test('product model page shows price, description and opens the enquiry modal', async ({ page }) => {
-    await page.goto('/products/kitchen/l-shape-kitchen/ivory-arch', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1')).toContainText('Ivory Arch L-Shape Kitchen')
-    await expect(page.locator('main')).toContainText('From ₹1,85,000')
-    await page.getByRole('button', { name: /Talk to an Interior Design Consultant/i }).first().click()
+  test('product model page shows description, rate and opens the enquiry modal', async ({ page }) => {
+    await page.goto('/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', { waitUntil: 'networkidle' })
+    await expect(page.locator('h1')).toContainText('Pressed Laminate Kitchen Shutter')
+    await expect(page.locator('main')).toContainText('On request')
+    await page.getByRole('button', { name: /Get a Quote for This Component/i }).first().click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
     await expect(dialog.locator('form')).toBeVisible()
@@ -101,9 +104,9 @@ test.describe('Public site smoke tests', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('estimate page renders the estimator', async ({ page }) => {
+  test('estimate page renders the job-work estimator', async ({ page }) => {
     await page.goto('/estimate', { waitUntil: 'networkidle' })
-    await expect(page.locator('body')).toContainText('Which package fits your home')
+    await expect(page.locator('body')).toContainText('Which job-work workflow fits your job?')
   })
 
   test('GEO endpoints: llms.txt, llms-full.txt and robots.txt expose AI crawler policy', async ({ request }) => {
@@ -133,30 +136,31 @@ test.describe('Public site smoke tests', () => {
     expect(nagercoilAlias.status()).toBe(308)
     expect(nagercoilAlias.headers()['location']).toBe('/showrooms/nagercoil')
 
-    await page.goto('/blog/home-interior-cost-nagercoil-2026', { waitUntil: 'networkidle' })
+    await page.goto('/blog/cnc-job-work-rates-nagercoil-2026', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('Quick answer')
     await expect(page.locator('body')).toContainText('Key takeaways')
   })
 
-  test('D’LIFE-parity pages: search, testimonials detail, Design ’N’ Build, videos & referrals', async ({ page }) => {
+  test('D’LIFE-parity pages: search, testimonials detail, how job work works, videos & referrals', async ({ page }) => {
     await page.goto('/search?q=kitchen', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('results for')
-    await expect(page.locator('body')).toContainText('Signature')
+    await expect(page.locator('body')).toContainText('Complete Panel Kit')
 
-    await page.goto('/testimonials/priya-karthik', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('CUSTOMER TESTIMONIALS')
-    await expect(page.locator('main')).toContainText('Priya')
+    await page.goto('/testimonials/arun-kitchen-studio', { waitUntil: 'networkidle' })
+    await expect(page.locator('h1').first()).toContainText('TRADE PARTNER TESTIMONIALS')
+    await expect(page.locator('main')).toContainText('Arun K.')
 
     await page.goto('/design-and-build', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('Design ’N’ Build')
-    await expect(page.locator('main')).toContainText('Design, Production & Execution')
+    await expect(page.locator('h1').first()).toContainText('How Job Work Works')
+    await expect(page.locator('main')).toContainText('From Cut List to Labelled Panels')
 
     await page.goto('/videos', { waitUntil: 'networkidle' })
     await expect(page.locator('h1').first()).toContainText('VIDEO GALLERY')
+    await expect(page.locator('main')).toContainText('CNC cutting in close-up')
 
     await page.goto('/referrals', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('Refer a Friend')
-    await expect(page.locator('main')).toContainText('Know someone planning')
+    await expect(page.locator('h1').first()).toContainText('Trade Partner Programme')
+    await expect(page.locator('main')).toContainText('Refer a job-work batch')
   })
 
   test('unknown routes return the branded 404 page with helpful links', async ({ page }) => {
@@ -171,8 +175,8 @@ test.describe('Public site smoke tests', () => {
     const redirects: [string, string][] = [
       ['/cnc_cutting.html', '/services/cnc-cutting'],
       ['/panel_processing.html', '/services/panel-processing'],
-      ['/furniture_manufacturing.html', '/services/furniture-manufacturing'],
-      ['/assembly.html', '/services/assembly'],
+      ['/furniture_manufacturing.html', '/products'],
+      ['/assembly.html', '/products'],
       ['/quality_control.html', '/services/quality-control'],
       ['/index.html', '/'],
     ]

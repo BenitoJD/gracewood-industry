@@ -25,8 +25,9 @@ const WATCH_LABEL_CLASS =
   "relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#1f3d30] group-hover/play:after:bg-[#1f3d30] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]"
 
 /**
- * Homepage video band powered by the latest landscape reel from @gracewood_industry.
+ * Homepage video band powered by the latest featured reel from @gracewood_industry.
  * Uses the poster frame for a lightweight first paint and loads the MP4 only when the visitor hits play.
+ * Portrait reels get a blurred backdrop with the reel poster centred in the band.
  */
 export function HomeVideoBand({
   title,
@@ -35,6 +36,7 @@ export function HomeVideoBand({
   videoUrl,
   instagramUrl,
   duration,
+  orientation = 'landscape',
 }: {
   title: string
   description?: string | null
@@ -42,6 +44,7 @@ export function HomeVideoBand({
   videoUrl: string
   instagramUrl?: string | null
   duration?: string | null
+  orientation?: 'landscape' | 'portrait'
 }) {
   const [open, setOpen] = useState(false)
 
@@ -65,7 +68,32 @@ export function HomeVideoBand({
         <div className="container-page">
           <div className={FRAME_CLASS}>
             {posterUrl ? (
-              <Image src={posterUrl} alt={`${title || 'Gracewood Industry shop-floor video'} poster`} fill sizes="(min-width: 1390px) 1320px, 100vw" className="object-cover" />
+              orientation === 'portrait' ? (
+                <>
+                  <Image
+                    src={posterUrl}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(min-width: 1390px) 1320px, 100vw"
+                    className="scale-110 object-cover opacity-70 blur-2xl"
+                  />
+                  <div className="absolute inset-0 bg-[#12100d]/40" aria-hidden="true" />
+                  <div className="absolute inset-0 flex items-center justify-center p-3 min-[575px]:p-5">
+                    <div className="relative h-full aspect-[9/16] overflow-hidden rounded-[10px] shadow-[0_22px_60px_rgba(0,0,0,0.55)] ring-1 ring-white/15">
+                      <Image
+                        src={posterUrl}
+                        alt={`${title || 'Gracewood Industry shop-floor video'} poster`}
+                        fill
+                        sizes="(min-width: 1390px) 420px, 32vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <Image src={posterUrl} alt={`${title || 'Gracewood Industry shop-floor video'} poster`} fill sizes="(min-width: 1390px) 1320px, 100vw" className="object-cover" />
+              )
             ) : (
               <div className="absolute inset-0 bg-gradient-to-br from-[#2a1e16] via-[#3b6350] to-[#1b1611]" aria-hidden="true" />
             )}
@@ -117,7 +145,7 @@ export function HomeVideoBand({
               controls
               autoPlay
               playsInline
-              className="aspect-video h-auto max-h-[76vh] w-full max-w-5xl rounded-[6px] bg-black object-contain shadow-[0_20px_60px_rgba(0,0,0,0.55)]"
+              className={`${orientation === 'portrait' ? 'h-auto w-auto max-w-[92vw]' : 'aspect-video h-auto w-full max-w-5xl'} max-h-[76vh] rounded-[6px] bg-black object-contain shadow-[0_20px_60px_rgba(0,0,0,0.55)]`}
             />
             <p className="mt-5 max-w-2xl text-center font-display text-[20px] font-medium leading-snug text-white md:text-[24px]">{title}</p>
             {description ? <p className="mt-2 max-w-2xl text-center text-[14px] leading-relaxed text-white/70">{description}</p> : null}

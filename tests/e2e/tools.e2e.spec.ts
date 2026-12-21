@@ -4,7 +4,7 @@ import { TEST_PREFIX, testPayload, uniqueIp, uniquePhone } from '../helpers/test
 
 test.use({ extraHTTPHeaders: { 'x-forwarded-for': uniqueIp('173') } })
 
-test.describe('Conversion tools: estimator, style quiz, gallery, filters, search & guides', () => {
+test.describe('Conversion tools: estimator, finish finder, gallery, filters, search & guides', () => {
   test.afterAll(async () => {
     await cleanupE2EData()
   })
@@ -14,50 +14,49 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     const errors = trackErrors(page)
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
 
-    // Deep link: Signature × 3BHK × Nagercoil → 11,40,000 × 1.35 = 15,39,000
-    await page.goto('/estimate?pkg=signature&bhk=1&city=0', { waitUntil: 'networkidle' })
+    // Deep link: Complete Panel Kit × 11–25 sheets (20×) × Tirunelveli (1.06×) → 1250 × 20 × 1.06 = ₹26,500
+    await page.goto('/estimate?pkg=complete-panel-kit&bhk=2&city=2', { waitUntil: 'networkidle' })
     const aside = page.locator('main aside')
-    await expect(aside).toContainText('Signature · 3BHK')
-    await expect(aside).toContainText('₹15,39,000')
-    await expect(aside).toContainText(/EMI from ₹[\d,]+/)
-    await expect(aside).toContainText('You save ₹')
+    await expect(aside).toContainText('Complete Panel Kit · 11–25 sheets')
+    await expect(aside).toContainText('₹26,500')
+    await expect(aside).toContainText('Tirunelveli')
 
-    // Remove first removable item: Foyer shoe rack (16,000 × 1.35 = 21,600)
+    // Remove first removable stage: CNC nesting & panel cutting (450 × 20 × 1.06 = 9,540) → ₹16,960
     await page.getByRole('button', { name: /^Remove/ }).first().click()
-    await expect(aside).toContainText('₹15,17,400')
+    await expect(aside).toContainText('₹16,960')
 
-    // Add the first optional add-on: Foyer round mirror & wall ledge (9,000 × 1.35 = 12,150)
+    // Add first optional add-on: second-face balancing lamination (350 × 20 × 1.06 = 7,420) → ₹24,380
     await page.getByRole('button', { name: /^Add \+/ }).first().click()
-    await expect(aside).toContainText('₹15,29,550')
+    await expect(aside).toContainText('₹24,380')
 
-    // Copy share link → encodes package, size, city, removed and added items
+    // Copy share link → encodes package, sheet band, city, removed and added keys
     await aside.getByRole('button', { name: /Copy estimate link/ }).click()
     await expect(aside.getByRole('button', { name: /Link copied!/ })).toBeVisible()
     const clip = await page.evaluate(() => navigator.clipboard.readText())
-    expect(clip).toContain('/estimate?')
-    expect(clip).toContain('pkg=signature')
-    expect(clip).toContain('bhk=1')
-    expect(clip).toContain('city=0')
-    expect(decodeURIComponent(clip)).toContain('removed=0:0')
-    expect(decodeURIComponent(clip)).toContain('added=0:1')
+    const share = new URL(clip)
+    expect(share.pathname).toBe('/estimate')
+    expect(share.searchParams.get('pkg')).toBe('complete-panel-kit')
+    expect(share.searchParams.get('bhk')).toBe('2')
+    expect(share.searchParams.get('city')).toBe('2')
+    expect(share.searchParams.get('removed')).toBe('0:0')
+    expect(share.searchParams.get('added')).toBe('1:1')
 
     // WhatsApp message carries the live total
-    const waHref = await aside.getByRole('link', { name: /Share on WhatsApp/ }).getAttribute('href')
-    expect(decodeURIComponent(waHref || '')).toContain('₹15,29,550')
+    const waHref = await aside.getByRole('link', { name: /WhatsApp this estimate/ }).getAttribute('href')
+    expect(decodeURIComponent(waHref || '')).toContain('₹24,380')
 
     // Opening the shared link restores the exact customised state
-    const path = clip.replace(/^https?:\/\/[^/]+/, '')
-    await page.goto(path, { waitUntil: 'networkidle' })
+    await page.goto(`${share.pathname}${share.search}`, { waitUntil: 'networkidle' })
     const aside2 = page.locator('main aside')
-    await expect(aside2).toContainText('₹15,29,550')
-    await expect(page.getByText('Add back (₹21,600)')).toBeVisible()
+    await expect(aside2).toContainText('₹24,380')
+    await expect(page.getByRole('button', { name: /Add back/ }).first()).toContainText('₹9,540')
 
     // Request an exact quote → lead form → DB record with estimate snapshot
     const phone = uniquePhone()
     await aside2.getByRole('button', { name: 'Get my exact quote' }).click()
     const form = page.locator('#estimate-lead-form form')
     await expect(form).toBeVisible()
-    await expect(form.locator('input[name="city"]')).toHaveValue('Nagercoil')
+    await expect(form.locator('input[name="city"]')).toHaveValue('Tirunelveli')
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window (form mounts on click)
     await fillFullLeadForm(form, { name: `${TEST_PREFIX} Estimate`, phone })
     await expect(page.locator('#estimate-lead-form').getByText('Thank you, TST-QA!')).toBeVisible({ timeout: 15000 })
@@ -67,54 +66,58 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     const lead = leads.docs[0]
     expect(lead.source).toBe('estimate')
     expect(lead.priority).toBe('high')
-    expect(lead.interestLabel).toContain('Estimate: Signature')
-    expect(lead.interestLabel).toContain('₹15,29,550')
-    expect((lead.estimateSnapshot as { total?: number })?.total).toBe(1529550)
-    expect((lead.estimateSnapshot as { bhk?: string })?.bhk).toBe('3BHK')
+    expect(lead.interestLabel).toContain('Estimate: Complete Panel Kit')
+    expect(lead.interestLabel).toContain('₹24,380')
+    expect((lead.estimateSnapshot as { total?: number })?.total).toBe(24380)
+    expect((lead.estimateSnapshot as { packageSlug?: string })?.packageSlug).toBe('complete-panel-kit')
+    expect((lead.estimateSnapshot as { bhk?: string })?.bhk).toBe('11–25 sheets')
+    expect((lead.estimateSnapshot as { city?: string })?.city).toBe('Tirunelveli')
 
     expect(errors).toEqual([])
   })
 
-  test('estimator: fresh flow computes Craft × 2BHK × Tirunelveli with city factor', async ({ page }) => {
+  test('estimator: fresh flow computes Cut & Nest × 11–25 sheets × Tirunelveli with zone factor', async ({ page }) => {
     await page.goto('/estimate', { waitUntil: 'networkidle' })
-    await expect(page.getByRole('heading', { name: 'Which package fits your home?' })).toBeVisible()
-    await page.locator('[role="radiogroup"] button[role="radio"]').first().click()
+    await expect(page.getByRole('heading', { name: 'Which job-work workflow fits your job?' })).toBeVisible()
     await page.getByRole('button', { name: /^Continue/ }).click()
-    await expect(page.getByRole('heading', { name: 'Tell us about your home' })).toBeVisible()
-    await page.getByRole('button', { name: '2BHK', exact: true }).click()
+    await expect(page.getByRole('heading', { name: 'Tell us about the job' })).toBeVisible()
+    await page.getByRole('button', { name: '11–25 sheets', exact: true }).click()
     await page.getByRole('button', { name: 'Tirunelveli', exact: true }).click()
     await page.getByRole('button', { name: /^Continue/ }).click()
+    await expect(page.getByRole('heading', { name: 'Fine-tune the scope' })).toBeVisible()
+
     const aside = page.locator('main aside')
-    // 5,65,000 × 1.0 (2BHK) × 1.05 (Tirunelveli) = 5,93,250
-    await expect(aside).toContainText('₹5,93,250')
-    await expect(aside).toContainText('Craft · 2BHK')
+    // 450 × 20 sheets × 1.06 (Tirunelveli zone factor) = ₹9,540
+    await expect(aside).toContainText('₹9,540')
+    await expect(aside).toContainText('Cut & Nest · 11–25 sheets')
+
     // Back navigation returns to step 2 with selections intact
     await page.getByRole('button', { name: /^Back/ }).click()
-    await expect(page.getByRole('heading', { name: 'Tell us about your home' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Tell us about the job' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Tirunelveli', exact: true })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  test('style quiz: Coastal answers produce the Coastal style, result CTA creates a quiz lead, retake resets', async ({ page }) => {
+  test('finish finder: moisture-safe answers produce Coastal, result CTA creates a quiz lead, retake resets', async ({ page }) => {
     test.setTimeout(90000)
     await page.goto('/style-quiz', { waitUntil: 'networkidle' })
     const coastal = [
-      'Daylight, pale floors and easy breezy lounging',
-      'Sea-glass blue, white and driftwood',
-      'White cabinetry with cane details',
-      'Shutter-and-cane wardrobe',
-      'Cane, rattan & whitewashed wood',
-      'Feet up on a relaxed sofa',
+      'Wash-area, utility and humid rooms',
+      'BWP marine ply, WPC or PVC foam board',
+      'Moisture-resistant PVC or ABS on all sealed edges',
+      'Sealed edges that hold up to humidity',
+      'Sealed, moisture-safe boring for humid rooms',
+      'Medium batches of moisture-resistant shutters and backs',
     ]
     for (const [i, label] of coastal.entries()) {
       await expect(page.getByText(`Question ${i + 1} of 6`)).toBeVisible()
       await page.getByRole('button', { name: new RegExp(label) }).click()
     }
-    await expect(page.getByText('Your style match')).toBeVisible()
-    await expect(page.locator('h2', { hasText: 'Coastal' })).toBeVisible()
-    await expect(page.locator('main')).toContainText('Retake quiz')
+    await expect(page.getByText('Your material profile')).toBeVisible()
+    await expect(page.locator('h2', { hasText: 'Coastal' }).first()).toBeVisible()
+    await expect(page.locator('main')).toContainText('Retake finish finder')
 
-    // Lookbook CTA reveals the compact lead form
-    await page.getByRole('button', { name: /Get this look: free estimate/ }).click()
+    // Result CTA reveals the compact quote form
+    await page.getByRole('button', { name: /Send my cut list for a quote/ }).first().click()
     const form = page.locator('#quiz-lead-form form')
     await expect(form).toBeVisible()
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window
@@ -128,107 +131,110 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     const payload = await testPayload()
     const leads = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
     expect(leads.docs[0]?.source).toBe('style_quiz')
-    expect(leads.docs[0]?.interestLabel).toBe('Style quiz: Coastal')
+    expect(leads.docs[0]?.interestLabel).toBe('Finish finder: Coastal')
     expect((leads.docs[0]?.estimateSnapshot as { style?: string })?.style).toBe('Coastal')
 
     // Retake resets to question 1
-    await page.getByRole('button', { name: /Retake quiz/ }).click()
+    await page.getByRole('button', { name: /Retake finish finder/ }).click()
     await expect(page.getByText('Question 1 of 6')).toBeVisible()
   })
 
   test('gallery: filters narrow results, stay URL-synced, lightbox supports keyboard navigation', async ({ page }) => {
     await page.goto('/gallery', { waitUntil: 'networkidle' })
     const count = page.locator('main p[aria-live="polite"]')
-    await expect(count).toContainText('Showing 16 of 21 photos')
+    await expect(count).toContainText('Showing 16 of 27 photos')
 
-    // Room filter
-    await page.getByRole('button', { name: 'Kitchen', exact: true }).click()
-    await expect(count).toContainText('Showing 8 of 8 photos (filtered)')
-    await expect(page).toHaveURL(/room=Kitchen/)
+    // Process filter: Edge Banding
+    await page.getByRole('button', { name: 'Edge Banding', exact: true }).click()
+    await expect(count).toContainText('Showing 4 of 4 photos (filtered)')
+    await expect(page).toHaveURL(/room=Edge\+Banding/)
 
-    // Combine with style filter
-    await page.getByRole('button', { name: 'Contemporary', exact: true }).click()
-    await expect(count).toContainText('(filtered)')
-
-    // Lightbox
+    // Lightbox arrows
     await page.locator('main ul li button').first().click()
     const dialog = page.getByRole('dialog', { name: 'Photo viewer' })
     await expect(dialog).toBeVisible()
-    // Lightbox controls must sit above the fixed desktop rail (regression: rail intercepted clicks at right edge).
-    await expect(dialog).toContainText('1 / 21')
+    await expect(dialog).toContainText('1 / 4')
     await dialog.getByRole('button', { name: 'Next photo' }).click()
-    await expect(dialog).toContainText('2 / 21')
+    await expect(dialog).toContainText('2 / 4')
     await dialog.getByRole('button', { name: 'Previous photo' }).click()
-    await expect(dialog).toContainText('1 / 21')
+    await expect(dialog).toContainText('1 / 4')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
 
-    // Reset all filters through the "All" chips (Room row)
+    // Combine with finish filter
+    await page.getByRole('button', { name: 'Production', exact: true }).click()
+    await expect(count).toContainText('Showing 1 of 1 photos (filtered)')
+    await expect(page).toHaveURL(/style=Production/)
+
+    // Reset all filters through the "All" chips (Process row first, then toggle Finish off)
     await page.getByRole('button', { name: 'All', exact: true }).first().click()
-    await page.getByRole('button', { name: 'Contemporary', exact: true }).click() // toggle style off
-    await expect(count).toContainText('Showing 16 of 21 photos')
+    await page.getByRole('button', { name: 'Production', exact: true }).click()
+    await expect(count).toContainText('Showing 16 of 27 photos')
     await expect(page).not.toHaveURL(/room=|style=/)
 
     // Keyboard navigation inside the lightbox
     await page.locator('main ul li button').first().click()
-    await expect(dialog).toContainText('1 / 21')
+    await expect(dialog).toContainText('1 / 27')
     await page.keyboard.press('ArrowRight')
-    await expect(dialog).toContainText('2 / 21')
+    await expect(dialog).toContainText('2 / 27')
     await page.keyboard.press('ArrowLeft')
-    await expect(dialog).toContainText('1 / 21')
+    await expect(dialog).toContainText('1 / 27')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
   })
 
-  test('projects: style & city filters combine, empty state offers a reset', async ({ page }) => {
+  test('projects: finish & city filters combine, empty state offers a reset', async ({ page }) => {
     await page.goto('/projects', { waitUntil: 'networkidle' })
-    await expect(page.locator('main')).toContainText('Kanyakumari Coastal Retreat')
-    await expect(page.locator('main')).toContainText('Palayamkottai Warm Minimal Flat')
-    await page.locator('main').getByRole('link', { name: 'Coastal', exact: true }).click()
-    await expect(page.locator('main')).toContainText('Kanyakumari Coastal Retreat')
-    await expect(page.locator('main')).not.toContainText('Palayamkottai Warm Minimal Flat')
+    await expect(page.locator('main')).toContainText('Kitchen Panel Batch for a Nagercoil Studio')
+    await expect(page.locator('main')).toContainText('Wardrobe Carcass Batch for a Kanyakumari Builder')
+    await page.locator('main').getByRole('link', { name: 'Warm Minimal', exact: true }).click()
+    await expect(page).toHaveURL(/style=Warm\+Minimal/)
+    await expect(page.locator('main')).toContainText('Wardrobe Carcass Batch for a Kanyakumari Builder')
+    await expect(page.locator('main')).not.toContainText('Kitchen Panel Batch for a Nagercoil Studio')
     await page.locator('main').getByRole('link', { name: 'Tirunelveli', exact: true }).click()
-    await expect(page.getByText('No projects match those filters yet.')).toBeVisible()
+    await expect(page).toHaveURL(/city=Tirunelveli/)
+    await expect(page.getByText('No case studies match those filters yet.')).toBeVisible()
     await page.getByRole('link', { name: 'Clear filters' }).click()
-    await expect(page.locator('main')).toContainText('Palayamkottai Warm Minimal Flat')
+    await expect(page).toHaveURL(/\/projects$/)
+    await expect(page.locator('main')).toContainText('Kitchen Panel Batch for a Nagercoil Studio')
   })
 
   test('search: results → destination, empty state, suggestions & browse cards', async ({ page }) => {
     await page.goto('/search', { waitUntil: 'networkidle' })
     await expect(page).toHaveURL(/\/search/)
-    await expect(page.getByRole('heading', { name: 'What are you looking for?' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'What do you need machined?' })).toBeVisible()
 
     await page.locator('#site-search').fill('kitchen')
     await page.getByRole('button', { name: 'Search', exact: true }).click()
     await expect(page).toHaveURL(/\/search\?q=kitchen/)
-    await expect(page.locator('main')).toContainText(/results? for “kitchen”/)
-    await expect(page.getByRole('heading', { name: 'Packages' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Products' })).toBeVisible()
-    await page.locator('main a[href="/offers/signature"]').first().click()
-    await expect(page).toHaveURL(/\/offers\/signature$/)
+    await expect(page.locator('main')).toContainText(/results? for/i)
+    await expect(page.getByRole('heading', { name: 'Job-work packages' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Components' })).toBeVisible()
+    await page.locator('main a[href="/offers/complete-panel-kit"]').first().click()
+    await expect(page).toHaveURL(/\/offers\/complete-panel-kit$/)
 
     // No-result state with recovery suggestions
     await page.goto('/search?q=zzqqxx', { waitUntil: 'networkidle' })
     await expect(page.getByRole('heading', { name: 'No matches for “zzqqxx”' })).toBeVisible()
-    await page.getByRole('link', { name: 'Modular kitchen' }).first().click()
-    await expect(page.locator('main')).toContainText(/results? for “Modular kitchen”/)
+    await page.getByRole('link', { name: 'Cut list', exact: true }).first().click()
+    await expect(page.locator('main')).toContainText(/results? for “Cut list”/i)
   })
 
   test('blog: category filtering, quick-answer GEO blocks and FAQ accordion', async ({ page }) => {
     await page.goto('/blog', { waitUntil: 'networkidle' })
-    await page.getByRole('link', { name: 'Kitchen Ideas', exact: true }).click()
-    await expect(page).toHaveURL(/\/blog\/category\/kitchen-ideas$/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Kitchen Ideas')
-    await page.getByRole('link', { name: /Modular Kitchen Layouts Explained/ }).first().click()
-    await expect(page).toHaveURL(/\/blog\/modular-kitchen-layouts-explained$/)
+    await page.getByRole('link', { name: 'Rates & Quotes', exact: true }).first().click()
+    await expect(page).toHaveURL(/\/blog\/category\/rates-quotes$/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Rates & Quotes')
+    await page.getByRole('link', { name: /CNC Job Work Rates in Nagercoil/ }).first().click()
+    await expect(page).toHaveURL(/\/blog\/cnc-job-work-rates-nagercoil-2026$/)
     await expect(page.getByText('Quick answer', { exact: true })).toBeVisible()
     await expect(page.getByText('Key takeaways', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible()
 
     // FAQ accordion expands
-    const faq = page.locator('details', { hasText: 'How long does a project take?' })
+    const faq = page.locator('details', { hasText: 'How do your CNC job-work rates work?' }).first()
     await faq.locator('summary').click()
     await expect(faq.locator('p')).toBeVisible()
-    await expect(faq.locator('p')).toContainText('40–45 working days')
+    await expect(faq.locator('p')).toContainText('₹450 per 8×4 sheet')
   })
 })

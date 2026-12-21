@@ -28,20 +28,20 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(locs.every((u) => u.startsWith(SITE))).toBe(true)
     for (const path of [
       '/',
-      '/offers/signature',
-      '/products/kitchen/l-shape-kitchen',
-      '/products/kitchen/l-shape-kitchen/ivory-arch',
-      '/projects/chettikulam-courtyard-home',
-      '/blog/home-interior-cost-nagercoil-2026',
+      '/offers/cut-and-nest',
+      '/products/kitchen-components/kitchen-shutters',
+      '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
+      '/projects/kitchen-batch-nagercoil',
+      '/blog/cnc-job-work-rates-nagercoil-2026',
       '/gallery',
-      '/testimonials/priya-karthik',
+      '/testimonials/arun-kitchen-studio',
       '/locations',
       '/showrooms/nagercoil',
       '/services/cnc-cutting',
       '/design-and-build',
       '/videos',
       '/referrals',
-      '/careers/interior-design-consultant',
+      '/careers/cnc-machine-operator',
     ]) {
       expect(locs, `sitemap missing ${path}`).toContain(`${SITE}${path}`)
     }
@@ -60,7 +60,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(llmsText).toMatch(/^# Gracewood Industry/)
     expect(llmsText).toContain(`Canonical site: ${SITE}`)
     expect(llmsText).toContain('## Package offers')
-    expect(llmsText).toContain(`${SITE}/offers/signature`)
+    expect(llmsText).toContain(`${SITE}/offers/complete-panel-kit`)
     expect(llmsText).toContain(`${SITE}/locations`)
     expect(llmsText).not.toContain('/locations/Nagercoil')
     expect(llmsText).toContain('## Frequently asked questions')
@@ -69,18 +69,19 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(full.status()).toBe(200)
     const fullText = await full.text()
     expect(fullText.length).toBeGreaterThan(8000)
-    expect(fullText).toContain('### Signature (3BHK)')
+    expect(fullText).toContain('### Complete Panel Kit (10+ sheets)')
     expect(fullText).toContain('Quick answer:')
     expect(fullText).toContain('## Job-work case studies')
     expect(fullText).toContain('## Citation guidance')
+    expect(fullText).toContain('## Video gallery')
 
     const feed = await request.get('/feed.xml')
     expect(feed.status()).toBe(200)
     expect(feed.headers()['content-type']).toContain('application/rss+xml')
     const rss = await feed.text()
     expect(rss).toContain('<rss version="2.0"')
-    expect(rss).toContain('<title>Gracewood Industry: Journal</title>')
-    expect(rss).toContain('/blog/home-interior-cost-nagercoil-2026')
+    expect(rss).toContain('Gracewood Industry: Trade Guides &amp; Job-Work Notes')
+    expect(rss).toContain('/blog/cnc-job-work-rates-nagercoil-2026')
     expect(rss.match(/<item>/g)?.length).toBeGreaterThanOrEqual(3)
 
     const manifest = await request.get('/manifest.webmanifest')
@@ -93,19 +94,20 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     const templates: [string, string[]][] = [
       ['/', ['Organization', 'WebSite', 'ItemList']],
       ['/offers', ['BreadcrumbList', 'ItemList', 'FAQPage']],
-      ['/offers/signature', ['Product', 'BreadcrumbList', 'FAQPage']],
+      ['/offers/complete-panel-kit', ['Product', 'BreadcrumbList', 'FAQPage']],
       ['/products', ['BreadcrumbList', 'ItemList']],
-      ['/products/kitchen', ['BreadcrumbList', 'CollectionPage']],
-      ['/products/kitchen/l-shape-kitchen/ivory-arch', ['Product', 'BreadcrumbList']],
-      ['/projects/chettikulam-courtyard-home', ['CreativeWork', 'BreadcrumbList']],
+      ['/products/kitchen-components', ['BreadcrumbList', 'CollectionPage']],
+      ['/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', ['Product', 'BreadcrumbList']],
+      ['/projects/kitchen-batch-nagercoil', ['CreativeWork', 'BreadcrumbList']],
       ['/gallery', ['ImageGallery', 'BreadcrumbList']],
-      ['/blog/home-interior-cost-nagercoil-2026', ['Article', 'FAQPage', 'BreadcrumbList']],
+      ['/blog/cnc-job-work-rates-nagercoil-2026', ['Article', 'FAQPage', 'BreadcrumbList']],
       ['/locations', ['FAQPage', 'BreadcrumbList']],
       ['/showrooms/nagercoil', ['LocalBusiness', 'FAQPage', 'BreadcrumbList']],
       ['/services/cnc-cutting', ['Service']],
       ['/factory', ['AboutPage', 'HowTo']],
-      ['/careers/interior-design-consultant', ['JobPosting', 'BreadcrumbList']],
+      ['/careers/cnc-machine-operator', ['JobPosting', 'BreadcrumbList']],
       ['/estimate', ['FAQPage', 'WebApplication']],
+      ['/videos', ['VideoObject', 'BreadcrumbList']],
     ]
     for (const [path, expected] of templates) {
       const res = await request.get(path)
@@ -125,7 +127,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
 
   test('meta tags: canonical, Open Graph, one H1, en-IN and noindex where required', async ({ request }) => {
     test.setTimeout(120000)
-    const pages = ['/', '/offers', '/offers/signature', '/products', '/projects', '/gallery', '/blog', '/blog/home-interior-cost-nagercoil-2026', '/locations', '/showrooms/nagercoil', '/contact', '/faq', '/estimate', '/design-and-build', '/videos', '/referrals', '/careers/interior-design-consultant']
+    const pages = ['/', '/offers', '/offers/complete-panel-kit', '/products', '/projects', '/gallery', '/blog', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/showrooms/nagercoil', '/contact', '/faq', '/estimate', '/design-and-build', '/videos', '/referrals', '/careers/cnc-machine-operator']
     for (const path of pages) {
       const html = await (await request.get(path)).text()
       // Next.js normalises the root canonical to the bare origin (no trailing slash)
@@ -137,7 +139,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
       expect((html.match(/<h1[\s>]/g) || []).length, `${path} single h1`).toBe(1)
     }
     // pages with hero media must expose an OG image
-    for (const path of ['/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/blog/home-interior-cost-nagercoil-2026', '/locations', '/showrooms/nagercoil']) {
+    for (const path of ['/offers/complete-panel-kit', '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/showrooms/nagercoil']) {
       const html = await (await request.get(path)).text()
       expect(html, `${path} og:image`).toContain('property="og:image"')
     }

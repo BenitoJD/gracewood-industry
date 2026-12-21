@@ -22,7 +22,8 @@ describe('globals & settings', () => {
     expect(s.email).toContain('@')
     expect(s.addressLines.join(' ')).toContain('Nagercoil')
     expect(s.trustStats.length).toBeGreaterThanOrEqual(3)
-    expect(s.heroImage).toBeTruthy()
+    expect(s.instagram).toContain('instagram.com/gracewood_industry')
+    expect(s.seo.defaultTitle).toContain('Gracewood Industry')
   })
 
   it('loads estimator and lead settings', async () => {
@@ -37,33 +38,33 @@ describe('globals & settings', () => {
 })
 
 describe('catalog queries', () => {
-  it('lists packages in order and resolves a package with rooms → items', async () => {
+  it('lists packages in order and resolves a package with scope groups → items', async () => {
     const pkgs = await data.getPackages()
     expect(pkgs.length).toBeGreaterThanOrEqual(3)
     expect(pkgs[0].sortOrder ?? 0).toBeLessThanOrEqual(pkgs[1].sortOrder ?? 0)
-    const sig = await data.getPackageBySlug('signature')
-    expect(sig).toBeTruthy()
-    expect(sig!.bhk).toBe('3BHK')
-    expect(sig!.rooms!.length).toBeGreaterThanOrEqual(5)
-    expect(sig!.rooms![0].items!.length).toBeGreaterThan(0)
+    const cut = await data.getPackageBySlug('cut-and-nest')
+    expect(cut).toBeTruthy()
+    expect(cut!.bhk).toBe('10+ sheets')
+    expect(cut!.rooms!.length).toBeGreaterThanOrEqual(1)
+    expect(cut!.rooms![0].items!.length).toBeGreaterThan(0)
     expect(await data.getPackageBySlug('does-not-exist')).toBeNull()
   })
 
   it('resolves rooms → types → product models by slug chain', async () => {
     const rooms = await data.getRooms()
     expect(rooms.length).toBeGreaterThanOrEqual(6)
-    const kitchen = rooms.find((r) => r.slug === 'kitchen')!
+    const kitchen = rooms.find((r) => r.slug === 'kitchen-components')!
     expect(kitchen).toBeTruthy()
     const types = await data.getTypesForRoom(kitchen.id)
     expect(types.length).toBeGreaterThanOrEqual(4)
-    const pair = await data.getTypeBySlugs('kitchen', 'l-shape-kitchen')
-    expect(pair?.type.slug).toBe('l-shape-kitchen')
-    expect(await data.getTypeBySlugs('kitchen', 'nope')).toBeNull()
+    const pair = await data.getTypeBySlugs('kitchen-components', 'kitchen-shutters')
+    expect(pair?.type.slug).toBe('kitchen-shutters')
+    expect(await data.getTypeBySlugs('kitchen-components', 'nope')).toBeNull()
 
-    const model = await data.getProductBySlugs('kitchen', 'l-shape-kitchen', 'ivory-arch')
-    expect(model?.product.name).toContain('Ivory Arch')
+    const model = await data.getProductBySlugs('kitchen-components', 'kitchen-shutters', 'pressed-kitchen-shutter')
+    expect(model?.product.name).toContain('Pressed Laminate Kitchen Shutter')
     expect(model?.siblings.length).toBeGreaterThanOrEqual(0)
-    expect(await data.getProductBySlugs('kitchen', 'l-shape-kitchen', 'missing-model')).toBeNull()
+    expect(await data.getProductBySlugs('kitchen-components', 'kitchen-shutters', 'missing-model')).toBeNull()
     expect((await data.getAllProducts()).length).toBeGreaterThanOrEqual(10)
     expect((await data.getServices()).length).toBeGreaterThanOrEqual(6)
     expect((await data.getServiceBySlug('cnc-cutting'))?.icon).toBe('cnc')
@@ -74,7 +75,7 @@ describe('content queries', () => {
   it('projects, gallery, testimonials, blog, jobs, pages and redirects', async () => {
     const projects = await data.getProjects()
     expect(projects.length).toBeGreaterThanOrEqual(3)
-    const detail = await data.getProjectBySlug('chettikulam-courtyard-home')
+    const detail = await data.getProjectBySlug('kitchen-batch-nagercoil')
     expect(detail?.testimonial).toBeTruthy()
 
     const albums = await data.getGalleryAlbums()
@@ -83,26 +84,29 @@ describe('content queries', () => {
 
     const testimonials = await data.getTestimonials()
     expect(testimonials.length).toBeGreaterThanOrEqual(3)
-    expect((await data.getTestimonialBySlug('priya-karthik'))?.rating).toBe(5)
+    expect((await data.getTestimonialBySlug('arun-kitchen-studio'))?.rating).toBe(5)
 
     const cats = await data.getBlogCategories()
     expect(cats.length).toBeGreaterThanOrEqual(4)
     const page = await data.getBlogPosts({ limit: 2, page: 1 })
     expect(page.docs).toHaveLength(2)
     expect(page.totalDocs).toBeGreaterThanOrEqual(3)
-    const post = await data.getPostBySlug('home-interior-cost-nagercoil-2026')
-    expect(post?.quickAnswer).toContain('Nagercoil')
+    const post = await data.getPostBySlug('cnc-job-work-rates-nagercoil-2026')
+    expect(post?.quickAnswer).toContain('Complete Panel Kit')
     expect(post?.keyTakeaways?.length).toBeGreaterThanOrEqual(3)
     expect(data.many(post?.faqs).length).toBeGreaterThanOrEqual(1)
 
     expect((await data.getJobs()).length).toBeGreaterThanOrEqual(2)
-    expect((await data.getJobBySlug('interior-design-consultant'))?.employmentType).toBe('full-time')
+    expect((await data.getJobBySlug('cnc-machine-operator'))?.employmentType).toBe('full-time')
     for (const slug of ['about', 'privacy-policy', 'terms', 'referrals']) {
       expect(await data.getPageBySlug(slug), `page ${slug}`).toBeTruthy()
     }
     expect(await data.getPageBySlug('missing-page')).toBeNull()
     expect((await data.getRedirectFor('/cnc_cutting.html'))?.to).toBe('/services/cnc-cutting')
-    expect(Array.isArray(await data.getVideos())).toBe(true)
+    const videos = await data.getVideos()
+    expect(videos.length).toBeGreaterThanOrEqual(7)
+    expect(videos.every((v) => v.source === 'mp4' && (v.videoUrl || '').startsWith('/cnc/videos/gracewood-'))).toBe(true)
+    expect(videos.some((v) => (v.instagramUrl || '').includes('instagram.com/reel/'))).toBe(true)
   })
 
   it('locations & showroom (single Nagercoil branch)', async () => {
@@ -119,8 +123,8 @@ describe('content queries', () => {
 })
 
 describe('site search', () => {
-  it('finds packages, products, guides, services and locations for "kitchen"', async () => {
-    const r = await data.searchSite('kitchen')
+  it('finds packages, products, guides and services for "cut list"', async () => {
+    const r = await data.searchSite('cut list')
     expect(r.total).toBeGreaterThan(3)
     expect(r.packages.length).toBeGreaterThanOrEqual(1)
     expect(r.products.length).toBeGreaterThanOrEqual(1)
@@ -151,21 +155,22 @@ describe('sitemap, robots & GEO endpoints', () => {
     for (const path of [
       '/',
       '/offers',
-      '/offers/signature',
+      '/offers/cut-and-nest',
+      '/offers/complete-panel-kit',
       '/products',
-      '/products/kitchen',
-      '/products/kitchen/l-shape-kitchen',
-      '/products/kitchen/l-shape-kitchen/ivory-arch',
+      '/products/kitchen-components',
+      '/products/kitchen-components/kitchen-shutters',
+      '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
       '/projects',
-      '/projects/chettikulam-courtyard-home',
-      '/blog/home-interior-cost-nagercoil-2026',
-      '/testimonials/priya-karthik',
+      '/projects/kitchen-batch-nagercoil',
+      '/blog/cnc-job-work-rates-nagercoil-2026',
+      '/testimonials/arun-kitchen-studio',
       '/locations',
       '/showrooms/nagercoil',
       '/videos',
       '/referrals',
       '/design-and-build',
-      '/careers/interior-design-consultant',
+      '/careers/cnc-machine-operator',
     ]) {
       expect(urls, `sitemap missing ${path}`).toContain(`${SITE_URL}${path}`)
     }
@@ -196,8 +201,8 @@ describe('sitemap, robots & GEO endpoints', () => {
     expect(text.startsWith('# Gracewood Industry')).toBe(true)
     expect(text).toContain('## Key facts')
     expect(text).toContain('+91 63740 43346')
-    expect(text).toContain('Signature')
-    expect(text).toContain('/offers/craft')
+    expect(text).toContain('Complete Panel Kit')
+    expect(text).toContain('/offers/complete-panel-kit')
     expect(text).toContain('## Machined components by category')
     expect(text).toContain('/locations')
     expect(text).toContain('/llms-full.txt')
@@ -210,7 +215,7 @@ describe('sitemap, robots & GEO endpoints', () => {
     expect(text.length).toBeGreaterThan(8000)
     expect(text).toContain('## Business profile')
     expect(text).toContain('## Package offers')
-    expect(text).toContain('### Craft (2BHK)')
+    expect(text).toContain('### Complete Panel Kit (10+ sheets)')
     expect(text).toContain('Quick answer:')
     expect(text).toContain('## Frequently asked questions')
     expect(text).toContain('## Citation guidance')
@@ -223,8 +228,8 @@ describe('sitemap, robots & GEO endpoints', () => {
     expect(res.headers.get('content-type')).toContain('application/rss+xml')
     const xml = await res.text()
     expect(xml).toContain('<rss version="2.0"')
-    expect(xml).toContain('<title>Gracewood Industry: Journal</title>')
-    expect(xml).toContain('/blog/home-interior-cost-nagercoil-2026')
+    expect(xml).toContain('<title>Gracewood Industry: Trade Guides &amp; Job-Work Notes</title>')
+    expect(xml).toContain('/blog/cnc-job-work-rates-nagercoil-2026')
     expect(xml).toContain('<guid isPermaLink="true">')
   })
 })
