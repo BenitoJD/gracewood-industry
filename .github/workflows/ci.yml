@@ -74,10 +74,8 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Seed test database & media artwork
-        run: |
-          npm run seed
-          npm run seed:art
+      - name: Seed test database
+        run: npm run seed
 
       - name: Vitest - unit & integration suites
         run: npm run test:int

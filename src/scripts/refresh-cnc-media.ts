@@ -238,6 +238,39 @@ function sourceNamesFor(seed: string): Pick[] {
   return [single(fallback[Math.abs(h) % fallback.length], 'centre')]
 }
 
+export type SeedPhotoMetadata = {
+  alt?: string
+  credit?: string
+  sourceUrl?: string
+  license?: string
+}
+
+/**
+ * Renders a seeded media entry from its real source photograph and returns the
+ * metadata that should be stored on the Media record. Used by seed.ts so fresh
+ * databases (including production) never start with generated placeholders.
+ */
+export async function renderSeedPhoto(
+  seed: string,
+  width: number,
+  height: number,
+): Promise<{ buffer: Buffer; metadata: SeedPhotoMetadata }> {
+  loadPhotoIndex()
+  const picks = sourceNamesFor(seed)
+  const buffer = await renderSingle(seed, width, height, picks)
+  const info = photoFor(picks[0])
+  if (!info) return { buffer, metadata: {} }
+  return {
+    buffer,
+    metadata: {
+      alt: info.subject,
+      credit: `Photo: ${info.photographer || 'Pexels contributor'} · ${info.license || 'Pexels Free License'}`,
+      sourceUrl: info.sourcePage,
+      license: info.license,
+    },
+  }
+}
+
 async function renderSingle(seed: string, width: number, height: number, picks: Pick[]) {
   const pick = picks[0]
   const source = sourcePathFor(pick)
@@ -333,7 +366,12 @@ async function main() {
   process.exit(0)
 }
 
-main().catch((err) => {
-  console.error('refresh-cnc-media failed', err)
-  process.exit(1)
-})
+const invokedDirectly =
+  typeof process.argv[1] === 'string' && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+
+if (invokedDirectly) {
+  main().catch((err) => {
+    console.error('refresh-cnc-media failed', err)
+    process.exit(1)
+  })
+}

@@ -20,7 +20,6 @@ Vitest (unit + integration) and Playwright E2E cover forms, tools, navigation, S
 - Local PostgreSQL with the dev database configured in `.env` (`DATABASE_URL`), seeded once:
   ```bash
   npm run seed          # admin user + sample content
-  npm run seed:art      # editorial artwork + home hero image
   ```
 - Playwright browser installed once: `npx playwright install chromium`
 

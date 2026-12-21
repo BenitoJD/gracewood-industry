@@ -117,7 +117,7 @@ for _ in $(seq 1 30); do
       const base = 'http://127.0.0.1:3000'
       const h = await fetch(base + '/api/health', { signal: AbortSignal.timeout(8000) })
       if (!h.ok) process.exit(1)
-      const pages = [['/', 'Gracewood'], ['/offers', 'Premium Package Offers'], ['/products', 'Gracewood'], ['/admin/login', 'Gracewood']]
+      const pages = [['/', 'Gracewood'], ['/offers', 'Job-Work Packages'], ['/products', 'Gracewood'], ['/admin/login', 'Gracewood']]
       for (const [path, needle] of pages) {
         const r = await fetch(base + path, { signal: AbortSignal.timeout(20000) })
         if (!r.ok) process.exit(1)
@@ -189,7 +189,7 @@ docker image prune -af --filter 'until=168h' >/dev/null 2>&1 || true
 # ---------------------------------------------------------------- post-deploy verification through test proxy (if running)
 if docker compose --profile test ps --status running --services 2>/dev/null | grep -qx caddy_test; then
   for _ in $(seq 1 30); do
-    if curl -fsS -m 5 http://127.0.0.1:8080/api/health >/dev/null 2>&1 && curl -fsS -m 20 http://127.0.0.1:8080/offers 2>/dev/null | grep -q 'Premium Package Offers'; then
+    if curl -fsS -m 5 http://127.0.0.1:8080/api/health >/dev/null 2>&1 && curl -fsS -m 20 http://127.0.0.1:8080/offers 2>/dev/null | grep -q 'Job-Work Packages'; then
       echo "==> Verification proxy OK (app_$TARGET)"
       break
     fi

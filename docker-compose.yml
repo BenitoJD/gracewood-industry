@@ -145,12 +145,12 @@ services:
 
   # --- one-off maintenance container (seed, CLI, etc.), built from the local git checkout on the VPS ---
   #   docker compose --profile tools run --rm tools npm run seed
-  #   docker compose --profile tools run --rm tools npm run seed:art
+  #   docker compose --profile tools run --rm tools npm run seed:home
   tools:
     profiles: ['tools']
     build:
       context: .
-      target: builder
+      target: tools
       args:
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://gracewoodindustry.in}
     image: gracewood-tools:local

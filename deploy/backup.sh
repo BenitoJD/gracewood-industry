@@ -20,7 +20,9 @@ echo "[$(date -Is)] backup start ($STAMP)"
 
 # 1) PostgreSQL dump (custom format): credentials come from the postgres container environment
 DUMP="$DAILY/gracewood-$STAMP.dump"
-docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$DUMP.part"
+ACTIVE_DB="$(grep -E '^DATABASE_URL=' .env 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '"' | sed 's#.*/##; s#?.*##')"
+ACTIVE_DB="${ACTIVE_DB:-${POSTGRES_DB:-gracewood}}"
+docker compose exec -T postgres sh -c "pg_dump -U \"\$POSTGRES_USER\" -d '$ACTIVE_DB' -Fc" > "$DUMP.part"
 if [ ! -s "$DUMP.part" ]; then
   echo "ERROR: pg_dump produced no output" >&2
   rm -f "$DUMP.part"

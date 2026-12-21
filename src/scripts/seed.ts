@@ -4,7 +4,7 @@ import os from 'os'
 import path from 'path'
 import { getPayload } from 'payload'
 import config from '../payload.config'
-import { makePlaceholderPng } from './placeholder-image'
+import { renderSeedPhoto } from './refresh-cnc-media'
 import * as D from './seed-data'
 
 const ctx = { disableRevalidate: true }
@@ -20,10 +20,14 @@ async function main() {
     const filename = `${slug}.png`
     const existing = await payload.find({ collection: 'media', where: { filename: { equals: filename } }, limit: 1, depth: 0 })
     if (existing.docs[0]) return existing.docs[0]
-    const buffer = await makePlaceholderPng({ label, seed: slug, width, height })
+    const { buffer, metadata } = await renderSeedPhoto(slug, width, height)
     const filePath = path.join(mediaDir, filename)
     await fs.writeFile(filePath, buffer)
-    const doc = await payload.create({ collection: 'media', data: { alt }, filePath, context: ctx })
+    const data: Record<string, unknown> = { alt: metadata.alt || alt }
+    if (metadata.credit) data.credit = metadata.credit
+    if (metadata.sourceUrl) data.sourceUrl = metadata.sourceUrl
+    if (metadata.license) data.license = metadata.license
+    const doc = await payload.create({ collection: 'media', data: data as never, filePath, context: ctx })
     console.log(`   · media ${filename}`)
     return doc
   }

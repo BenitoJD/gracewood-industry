@@ -27,6 +27,21 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
+# ---------- tools (one-off migrations, seeding and maintenance scripts; no Next build) ----------
+FROM base AS tools
+ARG NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+ARG S3_PUBLIC_URL=
+ENV NODE_ENV=production \
+    NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY \
+    S3_PUBLIC_URL=$S3_PUBLIC_URL
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN mkdir -p /app/media /app/private-files && chown -R node:node /app/media /app/private-files
+USER node
+CMD ["npm", "run", "seed"]
+
 # ---------- runner ----------
 FROM base AS runner
 ENV NODE_ENV=production \

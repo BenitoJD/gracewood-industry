@@ -168,7 +168,7 @@ Database migrations run automatically on boot in production (`prodMigrations` in
 ```bash
 # reads .env (DATABASE_URL -> postgres service); runs committed migrations only (NODE_ENV=production)
 docker compose --profile tools run --rm tools npm run seed
-docker compose --profile tools run --rm tools npm run seed:art   # regenerate editorial artwork + link the home hero
+docker compose --profile tools run --rm tools npm run seed:home  # apply the editable homepage layout
 
 # After regenerating artwork for existing records, rollout a fresh deploy so the Next.js image cache is cleared:
 ./deploy/deploy.sh latest
@@ -311,7 +311,7 @@ Default seeded admin (local only): `admin@gracewoodindustry.com` / `SEED_ADMIN_P
 | `npm run dev` | Dev server (Turbopack): schema auto-push to local Postgres |
 | `npm run build` / `npm run start` | Production build & serve (build does **not** need a database) |
 | `npm run seed` | Seed admin user, settings, packages, catalog, services, locations, projects, gallery, blog, jobs, pages |
-| `npm run seed:art` | Regenerate editorial artwork + link home hero |
+| `npm run seed:home` | Apply the editable Home Page builder layout |
 | `npm run generate:types` | Regenerate `src/payload-types.ts` after changing collections |
 | `npm run generate:importmap` | Regenerate the Payload admin import map |
 | `npm run migrate:create` | Create a new DB migration (run against a fresh/empty DB to diff) |
