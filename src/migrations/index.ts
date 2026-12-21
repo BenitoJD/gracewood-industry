@@ -8,6 +8,7 @@ import * as migration_20261218_200000_add_home_page_builder from './20261218_200
 import * as migration_20261220_220000_add_content_agent from './20261220_220000_add_content_agent'
 import * as migration_20261221_060000_add_agent_settings from './20261221_060000_add_agent_settings'
 import * as migration_20261221_100000_single_nagercoil_branch from './20261221_100000_single_nagercoil_branch';
+import * as migration_20261221_120000_horizontal_cnc_cutting_video from './20261221_120000_horizontal_cnc_cutting_video';
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_20261221_100000_single_nagercoil_branch.up,
     down: migration_20261221_100000_single_nagercoil_branch.down,
     name: '20261221_100000_single_nagercoil_branch',
+  },
+  {
+    up: migration_20261221_120000_horizontal_cnc_cutting_video.up,
+    down: migration_20261221_120000_horizontal_cnc_cutting_video.down,
+    name: '20261221_120000_horizontal_cnc_cutting_video',
   },
 ];

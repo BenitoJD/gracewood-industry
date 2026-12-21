@@ -1076,10 +1076,10 @@ export const VIDEOS = [
     title: 'CNC cutting in close-up: clean cuts, perfect finish',
     slug: 'cnc-cutting-close-up',
     source: 'mp4',
-    videoUrl: '/cnc/videos/gracewood-cnc-cutting-closeup.mp4',
-    posterUrl: '/cnc/videos/gracewood-cnc-cutting-closeup.jpg',
+    videoUrl: '/cnc/videos/gracewood-cnc-cutting-closeup-landscape.mp4',
+    posterUrl: '/cnc/videos/gracewood-cnc-cutting-closeup-landscape.jpg',
     instagramUrl: 'https://www.instagram.com/reel/DapeZMQhF1G/',
-    orientation: 'portrait',
+    orientation: 'landscape',
     duration: '0:19',
     category: 'walkthrough',
     description:
