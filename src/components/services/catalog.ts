@@ -3,29 +3,29 @@ import type { GalleryAlbum, Media, Service } from '@/lib/types'
 
 export const SERVICE_TILE_LABELS: Record<string, string> = {
   'cnc-cutting': 'CNC Cutting',
-  'panel-processing': 'Panels',
-  'furniture-manufacturing': 'Furniture',
-  'kitchen-wardrobes': 'Wardrobes',
-  assembly: 'Assembly',
+  'cold-press-lamination': 'Cold Press',
+  'edge-banding': 'Edge Banding',
+  'side-boring': 'Side Boring',
+  'panel-processing': 'Panel Kits',
   'quality-control': 'Quality',
 }
 
 export const SERVICE_TILE_ORDER = [
   'cnc-cutting',
+  'cold-press-lamination',
+  'edge-banding',
+  'side-boring',
   'panel-processing',
-  'furniture-manufacturing',
-  'kitchen-wardrobes',
-  'assembly',
   'quality-control',
 ]
 
 export const SERVICE_BANNER_LINES: Record<string, string> = {
-  'cnc-cutting': 'Precision at Every Step',
-  'panel-processing': 'Ready-to-Assemble Precision',
-  'furniture-manufacturing': 'Built Around Your Design',
-  'kitchen-wardrobes': 'Made to Measure for Your Home',
-  assembly: 'Fitted Right, Finished Well',
-  'quality-control': 'Checked at Every Stage',
+  'cnc-cutting': 'Nested and Cut to 0.1 mm',
+  'cold-press-lamination': 'Flat, Even Lamination',
+  'edge-banding': 'Clean Edges, Every Panel',
+  'side-boring': 'Hinge & 32 mm Patterns',
+  'panel-processing': 'One Bundle, Four Machines',
+  'quality-control': 'Checked Before Packing',
 }
 
 export function serviceTileLabel(service: Pick<Service, 'name' | 'slug'> | null | undefined): string {

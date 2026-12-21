@@ -24,9 +24,9 @@ function avatarInitials(name?: string): string {
 }
 
 /**
- * Circular white-ringed avatar with the purple quote badge at bottom-right.
- * Uses the client photo when uploaded, otherwise an on-brand monogram in the same
- * circular photo box so cards keep D'LIFE's proportions.
+ * Circular white-ringed avatar with the evergreen quote badge at bottom-right.
+ * Uses the partner photo when uploaded, otherwise an on-brand monogram in the same
+ * circular photo box so cards keep consistent proportions.
  */
 export function TestimonialAvatar({
   name,
@@ -47,12 +47,12 @@ export function TestimonialAvatar({
         className,
       )}
     >
-      <div className="relative size-full overflow-hidden rounded-full bg-[#f3e9f3]">
+      <div className="relative size-full overflow-hidden rounded-full bg-[#efe6d8]">
         {media?.url ? (
           <SmartImage media={media} alt={`${name} portrait`} seed={name} sizes="180px" className="object-cover" />
         ) : (
           <span
-            className="flex size-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#a568a6_0%,#814882_55%,#5a2f5b_100%)] font-display text-[1.85rem] font-medium leading-none tracking-[0.02em] text-white/95 select-none min-[576px]:text-[2.15rem] min-[1441px]:text-[2.9rem]"
+            className="flex size-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#58705c_0%,#1f3d30_58%,#2a1e16_100%)] font-display text-[1.85rem] font-medium leading-none tracking-[0.02em] text-white/95 select-none min-[576px]:text-[2.15rem] min-[1441px]:text-[2.9rem]"
             aria-hidden="true"
           >
             {avatarInitials(name)}
@@ -61,7 +61,7 @@ export function TestimonialAvatar({
       </div>
       <span
         className={cn(
-          'absolute bottom-0 right-[20px] z-10 grid size-[26px] place-items-center rounded-full bg-[#814882] text-white shadow-[0_2px_8px_rgba(0,0,0,0.25)] min-[576px]:size-[32px]',
+          'absolute bottom-0 right-[20px] z-10 grid size-[26px] place-items-center rounded-full bg-[#1f3d30] text-white shadow-[0_2px_8px_rgba(0,0,0,0.25)] min-[576px]:size-[32px]',
           badgeClassName,
         )}
         aria-hidden="true"

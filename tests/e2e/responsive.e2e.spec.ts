@@ -27,8 +27,6 @@ const ROUTES = [
   '/blog',
   '/blog/home-interior-cost-nagercoil-2026',
   '/locations',
-  '/locations/nagercoil',
-  '/locations/nagercoil/services/kitchen-wardrobes',
   '/showrooms/nagercoil',
   '/services/cnc-cutting',
   '/design-and-build',
@@ -46,7 +44,7 @@ const ROUTES = [
   '/sitemap',
 ]
 
-const FOLD_ROUTES = ['/', '/offers', '/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/gallery', '/blog/home-interior-cost-nagercoil-2026', '/locations/nagercoil', '/design-and-build', '/contact', '/estimate']
+const FOLD_ROUTES = ['/', '/offers', '/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/gallery', '/blog/home-interior-cost-nagercoil-2026', '/locations', '/design-and-build', '/contact', '/estimate']
 
 test.describe('Responsive: no horizontal overflow on any device shape', () => {
   for (const d of DEVICES) {
@@ -148,7 +146,7 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
       const page = await ctx.newPage()
       await page.goto('/', { waitUntil: 'load' })
       const nav = page.locator('nav[aria-label="Mobile quick links"]')
-      const estimateTab = page.locator('a[href="/estimate"][class*="vertical-lr"]')
+      const estimateTab = page.locator('a[href="/estimate"][data-rail="mobile-tab"]')
       if (navVisible) {
         await expect(nav).toBeVisible()
         await expect(nav.locator('a[href="/about"]')).toBeVisible()
@@ -214,8 +212,8 @@ const A11Y_ROUTES = [
   '/gallery',
   '/blog',
   '/blog/home-interior-cost-nagercoil-2026',
-  '/locations/nagercoil',
-  '/locations/nagercoil/services/kitchen-wardrobes',
+  '/locations',
+  '/showrooms/nagercoil',
   '/showrooms/nagercoil',
   '/design-and-build',
   '/videos',
@@ -275,7 +273,7 @@ test('content & accessibility baseline: lang, single H1, unique IDs, image alts,
 
 test('no console or runtime errors on key pages (mobile & desktop)', async ({ browser }) => {
   test.setTimeout(180000)
-  const routes = ['/', '/offers', '/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/gallery', '/estimate', '/contact', '/style-quiz', '/search?q=kitchen', '/blog/home-interior-cost-nagercoil-2026', '/locations/nagercoil']
+  const routes = ['/', '/offers', '/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/gallery', '/estimate', '/contact', '/style-quiz', '/search?q=kitchen', '/blog/home-interior-cost-nagercoil-2026', '/locations']
   for (const [w, h, mobile] of [
     [390, 844, true],
     [1440, 900, false],

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { anyone, isAdminOrEditor } from '../access'
+import { anyone, isAdminOrEditor, staffOrPublished, isAdminOrEditorField } from '../access'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { revalidateAll } from '../lib/revalidate'
@@ -9,12 +9,12 @@ export const BlogPosts: CollectionConfig = {
   labels: { singular: 'Blog Post', plural: 'Blog Posts' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'publishedAt', 'isFeatured'],
+    defaultColumns: ['title', 'category', 'publishedAt', 'aiGenerated', 'isFeatured'],
     group: 'Content',
-    description: 'Articles and cost guides. Posts are drafted automatically until published.',
+    description: 'CNC job-work guides, rates notes and shop-floor explainers. Posts are drafted automatically until published.',
   },
   access: {
-    read: anyone,
+    read: staffOrPublished,
     create: isAdminOrEditor,
     update: isAdminOrEditor,
     delete: isAdminOrEditor,
@@ -57,7 +57,15 @@ export const BlogPosts: CollectionConfig = {
       ],
     },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
-    { name: 'content', type: 'richText', required: true },
+    {
+      name: 'content',
+      type: 'richText',
+      required: true,
+      admin: {
+        description:
+          'Write the article body. Insert content blocks from the toolbar or by typing “/”: Callout box, Key takeaways, Image with caption, Pull quote, CTA banner.',
+      },
+    },
     {
       type: 'row',
       fields: [
@@ -67,6 +75,30 @@ export const BlogPosts: CollectionConfig = {
     },
     { name: 'relatedPosts', type: 'relationship', relationTo: 'blog-posts', hasMany: true },
     { name: 'isFeatured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
+    {
+      name: 'aiGenerated',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: 'Created by the daily content agent. Review and edit before publishing.',
+      },
+    },
+    {
+      name: 'aiSources',
+      type: 'array',
+      label: 'Agent research sources',
+      admin: {
+        description: 'Sources the daily content agent used for this draft. Verify claims before publishing.',
+      },
+      access: { read: isAdminOrEditorField },
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'url', type: 'text', required: true },
+        { name: 'publisher', type: 'text' },
+      ],
+    },
     seoField,
   ],
 }

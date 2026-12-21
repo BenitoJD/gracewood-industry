@@ -8,7 +8,7 @@ export const PROPERTY_TYPES = [
   { label: 'Apartment', value: 'apartment' },
   { label: 'Villa', value: 'villa' },
   { label: 'Independent house', value: 'independent-house' },
-  { label: 'Office / Commercial', value: 'commercial' },
+  { label: 'Commercial / Studio', value: 'commercial' },
 ] as const
 
 export const BUDGET_BANDS = [
@@ -48,7 +48,7 @@ export const Projects: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'client', type: 'text', admin: { width: '50%', description: 'e.g. "The Nair Family" (only with consent).' } },
+        { name: 'client', type: 'text', admin: { width: '50%', description: 'e.g. "Modular kitchen studio" (only with consent).' } },
         { name: 'city', type: 'text', required: true, admin: { width: '50%', description: 'e.g. Nagercoil' } },
       ],
     },
@@ -56,8 +56,8 @@ export const Projects: CollectionConfig = {
       type: 'row',
       fields: [
         { name: 'propertyType', type: 'select', options: [...PROPERTY_TYPES], defaultValue: 'apartment', admin: { width: '25%' } },
-        { name: 'bhk', type: 'text', admin: { width: '25%', description: 'e.g. 3BHK' } },
-        { name: 'areaSqft', type: 'number', admin: { width: '25%' } },
+        { name: 'bhk', type: 'text', admin: { width: '25%', description: 'Batch size, e.g. 20 sheets' } },
+        { name: 'areaSqft', type: 'number', admin: { width: '25%', description: 'Numeric sheets figure for job-work case studies (UI copy reads it as sheets).' } },
         { name: 'style', type: 'select', options: [...STYLES], admin: { width: '25%' } },
       ],
     },
@@ -69,11 +69,11 @@ export const Projects: CollectionConfig = {
         { name: 'handoverDate', type: 'date', admin: { width: '33%' } },
       ],
     },
-    { name: 'scope', type: 'text', hasMany: true, admin: { description: 'e.g. Modular kitchen, Wardrobes, TV unit' } },
+    { name: 'scope', type: 'text', hasMany: true, admin: { description: 'e.g. CNC nesting & cutting, Cold press lamination, Edge banding 2 mm, Side boring' } },
     { name: 'challenge', type: 'textarea', label: 'The brief' },
     { name: 'approach', type: 'textarea', label: 'Our approach' },
     { name: 'outcome', type: 'textarea', label: 'The result' },
-    { name: 'materials', type: 'text', hasMany: true, admin: { description: 'Materials & finishes used' } },
+    { name: 'materials', type: 'text', hasMany: true, admin: { description: 'Materials & finish options used' } },
     {
       name: 'heroImage',
       type: 'upload',
@@ -88,10 +88,10 @@ export const Projects: CollectionConfig = {
       fields: [
         { name: 'image', type: 'upload', relationTo: 'media', required: true },
         { name: 'caption', type: 'text' },
-        { name: 'room', type: 'text', admin: { description: 'e.g. Kitchen, Living Room' } },
+        { name: 'room', type: 'text', admin: { description: 'e.g. Nesting, Cold Press, Edge Banding' } },
       ],
     },
-    { name: 'videoUrl', type: 'text', admin: { description: 'Optional walkthrough video link.' } },
+    { name: 'videoUrl', type: 'text', admin: { description: 'Optional machine or job-work batch clip link.' } },
     { name: 'packageUsed', type: 'relationship', relationTo: 'packages' },
     {
       name: 'productsUsed',
@@ -103,7 +103,7 @@ export const Projects: CollectionConfig = {
       name: 'testimonial',
       type: 'relationship',
       relationTo: 'testimonials',
-      admin: { description: 'Linked client review shown on the case study.' },
+      admin: { description: 'Linked trade partner review shown on the case study.' },
     },
     { name: 'isFeatured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
     { name: 'isActive', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar' } },

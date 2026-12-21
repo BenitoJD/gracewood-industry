@@ -1,4 +1,4 @@
-# 07 · Blog, FAQ & Careers — UI/UX Parity Audit (D'LIFE vs Gracewood)
+# 07 · Blog, FAQ & Careers - UI/UX Parity Audit (D'LIFE vs Gracewood)
 
 **Date:** 2026-12-19
 **Scope:** D'LIFE `/blog/`, `/blog/category/...`, `/blog/l-shaped-kitchen-guide-design-layout-ideas/`, `/faq/`, `/careers/`, `/jobs/` and the Apply modal vs Gracewood `/blog`, `/blog/[slug]`, `/blog/category/[slug]`, `/blog/page/[page]`, `/faq`, `/careers`, `/careers/[slug]` and `ApplyForm`.
@@ -13,7 +13,7 @@ Current content counts: Gracewood = **3** blog posts, **4** categories, **10** F
 | Page | Biggest parity gaps | Severity |
 |---|---|---|
 | `/blog` | No two-column layout (left white card + 429px sticky sidebar); no Search / Categories / Most Popular / Recent / Offer Package boxes; card construction differs (ours giant 1320×257 featured + 648×609 bordered tiles vs D'LIFE 3 overlay `blogBox` + compact horizontal `blogCard` rows); category pills live at top instead of sidebar; no Load More; section is white instead of `#f8f8f8` with white panels; mobile cards much taller. | **P0** |
-| `/blog/[slug]` | Ours uses a dark hero + 980/300 grid + 611px text column (`max-w-[68ch]`); D'LIFE has **no hero** — `#f8f8f8` page, 875px white article card, 27px normal title, 18px purple date, justified 16/26 body with full-width inline images, 429px sticky sidebar (top 85px) with search/categories/popular/recent/offer. Sidebar in ours is 300px and has no discovery boxes or offer card. | **P0** |
+| `/blog/[slug]` | Ours uses a dark hero + 980/300 grid + 611px text column (`max-w-[68ch]`); D'LIFE has **no hero** - `#f8f8f8` page, 875px white article card, 27px normal title, 18px purple date, justified 16/26 body with full-width inline images, 429px sticky sidebar (top 85px) with search/categories/popular/recent/offer. Sidebar in ours is 300px and has no discovery boxes or offer card. | **P0** |
 | `/blog/category/[slug]`, `/blog/page/[page]` | Category page reuses index hero + pills + featured logic; with 1 post it renders a half-width card (`md:grid-cols-2`). D'LIFE archive = dedicated banner, `Category: <span>Name</span>` title, horizontal list only + sidebar + Load More. Pagination links for categories (`/blog/category/[slug]/page/N`) have no route (future 404). | **P0/P1** |
 | `/faq` | Ours = 240px topics sidebar + 6 grouped sections + rounded white chevron accordions + full `CtaBand`. D'LIFE = single 1235px column, one flat numbered list (14), 34px bold “FAQ’s” heading, square `#d6d6d6` bordered items, collapsed headers `#f5f4f5`, purple numbers, large `+/−` glyph, justified answers, centered 304×45 purple CTA (hidden ≤576px), no sidebar/groups/band. | **P0** |
 | `/careers` | Ours = 503px text hero, “2 OPEN POSITIONS” uppercase heading, full-width 1320×130 bordered list cards with chips + outlined “View role & apply →”, culture cards, CtaBand, detail pages. D'LIFE = photo-only banner (600px desktop / **163px** mobile), 34px normal “Current Job Vacancies”, 2-col 652px shadow cards (radius 5, pad 40/36/46/42), title 19px + plain “Qualification : / Experience :” bullets, solid purple 115×38 “Apply Now” opening a centered 450px modal. | **P0** |
@@ -40,9 +40,9 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ---
 
-## 2. D'LIFE templates — section by section (exact values)
+## 2. D'LIFE templates - section by section (exact values)
 
-### 2.1 `/blog/` — Blog index (`body.page-template-template-blog`)
+### 2.1 `/blog/` - Blog index (`body.page-template-template-blog`)
 
 **A. Inner banner `#InnerBanner`**
 - Box: `1440×503` at 1440; `position: relative`, image `width/height:100%; object-fit:cover` (`blog-banner.jpg` 1920×670, mobile `blog-mobile-banner.jpg` 428×745).
@@ -61,7 +61,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 - `background:#fff`, no radius/border/shadow; padding `36px 25px 60px 18px` desktop (18px right, 25px left, 36 top, 60 bottom).
 - `.titleSec.active` centered: `<h1>` Roboto **400 22px/25px `#212529`** at 1440, margin-bottom 0 (responsive: 22/22 500 base, 23/23 500 ≥576, 21/24 400 ≥992, 22/25 ≥1200, 26/26 ≥1551). Mobile margin-bottom 30px.
 
-**D. Pinned feature row 1 — 3 overlay tiles (`.spacing > .blogsListing`)**
+**D. Pinned feature row 1 - 3 overlay tiles (`.spacing > .blogsListing`)**
 - `.spacing` padding `20px 0 22px` (≥1441: `28px 0 32px`).
 - `.blogsListing`: flex wrap, `margin: -5.5px`; item `padding:5.5px; width:50%` (≥1200: **33.333%**, measured `281×203`, tile `270×192`).
 - Tile `.blogBox`: **height 192px**, relative, overflow hidden; `::before` bottom 50% `linear-gradient(transparent, #000)` opacity .8 z1; image absolute cover, `transition: .6s all`, hover `scale(1.06)`.
@@ -69,7 +69,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
   - `h4`: **16px/18px, 500, white**, margin-bottom 6px (2-line ellipsis text, e.g. “L-Shaped Kitchen Guide: Design, Layout,...”).
   - Bottom `.dFlx` space-between: date **13px/20px 500 `#c579c6`** (e.g. “Dec 08 2026”); “Read more” **12px/20px 500 white**, hover `#c579c6`.
 
-**E. Pinned list grid — 4 compact horizontal cards (`.BlogSecLft > .BlogsListing:not(#blogList)`)**
+**E. Pinned list grid - 4 compact horizontal cards (`.BlogSecLft > .BlogsListing:not(#blogList)`)**
 - Container: flex wrap, `margin: -16px -6px` desktop (base -10px); item `width:100%`, `padding:16px 6px` → 2 cols **≥1200 (50%)**, single col 992–1199; ≥768–991 not used (desktop hidden ≤992). Card measured **410×182** at 1440 (`678×214` cell incl. padding? measured cell 422×214, card 410×182).
 - `.blogCard`: `display:flex; flex-wrap:wrap`; no bg/border/radius.
   - `.lftSec`: `width:115px` (≥1441: 130px); `.imgBx` 100% overflow hidden, cover; **hover image `scale(1.08)`** (0.6s).
@@ -79,7 +79,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
   - `.infoBx`: margin-bottom 12px; `p` **14px/20px `#4c4c4c`, text-align: justify**, truncated excerpt with “...”; measured 3 lines (60px).
   - `.ReadBtn`: **86×28**, bg `#814882`, white **12px**, flex centered, radius 0, label “Read More”, `.hoveranim` sweep `#996c9a`.
 
-**F. Pinned feature row 2** — same 3 `blogBox` tiles as (D).
+**F. Pinned feature row 2** - same 3 `blogBox` tiles as (D).
 
 **G. Load-more stream `.BlogsListing#blogList` + `#loadMore`**
 - Additional horizontal `.blogCard` items all present in DOM, hidden by default; inline script slices `#blogList .item`: shows **20 desktop / 6 mobile**, each click adds **4 desktop / 2 mobile** (`fadeIn("slow")`), hides button when exhausted. Live quirk under Nitro: initial batch is not auto-shown until the first click on Load More (first click reveals 20/6; click handler bound with jQuery).
@@ -99,7 +99,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 | Recent Posts `.recentPostBx` | `34px 40px 44px 30px` (base 28 30 35 24; ≥1551 40 64 56 38); mb 22 | `h2` 22/20 500 | `ul mt 25`; `li` relative `padding-left:20px`, mb 8; `::before` 7×7 purple dot `left:0; top:11px`; `a` **14px/26px `#000`** (≥1551 15/30), hover purple; 5 links |
 | Offer Package `.offerPackBx` | `22px 18px 36px` (≥1441 `36px 30px 70px`); mb 0 | `h2` centered 22/20 500, mb 16 | `.PackgBox` mb 22 (image h **220px**, title overlay “Everything” 18/22 + “ESSENTIAL” 24/29, offer price row, caption “Essential woodwork for a 2BHK”); CTA `.MainBtn` **208×45**, 13px 500, radius 8, “Discuss Your Home Interiors” (opens lead modal) |
 
-**I. Footer** — straight to site footer. No CTA band, no estimate section.
+**I. Footer** - straight to site footer. No CTA band, no estimate section.
 
 **Mobile rules (≤991px; desktop `.blogDesk` display none, `.blogMob` shown)**
 - `#BlogSec`: white, `padding: 48px 0 38px`; no sidebar, no pinned tile rows; single column.
@@ -109,7 +109,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ---
 
-### 2.2 `/blog/category/<slug>/` — Category archive (same `.blogPage`)
+### 2.2 `/blog/category/<slug>/` - Category archive (same `.blogPage`)
 
 - Body `archive category`; uses the **archive banner** (e.g. `apartment-banner.jpg`) with same caption markup (`<h2>Amazing Experiences by DLIFE<br><span>Creating Beautiful Interiors</span></h2>`), same 503px desktop / 679px mobile behavior.
 - Section/shell identical to index (`#BlogSec`, `#f8f8f8`, 50/80 padding, left card 875 + sidebar 429, `.col-lg-4.stickyTop`).
@@ -119,7 +119,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ---
 
-### 2.3 `/blog/<post>/` — Single post (`body.single-post.whiteHeader`, wrapper `.blogPage.DetailPage`)
+### 2.3 `/blog/<post>/` - Single post (`body.single-post.whiteHeader`, wrapper `.blogPage.DetailPage`)
 
 **A. Page shell**
 - **No inner banner, no hero image, no title hero.**
@@ -147,7 +147,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ---
 
-### 2.4 `/faq/` — FAQ page (`body.faqPage`)
+### 2.4 `/faq/` - FAQ page (`body.faqPage`)
 
 **A. Inner banner `#InnerBanner`**
 - Desktop `1440×503` (`faq-banner.jpg` 1920×670); mobile `390×679` (`faq-mobile-banner.jpg` 428×745).
@@ -175,9 +175,9 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ---
 
-### 2.5 `/careers/` (+ `/jobs/`) — Careers listing
+### 2.5 `/careers/` (+ `/jobs/`) - Careers listing
 
-`/jobs/` returns 200 with the **identical** template/content (40 vacancies, same heading, canonical self) — a legacy duplicate. Gracewood `/jobs` is 404.
+`/jobs/` returns 200 with the **identical** template/content (40 vacancies, same heading, canonical self) - a legacy duplicate. Gracewood `/jobs` is 404.
 
 **A. Inner banner `#InnerBanner`**
 - Desktop: photo-only group banner (`1440×600`, `object-fit:cover`), **empty caption** (no title/eyebrow/overlay text).
@@ -196,7 +196,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
     - `ul`: native list bullets (`list-style: disc`, outside), inside offsets; `li`: **16px/26px `#4c4c4c`**, `margin-bottom:19px` desktop (14 base, 16 ≥768, 19 ≥992, 22 ≥1441; base 15/22 mobile). Text lines are plain “Qualification : Diploma/Degree in Interior Design”, “Experience : 1-3 Years”, optional “Specialization : Civil”; no chips/icons.
   - Right `.RitSec`: `width:130px; display:flex; align-items:flex-end` (button bottom-aligned).
     - Button `.MainBtn.hoveranim` “Apply Now”: **115×38** (mobile 106×38), bg `#814882`, white **17px/400** desktop (15 base, 16 ≥576), `padding:0 16px`, radius **8px** (5px base), border `1px solid #814882`, sweep hover. Triggers `#jobModal` (no navigation; D'LIFE has no job detail pages).
-- No culture/perks cards, no CTA band, no intro — listing then footer.
+- No culture/perks cards, no CTA band, no intro - listing then footer.
 
 **D. Apply modal `#jobModal.modal.fade.jobPopup`**
 - Triggered by every Apply Now button; vertically centered Bootstrap modal; `.modal-backdrop` = **`rgba(54,54,54,.8)`**.
@@ -215,7 +215,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ## 3. Gracewood current state + exact gaps
 
-### 3.1 `/blog` — `src/app/(frontend)/blog/page.tsx`, `src/components/blog/BlogList.tsx`, `PostCard` in `src/components/cards/Cards.tsx`
+### 3.1 `/blog` - `src/app/(frontend)/blog/page.tsx`, `src/components/blog/BlogList.tsx`, `PostCard` in `src/components/cards/Cards.tsx`
 
 **What ships today (measured 1440):**
 - `PageHero`: 1440×503, breadcrumbs “Home › Blog” (y=180), eyebrow “THE GRACEWOOD JOURNAL” 12px, `h1` 52px/57.2px 500 white 2 lines (“Ideas, costs & craft:” + light second line via `.dl-banner-title em`), description 16/26 white/85. Banner image randomly chosen from gallery album pool. Mobile hero `min-h-[600px]`, h1 30px/34.2.
@@ -242,7 +242,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ---
 
-### 3.2 `/blog/[slug]` — `src/app/(frontend)/blog/[slug]/page.tsx`
+### 3.2 `/blog/[slug]` - `src/app/(frontend)/blog/[slug]/page.tsx`
 
 **What ships today (measured 1440):**
 - Dark hero `<header>` y=101..531 (**430px**) `bg-evergreen-deep` (#2b172c) with radial blur; breadcrumbs 12px (`Blog / Kitchen Ideas`), `h1` **48px/52.8 500** (max-w 4xl, 896×158), excerpt 18/28 canvas/70, meta row 14px: initials avatar + author “Gracewood Design Team”, date, “Updated …”, clock + “5 min read”.
@@ -280,7 +280,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ---
 
-### 3.4 `/faq` — `src/app/(frontend)/faq/page.tsx`, `src/components/ui/Accordion.tsx`
+### 3.4 `/faq` - `src/app/(frontend)/faq/page.tsx`, `src/components/ui/Accordion.tsx`
 
 **What ships today (measured 1440):**
 - `PageHero`: 503px, crumbs, eyebrow “HELP CENTRE”, h1 52/57.2 (“Questions, answered” + light “honestly.”), description 16/26.
@@ -315,7 +315,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 - Culture section `tone="sand"` py 64: 3 white bordered cards (h3 20px 500 + 14px copy).
 - `CtaBand` eyebrow “Didn’t find your role?”, title “Send us your CV anyway, we’re growing fast.”, 3 points, purple band 561px with LeadForm.
 - Only 2 jobs. Mobile: hero 600, cards 358 wide stacked (button full-width), culture cards stacked, CtaBand + LeadForm.
-- `jobs` schema fields: `title, slug, department, location, employmentType, experience, salaryRange, description, requirements[], postedAt, isActive, seo` — **no qualification/specialization fields**.
+- `jobs` schema fields: `title, slug, department, location, employmentType, experience, salaryRange, description, requirements[], postedAt, isActive, seo` - **no qualification/specialization fields**.
 
 **`/careers/[slug]` today (`careers/[slug]/page.tsx`):**
 - `PageHero` 503px: eyebrow “{department} · {location}”, h1 = job title, crumbs, children meta row (employment type, location, experience, salary); mobile 600.
@@ -341,7 +341,7 @@ Global hover convention (D'LIFE): `.hoveranim` = `position: relative; overflow: 
 
 ## 4. Prioritized fix list (concrete, file-level)
 
-### P0 — Structural parity
+### P0 - Structural parity
 
 **P0.1 Blog index: two-column D'LIFE shell + sidebar + tile/row cards + Load More**
 Files: `src/app/(frontend)/blog/page.tsx`, `src/components/blog/BlogList.tsx`, `PostCard` in `src/components/cards/Cards.tsx` (or new components), new `src/components/blog/BlogSidebar.tsx`, new `src/components/blog/LoadMorePosts.tsx`, `src/lib/data.ts`.
@@ -362,7 +362,7 @@ Files: `src/app/(frontend)/blog/page.tsx`, `src/components/blog/BlogList.tsx`, `
    </section>
    ```
    (At 1440 inner = 1360 → left 915 / right 429 with 16px gap; to hit exact 875/429 use `lg:grid-cols-[875px_429px] justify-center` at xl, or `lg:grid-cols-[minmax(0,875px)_429px] lg:justify-between`.)
-2. `BlogList.tsx` — index variant:
+2. `BlogList.tsx` - index variant:
    - Title: `<h1 className="mb-[30px] text-center text-[22px] font-medium leading-[25px] text-[#212529] lg:mb-0 lg:text-[22px] lg:font-normal">Everything About Home Interiors in India and More</h1>` (use brand/SEO H1, e.g. keep existing PageHero H1 then make this an h2 or remove hero title duplication; parity design uses this in-card title).
    - Remove top category pills from `/blog` (they move to sidebar). Keep pills only on mobile if desired (`lg:hidden`).
    - Pinned tiles: `grid grid-cols-2 gap-[11px] py-5 lg:grid-cols-3 lg:pb-[22px] lg:pt-5` with first 3 posts rendered by new `BlogTile`:
@@ -451,7 +451,7 @@ Files: `src/app/(frontend)/blog/[slug]/page.tsx`, `src/app/(frontend)/globals.cs
    @media (max-width:992px){ .post-body h2,.post-body h3,.post-body h4{ font-weight:500; } }
    .post-body a { color:#814882; text-decoration:underline; text-underline-offset:3px; }
    ```
-   Apply `className="post-body"` to the RichText wrapper and remove `max-w-[68ch]` on body/quick answer/key takeaways/FAQ (or set `max-w-none`). Style Quick Answer/Key Takeaways as white/sand callouts within the 810px flow (keep `rounded-none` or radius 2, `mb-8`); move hero image into the card flow above body (full 810px, no `aspect-[16/9]` crop if possible — use `aspect-[3/2]` or natural, `mb-[22px]`). Keep FAQ/share/related as small additions: FAQ inside card below body, share row after FAQ, related on white/`#f8f8f8` below; `CtaBand` keep as brand choice.
+   Apply `className="post-body"` to the RichText wrapper and remove `max-w-[68ch]` on body/quick answer/key takeaways/FAQ (or set `max-w-none`). Style Quick Answer/Key Takeaways as white/sand callouts within the 810px flow (keep `rounded-none` or radius 2, `mb-8`); move hero image into the card flow above body (full 810px, no `aspect-[16/9]` crop if possible - use `aspect-[3/2]` or natural, `mb-[22px]`). Keep FAQ/share/related as small additions: FAQ inside card below body, share row after FAQ, related on white/`#f8f8f8` below; `CtaBand` keep as brand choice.
 3. Mobile: card padding `25px 12px 15px`; title 22px 500; body 15/25; hide sidebar; no hero.
 
 **P0.3 FAQ page: flat numbered square accordions + centered CTA**
@@ -463,7 +463,7 @@ Files: `src/app/(frontend)/faq/page.tsx`, `src/components/ui/Accordion.tsx`.
    - `<summary className="relative flex cursor-pointer list-none items-start bg-[#f5f4f5] py-[15px] pl-[10px] pr-10 text-left text-[16px] font-normal leading-[22px] text-black group-open:bg-transparent sm:py-[19px] sm:pl-[25px] sm:pr-[70px] lg:text-[18px] xl:text-[19px]">`
      - Number `<span className="pr-1.5 font-medium text-[#814882] sm:pr-[12px] lg:pr-[18px] xl:pr-[22px]">{i+1}.</span>`
      - Question text.
-     - Indicator pseudo: add `after:absolute after:right-[15px] after:top-1/2 after:flex after:size-[15px] after:-translate-y-1/2 after:items-center after:justify-center after:text-[30px] after:font-thin after:leading-none after:content-['+'] group-open:after:content-['−'] sm:after:right-[25px] sm:after:size-5 sm:after:text-[38px] lg:after:right-[45px] lg:after:size-[25px] lg:after:text-[45px]` (Tailwind arbitrary `content` supports `+`/`−`; alternatively render two spans with `group-open:hidden` / `hidden group-open:inline` — use `aria-hidden` spans for reliable rendering). No chevron rotation.
+     - Indicator pseudo: add `after:absolute after:right-[15px] after:top-1/2 after:flex after:size-[15px] after:-translate-y-1/2 after:items-center after:justify-center after:text-[30px] after:font-thin after:leading-none after:content-['+'] group-open:after:content-['−'] sm:after:right-[25px] sm:after:size-5 sm:after:text-[38px] lg:after:right-[45px] lg:after:size-[25px] lg:after:text-[45px]` (Tailwind arbitrary `content` supports `+`/`−`; alternatively render two spans with `group-open:hidden` / `hidden group-open:inline` - use `aria-hidden` spans for reliable rendering). No chevron rotation.
    - Answer: `px-[25px] pb-5 pt-0 text-[14px] leading-5 text-[#4c4c4c] sm:pt-2.5 sm:text-[16px] sm:leading-[26px] text-justify`.
 2. `faq/page.tsx`:
    - Remove the topics sidebar grid; render:
@@ -501,7 +501,7 @@ Files: `src/app/(frontend)/careers/page.tsx`, new `src/components/forms/JobApply
            <div className="w-full pb-[22px] lg:w-[calc(100%-130px)] lg:pb-0 lg:pr-5">
              <h2 className="mb-[15px] text-[18px] font-medium leading-[1.6] text-black sm:mb-[22px] sm:text-[19px] xl:mb-[30px] xl:text-[20px]">{job.title}</h2>
              <ul className="list-disc space-y-[14px] pl-5 text-[15px] leading-[22px] text-[#4c4c4c] sm:space-y-4 sm:text-[16px] sm:leading-[26px] lg:space-y-[19px] xl:space-y-[22px]">
-               <li>Qualification : {job.qualification ?? '—'}</li>
+               <li>Qualification : {job.qualification ?? '-'}</li>
                <li>Experience : {job.experience ?? 'Fresher'}</li>
                {job.specialization ? <li>Specialization : {job.specialization}</li> : null}
              </ul>
@@ -526,12 +526,12 @@ Files: `src/app/(frontend)/careers/page.tsx`, new `src/components/forms/JobApply
    - Note: D'LIFE defaults job select to first role regardless of clicked card; better UX: preselect clicked job (keep as improvement) or match D'LIFE default-first. Recommend preselecting clicked job.
 6. Keep `/careers/[slug]` detail pages: add an “Apply Now” button in hero/body that opens the same modal OR keep inline `ApplyForm` but restyle it to D'LIFE-like fields (`ApplyForm.tsx`: change input class to `h-[50px] rounded-[5px] border-[#707070] px-5 text-[15px]`, submit purple full-width `h-[45px]`, card radius 10px) to visually match. Ensure `JobPosting` schema still works.
 
-### P1 — Archive consistency, polish, accessibility
+### P1 - Archive consistency, polish, accessibility
 
 **P1.1 Category archive + pagination fixes**
 Files: `src/app/(frontend)/blog/category/[slug]/page.tsx`, `src/app/(frontend)/blog/page/[page]/page.tsx`, `src/components/blog/BlogList.tsx`.
 
-- Category page: use `BlogList` archive mode — horizontal row cards only (no top pills, no featured tile), 2-col ≥1200 inside white card, sidebar with `BlogSidebar`, Load More, title `Category: <span>{cat.name}</span>` `text-[22px] leading-[25px] font-normal text-[#212529] text-center mb-[35px]`; keep `PageHero` breadcrumb/category title brand or switch to archive banner.
+- Category page: use `BlogList` archive mode - horizontal row cards only (no top pills, no featured tile), 2-col ≥1200 inside white card, sidebar with `BlogSidebar`, Load More, title `Category: <span>{cat.name}</span>` `text-[22px] leading-[25px] font-normal text-[#212529] text-center mb-[35px]`; keep `PageHero` breadcrumb/category title brand or switch to archive banner.
 - Fix `BlogList` line 70: when `rest.length === 1` do not force `md:grid-cols-2`; use `rest.length <= 1 ? 'grid-cols-1' : ...` (or archive row list).
 - Remove/disable pagination links to nonexistent `/blog/category/[slug]/page/N`; either add that route or rely on Load More + `/blog/page/N` only for the main blog.
 - `/blog/page/[page]`: wrap in same `#f8f8f8` shell + sidebar + title; keep `noindex`? fine as is; ensure Load More state preserved or use numeric pagination only there.
@@ -540,8 +540,8 @@ Files: `src/app/(frontend)/blog/category/[slug]/page.tsx`, `src/app/(frontend)/b
 - Sidebar search submits to `/search?q=` (existing `/search` page) or a blog search route; add category/query handling in `getBlogPosts` if needed; ensure empty state matches D'LIFE minimalism.
 
 **P1.3 FAQ polish / keyboard / schema**
-- `Accordion` details/summary: keep native keyboard support, add `focus-visible` outline (already global), ensure `+ / −` spans `aria-hidden`; verify rotating/animation parity (D'LIFE Bootstrap collapse animates height; native details is instant — acceptable, optional CSS grid transition).
-- Keep FAQ JSON-LD `faqSchema(faqs)` (already present) — flattening groups doesn't affect schema.
+- `Accordion` details/summary: keep native keyboard support, add `focus-visible` outline (already global), ensure `+ / −` spans `aria-hidden`; verify rotating/animation parity (D'LIFE Bootstrap collapse animates height; native details is instant - acceptable, optional CSS grid transition).
+- Keep FAQ JSON-LD `faqSchema(faqs)` (already present) - flattening groups doesn't affect schema.
 - Hide CtaBand on FAQ or keep below button; do not show two competing purple CTAs stacked.
 
 **P1.4 Careers content & modal accessibility**
@@ -552,7 +552,7 @@ Files: `src/app/(frontend)/blog/category/[slug]/page.tsx`, `src/app/(frontend)/b
 **P1.5 Dedicated banner assets**
 - Upload dedicated blog, blog-category (optional), FAQ, careers banners (1440×503 / 1920×670 for blog/FAQ, 1440×600 careers, 428×745 / 390×163 mobile crops) and pass `image` to `PageHero` instead of random gallery pool. `PageHero` `pickBannerImage` uses hash of last crumb; hardcoding per template gives parity and avoids irrelevant hero photos.
 
-### P2 — Enhancements / housekeeping
+### P2 - Enhancements / housekeeping
 
 - Optional `/jobs` → `/careers` permanent redirect (if legacy links matter).
 - Remove culture-cards section from `/careers` or move to separate “Life at Gracewood” content; if keeping CtaBand on these pages, document as intentional conversion divergence.
@@ -566,11 +566,11 @@ Files: `src/app/(frontend)/blog/category/[slug]/page.tsx`, `src/app/(frontend)/b
 
 ## 5. Intentional divergences to keep (recommended)
 
-- **CtaBand** after blog/FAQ/careers (Gracewood lead-gen pattern) — D'LIFE relies on header “Free Estimate” tab; keep if product wants, but avoid stacking with FAQ centered CTA.
-- **Blog post value-adds**: Quick answer + Key takeaways (answer-engine snippets), FAQ accordion with `FAQPage` schema, share row, related articles, author byline — keep, restyled within the white article card.
-- **Job detail pages** `/careers/[slug]` with `JobPosting` JSON-LD — D'LIFE has none; keep for SEO and add modal quick-apply from listing.
-- **ApplyForm privacy consent, honeypot, time-trap, 5MB validation, success state** — keep server-side; D'LIFE modal lacks consent; don't copy that weakness.
-- **Roboto display type/eyebrow/breadcrumb brand system** on heroes — keep identity, but consider trimming FAQ/careers hero copy to approach D'LIFE's photo-first banners.
+- **CtaBand** after blog/FAQ/careers (Gracewood lead-gen pattern) - D'LIFE relies on header “Free Estimate” tab; keep if product wants, but avoid stacking with FAQ centered CTA.
+- **Blog post value-adds**: Quick answer + Key takeaways (answer-engine snippets), FAQ accordion with `FAQPage` schema, share row, related articles, author byline - keep, restyled within the white article card.
+- **Job detail pages** `/careers/[slug]` with `JobPosting` JSON-LD - D'LIFE has none; keep for SEO and add modal quick-apply from listing.
+- **ApplyForm privacy consent, honeypot, time-trap, 5MB validation, success state** - keep server-side; D'LIFE modal lacks consent; don't copy that weakness.
+- **Roboto display type/eyebrow/breadcrumb brand system** on heroes - keep identity, but consider trimming FAQ/careers hero copy to approach D'LIFE's photo-first banners.
 
 ---
 

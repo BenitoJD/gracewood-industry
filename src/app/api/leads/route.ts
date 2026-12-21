@@ -120,13 +120,13 @@ async function verifyTurnstile(token: string | undefined, ip: string): Promise<b
 }
 
 const SOURCE_LABELS: Record<string, string> = {
-  free_estimate: 'Free Estimate',
+  free_estimate: 'Quote request',
   callback: 'Callback request',
   contact: 'Contact form',
   package_enquiry: 'Package enquiry',
-  product_enquiry: 'Product enquiry',
-  project_enquiry: 'Project enquiry',
-  estimate: 'Instant estimate',
+  product_enquiry: 'Component enquiry',
+  project_enquiry: 'Job-work enquiry',
+  estimate: 'Job-work estimate',
   style_quiz: 'Style quiz',
   other: 'Website',
 }
@@ -259,14 +259,14 @@ export async function POST(req: NextRequest) {
       const settings = await payload.findGlobal({ slug: 'lead-settings', depth: 0 })
       const emails = (settings.notificationEmails || []).filter(Boolean) as string[]
       const lines = [
-        `New enquiry from the website (${SOURCE_LABELS[data.source] || data.source})`,
+        `New job-work enquiry from the website (${SOURCE_LABELS[data.source] || data.source})`,
         ``,
         `Name: ${data.name}`,
         `Phone: ${phone}`,
         data.email ? `Email: ${data.email}` : null,
         data.city ? `City: ${data.city}` : null,
-        data.bhk ? `Home size: ${data.bhk}` : null,
-        data.budget ? `Budget: ${data.budget}` : null,
+        data.bhk ? `Sheet count / batch size: ${data.bhk}` : null,
+        data.budget ? `Budget band: ${data.budget}` : null,
         data.timeline ? `Timeline: ${data.timeline}` : null,
         pkg ? `Interested in: ${pkg.title} (${pkg.bhk})` : data.interestLabel ? `Interest: ${data.interestLabel}` : null,
         data.message ? `Message: ${data.message}` : null,
@@ -290,7 +290,7 @@ export async function POST(req: NextRequest) {
         await sendEmail({
           to: data.email,
           subject: `We've received your enquiry (${reference}): Gracewood Industry`,
-          text: `${data.name},\n\n${settings.autoReplyText || 'Thank you for reaching out to Gracewood Industry. Our design consultant will contact you shortly.'}\n\nYour reference: ${reference}\n\nWarm regards,\nGracewood Industry\n${settings.businessHours || ''}`,
+          text: `${data.name},\n\n${settings.autoReplyText || 'Thank you for reaching out to Gracewood Industry. Our production team will review your cut list or drawing and contact you shortly.'}\n\nYour reference: ${reference}\n\nWarm regards,\nGracewood Industry\n${settings.businessHours || ''}`,
         })
       }
     } catch (err) {

@@ -14,10 +14,10 @@ export type TypeShowcaseRow = {
 
 /**
  * D'LIFE category template rows:
- * - ≥992px: alternating full-bleed #f8f8f8 / white rows; left copy + square purple View More,
- *   right 2-up preview tiles of the first two models (no labels).
- * - <992px: collapsible #f2f2f2 accordion (open header #9a6c9a) with copy, all models in a
- *   3-col grid of 126px photo tiles (name visible), and a centered #9a6c9a View More.
+ * - ≥992px: alternating full-bleed #f7f2e9 / white rows; left copy + square purple View More,
+ *   right 2-up preview tiles of the first two components (no labels).
+ * - <992px: collapsible #f3ede3 accordion (open header #58705c) with copy, all components in a
+ *   3-col grid of 126px photo tiles (name visible), and a centered #58705c View More.
  * Types with zero products keep copy + View More and hide the empty preview grid.
  */
 export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: TypeShowcaseRow[] }) {
@@ -36,33 +36,50 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
         }))
 
         return (
-          <section key={type.id} className={cn('w-full', index % 2 === 0 ? 'min-[992px]:bg-[#f8f8f8]' : 'min-[992px]:bg-white')}>
+          <section key={type.id} className={cn('w-full', index % 2 === 0 ? 'min-[992px]:bg-[#f7f2e9]' : 'min-[992px]:bg-white')}>
             <Container>
-              <TypeDisclosure title={type.name || 'Designs'}>
+              <TypeDisclosure title={type.name || 'Components'}>
                 {/* Mobile / tablet accordion body */}
-                <div className="rounded-b-[5px] bg-[#f2f2f2] px-5 pb-[30px] pt-[30px] min-[992px]:hidden">
-                  <p className="mb-[20px] text-justify text-[15px] leading-[22px] text-[#4c4c4c]">{intro}</p>
+                <div className="rounded-b-[5px] bg-[#f3ede3] px-5 pb-[30px] pt-[30px] min-[992px]:hidden">
+                  <p className="mb-[20px] text-justify text-[15px] leading-[22px] text-[#4a4038]">{intro}</p>
 
                   {products.length ? (
                     <>
-                      <h4 className="mb-[18px] text-[18px] font-medium leading-[20.5px] text-black">{type.name} Models</h4>
+                      <h4 className="mb-[18px] text-[18px] font-medium leading-[20.5px] text-black">Available Components</h4>
                       <div className="-mx-[2px] -mt-[2px] mb-[22px] flex flex-wrap">
                         {mobileItems.map((item) => (
-                          <div key={item.id} className="w-1/3 p-[2px]">
-                            <ModelCard item={item} heightClass="h-[126px]" nameClass="pb-2 text-[12px]" sizes="33vw" />
+                          <div key={item.id} className={products.length === 1 ? 'w-1/2 p-[2px]' : 'w-1/3 p-[2px]'}>
+                            <ModelCard
+                              item={item}
+                              heightClass={products.length === 1 ? 'h-[170px]' : 'h-[126px]'}
+                              nameClass="pb-2 text-[12px]"
+                              sizes={products.length === 1 ? '50vw' : '33vw'}
+                            />
                           </div>
                         ))}
                       </div>
                     </>
                   ) : (
-                    <p className="mb-[22px] text-[14px] leading-[22px] text-[#4c4c4c]">
-                      Designs coming soon: share your requirement and our designers will create options for your space.
-                    </p>
+                    <>
+                      <div className="relative mb-[22px] h-[170px] w-full overflow-hidden bg-[#f0e9de] min-[576px]:h-[240px]">
+                        <SmartImage
+                          media={room.heroImage}
+                          alt={`${room.name} by Gracewood Industry`}
+                          label={type.name}
+                          seed={`type-${type.slug}`}
+                          sizes="(min-width: 576px) 640px, 100vw"
+                        />
+                      </div>
+                      <p className="mb-[22px] text-[14px] leading-[22px] text-[#4a4038]">
+                        Every part is machined to your approved cut list or drawing. Send yours for a nesting review and
+                        written quote.
+                      </p>
+                    </>
                   )}
 
                   <Link
                     href={href}
-                    className="btn-sweep relative mx-auto flex h-[38px] w-[120px] items-center justify-center overflow-hidden rounded-[5px] bg-[#9a6c9a] text-[17px] font-normal leading-none text-white [--sweep-color:#996c9a] hover:text-white"
+                    className="btn-sweep relative mx-auto flex h-[44px] w-[120px] items-center justify-center overflow-hidden rounded-[5px] bg-[#58705c] text-[17px] font-normal leading-none text-white [--sweep-color:#3b6350] hover:text-white"
                   >
                     <span className="relative z-[1]">View More</span>
                   </Link>
@@ -72,10 +89,10 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
                 <div className="hidden min-[992px]:-mx-2 min-[992px]:grid min-[992px]:grid-cols-12 min-[992px]:pb-[50px] min-[992px]:pt-[70px]">
                   <div className="col-span-4 min-w-0 pl-2 pr-7 min-[1441px]:pr-12">
                     <h3 className="mb-[30px] text-[30px] font-bold leading-[33.6px] text-black">{type.name}</h3>
-                    <p className="mb-[30px] text-justify text-[16px] leading-[26px] text-[#4c4c4c]">{intro}</p>
+                    <p className="mb-[30px] text-justify text-[16px] leading-[26px] text-[#4a4038]">{intro}</p>
                     <Link
                       href={href}
-                      className="btn-sweep relative inline-flex h-[38px] w-[120px] items-center justify-center overflow-hidden rounded-none bg-evergreen text-[17px] font-normal leading-none text-white [--sweep-color:#996c9a] hover:text-white"
+                      className="btn-sweep relative inline-flex h-[44px] w-[120px] items-center justify-center overflow-hidden rounded-none bg-evergreen text-[17px] font-normal leading-none text-white [--sweep-color:#3b6350] hover:text-white"
                     >
                       <span className="relative z-[1]">View More</span>
                     </Link>
@@ -84,26 +101,48 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
                   <div className="col-span-8 min-w-0 pl-2 pr-2 min-[1200px]:pl-[30px] min-[1441px]:pl-[50px]">
                     {products.length ? (
                       <div className="-m-1 flex flex-wrap">
-                        {products.slice(0, 2).map((p) => (
-                          <div key={p.id} className="w-1/2 p-1">
-                            <Link
-                              href={`${href}/${p.slug}`}
-                              aria-label={p.name}
-                              className="group relative block h-[230px] w-full overflow-hidden bg-[#ececec] min-[1200px]:h-[290px] min-[1441px]:h-[340px] min-[1551px]:h-[396px]"
-                            >
-                              <SmartImage
-                                media={p.gallery?.[0]}
-                                alt={p.name}
-                                label={p.name}
-                                seed={p.slug}
-                                sizes="(min-width: 1551px) 430px, (min-width: 1441px) 420px, (min-width: 1200px) 422px, 50vw"
-                                className="transition-transform duration-[600ms] ease-out group-hover:scale-[1.08]"
-                              />
-                            </Link>
-                          </div>
-                        ))}
+                        {products.slice(0, 2).map((p) => {
+                          const isSingle = products.length === 1
+                          const cover = p.gallery?.[0]
+                          const coverAlt =
+                            cover && typeof cover === 'object' && 'alt' in cover && typeof cover.alt === 'string' && cover.alt
+                              ? cover.alt
+                              : `${p.name} reference photo`
+                          return (
+                            <div key={p.id} className={isSingle ? 'w-full p-1' : 'w-1/2 p-1'}>
+                              <Link
+                                href={`${href}/${p.slug}`}
+                                aria-label={p.name}
+                                className="group relative block h-[230px] w-full overflow-hidden bg-[#f0e9de] min-[1200px]:h-[290px] min-[1441px]:h-[340px] min-[1551px]:h-[396px]"
+                              >
+                                <SmartImage
+                                  media={cover}
+                                  alt={coverAlt}
+                                  label={p.name}
+                                  seed={p.slug}
+                                  sizes={
+                                    isSingle
+                                      ? '(min-width: 1551px) 860px, (min-width: 1200px) 844px, (min-width: 992px) 60vw, 100vw'
+                                      : '(min-width: 1551px) 430px, (min-width: 1441px) 420px, (min-width: 1200px) 422px, 50vw'
+                                  }
+                                  className="transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
+                                />
+                              </Link>
+                            </div>
+                          )
+                        })}
                       </div>
-                    ) : null}
+                    ) : (
+                      <div className="relative block h-[230px] w-full overflow-hidden bg-[#f0e9de] min-[1200px]:h-[290px] min-[1441px]:h-[340px] min-[1551px]:h-[396px]">
+                        <SmartImage
+                          media={room.heroImage}
+                          alt={`${room.name} by Gracewood Industry`}
+                          label={type.name}
+                          seed={`type-${type.slug}`}
+                          sizes="(min-width: 1551px) 860px, (min-width: 1200px) 844px, 60vw"
+                        />
+                      </div>
+                    )}
                   </div>
                 </div>
               </TypeDisclosure>

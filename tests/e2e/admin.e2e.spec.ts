@@ -1,6 +1,7 @@
 import { test, expect, Page, BrowserContext } from '@playwright/test'
 import { login } from '../helpers/login'
 import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
+import { testPayload } from '../helpers/test-payload'
 
 test.describe('Admin Panel', () => {
   let page: Page
@@ -54,6 +55,7 @@ test.describe('Admin Panel', () => {
       ['/admin/globals/site-settings', /Site Settings/],
       ['/admin/globals/lead-settings', /Lead Settings/],
       ['/admin/globals/estimator-settings', /Estimator Settings/],
+      ['/admin/globals/agent-settings', /AI Agent Settings/],
     ]
     for (const [url, heading] of views) {
       const resp = await page.goto(`http://localhost:3000${url}`, { waitUntil: 'domcontentloaded' })
@@ -61,6 +63,65 @@ test.describe('Admin Panel', () => {
       await page.waitForURL((u) => u.pathname.startsWith(url), { timeout: 15000 })
       await expect(page.locator('body')).not.toContainText('Something went wrong')
       await expect(page.locator('h1', { hasText: heading }).first(), `${url} heading`).toBeVisible({ timeout: 15000 })
+    }
+  })
+
+  test('AI Agent Settings lets an admin select a provider and save an encrypted API key', async () => {
+    const payload = await testPayload()
+    const original = await payload.findGlobal({ slug: 'agent-settings', depth: 0 })
+    try {
+      await page.goto('http://localhost:3000/admin/globals/agent-settings', { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('h1', { hasText: 'AI Agent Settings' }).first()).toBeVisible({ timeout: 15000 })
+
+      // Password-style key field never renders the saved/encrypted value.
+      const keyInput = page.locator('#field-apiKey')
+      await expect(keyInput).toHaveAttribute('type', 'password')
+
+      // Choose Command Code (GOAT / Pro / Max) from the provider select.
+      const providerInput = page.locator('input[id^="react-select-"]').first()
+      await providerInput.click()
+      await providerInput.fill('Command')
+      await expect(page.getByText('Command Code (GOAT / Pro / Max)', { exact: true }).first()).toBeVisible()
+      await page.keyboard.press('Enter')
+
+      await keyInput.fill('cmd-e2e-secret-key-12345')
+      await page.click('#action-save')
+
+      await expect
+        .poll(
+          async () => {
+            const doc = await payload.findGlobal({ slug: 'agent-settings', depth: 0 })
+            return doc.provider === 'command-code' && Boolean(doc.apiKey?.startsWith('enc:v1:'))
+          },
+          { message: 'encrypted Command Code key saved in agent-settings' },
+        )
+        .toBe(true)
+      const saved = await payload.findGlobal({ slug: 'agent-settings', depth: 0 })
+      expect(saved.apiKey).not.toContain('cmd-e2e-secret-key-12345')
+      await expect(keyInput).toHaveValue('')
+      await expect(page.getByText('A key is saved (encrypted)', { exact: false })).toBeVisible()
+
+      // Removing the saved key via the checkbox clears the encrypted blob.
+      const clear = page.locator('#field-clearApiKey')
+      await expect(clear).toBeVisible()
+      await clear.check()
+      await page.click('#action-save')
+      await expect
+        .poll(async () => (await payload.findGlobal({ slug: 'agent-settings', depth: 0 })).apiKey)
+        .toBe('')
+    } finally {
+      await payload
+        .updateGlobal({
+          slug: 'agent-settings',
+          data: {
+            provider: original.provider || 'opencode-go',
+            apiKey: original.apiKey || '',
+            clearApiKey: false,
+            customBaseUrl: original.customBaseUrl || '',
+            model: original.model || '',
+          } as never,
+        })
+        .catch(() => undefined)
     }
   })
 

@@ -43,7 +43,7 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
       className="relative mx-auto w-full max-w-[1320px]"
       role="group"
       aria-roledescription="carousel"
-      aria-label="Our design-to-installation process"
+      aria-label="Our job-work process"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -51,7 +51,7 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
     >
       <div className="relative">
         {/* Horizontal hairline at the top of the tree */}
-        <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-px w-full bg-[#e2e2e2]" />
+        <div aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-px w-full bg-[#e4d9cb]" />
 
         <ol ref={listRef} className="relative flex snap-x snap-mandatory overflow-x-auto pt-[56px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[576px]:pt-[66px] min-[768px]:pt-[76px] min-[992px]:grid min-[992px]:grid-cols-5 min-[992px]:overflow-visible min-[992px]:pt-[86px] min-[1200px]:pt-[96px] min-[1441px]:pt-[106px]">
           {steps.map((step, i) => {
@@ -66,7 +66,7 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
                   aria-hidden="true"
                   className={cn(
                     'pointer-events-none absolute bottom-full left-1/2 h-[56px] w-px -translate-x-1/2 min-[576px]:h-[66px] min-[768px]:h-[76px] min-[992px]:h-[86px] min-[1200px]:h-[96px] min-[1441px]:h-[106px]',
-                    isActive ? 'bg-[#814882]' : 'bg-[#e2e2e2]',
+                    isActive ? 'bg-[#1f3d30]' : 'bg-[#e4d9cb]',
                   )}
                 />
                 <div className="relative flex flex-col items-center pb-[24px]">
@@ -77,8 +77,8 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
                     className={cn(
                       'flex size-[100px] shrink-0 items-center justify-center rounded-full border px-2 text-center text-[11px] leading-[1.25] transition-all duration-300 min-[468px]:size-[125px] min-[576px]:size-[145px] min-[576px]:text-[14px] min-[768px]:size-[165px] min-[768px]:text-[16px] min-[992px]:size-[150px] min-[992px]:text-[17px] min-[1200px]:size-[185px] min-[1200px]:text-[18px] min-[1441px]:size-[205px] min-[1441px]:text-[20px] min-[1551px]:size-[235px] min-[1551px]:text-[23px]',
                       isActive
-                        ? 'border-[#e2e2e2] bg-[#814882] text-white'
-                        : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882] hover:text-[#814882]',
+                        ? 'border-[#e4d9cb] bg-[#1f3d30] text-white'
+                        : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30] hover:text-[#1f3d30]',
                     )}
                   >
                     {step.label}
@@ -88,7 +88,7 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
                     viewBox="0 0 26 24"
                     fill="none"
                     className={cn(
-                      'pointer-events-none absolute left-1/2 top-full mt-[2px] h-[22px] w-[24px] -translate-x-1/2 text-[#814882] transition-opacity duration-300',
+                      'pointer-events-none absolute left-1/2 top-full mt-[2px] h-[22px] w-[24px] -translate-x-1/2 text-[#1f3d30] transition-opacity duration-300',
                       isActive ? 'opacity-100' : 'opacity-0',
                     )}
                   >
@@ -111,7 +111,7 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
                 key={step.label}
                 aria-hidden={!isActive}
                 className={cn(
-                  'col-start-1 row-start-1 text-justify text-[15px] leading-[25px] text-[#4c4c4c] transition-opacity duration-[400ms] min-[576px]:text-base min-[576px]:leading-6',
+                  'col-start-1 row-start-1 text-justify text-[15px] leading-[25px] text-[#4a4038] transition-opacity duration-[400ms] min-[576px]:text-base min-[576px]:leading-6',
                   isActive ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
                 )}
               >

@@ -154,6 +154,12 @@ test.describe('Conversion tools: estimator, style quiz, gallery, filters, search
     await page.locator('main ul li button').first().click()
     const dialog = page.getByRole('dialog', { name: 'Photo viewer' })
     await expect(dialog).toBeVisible()
+    // Lightbox controls must sit above the fixed desktop rail (regression: rail intercepted clicks at right edge).
+    await expect(dialog).toContainText('1 / 21')
+    await dialog.getByRole('button', { name: 'Next photo' }).click()
+    await expect(dialog).toContainText('2 / 21')
+    await dialog.getByRole('button', { name: 'Previous photo' }).click()
+    await expect(dialog).toContainText('1 / 21')
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
 

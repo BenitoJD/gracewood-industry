@@ -1,7 +1,7 @@
 import { getLeadSettings, getSiteSettings } from '@/lib/data'
 import type { ProductCtaChannels } from './ProductEnquiryForm'
 
-/** Server helper: channel details + SLA + Turnstile key for product enquiry modals. */
+/** Server helper: channel details + SLA + Turnstile key for component quote request modals. */
 export async function getProductCtaChannels(): Promise<ProductCtaChannels> {
   const [site, leads] = await Promise.all([getSiteSettings(), getLeadSettings()])
   return {

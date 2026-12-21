@@ -18,8 +18,8 @@ const GLASS_BLUR = { backdropFilter: 'blur(30px)', WebkitBackdropFilter: 'blur(3
 /**
  * D'LIFE fixedRit:
  * - Desktop ≥992: right-edge glass column (WhatsApp + Send Mail) centred at 55% with
- *   the purple Free Estimate button 21px (992–1199) / 18px (≥1200) below the glass.
- * - <992: vertical purple Free Estimate tab above a bottom-anchored glass pill
+ *   the purple Send Cut List button 21px (992–1199) / 18px (≥1200) below the glass.
+ * - <992: vertical purple Send Cut List tab above a bottom-anchored glass pill
  *   (165px / 82px / 93px visual bottom offsets for ≤467 / 468–575 / 576–991).
  */
 export function FixedRail({
@@ -51,7 +51,7 @@ export function FixedRail({
           <div
             className={cn(
               glassCls,
-              'pointer-events-auto flex w-[69px] flex-col items-center gap-5 rounded-[8px] px-2.5 py-4 min-[1200px]:w-[57px] min-[1200px]:px-1.5 min-[1200px]:py-2.5 min-[1441px]:w-[69px] min-[1441px]:px-2.5 min-[1441px]:py-4',
+              'pointer-events-auto flex w-[57px] flex-col items-center gap-5 rounded-[8px] px-1.5 py-2.5 min-[1441px]:w-[69px] min-[1441px]:px-2.5 min-[1441px]:py-4',
             )}
             style={GLASS_BLUR}
           >
@@ -62,27 +62,28 @@ export function FixedRail({
               className="group flex flex-col items-center"
               aria-label="Chat with Gracewood on WhatsApp"
             >
-              <span className="grid size-[34px] place-items-center text-[#25d366] transition-transform group-hover:scale-105 min-[1200px]:size-9 min-[1441px]:size-10">
-                <WhatsAppGlyph className="size-[34px] min-[1200px]:size-9 min-[1441px]:size-10" />
+              <span className="grid size-9 place-items-center text-[#25d366] transition-transform group-hover:scale-105 min-[1441px]:size-10">
+                <WhatsAppGlyph className="size-9 min-[1441px]:size-10" />
               </span>
-              <span className="mt-2.5 block whitespace-nowrap text-[11px] leading-[normal] text-white min-[1200px]:text-[10px] min-[1441px]:text-[11px]">
+              <span className="mt-2.5 block whitespace-nowrap text-[10px] leading-[normal] text-white min-[1441px]:text-[11px]">
                 WhatsApp
               </span>
             </a>
             <a href={`mailto:${email}`} className="group flex flex-col items-center" aria-label={`Send an email to ${email}`}>
-              <span className="grid size-[34px] place-items-center rounded-full bg-white text-[#814882] transition-transform group-hover:scale-105 min-[1200px]:size-9 min-[1441px]:size-10">
+              <span className="grid size-9 place-items-center rounded-full bg-white text-[#1f3d30] transition-transform group-hover:scale-105 min-[1441px]:size-10">
                 <Mail className="size-[19px]" aria-hidden="true" />
               </span>
-              <span className="mt-2.5 block whitespace-nowrap text-[11px] leading-[normal] text-white min-[1200px]:text-[10px] min-[1441px]:text-[11px]">
+              <span className="mt-2.5 block whitespace-nowrap text-[10px] leading-[normal] text-white min-[1441px]:text-[11px]">
                 Send Mail
               </span>
             </a>
           </div>
+          {/* Compact vertical tab: stays inside the right gutter so it never overlaps page content. */}
           <Link
             href="/estimate"
-            className="pointer-events-auto absolute right-0 top-full mt-[21px] inline-flex h-[47px] min-w-[165px] items-center justify-center rounded-[8px] bg-[#814882] px-[18px] text-[16px] font-bold text-white min-[1200px]:mt-[18px] min-[1200px]:h-[46px] min-[1200px]:px-5 min-[1200px]:text-[15px] min-[1441px]:h-[51px] min-[1441px]:px-5 min-[1441px]:text-[16px]"
+            className="pointer-events-auto mt-[18px] flex h-[132px] w-[57px] items-center justify-center rounded-[8px] bg-[#1f3d30] px-2 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[1441px]:mt-[21px] min-[1441px]:h-[142px] min-[1441px]:w-[69px] min-[1441px]:text-[15px]"
           >
-            Free Estimate
+            Send Cut List
           </Link>
         </div>
       </div>
@@ -91,21 +92,22 @@ export function FixedRail({
       <div className="pointer-events-none fixed right-0 z-[70] flex flex-col items-end bottom-[165px] gap-[6px] min-[468px]:bottom-[82px] min-[468px]:gap-[11px] min-[576px]:bottom-[93px] min-[576px]:gap-[10px] min-[992px]:hidden [@media(max-height:520px)]:bottom-[12px]">
         <Link
           href="/estimate"
-          className="pointer-events-auto block w-[39px] rounded-[8px] bg-[#814882] px-[18px] py-3 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[468px]:w-[43px] min-[468px]:px-4 min-[468px]:py-[14px] min-[576px]:w-[54px] min-[576px]:p-[18px] min-[576px]:text-[15px] [@media(max-height:520px)]:hidden"
+          data-rail="mobile-tab"
+          className="pointer-events-auto block w-[39px] rounded-[8px] bg-[#1f3d30] px-[9px] py-3 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[468px]:w-[45px] min-[468px]:px-[11px] min-[468px]:py-[15px] min-[468px]:text-[14px] min-[768px]:w-[54px] min-[768px]:p-[18px] min-[768px]:text-[15px] [@media(max-height:520px)]:hidden"
         >
-          Free Estimate
+          Send Cut List
         </Link>
         <div
           className={cn(
             glassCls,
-            'pointer-events-auto flex flex-col items-center rounded-[8px] py-4 w-[39px] gap-3 px-[4.5px] min-[468px]:w-[45px] min-[468px]:px-[5.5px] min-[576px]:w-[54px] min-[576px]:gap-5 min-[576px]:px-2.5',
+            'pointer-events-auto flex flex-col items-center rounded-[8px] py-4 w-[39px] gap-3 px-[4.5px] min-[468px]:w-[45px] min-[468px]:px-[5.5px] min-[576px]:gap-5 min-[768px]:w-[54px] min-[768px]:px-2.5',
           )}
           style={GLASS_BLUR}
         >
           <a
             href={`tel:${phoneE164}`}
             aria-label={`Call Gracewood at ${phone}`}
-            className="grid size-[30px] place-items-center rounded-full bg-white text-[#814882] transition-transform active:scale-95 min-[468px]:size-[34px]"
+            className="grid size-[30px] place-items-center rounded-full bg-white text-[#1f3d30] transition-transform active:scale-95 min-[468px]:size-[34px]"
           >
             <Phone className="size-[18px]" aria-hidden="true" />
           </a>
@@ -121,7 +123,7 @@ export function FixedRail({
           <a
             href={`mailto:${email}`}
             aria-label={`Send an email to ${email}`}
-            className="hidden size-[34px] place-items-center rounded-full bg-white text-[#814882] transition-transform active:scale-95 min-[576px]:grid"
+            className="hidden size-[34px] place-items-center rounded-full bg-white text-[#1f3d30] transition-transform active:scale-95 min-[576px]:grid"
           >
             <Mail className="size-[19px]" aria-hidden="true" />
           </a>

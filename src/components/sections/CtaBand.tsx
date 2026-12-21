@@ -6,8 +6,12 @@ import { waLink } from '@/lib/format'
 export async function CtaBand({
   id = 'callback',
   eyebrow,
-  title = 'Tell us about your space. We’ll take it from there.',
-  points = ['Free consultation and site measurement', 'Itemised written quote with no hidden charges', 'Factory-direct pricing, no middlemen'],
+  title = 'Send us your cut list. We’ll machine the panels.',
+  points = [
+    'No design service needed: send your cut list or DXF/DWG files',
+    'Indicative rates confirmed after cut-list review, GST extra',
+    'Bring your own boards, or ask us to quote material separately',
+  ],
   defaultCity,
 }: {
   id?: string
@@ -22,7 +26,7 @@ export async function CtaBand({
   return (
     <section id={id} className="relative isolate overflow-hidden bg-evergreen py-14 text-white md:py-20">
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_10%,rgba(255,255,255,0.16),transparent_42%),radial-gradient(circle_at_5%_95%,rgba(252,197,36,0.18),transparent_40%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_10%,rgba(255,255,255,0.16),transparent_42%),radial-gradient(circle_at_5%_95%,rgba(217, 164, 65,0.18),transparent_40%)]"
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-30" aria-hidden="true" />
@@ -66,7 +70,7 @@ export async function CtaBand({
           variant="compact"
           defaultCity={defaultCity}
           title="Request a callback"
-          subtitle={`Leave your number: a design consultant will call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours.`}
+          subtitle={`Leave your number: our production team will call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours to review your cut list.`}
           submitLabel="Request callback"
           slaMinutes={leadSettings.responseSlaMinutes || 5}
           phone={site.phone}

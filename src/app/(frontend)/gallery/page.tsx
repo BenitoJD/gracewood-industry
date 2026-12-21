@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { GalleryGrid, type GalleryImage } from '@/components/gallery/GalleryGrid'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { collectGalleryPhotos } from '@/components/services/catalog'
 import { Container, LineHeading, Section } from '@/components/ui/Section'
 import { getGalleryAlbums, getProjects, mediaUrl, one } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata, gallerySchema } from '@/lib/seo'
@@ -11,9 +12,9 @@ import { breadcrumbSchema, buildMetadata, gallerySchema } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const albums = await getGalleryAlbums()
   return buildMetadata({
-    title: 'Gallery: Interiors, Kitchens, Wardrobes & Factory',
+    title: 'Gallery: Machined Panels, Components & Job-Work Factory',
     description:
-      'Browse design visuals of Gracewood Industry interiors, modular kitchens, wardrobes, living rooms and our CNC factory in Nagercoil. Filter by room, style and city.',
+      'Browse machined panels, pressed shutters, edge-banded stacks and factory photos from Gracewood Industry’s CNC job-work unit in Nagercoil. Filter by process, finish and city.',
     path: '/gallery',
     image: albums[0]?.cover,
   })
@@ -24,48 +25,64 @@ type Props = { searchParams: Promise<{ room?: string; style?: string; city?: str
 export default async function GalleryPage({ searchParams }: Props) {
   const sp = await searchParams
   const [albums, projects] = await Promise.all([getGalleryAlbums(), getProjects()])
+  const { factory, interiors } = collectGalleryPhotos(albums)
+  const heroImage = factory[0] ?? factory[1] ?? interiors[0] ?? albums[0]?.cover ?? null
   const images: GalleryImage[] = []
-  albums.forEach((album) => {
+  const seenUrls = new Set<string>()
+  const addAlbum = (album: (typeof albums)[number]) => {
     ;(album.images || []).forEach((item) => {
       const m = one(item.image)
       const url = mediaUrl(item.image)
-      if (!m || !url) return
+      if (!m || !url || seenUrls.has(url)) return
+      seenUrls.add(url)
       images.push({
         src: url,
         alt: m.alt || item.caption || album.title,
-        caption: item.caption,
-        room: item.room,
-        style: item.style,
-        city: item.city,
+        caption: item.caption || null,
+        room: item.room || null,
+        style: item.style || null,
+        city: item.city || null,
         album: album.title,
       })
     })
-  })
-  // Include completed-project photography so the gallery reflects real delivered homes too.
+  }
+  // Show machined component and job-work case photos before the factory album repeats the four machine photos.
+  albums.filter((album) => album.albumType !== 'factory').forEach(addAlbum)
+  // Include job-work case study photography so the gallery reflects real machined batches too.
   projects.forEach((p) => {
-    const shots = [p.heroImage, p.afterImage, ...(p.gallery || []).map((g) => g.image)]
-    const seen = new Set<string>()
-    shots.forEach((media, i) => {
-      const m = one(media)
-      const url = mediaUrl(media)
-      if (!m || !url || seen.has(url)) return
-      seen.add(url)
+    const projectCaption = [p.title, p.city].filter(Boolean).join(' · ')
+    const shots = [
+      { media: p.heroImage, room: null as string | null, caption: projectCaption },
+      { media: p.afterImage, room: null as string | null, caption: projectCaption },
+      ...(p.gallery || []).map((g) => ({
+        media: g.image,
+        room: g.room || null,
+        caption: g.caption || projectCaption,
+      })),
+    ]
+    shots.forEach((shot) => {
+      const m = one(shot.media)
+      const url = mediaUrl(shot.media)
+      if (!m || !url || seenUrls.has(url)) return
+      seenUrls.add(url)
       images.push({
         src: url,
-        alt: m.alt || `${p.title} interior ${i + 1}`,
-        caption: [p.title, p.city].filter(Boolean).join(' · '),
-        room: (p.gallery || [])[Math.max(0, i - 2)]?.room || null,
+        alt: m.alt || `${p.title} machined components`,
+        caption: shot.caption,
+        room: shot.room,
         style: p.style || null,
         city: p.city || null,
-        album: `${p.title} project`,
+        album: `${p.title} job-work`,
       })
     })
   })
+  albums.filter((album) => album.albumType === 'factory').forEach(addAlbum)
 
   const hubImages = [
     images[0]?.src || mediaUrl(projects[0]?.heroImage),
     images[1]?.src || mediaUrl(projects[1]?.heroImage) || images[0]?.src,
     images[2]?.src || mediaUrl(projects[2]?.heroImage) || images[0]?.src,
+    mediaUrl(factory[0]) || mediaUrl(heroImage) || images[3]?.src || images[0]?.src,
   ]
 
   const hubCards = [
@@ -74,23 +91,31 @@ export default async function GalleryPage({ searchParams }: Props) {
       image: hubImages[0],
       titleTop: 'Video',
       titleBottom: 'Gallery',
-      copy: 'If you are looking for clear answers and realistic inspiration for your interiors, the design process and how our clients feel about their homes, watch our home tours, package walkthroughs and factory stories straight from our Nagercoil floor.',
+      copy: 'Watch cold press lamination, CNC nesting, edge banding and side boring machines at work on our Nagercoil shop floor.',
       play: true,
     },
     {
       href: '#interior-gallery',
       image: hubImages[1],
-      titleTop: 'Interior',
+      titleTop: 'Machined',
       titleBottom: 'Gallery',
-      copy: 'We have worked on a wide range of residential projects including compact apartments, family homes and independent villas. Browse kitchens, wardrobes and living rooms we have designed and built across Nagercoil and nearby districts.',
+      copy: 'Browse nested sheets, pressed shutters, edge-banded stacks, bored panels and labelled bundles from recent trade batches.',
       play: false,
     },
     {
       href: '/projects',
       image: hubImages[2],
-      titleTop: 'Project-wise',
+      titleTop: 'Case Study',
       titleBottom: 'Gallery',
-      copy: 'We have designed interiors for modern families to spacious independent homes. From the first consultation to a finished home, see each project story with its rooms, materials and final outcome, complete with the brief, timeline and design visuals from every delivered home.',
+      copy: 'Follow each cut list from intake to dispatch: batch size, processes run, materials used and checks before packing.',
+      play: false,
+    },
+    {
+      href: '/factory',
+      image: hubImages[3],
+      titleTop: 'Factory &',
+      titleBottom: 'Quality',
+      copy: 'See the four core machines at Chettikulam and the first-piece, labelling and packing checks behind every batch.',
       play: false,
     },
   ]
@@ -106,10 +131,11 @@ export default async function GalleryPage({ searchParams }: Props) {
       />
       <PageHero
         titleTag="div"
+        image={heroImage}
         title={
           <>
-            <span className="border-b-2 border-white">Your Home. Our Designs</span>{' '}
-            <em>Expertly Crafted Interiors by Professionals</em>
+            <span className="border-b-2 border-white">Machined Components</span>{' '}
+            <em>&amp; Factory Albums from Our Job-Work Floor</em>
           </>
         }
       />
@@ -119,16 +145,16 @@ export default async function GalleryPage({ searchParams }: Props) {
         className="pb-[35px] pt-[35px] min-[576px]:pb-[55px] min-[576px]:pt-[45px] min-[768px]:pb-[75px] min-[768px]:pt-[55px] min-[992px]:pb-[85px] min-[992px]:pt-[65px] min-[1441px]:pb-[95px] min-[1441px]:pt-[75px]"
       >
         <Container>
-          {/* Hub cards — D'LIFE .ProjectSec */}
+          {/* Hub cards - D'LIFE .ProjectSec */}
           <div className="mb-11 min-[576px]:mb-[60px] min-[992px]:mb-[75px] min-[1200px]:mb-[90px] min-[1441px]:mb-[110px]">
             <LineHeading
               as="h1"
-              className="relative left-1/2 mb-[22px] w-screen -translate-x-1/2 min-[576px]:mb-8 min-[992px]:mb-[45px]"
+              className="relative left-[calc(50%_+_var(--rail-safe)_/_2)] mb-[22px] w-screen -translate-x-1/2 min-[576px]:mb-8 min-[992px]:mb-[45px]"
             >
-              DESIGN &amp; FACTORY GALLERY
+              PROCESS &amp; FACTORY GALLERY
             </LineHeading>
-            <div className="grid gap-4 min-[768px]:grid-cols-2 min-[1200px]:grid-cols-3">
-              {hubCards.map((card, index) => (
+            <div className="grid gap-4 min-[768px]:grid-cols-2 min-[1200px]:grid-cols-4">
+              {hubCards.map((card) => (
                 <Link
                   key={card.titleTop}
                   href={card.href}
@@ -138,9 +164,9 @@ export default async function GalleryPage({ searchParams }: Props) {
                     {card.image ? (
                       <Image
                         src={card.image}
-                        alt={`${card.titleTop} ${card.titleBottom}`}
+                        alt=""
                         fill
-                        sizes="(min-width: 1200px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        sizes="(min-width: 1200px) 25vw, (min-width: 768px) 50vw, 100vw"
                         className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.08]"
                       />
                     ) : null}
@@ -160,13 +186,11 @@ export default async function GalleryPage({ searchParams }: Props) {
                       <span className="font-black">{card.titleBottom}</span>
                     </h2>
                     <p
-                      className={`mb-[22px] text-[15px] leading-[22px] text-[#4c4c4c] text-justify min-[576px]:mb-[25px] min-[576px]:text-base min-[576px]:leading-[26px] min-[992px]:min-h-[130px] ${
-                        index === 2 ? 'min-[992px]:min-h-[156px]' : ''
-                      }`}
+                      className="mb-[22px] text-left text-[15px] leading-[22px] text-[#4a4038] min-[576px]:mb-[25px] min-[576px]:text-base min-[576px]:leading-[26px] min-[1200px]:min-h-[130px]"
                     >
                       {card.copy}
                     </p>
-                    <span className="btn-sweep mx-auto mt-auto inline-flex h-9 min-w-[60px] items-center justify-center rounded-[5px] bg-[#814882] px-[15px] text-[13px] font-normal text-white [--sweep-color:#996c9a] min-[576px]:h-[38px] min-[576px]:min-w-[79px] min-[576px]:rounded-[8px] min-[576px]:px-5 min-[576px]:text-[17px]">
+                    <span className="btn-sweep mx-auto mt-auto inline-flex h-11 min-w-[60px] items-center justify-center rounded-[5px] bg-[#1f3d30] px-[15px] text-[13px] font-normal text-white [--sweep-color:#3b6350] min-[576px]:h-[44px] min-[576px]:min-w-[79px] min-[576px]:rounded-[8px] min-[576px]:px-5 min-[576px]:text-[17px]">
                       View
                     </span>
                   </div>
@@ -175,22 +199,22 @@ export default async function GalleryPage({ searchParams }: Props) {
             </div>
           </div>
 
-          {/* Interior gallery — D'LIFE .interiorGalSec */}
+          {/* Machined components gallery */}
           <div>
             <LineHeading
               as="h2"
               wide
               className="[&>h2]:text-[24px] [&>h2]:font-normal [&>h2]:leading-[28px] [&>h2>strong]:font-bold min-[576px]:[&>h2]:text-[28px] min-[576px]:[&>h2]:leading-[34px] min-[992px]:[&>h2]:text-[34px] min-[992px]:[&>h2]:leading-[38px] min-[1441px]:[&>h2]:text-[40px] min-[1441px]:[&>h2]:leading-[45px]"
             >
-              Interior <strong className="font-bold">Gallery</strong>
+              Machined <strong className="font-bold">Gallery</strong>
             </LineHeading>
             {images.length ? (
               <GalleryGrid images={images} initial={{ room: sp.room, style: sp.style, city: sp.city }} />
             ) : (
               <div className="rounded-card border border-dashed border-line bg-card p-10 text-center">
-                <p className="font-display text-2xl text-ink">Photos coming soon</p>
+                <p className="font-display text-2xl text-ink">Gallery photos aren’t available right now</p>
                 <p className="mt-2 text-body">
-                  We’re uploading our latest project photos. Meanwhile, see our completed projects for full case studies.
+                  See our job-work case studies for batch details.
                 </p>
               </div>
             )}

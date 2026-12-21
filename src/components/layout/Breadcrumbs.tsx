@@ -48,7 +48,7 @@ export function BreadcrumbBar({
   // Pages using BreadcrumbBar already emit BreadcrumbList JSON-LD in their own @graph; don't duplicate it.
   return (
     <>
-      <div className={cn('hidden min-[576px]:block', tone === 'sand' ? 'bg-[#f8f8f8]' : 'bg-white', className)}>
+      <div className={cn('hidden min-[576px]:block', tone === 'sand' ? 'bg-[#f7f2e9]' : 'bg-white', className)}>
         <div className="container-page py-[19px] min-[576px]:py-[15px] min-[768px]:py-[16px] min-[1200px]:py-5">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] leading-[19px] min-[768px]:text-[15px] min-[992px]:text-[16px] min-[1441px]:text-[17px]">
@@ -57,15 +57,15 @@ export function BreadcrumbBar({
                 return (
                   <li key={item.path} className="inline-flex items-center gap-2">
                     {last ? (
-                      <span aria-current="page" className="text-[#4c4c4c]">
+                      <span aria-current="page" className="text-[#4a4038]">
                         {item.name}
                       </span>
                     ) : (
-                      <Link href={item.path} className="text-[#814882] transition-colors hover:text-[#996c9a]">
+                      <Link href={item.path} className="text-[#1f3d30] transition-colors hover:text-[#3b6350]">
                         {item.name}
                       </Link>
                     )}
-                    {!last ? <ChevronRight className="size-3 text-[#814882]/80" aria-hidden="true" /> : null}
+                    {!last ? <ChevronRight className="size-3 text-[#1f3d30]/80" aria-hidden="true" /> : null}
                   </li>
                 )
               })}

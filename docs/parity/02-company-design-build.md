@@ -1,24 +1,24 @@
-# Parity Audit 02 — Company, Design & Build, Custom-Made, Factory
+# Parity Audit 02 - Company, Design & Build, Custom-Made, Factory
 
 **Reference:** D'LIFE Interiors (`https://dlifeinteriors.com`)
 **Target:** Gracewood Industry Next.js app (`http://localhost:3000`, repo `/Users/benito/Desktop/Gracewoodindustry`)
 **Scope:** D'LIFE `/company/`, `/design-and-build/`, `/custom-made/` (+ pattern scan of `/csr/`, `/procedures/`) vs. Gracewood `/about`, `/design-and-build`, `/services`, `/services/[slug]` (e.g. `/services/cnc-cutting`), `/factory`
-**Mode:** Analysis only — no source files modified
+**Mode:** Analysis only - no source files modified
 **Evidence:** Live DOM + computed styles measured with Playwright at 1440×900 and 390×844 on both sites (scripts in `/tmp/inspect-dlife.mjs`, `/tmp/inspect-ours.mjs`, `/tmp/probe-dlife.mjs`, `/tmp/probe2.mjs`); D'LIFE CSS parsed from `/tmp/dlife-all.css` with media-query context; screenshots in `/tmp/pages/` (1440) and `/tmp/pages390/` (390) and slices in `/tmp/slices/`, `/tmp/mob/`.
 
 ---
 
 ## 1. Executive summary
 
-D'LIFE builds these pages from a **small, repeated set of full-width section templates** — every section is either (a) a centred heading + justified paragraph, (b) a 50/50 image/text split row, (c) a full-width alternating image/text row, or (d) a full-bleed interactive widget (5-circle slider, 6-tile mosaic, 2-col photo grid). All CTAs are **purple buttons that open an enquiry modal**; there are no inline forms, no CTA bands, no cards, no eyebrows, and no uppercase headings on these pages.
+D'LIFE builds these pages from a **small, repeated set of full-width section templates** - every section is either (a) a centred heading + justified paragraph, (b) a 50/50 image/text split row, (c) a full-width alternating image/text row, or (d) a full-bleed interactive widget (5-circle slider, 6-tile mosaic, 2-col photo grid). All CTAs are **purple buttons that open an enquiry modal**; there are no inline forms, no CTA bands, no cards, no eyebrows, and no uppercase headings on these pages.
 
 | D'LIFE page (template) | Gracewood page(s) | Template match today |
 |---|---|---|
-| `/company/` (`.companyPage`) | `/about` (CMS prose + aside) | **None** — prose layout, no images, no sections |
-| `/design-and-build/` (`.designPage`) | `/design-and-build` (4 pillar cards + steps + comparison table) | **Partial** — same topic, different construction |
-| `/custom-made/` (`.customHomePage`) | `/services` (3×2 card grid + steps) and `/services/[slug]` (split card + inline form) | **None** — no photo mosaic, no split rows |
-| Factory story inside `/company/` (`#FactorySection`, `#FactoryDiscount`) + `#DesignListing` | `/factory` (stats band, 4 machine cards, dark quality section, inline form) | **None** — D'LIFE has no dark/stat/card vocabulary |
-| `/csr/`, `/procedures/` | — | Pattern scan only (§8) |
+| `/company/` (`.companyPage`) | `/about` (CMS prose + aside) | **None** - prose layout, no images, no sections |
+| `/design-and-build/` (`.designPage`) | `/design-and-build` (4 pillar cards + steps + comparison table) | **Partial** - same topic, different construction |
+| `/custom-made/` (`.customHomePage`) | `/services` (3×2 card grid + steps) and `/services/[slug]` (split card + inline form) | **None** - no photo mosaic, no split rows |
+| Factory story inside `/company/` (`#FactorySection`, `#FactoryDiscount`) + `#DesignListing` | `/factory` (stats band, 4 machine cards, dark quality section, inline form) | **None** - D'LIFE has no dark/stat/card vocabulary |
+| `/csr/`, `/procedures/` | - | Pattern scan only (§8) |
 
 ### Top parity gaps (ranked)
 
@@ -36,8 +36,8 @@ D'LIFE builds these pages from a **small, repeated set of full-width section tem
 
 ### Two D'LIFE live-page quirks (do **not** copy the breakage; implement the intent)
 
-- On the live `/company/`, the Splide slider in `#ImplementationSec` is **not initialised** (no `.is-initialized`, no `.is-active` slides): the 5 circles and the white content card are invisible and leave a ~280px blank band between the "Just One Company…" heading and the paragraph below. The CSS/JS define the intended working widget (5×185px circles, connected by hairlines, synced to an auto-advancing 455px card, 2500ms loop) — specified in §3.2.4.
-- On the live `/design-and-build/`, `.CompletionSteps.owl-carousel` computes to **`display:none`** (OWL never initialises; 0px tall), leaving a blank 75px+ gap under "100% Customized Home Interiors By Experts". The intended 5-step icon + progress-arrow strip is fully described in CSS — specified in §4.2.2.
+- On the live `/company/`, the Splide slider in `#ImplementationSec` is **not initialised** (no `.is-initialized`, no `.is-active` slides): the 5 circles and the white content card are invisible and leave a ~280px blank band between the "Just One Company…" heading and the paragraph below. The CSS/JS define the intended working widget (5×185px circles, connected by hairlines, synced to an auto-advancing 455px card, 2500ms loop) - specified in §3.2.4.
+- On the live `/design-and-build/`, `.CompletionSteps.owl-carousel` computes to **`display:none`** (OWL never initialises; 0px tall), leaving a blank 75px+ gap under "100% Customized Home Interiors By Experts". The intended 5-step icon + progress-arrow strip is fully described in CSS - specified in §4.2.2.
 - Also note: `#FactorySection .imgListing` is empty in the live HTML; the CSS defines a 2-column grid of tall photos (560px at 1440). We should populate it with Gracewood factory photos.
 
 ---
@@ -66,7 +66,7 @@ D'LIFE builds these pages from a **small, repeated set of full-width section tem
 
 Caveat: `container-page` is used by `Footer.tsx`, `CtaBand.tsx`, `ProjectShowcase.tsx` and `Section.tsx`; header alignment is already full-bleed in D'LIFE style, so aligning footers to 60px matches D'LIFE. If a global change is out of scope for this pass, add `.dl-container` with the same rules and use it on these five pages.
 
-### 2.2 Inner banner (`#InnerBanner`) — the single most visible gap
+### 2.2 Inner banner (`#InnerBanner`) - the single most visible gap
 
 DOM (D'LIFE):
 ```html
@@ -94,7 +94,7 @@ DOM (D'LIFE):
 |---|---|---|
 | Shell | ratio-driven banner | `min-h-[600px] md:min-h-[503px]` → grows to **562px** when content wraps (design-and-build, factory) |
 | Title | 52/56 @1440, 26/32 @390, line 1 underlined | `lg:text-[52px] lg:leading-[1.1]` fw 500; mobile `text-[30px] leading-[1.14]`; line 1 no underline; line 2 `em` block fw 300 (already close) |
-| Extras | none | `Breadcrumbs`, eyebrow (`11–12px uppercase tracking .22em`), description (`15/16px`), `children` CTA row — all hard-coded into every page call |
+| Extras | none | `Breadcrumbs`, eyebrow (`11–12px uppercase tracking .22em`), description (`15/16px`), `children` CTA row - all hard-coded into every page call |
 | Offset | bottom 70px @992–1440; mobile block around 41–55% height | `pb-10` mobile (bottom anchored), `md:pb-[70px]` desktop |
 | Image | per-page desktop + mobile art | auto-picked from gallery albums by string hash; `image` prop exists but unused on these pages |
 
@@ -148,7 +148,7 @@ D'LIFE headings are sentence case, **never uppercase**, no eyebrow above. `h1–
 
 **Our `SectionHeading` (`src/components/ui/Section.tsx:32–69`) gaps:** eyebrow always rendered; `text-display-md font-normal uppercase` → measured **36.8px / 44.16px, uppercase, fw 400**; left-aligned with `md:flex-row md:items-end md:justify-between`; description 15px non-justified, max-w-3xl; mb 32/44 vs D'LIFE's per-section margins; **mobile stays left-aligned uppercase 24px** vs D'LIFE **centred bold 22/28**.
 
-**Fix:** add a D'LIFE-mode heading (new `DlHeading` or `variant="dl"` on `SectionHeading`) — no eyebrow, centred on all breakpoints, `normal-case`, `text-[22px] leading-[28px] font-bold min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[992px]:font-normal min-[1441px]:text-[40px] min-[1441px]:leading-[45px] text-black`, description `mt-4 text-[15px] leading-[22px] text-[#4c4c4c] text-justify min-[576px]:leading-[26px] min-[1200px]:text-base`. Remove `uppercase` and eyebrows from all headings on these five pages (eyebrows exist nowhere on D'LIFE's pages).
+**Fix:** add a D'LIFE-mode heading (new `DlHeading` or `variant="dl"` on `SectionHeading`) - no eyebrow, centred on all breakpoints, `normal-case`, `text-[22px] leading-[28px] font-bold min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[992px]:font-normal min-[1441px]:text-[40px] min-[1441px]:leading-[45px] text-black`, description `mt-4 text-[15px] leading-[22px] text-[#4c4c4c] text-justify min-[576px]:leading-[26px] min-[1200px]:text-base`. Remove `uppercase` and eyebrows from all headings on these five pages (eyebrows exist nowhere on D'LIFE's pages).
 
 ### 2.4 Body copy, lists & inline links
 
@@ -175,7 +175,7 @@ Ours: `prose-gracewood` is 17px/1.75 `#4c4c4c`, non-justified, h2 uppercase 28px
 | BG / text | `#814882` / `#fff` | same | same | same |
 | Width | `fit-content`; auto margin when centred; left in split rows (centred ≤576) | | | |
 
-Hover (`.hoveranim`): `::before` overlay `#996c9a` (later rule overrides `#814882`), `scaleX(0)` origin right → `scaleX(1)` origin left, **0.6s ease**; label in `span` at `z-index:1`; text stays white. (Our existing `.btn-sweep` in `globals.css:316–338` is an exact match for this animation — reuse it.)
+Hover (`.hoveranim`): `::before` overlay `#996c9a` (later rule overrides `#814882`), `scaleX(0)` origin right → `scaleX(1)` origin left, **0.6s ease**; label in `span` at `z-index:1`; text stays white. (Our existing `.btn-sweep` in `globals.css:316–338` is an exact match for this animation - reuse it.)
 
 There is **no yellow/brass button** and no outline/ghost button anywhere on these D'LIFE pages. There are no button icons (no arrow glyphs).
 
@@ -217,9 +217,9 @@ Every CTA (`Discuss Your Requirements`, `Meet Our Interior Designer`, `Get 100% 
 - Shadows appear only on floating widgets: company slider card `0 3px 30px rgba(0,0,0,.10)`; discount poster card `0 3px 30px rgba(0,0,0,.08)`.
 - Radii: **0** for sections/images/cards/list rows; **8px** buttons; **10px** slider card + modal; **50%** circles.
 - Reveal: AOS fade-up (already mirrored by `Reveal`). Hover: button sweep 0.6s; mosaic tile invert + 1.1 zoom 0.5s; step circles turn `#814882` 0.3s.
-- Fixed right rail + `Free Estimate` tab (shared header/footer audit — not repeated here).
+- Fixed right rail + `Free Estimate` tab (shared header/footer audit - not repeated here).
 
-### 2.9 Gracewood shared primitives — current vs D'LIFE
+### 2.9 Gracewood shared primitives - current vs D'LIFE
 
 | Primitive | File | Current | D'LIFE equivalent | Action |
 |---|---|---|---|---|
@@ -227,7 +227,7 @@ Every CTA (`Discuss Your Requirements`, `Meet Our Interior Designer`, `Get 100% 
 | `SectionHeading` | `src/components/ui/Section.tsx` | eyebrow + uppercase 36.8px left heading | `.HeadingSec` sentence-case 34/38 fw400 centred, 22/28 fw700 mobile, no eyebrow | Add `DlHeading` (or `variant="dl"`) |
 | `Section` | `src/components/ui/Section.tsx` | `py-12 md:py-20`, tones white/sand/dark | varied padding, white/`#f8f8f8` only | Use explicit padding classes per section |
 | `ProcessSteps` | `src/components/sections/ProcessSteps.tsx` | 40px numbered circles, 5-col, 18px/14px text, left | 5×100px icon circles + progress arrow line + 3s fill, 15/22 fw300 centred text (design strip); or 5×185px label circles + synced auto card (company slider) | Build `DesignSteps` + `CompanyStepSlider`; stop using numeric circles on these pages |
-| `CtaBand` | `src/components/sections/CtaBand.tsx` | full purple band + inline form (561px @1440 / 1063px @390) | not present — CTAs open modal; page ends in content section → footer | Remove from these 5 pages; replace with `ModalButton` |
+| `CtaBand` | `src/components/sections/CtaBand.tsx` | full purple band + inline form (561px @1440 / 1063px @390) | not present - CTAs open modal; page ends in content section → footer | Remove from these 5 pages; replace with `ModalButton` |
 | `ServiceCard` | `src/components/cards/Cards.tsx:268` | bordered text card (number, h3 20px, 14px tagline, "Learn more ↗") | 6-tile photo mosaic with 58px/900 uppercase overlay titles + invert/zoom hover | Replace on `/services` with `MosaicTiles`; drop from `/services/[slug]` |
 | `prose-gracewood` | `globals.css:482` | 17px/1.75, h2 uppercase 28px | 16/26 justify `#4c4c4c`; headings sentence case 34/38 | About page stops using prose layout |
 | `Button` | `src/components/ui/Button.tsx` | brass/outline/whatsapp/primary with shadow, 14–15px | single purple 45px/13px button, hover sweep `.6s` | Add D'LIFE button variant (`DlButton`) |
@@ -274,15 +274,15 @@ Total 5511 desktop / 7236 mobile.
   - **Left `.Lftsec`**: width 50%, `padding-right: 24px` (all widths) → image **636×401**, `object-fit: cover`, square corners, x 60.
   - **Right `.Ritsec`**: width 50%, `padding-left: 52px; padding-right: 15px` at 1200–1440 (74px/30px ≥1441) → text x 772, width 593. At `≤1200px` it gets `margin-top: 38px`.
     - **h3** "Best Interior Design Company in India": 28px (30px ≥1441), **weight 400**, lh 1.2 (33.6), `#212529`, `margin-bottom: 22px` (base 22 fw500; 24 ≥576; 26 fw400 ≥992; 28/mb22 ≥1200). Mobile **22px, fw 500, lh 24, mb 30, left**.
-    - **`.infoBx`**: `margin-bottom: 30px`; at 1200–1360 **height 135px, overflow auto**, at 1360–1550 **height 230px, padding-right 16px, overflow auto** (live page scrolls its 338px paragraph inside 230px!), 1551–1680 height 254px, ≥1681 auto. Paragraph 16/26 `#4c4c4c` justified, inline links underlined. **Recommendation:** ship the intended un-clipped text (no inner scroll — the overflow box is an artifact that clips copy) but keep the column geometry.
+    - **`.infoBx`**: `margin-bottom: 30px`; at 1200–1360 **height 135px, overflow auto**, at 1360–1550 **height 230px, padding-right 16px, overflow auto** (live page scrolls its 338px paragraph inside 230px!), 1551–1680 height 254px, ≥1681 auto. Paragraph 16/26 `#4c4c4c` justified, inline links underlined. **Recommendation:** ship the intended un-clipped text (no inner scroll - the overflow box is an artifact that clips copy) but keep the column geometry.
     - **CTA** `.btn.ComnBtn.hoveranim`: `margin-top: 25px` (35px ≥468, 55px ≥992) → measured y 1280 (13px below the 230px info box + its 30px margin), 202×45, label "Discuss Your Requirements" → modal. On mobile (`≤992`) button is centred.
 - **Mobile (`<1200px`):** `.Lftsec` hidden; a `.mobSec` block **above the container** shows the same photo full-bleed (763×481 natural ratio → 390×246), `data-aos="fade-up"`. Measured mobile section 954px: image 246 + text (h3 48 + 30 + body 374 + button) + 45 bottom padding. Text padding comes from container (20px).
 
 #### 3.2.4 `#ImplementationSec` ("Just One Company…" + 5-circle slider)
 - White; `padding: 68px 0 64px` at 1440 (36/40 mobile; 50/52 ≥576; 88/76 ≥1441).
-- **`.HeadingSec.cntr h3`** two lines via `<br>`: "Just One Company for / Interior Design, Production & Implementation" — 34px/38px fw 400 `#4c4c4c` centred, `margin-bottom: 56px` (30px mobile; at 576–991 = 56? base 30, ≥576 56). Measured y 1487–1563.
+- **`.HeadingSec.cntr h3`** two lines via `<br>`: "Just One Company for / Interior Design, Production & Implementation" - 34px/38px fw 400 `#4c4c4c` centred, `margin-bottom: 56px` (30px mobile; at 576–991 = 56? base 30, ≥576 56). Measured y 1487–1563.
 - **`.implementSec`**: max-width **1330px** centred, relative.
-  - **Thumbnail strip (`.ThumbSplide`)** — 5 items: `Consultation`, `Interior Design`, `Production`, `Execution`, `After Sales Service`.
+  - **Thumbnail strip (`.ThumbSplide`)** - 5 items: `Consultation`, `Interior Design`, `Production`, `Execution`, `After Sales Service`.
     - Strip `padding-top: 96px` at 1200–1440 (56 base → 66 ≥576 → 76 ≥768 → 86 ≥992 → 96 ≥1200 → 106 ≥1441).
     - Horizontal hairline: 1px `#e2e2e2` full width at the top of the strip (i.e. 96px above the circles) via `::before` pseudo-element; slight overflow to viewport edges.
     - Each **circle `.roundBx`**: **185×185px at 992–1440** (100 @370–467, 125 @468, 145 @576, 165 @768, 205 @1441, 235 @1551), border 1px `#e2e2e2`, centred label **18px** (`#4c4c4c`; 11 base, 14 ≥576, 16 ≥768, 18 ≥992, 20 ≥1441, 23 ≥1551), padding 10px, `transition: .4s all`. Slides are 20% width with `padding: 0 7px` → at 1440 circles at x = 67, 266, 465, 664, 863, y = 1715.
@@ -294,13 +294,13 @@ Total 5511 desktop / 7236 mobile.
 - **Live-page state:** Splide never initialised → circles/card are invisible; only the heading, blank ~280px band (y 1619–2128 inside the section), and the paragraph render. Build the **working** version.
 - **Mobile (<992):** strip shows 3 circles per view (perPage 3, `cover`, swipeable); circles 100px at 390, strip top 56px (connector lines 56px); card full container width 350px, `margin-top 35px`, `padding 28px 20px 42px`; then `infoBox` `margin-top: 64px` (measured card y 2480, h 95).
 
-#### 3.2.5 `#FactorySection` (factory story block — reuse on `/factory`)
+#### 3.2.5 `#FactorySection` (factory story block - reuse on `/factory`)
 - BG `#f8f8f8`; `padding: 70px 0 90px` at 1440 (38/0 mobile, 55/0 ≥576, 70/90 ≥992, 90/102 ≥1441).
 - `.container > .cntSec` max-width **1365px** centred.
 - **`.HeadingSec.cntr`**: `margin-bottom: 35px` (18/25/35 responsive).
   - **h4** two lines "Large, Fully Equipped Modular Furniture / Factories": **37px, weight 400, line-height 38px, `#000`**, centred at ≥992; mobile **22/28 fw 700 left-aligned**; `<br>` hidden below desktop. `margin-bottom: 35px` at 1440.
   - **p**: 16/26 `#4c4c4c` justified (4 lines = 104px at 1440).
-- **`.imgListing`** (photo grid — empty on live page, styles exist):
+- **`.imgListing`** (photo grid - empty on live page, styles exist):
   - Flex wrap; **1 column `<768`**, **2 columns ≥768**; item widths 50%.
   - Gaps: 6px @576, 10px @768 (margin −5px / padding 5px), 16px @992, **26px @1441** (margin/padding 13px); at 1440 the measured rule is margin −5px padding 5px (13px kick-in is ≥1441).
   - Cell heights: 390px @576–767 → 440 @768 → 500 @992 → **560 @1200–1440** → 595 @1441 → 630 @1551. `img { object-fit: cover; width/height: 100% }`. Below 576 images are natural aspect (`height:auto`).
@@ -313,7 +313,7 @@ Total 5511 desktop / 7236 mobile.
   - **`.ritSec`**: width `calc(100% − 395px)`, `display:flex; align-items:center; padding-left: 95px` at 1200–1440 (60px ≥768, 144px ≥1441). Image max-width **640px** centred at 1440 (500 base, 610 ≥576, 640 ≥992, 768 ≥1441) → measured 640×409 at x 645, y 2850. (Comparative bar chart: dark bar vs purple bar, axis labels.)
   - **CTA** `.btn.ComnBtn.hoveranim` centred (`margin: auto`), `margin-top: 90px` at ≥992 (50px base): "Reach Us to Avail 30% Discount" → modal. Measured y 3397, 225×45.
 - **Mobile:** poster card 360×506 centred (`margin-bottom: 30px`), chart full width below, button centred `margin-top: 50px`; section 916px tall at 390.
-- **Gracewood adaptation:** replace D'LIFE's 30%-discount poster/chart with a Gracewood **factory-direct value block** in the same geometry — e.g. left white poster card "BUY DIRECT FROM GRACEWOOD FACTORY / NO DEALER MARGINS" and right CSS/SVG bar comparison ("Retail / dealer quote" vs "Gracewood factory-direct") plus the CTA "Get Factory-Direct Pricing" → estimate/modal. Do not copy the 30% claim.
+- **Gracewood adaptation:** replace D'LIFE's 30%-discount poster/chart with a Gracewood **factory-direct value block** in the same geometry - e.g. left white poster card "BUY DIRECT FROM GRACEWOOD FACTORY / NO DEALER MARGINS" and right CSS/SVG bar comparison ("Retail / dealer quote" vs "Gracewood factory-direct") plus the CTA "Get Factory-Direct Pricing" → estimate/modal. Do not copy the 30% claim.
 
 #### 3.2.7 `#BranchLocation` (locations split)
 - BG `#f8f8f8`; `padding: 80px 0 72px` at 1200–1440 (mobile `0 0 32px`, ≥576 `0 0 48px`). Note: top padding 0 on mobile because `.mobSec` image sits flush at the top.
@@ -325,7 +325,7 @@ Total 5511 desktop / 7236 mobile.
     - CTA `.btn`: "View Our Branch Locations" 199×45 at y 3880 (left aligned), → link (not modal here; links to `/contacts/`).
   - **Right `.branchRit > .imgBx`**: **652×390** (height 390 at 992–1440; 300 ≥576; 255 base), `object-fit: cover`, `data-aos="fade-up"`. Top-aligned with text (y 3602).
 - **Mobile:** image 255px tall above text (at 390), heading 22/28 fw700 centred (global `.HeadingSec` rule), paragraph 15/22 justified, CTA centred, 32px bottom padding (measured mobile section 707 = 255 image + 420 text/CTA + 32).
-- **Gracewood adaptation:** Gracewood has one factory + service areas (no 29 branches). Keep the exact split geometry with honest copy — e.g. "Visit Our Factory & Experience Centre" (or "Serving Homes Across South Tamil Nadu & Kerala") + paragraph + button "View Our Locations & Service Areas" → `/locations`; right photo of the showroom/factory.
+- **Gracewood adaptation:** Gracewood has one factory + service areas (no 29 branches). Keep the exact split geometry with honest copy - e.g. "Visit Our Factory & Experience Centre" (or "Serving Homes Across South Tamil Nadu & Kerala") + paragraph + button "View Our Locations & Service Areas" → `/locations`; right photo of the showroom/factory.
 
 #### 3.2.8 `#customerSupport` (support / trust close)
 - White; `padding: 86px 0 86px` at 992–1440 (46/46 mobile; 60/62 ≥576; 108/86 ≥1441).
@@ -337,7 +337,7 @@ Total 5511 desktop / 7236 mobile.
 
 ### 3.3 Our `/about` today
 
-**Files:** `src/app/(frontend)/about/page.tsx` (21 lines) renders `<CmsPage slug="about" />`; `src/components/layout/CmsPage.tsx`; CMS data from `pages` collection (fields: `title`, `eyebrow`, `heroHeading`, `heroSubheading`, `heroImage`, `content` Lexical — see `src/collections/Pages.ts`). Current record: eyebrow "Our story", heading "Precision wood fabrication, built on trust.", subheading 3-line paragraph; `content` = 2 paragraphs + h2 "What we stand for" + 5-item bullet list + h2 "Where we work" + p + h2 "Visit us" + p.
+**Files:** `src/app/(frontend)/about/page.tsx` (21 lines) renders `<CmsPage slug="about" />`; `src/components/layout/CmsPage.tsx`; CMS data from `pages` collection (fields: `title`, `eyebrow`, `heroHeading`, `heroSubheading`, `heroImage`, `content` Lexical - see `src/collections/Pages.ts`). Current record: eyebrow "Our story", heading "Precision wood fabrication, built on trust.", subheading 3-line paragraph; `content` = 2 paragraphs + h2 "What we stand for" + 5-item bullet list + h2 "Where we work" + p + h2 "Visit us" + p.
 
 **Current section map:**
 
@@ -350,7 +350,7 @@ Total 5511 desktop / 7236 mobile.
 
 Measured headings: h1 52px/57.2 fw500 white at x 60 y 282; prose h2 28/33.6 fw 400 uppercase at x 60 (content width 611px, col 1fr), aside h2 20/28 fw 500; CtaBand h2 36.8/44.16 fw400 uppercase white. Zero photos in the page body.
 
-### 3.4 Gap matrix — `/about` vs `/company/`
+### 3.4 Gap matrix - `/about` vs `/company/`
 
 | Area | D'LIFE `/company/` | Gracewood `/about` | Severity |
 |---|---|---|---|
@@ -366,31 +366,31 @@ Measured headings: h1 52px/57.2 fw500 white at x 60 y 282; prose h2 28/33.6 fw 4
 | Mobile | full-bleed images above text, centred bold 22/28 headings, 2-col factory grid, 15/22 justified copy | hero 600px with 30px h1 + eyebrow/crumbs/desc; single column prose then aside then 1063px CtaBand | High |
 | CTA band | absent | 561px purple band + form | High |
 
-### 3.5 Prioritized fix list — `/about`
+### 3.5 Prioritized fix list - `/about`
 
-**P0 — page construction (rewrite `src/app/(frontend)/about/page.tsx`; keep `CmsPage` for `/privacy-policy` and `/terms`)**
+**P0 - page construction (rewrite `src/app/(frontend)/about/page.tsx`; keep `CmsPage` for `/privacy-policy` and `/terms`)**
 
 Use a bespoke page composed of D'LIFE sections (content from the existing CMS record first paragraphs + new copy arrays, same pattern as `design-and-build/page.tsx` uses const arrays):
 
-1. **Banner (image only).** Render a new `InnerBanner` (or `PageHero` with `variant="imageOnly"`), passing `page.heroImage`/a factory/team photo, `aspect-[429/746] min-[468px]:aspect-[2561/955]`, no children, and `mt-[calc(var(--header-h)*-1)]` so the transparent header overlays it. No H1 here — the H1 moves to the welcome block (SEO H1 present on page).
-2. **Welcome block (`#HeadingSection`)** — `bg-white pt-[35px] pb-[30px] min-[576px]:pt-12 min-[576px]:pb-[68px] min-[992px]:pt-[60px] min-[992px]:pb-[94px] min-[1441px]:pt-[78px] min-[1441px]:pb-[118px]`; centred `max-w-[1455px] mx-auto text-center`:
+1. **Banner (image only).** Render a new `InnerBanner` (or `PageHero` with `variant="imageOnly"`), passing `page.heroImage`/a factory/team photo, `aspect-[429/746] min-[468px]:aspect-[2561/955]`, no children, and `mt-[calc(var(--header-h)*-1)]` so the transparent header overlays it. No H1 here - the H1 moves to the welcome block (SEO H1 present on page).
+2. **Welcome block (`#HeadingSection`)** - `bg-white pt-[35px] pb-[30px] min-[576px]:pt-12 min-[576px]:pb-[68px] min-[992px]:pt-[60px] min-[992px]:pb-[94px] min-[1441px]:pt-[78px] min-[1441px]:pb-[118px]`; centred `max-w-[1455px] mx-auto text-center`:
    - `<h1 className="text-[22px] leading-[28px] font-bold text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[992px]:font-light min-[992px]:text-[#4c4c4c]">WELCOME TO <span className="font-bold">GRACEWOOD INDUSTRY</span></h1>` + `mb-[12px]`.
    - `<p className="text-[18px] font-medium leading-[1.2] text-[#814882] mb-4 min-[576px]:text-xl min-[992px]:text-[22px] min-[992px]:mb-[22px] min-[1200px]:text-[24px] min-[1200px]:mb-[26px] min-[1441px]:text-[26px]">#BuiltOnPrecision</p>` (or "#FactoryDirectInteriors").
-   - Lead paragraph `<p className="text-[15px] leading-[22px] text-[#4c4c4c] text-justify min-[576px]:leading-[26px] min-[1200px]:text-base">` — the existing 2 intro paragraphs from `page.content` (or fields).
-3. **Split interior section (`#InteriorSec`)** — `bg-[#f8f8f8] pt-0 pb-[45px] min-[576px]:pb-12 min-[1200px]:pt-12 min-[1200px]:pb-[54px] min-[1441px]:pt-[72px] min-[1441px]:pb-[58px]`. Mobile: full-bleed photo first (`<div className="min-[1200px]:hidden aspect-[763/481] relative"><SmartImage …/></div>`); desktop 2-col grid `min-[1200px]:grid-cols-2` inside container: left `pr-6` with `aspect-[763/481]` image; right `min-[1200px]:pl-[52px] min-[1200px]:pr-[15px] min-[1441px]:pl-[74px] min-[1441px]:pr-[30px] min-[1200px]:mt-0 mt-[38px]`: `h3 className="text-[22px] leading-[24px] font-medium mb-[30px] min-[576px]:text-2xl min-[992px]:text-[26px] min-[992px]:font-normal min-[1200px]:text-[28px] min-[1200px]:leading-[1.2] min-[1200px]:mb-[22px] min-[1441px]:text-[30px] text-[#212529]"` ("Best Interior Design Company in Kanyakumari" / "Interior Design & Manufacturing, Under One Roof"), justified `p`, then `DlButton` "Discuss Your Requirements" (modal) with `mt-[25px] min-[468px]:mt-[35px] min-[992px]:mt-[55px]`, centred `<992`.
-4. **Company step slider (`#ImplementationSec`)** — white section `pt-9 pb-10 min-[576px]:pt-[50px] min-[576px]:pb-[52px] min-[992px]:pt-[68px] min-[992px]:pb-16 min-[1441px]:pt-[88px] min-[1441px]:pb-[76px]`; centred h3 2-line "Just One Company for<br/>Interior Design, Production & Implementation" (`34/38 fw400 #4c4c4c mb-[30px] min-[576px]:mb-14`); new client component `CompanyStepSlider` (`max-w-[1330px] mx-auto`) implementing §3.2.4 with five steps (Consultation / Interior Design / Production / Execution / After Sales Service) and Gracewood copy from the existing intro/PILLARS; closing justified paragraph `mt-16 text-[17px] leading-[28px] text-[#4c4c4c] text-justify`.
-5. **Factory block (`#FactorySection`)** — `bg-[#f8f8f8] pt-[38px] pb-0 min-[576px]:pt-[55px] min-[992px]:pt-[70px] min-[992px]:pb-[90px] min-[1441px]:pt-[90px] min-[1441px]:pb-[102px]`; inner `max-w-[1365px] mx-auto`; centred h4 "A Fully Equipped, In-House Modular Furniture Factory" (`text-[22px] leading-[28px] font-bold text-black text-left min-[992px]:text-[37px] min-[992px]:leading-[38px] min-[992px]:font-normal min-[992px]:text-center mb-[18px] min-[992px]:mb-[35px]`), justified paragraph (`text-[#4c4c4c]`), then 2-col tall photo grid `grid grid-cols-1 min-[768px]:grid-cols-2 gap-[6px] min-[768px]:gap-[10px] min-[992px]:gap-4 min-[1441px]:gap-[26px]` with cells `h-[390px] min-[768px]:h-[440px] min-[992px]:h-[500px] min-[1200px]:h-[560px] min-[1441px]:h-[595px]` and `SmartImage` cover (4 factory photos: CNC, cold press, edge banding, assembly).
-6. **Factory-direct comparison (`#FactoryDiscount`)** — white `pt-[38px] pb-[30px] min-[576px]:pt-[50px] min-[576px]:pb-[50px] min-[992px]:pt-[68px] min-[992px]:pb-20 min-[1441px]:pt-[88px] min-[1441px]:pb-[116px]`; `max-w-[1320px] mx-auto flex flex-wrap`: left `w-[360px] min-[576px]:w-[375px] min-[1441px]:w-[410px] mx-auto mb-[30px] min-[992px]:mb-0` card `h-[506px] bg-white px-[65px] py-[60px] shadow-[0_3px_30px_rgba(0,0,0,.08)]` (poster: either designed SVG/graphic or CSS typographic poster: "BUY DIRECT FROM **GRACEWOOD** FACTORY / NO DEALER MARGINS"); right `flex-1 flex items-center pl-0 min-[768px]:pl-[60px] min-[992px]:pl-[95px] min-[1441px]:pl-[144px]` with CSS comparison bars max-w `[500px] min-[576px]:max-w-[610px] min-[992px]:max-w-[640px] min-[1441px]:max-w-[768px]`; centred `DlButton` "Get Factory-Direct Pricing" `mt-[50px] min-[992px]:mt-[90px]` → modal. (If no appetite for a designed comparison graphic, this is the one section that can be deferred — see P2.)
-7. **Locations split (`#BranchLocation`)** — `bg-[#f8f8f8] pt-0 pb-8 min-[576px]:pb-12 min-[1200px]:pt-20 min-[1200px]:pb-[72px]`; mobile image first (`aspect-[16/10] min-[1200px]:hidden` h-[255px] min-[576px]:h-[300px] min-[992px]:h-[390px] object-cover), desktop `grid min-[1200px]:grid-cols-2 gap-6`: left `pr-10`: h3 34/38 fw400 `#000` left mb-[30px] (mobile centred bold 22/28), justified paragraph mb-7, `DlButton` "Explore Our Factory & Locations" → `/locations` (or `/factory`); right `relative h-[390px] min-[1200px]:h-[390px]` image (652×390, showroom/experience centre photo). Copy: "Visit Our Factory & Experience Centre in Nagercoil" — avoid implying 29 branches; mention service across Kanyakumari, Tirunelveli, Thiruvananthapuram.
-8. **Support close (`#customerSupport`)** — white `py-[46px] min-[576px]:pt-[60px] min-[576px]:pb-[62px] min-[992px]:py-[86px] min-[1441px]:pt-[108px] min-[1441px]:pb-[86px]`; centred `max-w-[1455px] mx-auto`: h3 "Customer Support & After Sales Service" (`text-[22px] leading-[28px] font-medium text-left min-[992px]:text-center min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[992px]:font-normal min-[992px]:text-[#4c4c4c] mb-4 min-[992px]:mb-7`), paragraph (10-year warranty, lifetime service support, SLA) justified `mb-[35px]`, centred `DlButton` "Meet Our Design Consultant" → modal.
+   - Lead paragraph `<p className="text-[15px] leading-[22px] text-[#4c4c4c] text-justify min-[576px]:leading-[26px] min-[1200px]:text-base">` - the existing 2 intro paragraphs from `page.content` (or fields).
+3. **Split interior section (`#InteriorSec`)** - `bg-[#f8f8f8] pt-0 pb-[45px] min-[576px]:pb-12 min-[1200px]:pt-12 min-[1200px]:pb-[54px] min-[1441px]:pt-[72px] min-[1441px]:pb-[58px]`. Mobile: full-bleed photo first (`<div className="min-[1200px]:hidden aspect-[763/481] relative"><SmartImage …/></div>`); desktop 2-col grid `min-[1200px]:grid-cols-2` inside container: left `pr-6` with `aspect-[763/481]` image; right `min-[1200px]:pl-[52px] min-[1200px]:pr-[15px] min-[1441px]:pl-[74px] min-[1441px]:pr-[30px] min-[1200px]:mt-0 mt-[38px]`: `h3 className="text-[22px] leading-[24px] font-medium mb-[30px] min-[576px]:text-2xl min-[992px]:text-[26px] min-[992px]:font-normal min-[1200px]:text-[28px] min-[1200px]:leading-[1.2] min-[1200px]:mb-[22px] min-[1441px]:text-[30px] text-[#212529]"` ("Best Interior Design Company in Kanyakumari" / "Interior Design & Manufacturing, Under One Roof"), justified `p`, then `DlButton` "Discuss Your Requirements" (modal) with `mt-[25px] min-[468px]:mt-[35px] min-[992px]:mt-[55px]`, centred `<992`.
+4. **Company step slider (`#ImplementationSec`)** - white section `pt-9 pb-10 min-[576px]:pt-[50px] min-[576px]:pb-[52px] min-[992px]:pt-[68px] min-[992px]:pb-16 min-[1441px]:pt-[88px] min-[1441px]:pb-[76px]`; centred h3 2-line "Just One Company for<br/>Interior Design, Production & Implementation" (`34/38 fw400 #4c4c4c mb-[30px] min-[576px]:mb-14`); new client component `CompanyStepSlider` (`max-w-[1330px] mx-auto`) implementing §3.2.4 with five steps (Consultation / Interior Design / Production / Execution / After Sales Service) and Gracewood copy from the existing intro/PILLARS; closing justified paragraph `mt-16 text-[17px] leading-[28px] text-[#4c4c4c] text-justify`.
+5. **Factory block (`#FactorySection`)** - `bg-[#f8f8f8] pt-[38px] pb-0 min-[576px]:pt-[55px] min-[992px]:pt-[70px] min-[992px]:pb-[90px] min-[1441px]:pt-[90px] min-[1441px]:pb-[102px]`; inner `max-w-[1365px] mx-auto`; centred h4 "A Fully Equipped, In-House Modular Furniture Factory" (`text-[22px] leading-[28px] font-bold text-black text-left min-[992px]:text-[37px] min-[992px]:leading-[38px] min-[992px]:font-normal min-[992px]:text-center mb-[18px] min-[992px]:mb-[35px]`), justified paragraph (`text-[#4c4c4c]`), then 2-col tall photo grid `grid grid-cols-1 min-[768px]:grid-cols-2 gap-[6px] min-[768px]:gap-[10px] min-[992px]:gap-4 min-[1441px]:gap-[26px]` with cells `h-[390px] min-[768px]:h-[440px] min-[992px]:h-[500px] min-[1200px]:h-[560px] min-[1441px]:h-[595px]` and `SmartImage` cover (4 factory photos: CNC, cold press, edge banding, assembly).
+6. **Factory-direct comparison (`#FactoryDiscount`)** - white `pt-[38px] pb-[30px] min-[576px]:pt-[50px] min-[576px]:pb-[50px] min-[992px]:pt-[68px] min-[992px]:pb-20 min-[1441px]:pt-[88px] min-[1441px]:pb-[116px]`; `max-w-[1320px] mx-auto flex flex-wrap`: left `w-[360px] min-[576px]:w-[375px] min-[1441px]:w-[410px] mx-auto mb-[30px] min-[992px]:mb-0` card `h-[506px] bg-white px-[65px] py-[60px] shadow-[0_3px_30px_rgba(0,0,0,.08)]` (poster: either designed SVG/graphic or CSS typographic poster: "BUY DIRECT FROM **GRACEWOOD** FACTORY / NO DEALER MARGINS"); right `flex-1 flex items-center pl-0 min-[768px]:pl-[60px] min-[992px]:pl-[95px] min-[1441px]:pl-[144px]` with CSS comparison bars max-w `[500px] min-[576px]:max-w-[610px] min-[992px]:max-w-[640px] min-[1441px]:max-w-[768px]`; centred `DlButton` "Get Factory-Direct Pricing" `mt-[50px] min-[992px]:mt-[90px]` → modal. (If no appetite for a designed comparison graphic, this is the one section that can be deferred - see P2.)
+7. **Locations split (`#BranchLocation`)** - `bg-[#f8f8f8] pt-0 pb-8 min-[576px]:pb-12 min-[1200px]:pt-20 min-[1200px]:pb-[72px]`; mobile image first (`aspect-[16/10] min-[1200px]:hidden` h-[255px] min-[576px]:h-[300px] min-[992px]:h-[390px] object-cover), desktop `grid min-[1200px]:grid-cols-2 gap-6`: left `pr-10`: h3 34/38 fw400 `#000` left mb-[30px] (mobile centred bold 22/28), justified paragraph mb-7, `DlButton` "Explore Our Factory & Locations" → `/locations` (or `/factory`); right `relative h-[390px] min-[1200px]:h-[390px]` image (652×390, showroom/experience centre photo). Copy: "Visit Our Factory & Experience Centre in Nagercoil" - avoid implying 29 branches; mention service across Kanyakumari, Tirunelveli, Thiruvananthapuram.
+8. **Support close (`#customerSupport`)** - white `py-[46px] min-[576px]:pt-[60px] min-[576px]:pb-[62px] min-[992px]:py-[86px] min-[1441px]:pt-[108px] min-[1441px]:pb-[86px]`; centred `max-w-[1455px] mx-auto`: h3 "Customer Support & After Sales Service" (`text-[22px] leading-[28px] font-medium text-left min-[992px]:text-center min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[992px]:font-normal min-[992px]:text-[#4c4c4c] mb-4 min-[992px]:mb-7`), paragraph (10-year warranty, lifetime service support, SLA) justified `mb-[35px]`, centred `DlButton` "Meet Our Design Consultant" → modal.
 9. **Remove** `<CtaBand>` from about; no `aside`, no beige card, no `prose-gracewood`.
 
-**P1 — supporting**
+**P1 - supporting**
 - Add `#about` specific imagery: pass explicit real photos (factory/CNC, office/consultation, showroom, 4+ factory photos). Source from `getGalleryAlbums()` factory album / media library; never rely on hash-picked banners for this page.
 - Add `EnquiryModal` + `DlButton` (shared, §9).
 - Ensure `h1` exists once on the page (welcome block) and `InnerBanner` has empty alt.
 
-**P2 — optional**
+**P2 - optional**
 - Factory-direct poster/chart graphics (can be rendered as pure HTML/CSS or SVG to avoid new image assets).
 - JSON-LD: keep `AboutPage` + breadcrumb; about breadcrumb can use "About" → `/about`.
 
@@ -426,11 +426,11 @@ Same component as §2.2; title = `<strong>Design, Production &amp; Execution</st
     - **Icon**: black line icon on white; **`.active` / `:hover` → circle `#814882`, icon inverted white** (`filter: invert(1) brightness(22)` for `<img>`; for lucide use `text-white` + `stroke-[1.5]`).
     - **`.Txt`**: **15px/22px, fw 300, `#000`**, centred, 2 lines with `<br>` (21/28 ≥1441; 19/26 768–1199; 14/20 428–767; 12/18 base). Measured 15/22.
     - **`.Progrs`** (all steps except last): horizontal 1px `#000` line starting at the right edge of the circle and running to the next circle: `position:absolute; top:36.5px; left: calc(100% − 105px); width: calc(100% − 75px)` at 1200–1440; arrow chevron `border-top/right 1px solid #000`, rotated 45°, **18×18px** at right end (`top:50%`), 28px at 992–1199, 22px at 768; line drawn by `::before` (static black 1px) and `.line` overlay (`height:1px; background:#814882; width:0%`).
-    - **Active behaviour**: `.Step.active .Progrs .line { width: 100%; transition: all 3s }` and `.active .Progrs .Arrow { border-color:#814882; transition-delay: 3s }` — i.e. cycle the `.active` class through the 5 steps every 3s: the active circle fills purple, its icon inverts, and its connector line fills purple left→right over 3s then its arrow turns purple; last step has no connector. Hovering any step fills its circle purple.
+    - **Active behaviour**: `.Step.active .Progrs .line { width: 100%; transition: all 3s }` and `.active .Progrs .Arrow { border-color:#814882; transition-delay: 3s }` - i.e. cycle the `.active` class through the 5 steps every 3s: the active circle fills purple, its icon inverts, and its connector line fills purple left→right over 3s then its arrow turns purple; last step has no connector. Hovering any step fills its circle purple.
   - Measured desktop geometry: heading y 810, steps occupy y 913–1003 region (section ends 1003); at 390 the strip is inside the 491px `#DesignSec` section.
-- **Mobile:** intro padding 20px, h1 22/28 fw700 centred, p 15/22 justified; h2 22/28 fw700; strip: either horizontal scroll/carousel of 5 steps (D'LIFE's hidden owl was a carousel with `owl-stage-outer { overflow: visible }` at ≤400) or 1-col vertical stack with the same circles/icons/text — recommend a snap-scroll horizontal carousel at <992 and 5-col grid at ≥992 (do not hide it).
+- **Mobile:** intro padding 20px, h1 22/28 fw700 centred, p 15/22 justified; h2 22/28 fw700; strip: either horizontal scroll/carousel of 5 steps (D'LIFE's hidden owl was a carousel with `owl-stage-outer { overflow: visible }` at ≤400) or 1-col vertical stack with the same circles/icons/text - recommend a snap-scroll horizontal carousel at <992 and 5-col grid at ≥992 (do not hide it).
 
-#### 4.2.3 `#DesignListing` — four alternating full-width rows
+#### 4.2.3 `#DesignListing` - four alternating full-width rows
 Each row = `<section class="item"><div class="dListBx"><div class="container"><div class="row">[img col][text col]</div></div></div></section>`.
 
 | Row | Title | BG | Column order @≥992 | Image size (measured @1440) |
@@ -453,7 +453,7 @@ Each row = `<section class="item"><div class="dListBx"><div class="container"><d
   - Row 3: "Plan an Interior Project" (175×45, y 2331) → modal
   - Row 4: "Deal Directly with the Company" (223×45, y 2705) → modal
 - **AOS**: `.imgBx` fade-up, `.cnts` fade-up.
-- **Mobile (`<992`)**: `.container` padding 0 (image is 100vw full-bleed); columns stack — **image first on all four rows** (image natural ratio full width), then text `.cnts` `padding: 38px 20px`; h3 22/28 fw 500 mb 15; li 15/26; CTA centred; row order stays Design → Production → Execution → Project Handover. Measured mobile `#DesignListing` = 2634px tall.
+- **Mobile (`<992`)**: `.container` padding 0 (image is 100vw full-bleed); columns stack - **image first on all four rows** (image natural ratio full width), then text `.cnts` `padding: 38px 20px`; h3 22/28 fw 500 mb 15; li 15/26; CTA centred; row order stays Design → Production → Execution → Project Handover. Measured mobile `#DesignListing` = 2634px tall.
 - No CTA band after the last row; footer follows directly.
 
 ### 4.3 Our `/design-and-build` today
@@ -471,7 +471,7 @@ Each row = `<section class="item"><div class="dListBx"><div class="container"><d
 | 5 | `CtaBand` | 2872 | 561 | 1091 | eyebrow "START WITH A CONVERSATION", h2 36.8/44.16 uppercase 3 lines, 3 checks, phone + WhatsApp, hours/address, callback form (Name, Mobile, consent, yellow submit) |
 | 6 | footer | 3433 | 688 | 823 | |
 
-### 4.4 Gap matrix — `/design-and-build`
+### 4.4 Gap matrix - `/design-and-build`
 
 | Area | D'LIFE | Gracewood | Severity |
 |---|---|---|---|
@@ -485,31 +485,31 @@ Each row = `<section class="item"><div class="dListBx"><div class="container"><d
 | Imagery | 4 large row photos (design sketches, factory, installation, handover) + banner | none in body | High |
 | Mobile | full-bleed image then 38/20-padded text, centred CTA, h3 22/28 fw500, 2634px rows section | long card stack + table + 1063px CTA band | High |
 
-### 4.5 Prioritized fix list — `/design-and-build`
+### 4.5 Prioritized fix list - `/design-and-build`
 
-**P0 — rewrite `src/app/(frontend)/design-and-build/page.tsx` body to the D'LIFE `designPage` construction**
+**P0 - rewrite `src/app/(frontend)/design-and-build/page.tsx` body to the D'LIFE `designPage` construction**
 
-1. **`PageHero`**: pass only the two-line title — `<strong>Design, Production &amp; Execution</strong>` + second line `By One Company` — remove `eyebrow`, `description`, `crumbs`, `children`; explicit `image` (drafting/workshop/design photo). Expected rendered height 503 @1440, 679 @390, title 52/56 / 26/32, line 1 2px white underline, line 2 fw300, bottom offset 70px desktop.
+1. **`PageHero`**: pass only the two-line title - `<strong>Design, Production &amp; Execution</strong>` + second line `By One Company` - remove `eyebrow`, `description`, `crumbs`, `children`; explicit `image` (drafting/workshop/design photo). Expected rendered height 503 @1440, 679 @390, title 52/56 / 26/32, line 1 2px white underline, line 2 fw300, bottom offset 70px desktop.
 2. **`#DesignSec`**: `bg-white pt-[35px] pb-[30px] min-[576px]:pt-[45px] min-[576px]:pb-[60px] min-[992px]:pt-[60px] min-[992px]:pb-[90px] min-[1441px]:pt-[75px] min-[1441px]:pb-[120px]`.
    - Intro block `mx-auto max-w-[1170px] px-5 min-[768px]:px-0`: `h1` "Design 'N' Build" (`text-[22px] leading-[28px] font-bold text-black text-center min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[992px]:font-normal mb-[15px] min-[576px]:mb-[22px] min-[992px]:mb-[30px] min-[1441px]:mb-[38px]`); paragraph (reuse existing hero description copy) `text-[15px] leading-[22px] text-[#4c4c4c] text-justify min-[576px]:leading-[26px] min-[1200px]:text-base`.
    - `.interiorSec` `mt-[55px] min-[576px]:mt-[65px] min-[992px]:mt-[75px] min-[1441px]:mt-[85px]`: `h2` "100% Customized Home Interiors By Experts" (same heading classes as h1, `mb-[30px] min-[992px]:mb-[65px]`).
    - New client component **`DesignSteps`** (`src/components/dl/DesignSteps.tsx`) implementing §4.2.2: 5 columns at ≥992; each step has `Round` (100px at 1200–1440: `size-[94px] min-[468px]:size-[94px] min-[992px]:size-[150px] min-[1200px]:size-[100px] min-[1441px]:size-[165px]`, `rounded-full border border-[#707070]`, active `bg-[#814882]`, icon lucide `MessagesSquare`, `PencilRuler`, `Factory`, `Truck`, `KeyRound` at `size-[36px] min-[1200px]:size-[50px]`, `stroke-[1.25]`, white on active) + label (`text-[12px] leading-[18px] min-[428px]:text-sm min-[768px]:text-[19px] min-[768px]:leading-[26px] min-[1200px]:text-[15px] min-[1200px]:leading-[22px] min-[1441px]:text-[21px] font-light text-black text-center`) + connector (`hidden min-[992px]:block absolute top-[36.5px] left-[calc(100%-105px)] w-[calc(100%-75px)] h-px bg-black` with child fill `bg-[#814882] transition-[width] duration-[3000ms] ease-linear` width 0→100% when active and a 18px rotated-square arrow at right, border turning purple after 3s). Cycle `active` every 3000ms; pause on hover/focus; respect `prefers-reduced-motion` (no auto-cycle, show all lines static). On `<992`: horizontal snap rail of step cards (or 5-row stack) with circles 94px, labels 14–19px; never hidden.
    - Step labels (D'LIFE: Talk to our Interior Designer & Get an Estimate / Detailed Drawing and Approval / Production at Own Factories / Material Delivery & Execution / On Time Project Hand Over). Gracewood copy can mirror PROCESS_STEPS titles or D'LIFE-style two-line labels.
-3. **`#DesignListing`** — new component **`DlSplitRow`** (or `src/components/dl/DesignRows.tsx`) rendering the 4 rows from `PILLARS` (reuse `PILLARS[i].points` as the 4 bullets; add a 5th handover point if wanted) with row config:
-   - Row 1 Design — `bg-[#f8f8f8]`, image left, bullets, CTA "Meet Our Interior Designer" (modal). Image: drafting/layout photo.
-   - Row 2 Production — `bg-white`, `min-[992px]:flex-row-reverse` (text left / image right), CTA "Get Customized Home Interiors".
-   - Row 3 Execution — `bg-[#f8f8f8]`, image left, CTA "Plan an Interior Project".
-   - Row 4 Project Handover — `bg-white`, text left / image right, CTA "Deal Directly with the Company".
+3. **`#DesignListing`** - new component **`DlSplitRow`** (or `src/components/dl/DesignRows.tsx`) rendering the 4 rows from `PILLARS` (reuse `PILLARS[i].points` as the 4 bullets; add a 5th handover point if wanted) with row config:
+   - Row 1 Design - `bg-[#f8f8f8]`, image left, bullets, CTA "Meet Our Interior Designer" (modal). Image: drafting/layout photo.
+   - Row 2 Production - `bg-white`, `min-[992px]:flex-row-reverse` (text left / image right), CTA "Get Customized Home Interiors".
+   - Row 3 Execution - `bg-[#f8f8f8]`, image left, CTA "Plan an Interior Project".
+   - Row 4 Project Handover - `bg-white`, text left / image right, CTA "Deal Directly with the Company".
    - Each row: `<div class="container">` → `flex flex-col min-[992px]:flex-row` (row-reverse on even) → image `relative w-full min-[992px]:w-1/2 shrink-0 aspect-[16/9] min-[992px]:aspect-auto min-[992px]:min-h-[374px]` with `SmartImage` cover (image stretches to row height; set min-heights 576/460/438/374 or let content drive with `items-stretch`), text col `flex w-full min-[992px]:w-1/2 flex-col justify-center px-5 py-[38px] min-[992px]:py-[35px] min-[992px]:pb-[45px] min-[992px]:pl-[35px] min-[992px]:pr-0` (even rows: `min-[992px]:pl-0 min-[992px]:pr-[45px]`).
    - `h3`: `text-[22px] leading-[28px] font-medium text-black mb-[15px] min-[576px]:text-[25px] min-[768px]:text-[28px] min-[992px]:text-[31px] min-[992px]:font-normal min-[992px]:mb-5 min-[1200px]:text-[34px] min-[1200px]:leading-[1.2] min-[1441px]:text-[37px]`.
    - `ul`: `mb-[35px] min-[992px]:mb-[25px] space-y-[5px]`; `li`: `relative pl-5 text-[15px] leading-[26px] text-[#4c4c4c] min-[768px]:text-[17px] min-[768px]:leading-[28px] min-[992px]:text-lg min-[992px]:leading-[30px] min-[1200px]:text-[19px] min-[1200px]:leading-8` + `before:absolute before:left-0 before:top-[10px] min-[992px]:before:top-[14px] before:size-1.5 before:rounded-full before:bg-[#814882]`.
    - CTA: `DlButton` `self-center min-[576px]:self-start` (centred on mobile, left ≥576).
    - Mobile: image full-bleed (container has no horizontal padding for this section below 992: wrap rows in full-width containers: text block gets `px-5`), image first in all rows, text padding `38px 20px`.
-4. **Remove** the Four Pillars card grid, the sand `ProcessSteps` section, the "Why it matters" comparison table + package teaser box, and `CtaBand` from this page. (Package cross-sell can live on `/offers`; if business wants a link, put "View packages" as a purple button in row 4 or a small text link — not as a new section.)
-5. Keep `<JsonLd>` (breadcrumb, Service, HowTo) — HowTo step names should match the new 5 step labels.
+4. **Remove** the Four Pillars card grid, the sand `ProcessSteps` section, the "Why it matters" comparison table + package teaser box, and `CtaBand` from this page. (Package cross-sell can live on `/offers`; if business wants a link, put "View packages" as a purple button in row 4 or a small text link - not as a new section.)
+5. Keep `<JsonLd>` (breadcrumb, Service, HowTo) - HowTo step names should match the new 5 step labels.
 
 **P1**
-- Buy/provide the 4 row photos (sketch/design consultation, factory/CNC, installation, handover/walkthrough) — real Gracewood photos, 1320×~900 minimum, subject right-of-centre considering crops to 660×374–576.
+- Buy/provide the 4 row photos (sketch/design consultation, factory/CNC, installation, handover/walkthrough) - real Gracewood photos, 1320×~900 minimum, subject right-of-centre considering crops to 660×374–576.
 - Remove the yellow hero button & outline button (they disappear with the banner rebuild).
 - Verify mobile order/sizing at 390: banner 679px, h1 22/28 fw700, h2 22/28 fw700, steps visible, row image 390×~220 above text, bullets 15/26, centred CTA.
 
@@ -553,7 +553,7 @@ Same banner component (§2.2), 503px @1440 (ratio ≈ 2.86:1), 679px @390; title
 #### 5.2.3 `#HomeInteriorSec` (two alternating split rows, 50/50)
 `.interiorListing > .item` (row) → optional `.mobSec` image (mobile only) + `.container > .interorSec` flex wrap; columns 50% at `≥1200` (660px each), stacked below.
 
-**Row 1 — "Why Customized Home Interiors?" (odd, `#f8f8f8`)**
+**Row 1 - "Why Customized Home Interiors?" (odd, `#f8f8f8`)**
 - BG `#f8f8f8`; `.interorSec` `padding: 95px 0 90px` at 1200–1440 (44/42 mobile; 56/60 ≥576; 115/105 ≥1441).
 - **Left image** `.lftSec` x 60, w 660, `padding-right: 56px` → photo **604×613** (y 1882–2495), `object-fit: cover`, square; `data-aos="fade-up"`.
 - **Right text** `.ritSec` x 720, w 660 (visual right inset ~60–70px; content measure ≈590px), vertically centred:
@@ -561,7 +561,7 @@ Same banner component (§2.2), 503px @1440 (ratio ≈ 2.86:1), 679px @390; title
   - **ul** `margin-bottom: 36px` (`28px` mobile, 32 ≥576, 40 ≥1441); **li**: 18px/30px `#4c4c4c` (15/30 mobile, 16 ≥576, 20/30 ≥1441), `padding-left: 20px`, gap `10px`; `::before` **7px circle `#814882`**, left 0, `top: 11px` (8px ≥576); no marker on last li. 9 bullets measured y 1943–2413.
   - **CTA `.MainBtn.hoveranim`**: "Get 100% Customized Interiors", 222×45 at x 720, y 2449 (i.e. 36px after list), left aligned (centred ≤576), → modal.
 
-**Row 2 — "Give a Personalized Touch to Your Dream Home" (even, `#fff`, reversed)**
+**Row 2 - "Give a Personalized Touch to Your Dream Home" (even, `#fff`, reversed)**
 - BG `#fff`; `.interorSec` `padding: 90px 0 100px` at 1200–1440 (40/36 mobile; 56/60 ≥576; 100/110 ≥1441); `flex-direction: row-reverse` at `≥992` → **text left, image right**.
 - **Text** `.ritSec` x 60, w 660, `padding-right: 70px` → content 590px, vertically centred:
   - **h2** 32px/33.6px, fw 400, `#000`, `margin-bottom: 28px`, 2 lines (y 2692–2759).
@@ -579,11 +579,11 @@ Same banner component (§2.2), 503px @1440 (ratio ≈ 2.86:1), 679px @390; title
 |---|---|---|---|---|---|
 | 1 | `PageHero` | 0 | 503 | 600 | crumbs "Home › Services"; eyebrow "WHAT WE DO"; h1 52/57.2 fw500 2 lines ("Complete wood fabrication:" + em "under one roof."); description 16px 2 lines; **no CTA**; auto gallery banner, gradient |
 | 2 | `Section tone="canvas"` "Our expertise" | 503 | 819 | 1831 | left `SectionHeading`: eyebrow "OUR EXPERTISE", uppercase h2 36.8/44.16 "SIX SERVICES THAT BUILD YOUR HOME", desc 15px 2 lines max-w-3xl; `grid gap-5 sm:grid-cols-2 lg:grid-cols-3` of 6 `ServiceCard` (`Cards.tsx:268`): white bordered `rounded-card` card `p-6`, brass "01" 14px, h3 20/28 fw500 mt-3, tagline 14px `flex-1`, "Learn more ↗" purple 14px semibold mt-5; hover `-translate-y-1 border-brass/50 shadow-soft`; **no images**; mobile 1-col, cards ~270px each |
-| 3 | `Section tone="sand"` "How we work" | 1322 | 497 | 989 | centred eyebrow "HOW WE WORK", uppercase h2 36.8/44.16, `ProcessSteps` 5 numbered 40px circles in 5 cols (mobile vertical list) — identical to §4.3 |
+| 3 | `Section tone="sand"` "How we work" | 1322 | 497 | 989 | centred eyebrow "HOW WE WORK", uppercase h2 36.8/44.16, `ProcessSteps` 5 numbered 40px circles in 5 cols (mobile vertical list) - identical to §4.3 |
 | 4 | `CtaBand` | 1819 | 561 | 1066 | purple band + callback form |
 | 5 | footer | 2380 | 688 | 823 | |
 
-### 5.4 Gap matrix — `/services` vs `/custom-made/`
+### 5.4 Gap matrix - `/services` vs `/custom-made/`
 
 | Area | D'LIFE `/custom-made/` | Gracewood `/services` | Severity |
 |---|---|---|---|
@@ -597,20 +597,20 @@ Same banner component (§2.2), 503px @1440 (ratio ≈ 2.86:1), 679px @390; title
 | Type | 16/26 justify; 15/22 mobile | 15px left desc, 14px card copy | Medium |
 | Mobile | 679px banner; mosaic 2-col 146px tiles (32px titles); full-bleed row images above text; centred bold headings | 600px banner with 4 text overlays; 1831px tall card stack; 989px steps; 1066px CTA band | High |
 
-### 5.5 Prioritized fix list — `/services`
+### 5.5 Prioritized fix list - `/services`
 
-**P0 — rewrite `src/app/(frontend)/services/page.tsx` to `customHomePage` construction**
+**P0 - rewrite `src/app/(frontend)/services/page.tsx` to `customHomePage` construction**
 
-1. **`PageHero`**: title-only two lines — `<strong>Complete Wood Fabrication</strong><br><span>Under One Roof</span>` (or D'LIFE-style "Long-lasting Home Interiors / Tailored to Your Needs" adapted); remove crumbs/eyebrow/description; explicit banner image (workshop/joinery photo, ratio ≈2.86:1 desktop + 429×746 mobile). Target 503px @1440, 679px @390.
-2. **`#custom-made-home`** — `bg-white pt-[35px] pb-[60px] min-[576px]:pt-[50px] min-[576px]:pb-[75px] min-[992px]:pt-[70px] min-[992px]:pb-[90px] min-[1441px]:pt-[95px] min-[1441px]:pb-[105px]`:
+1. **`PageHero`**: title-only two lines - `<strong>Complete Wood Fabrication</strong><br><span>Under One Roof</span>` (or D'LIFE-style "Long-lasting Home Interiors / Tailored to Your Needs" adapted); remove crumbs/eyebrow/description; explicit banner image (workshop/joinery photo, ratio ≈2.86:1 desktop + 429×746 mobile). Target 503px @1440, 679px @390.
+2. **`#custom-made-home`** - `bg-white pt-[35px] pb-[60px] min-[576px]:pt-[50px] min-[576px]:pb-[75px] min-[992px]:pt-[70px] min-[992px]:pb-[90px] min-[1441px]:pt-[95px] min-[1441px]:pb-[105px]`:
    - Centred `h1` "Custom-Made Interiors & Wood Components" (or "Custom-Made Home Interiors"): `text-center text-[22px] leading-[28px] font-bold text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[992px]:font-normal`.
    - Intro paragraph `mt-[15px] min-[576px]:mt-[25px] min-[992px]:mt-[35px] mx-auto max-w-[1455px] text-[15px] leading-[22px] text-[#4c4c4c] text-justify min-[576px]:leading-[26px] min-[1200px]:text-base` (adapt current SectionHeading description: "Whether you are a homeowner planning interiors or an architect, builder or hotel sourcing precision components…").
    - New component **`MosaicTiles`** (`src/components/dl/MosaicTiles.tsx`) implementing §5.2.2 with 6 tiles mapped to the real services (link to `/services/{slug}`):
-     - Recommended 6 labels (short, uppercase, must fit 406px tiles at 58px/900): e.g. `CNC CUTTING` (wide top-left), `PANELS` or `PANEL PROCESSING`, `FURNITURE`, `WARDROBES` / `KITCHEN`, `ASSEMBLY`, `QUALITY` — or if labels are long, reduce desktop title to `text-[clamp(26px,3.6vw,58px)]`; alternatively map the 6 tiles to room categories (`/products/*`: Living, Bedroom, Kitchen, Partition, Dining, Kids Room) with `usePathname`-independent links, exactly matching D'LIFE, and show the service cards elsewhere. **Best parity:** use the 6 room-category tiles from `/products` (the same 6 labels D'LIFE uses) OR 6 service tiles; pick one, keep the geometry exact.
-     - Desktop pinwheel geometry: wrap `relative mx-[-2px] hidden h-[720px] min-[992px]:block min-[1200px]:h-[860px] min-[1441px]:h-[990px] min-[1551px]:h-[1160px]`; left col `w-[62%] h-full` with top tile `h-[33%]`, then two half-width columns each `h-[67%]` — second column holds two stacked 50% tiles (bedroom/kitchen), third holds one tall tile (partition); right col `w-[38%] h-full` with 66% (dining) + 34% (kidsroom); each tile `p-[2px]`; `.Box` relative block h-full overflow-hidden bg-white; image `absolute inset-0 object-cover transition-all duration-500 group-hover:scale-[1.1] group-hover:opacity-20`; title `absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center font-black uppercase leading-none text-white transition-colors duration-500 group-hover:text-[#814882] text-[46px] min-[1200px]:text-[58px] min-[1441px]:text-[64px] min-[1551px]:text-[72px] min-[1681px]:text-[80px]` (use `group` on the anchor; if hover:opacity-20 leaves a white bg, add `bg-white` on `.Box`).
+     - Recommended 6 labels (short, uppercase, must fit 406px tiles at 58px/900): e.g. `CNC CUTTING` (wide top-left), `PANELS` or `PANEL PROCESSING`, `FURNITURE`, `WARDROBES` / `KITCHEN`, `ASSEMBLY`, `QUALITY` - or if labels are long, reduce desktop title to `text-[clamp(26px,3.6vw,58px)]`; alternatively map the 6 tiles to room categories (`/products/*`: Living, Bedroom, Kitchen, Partition, Dining, Kids Room) with `usePathname`-independent links, exactly matching D'LIFE, and show the service cards elsewhere. **Best parity:** use the 6 room-category tiles from `/products` (the same 6 labels D'LIFE uses) OR 6 service tiles; pick one, keep the geometry exact.
+     - Desktop pinwheel geometry: wrap `relative mx-[-2px] hidden h-[720px] min-[992px]:block min-[1200px]:h-[860px] min-[1441px]:h-[990px] min-[1551px]:h-[1160px]`; left col `w-[62%] h-full` with top tile `h-[33%]`, then two half-width columns each `h-[67%]` - second column holds two stacked 50% tiles (bedroom/kitchen), third holds one tall tile (partition); right col `w-[38%] h-full` with 66% (dining) + 34% (kidsroom); each tile `p-[2px]`; `.Box` relative block h-full overflow-hidden bg-white; image `absolute inset-0 object-cover transition-all duration-500 group-hover:scale-[1.1] group-hover:opacity-20`; title `absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center font-black uppercase leading-none text-white transition-colors duration-500 group-hover:text-[#814882] text-[46px] min-[1200px]:text-[58px] min-[1441px]:text-[64px] min-[1551px]:text-[72px] min-[1681px]:text-[80px]` (use `group` on the anchor; if hover:opacity-20 leaves a white bg, add `bg-white` on `.Box`).
      - Mobile mosaic: `grid grid-cols-2 gap-1 min-[992px]:hidden`; tiles `relative h-[146px] min-[576px]:h-[190px] min-[768px]:h-[240px] overflow-hidden`; titles `text-[26px] min-[390px]:text-[32px] min-[468px]:text-[38px] min-[576px]:text-[40px] min-[768px]:text-[42px] font-black uppercase text-white`.
      - Section margin-top: `mt-[55px] min-[992px]:mt-[65px]`.
-3. **`#HomeInteriorSec`** — two alternating rows built with a new **`DlValueRow`** (`src/components/dl/DlValueRow.tsx`) implementing §5.2.3:
+3. **`#HomeInteriorSec`** - two alternating rows built with a new **`DlValueRow`** (`src/components/dl/DlValueRow.tsx`) implementing §5.2.3:
    - **Row 1** (`bg-[#f8f8f8]`): mobile image `relative aspect-[763/481] min-[1200px]:hidden` + `SmartImage`; desktop grid `min-[1200px]:grid-cols-2` inside container: left `min-[1200px]:pr-14` image `min-h-[520px] h-full` (target 604×613; `aspect-[604/613]`), right text `flex flex-col justify-center py-0`: `h2` "Why Customized Interiors?" (classes as §5.2.3: `text-[22px] leading-[33.6px] font-normal text-black mb-[15px] min-[576px]:text-[26px] min-[576px]:mb-[22px] min-[992px]:text-[32px] min-[992px]:mb-7 min-[1441px]:text-[37px]`), `ul` 9 bullets (`space-y-2.5 mb-9 min-[1441px]:mb-10`), each `relative pl-5 text-[15px] leading-[30px] text-[#4c4c4c] min-[576px]:text-base min-[992px]:text-lg min-[1441px]:text-xl before:absolute before:left-0 before:top-[11px] min-[576px]:before:top-2 before:size-[7px] before:rounded-full before:bg-[#814882]`; CTA `DlButton` "Get 100% Customized Interiors" (modal) `self-center min-[576px]:self-start`. Row padding: `pt-11 pb-[42px] min-[576px]:pt-14 min-[576px]:pb-[60px] min-[1200px]:pt-[95px] min-[1200px]:pb-[90px] min-[1441px]:pt-[115px] min-[1441px]:pb-[105px]`. Copy = why custom-made / factory-direct interiors.
    - **Row 2** (`bg-white`, reversed): `min-[1200px]:flex-row-reverse`; text left `min-[1200px]:pr-[70px]` (max-w-[590px]): `h2` "Give a Personalized Touch to Your Dream Home" (or Gracewood equivalent), paragraph 16/26 justified `mb-[30px]` (`text-[15px] leading-[25px] min-[576px]:text-base min-[576px]:leading-[26px] min-[992px]:text-lg min-[992px]:leading-[28px] min-[1441px]:text-xl min-[1441px]:leading-[30px]`), CTA "Reach Our Expert Designer" (modal); image right `aspect-[660/441]`. Padding: `pt-10 pb-9 min-[576px]:pt-14 min-[576px]:pb-[60px] min-[1200px]:pt-[90px] min-[1200px]:pb-[100px] min-[1441px]:pt-[100px] min-[1441px]:pb-[110px]`.
    - Mobile images full-bleed above text, text inside container (20px gutters), CTA centred `<576`.
@@ -622,7 +622,7 @@ Same banner component (§2.2), 503px @1440 (ratio ≈ 2.86:1), 679px @390; title
 - Copy: 9 bullets for the "Why customized" row (from current value props / custom-made benefits), ~9-line paragraph (≈520 chars) for the "personalized touch" row.
 
 **P2**
-- Hover polish: 0.5s transitions on tile img/title; `prefers-reduced-motion` already neutralises via `globals.css` transition reset? (the global reduced-motion block only targets certain classes — add group-hover transitions to the existing reduce rule or rely on Tailwind's `motion-reduce:` variants).
+- Hover polish: 0.5s transitions on tile img/title; `prefers-reduced-motion` already neutralises via `globals.css` transition reset? (the global reduced-motion block only targets certain classes - add group-hover transitions to the existing reduce rule or rely on Tailwind's `motion-reduce:` variants).
 
 ---
 
@@ -646,15 +646,15 @@ D'LIFE has **no service-detail page**; the nearest constructions are the `/custo
 
 ### 6.2 Target construction (D'LIFE primitives applied to service detail)
 
-1. **InnerBanner** (503 @1440 / 679 @390): `<strong>{service.name}</strong><br><span>{short 2nd line from tagline}</span>` — 52/56, underline on line 1, no crumbs/eyebrow/buttons.
+1. **InnerBanner** (503 @1440 / 679 @390): `<strong>{service.name}</strong><br><span>{short 2nd line from tagline}</span>` - 52/56, underline on line 1, no crumbs/eyebrow/buttons.
 2. **Intro block** (`#custom-made-home` style, compact): white, `pt-[35px] pb-0 min-[576px]:pt-[50px] min-[992px]:pt-[70px]`, centred `h1` `{service.name}` 34/38 fw400 (mobile 22/28 bold) + justified paragraph (service.description, 16/26 `#4c4c4c`, max-w-[1455px]).
-3. **Row A ("What we offer")** — `#HomeInteriorSec` odd row: `bg-[#f8f8f8]`, padding 95/90 at 1200; image left (604×613; `service.heroImage` or relevant workshop photo), text right: h2 "What we offer" (32/33.6 fw400 `#000` mb 28) + `service.features` as 18/30 list with 7px purple dots, gap 10px, ul mb 36 + `DlButton` "Get a Quote for {service.name}" → modal.
-4. **Row B ("Built for your project")** — `#HomeInteriorSec` even row: `bg-white`, padding 90/100, reversed (text left 590px, image right 660×441): h2 + justified paragraph (use tagline + SLA/factory facts) + `DlButton` "Talk to Our Team" (→ modal or tel link styled identical).
+3. **Row A ("What we offer")** - `#HomeInteriorSec` odd row: `bg-[#f8f8f8]`, padding 95/90 at 1200; image left (604×613; `service.heroImage` or relevant workshop photo), text right: h2 "What we offer" (32/33.6 fw400 `#000` mb 28) + `service.features` as 18/30 list with 7px purple dots, gap 10px, ul mb 36 + `DlButton` "Get a Quote for {service.name}" → modal.
+4. **Row B ("Built for your project")** - `#HomeInteriorSec` even row: `bg-white`, padding 90/100, reversed (text left 590px, image right 660×441): h2 + justified paragraph (use tagline + SLA/factory facts) + `DlButton` "Talk to Our Team" (→ modal or tel link styled identical).
 5. **DesignSteps section** (`#DesignSec` interiorSec pattern): white, centered h2 "How Your Order Moves Through the Factory" 34/38 fw400 mb 65 desktop / mb 30 mobile + `DesignSteps` 5-step icon strip (same component as `/design-and-build`, §4.2.2; map `PROCESS_STEPS`).
-6. **More services** — reuse `MosaicTiles` (5 remaining services → 5 tiles; use the mobile 2-col grid and a desktop mosaic split e.g. left 62% two tiles stacked / right 38% three tiles or a 3+2 pinwheel; or D'LIFE `#custom-made-home` 6-slot layout with a 6th tile pointing to `/services` "All Services"). Titles uppercase 900, hover invert+zoom, links to `/services/{slug}`. No bordered mini-cards.
-7. **Footer** directly — **remove** inline enquiry `LeadForm`, `CtaBand`, "More services" bordered list, green-check circles, phone outline button and WhatsApp green button from the body (phone/WhatsApp remain in header/fixed rail/modal).
+6. **More services** - reuse `MosaicTiles` (5 remaining services → 5 tiles; use the mobile 2-col grid and a desktop mosaic split e.g. left 62% two tiles stacked / right 38% three tiles or a 3+2 pinwheel; or D'LIFE `#custom-made-home` 6-slot layout with a 6th tile pointing to `/services` "All Services"). Titles uppercase 900, hover invert+zoom, links to `/services/{slug}`. No bordered mini-cards.
+7. **Footer** directly - **remove** inline enquiry `LeadForm`, `CtaBand`, "More services" bordered list, green-check circles, phone outline button and WhatsApp green button from the body (phone/WhatsApp remain in header/fixed rail/modal).
 
-### 6.3 Gap matrix — `/services/[slug]`
+### 6.3 Gap matrix - `/services/[slug]`
 
 | Area | D'LIFE primitive | Ours | Severity |
 |---|---|---|---|
@@ -666,9 +666,9 @@ D'LIFE has **no service-detail page**; the nearest constructions are the `/custo
 | Type | 16/26 justify, 22/28 bold centred mobile | 15–18px left, uppercase 36.8px headings, lowercase "cnc cutting" in h2 | Medium |
 | Mobile | full-bleed images above text; centred 22/28 bold h2; 4 rows + strip → focused page | 600px hero + 1114px split card + 989px steps + 803px form + 629px list + 1063px CTA band | High |
 
-### 6.4 Prioritized fix list — `/services/[slug]`
+### 6.4 Prioritized fix list - `/services/[slug]`
 
-**P0 — rewrite `src/app/(frontend)/services/[slug]/page.tsx`**
+**P0 - rewrite `src/app/(frontend)/services/[slug]/page.tsx`**
 - Replace `PageHero` usage with title-only two-line banner (line 2: derive from tagline, e.g. first 2–4 words or add a `bannerLine` field to the Services collection; fallback to "Precision at Every Step").
 - Rebuild sections 2–6 using the shared D'LIFE components (`DlHeading`-style intro, `DlValueRow` ×2, `DesignSteps`, `MosaicTiles`).
 - Remove `LeadForm` inline section, `#service-enquiry` scroll target (point CTAs to modal instead), `CtaBand`.
@@ -702,7 +702,7 @@ D'LIFE's factory story is spread across three templates: **`#FactorySection`** (
 
 No CtaBand on `/factory`. Totals: 3828 desktop / 7172 mobile.
 
-### 7.2 Gap matrix — `/factory` vs D'LIFE factory templates
+### 7.2 Gap matrix - `/factory` vs D'LIFE factory templates
 
 | Area | D'LIFE factory vocabulary | Gracewood `/factory` | Severity |
 |---|---|---|---|
@@ -717,16 +717,16 @@ No CtaBand on `/factory`. Totals: 3828 desktop / 7172 mobile.
 | Type / headings | sentence case, centred 34–37px fw400, mobile 22/28 fw700; 16/26 justify | uppercase 36.8/44.16 + eyebrows; 41.6px white dark heading; 14px card copy | Medium |
 | Mobile | 679px banner; 1-col 390px photos → 2-col ≥768; image-above-text rows; centred bold headings; no dark block | 600px hero + 221px stats + 2150px card stack + 1045px steps + 1317px dark cards + 1015px form | High |
 
-### 7.3 Prioritized fix list — `/factory`
+### 7.3 Prioritized fix list - `/factory`
 
-**P0 — rewrite `src/app/(frontend)/factory/page.tsx`**
-1. **`PageHero`** title-only: `<strong>Inside Our Factory</strong><br><span>Where Precision Is Made</span>` (or "Where Your Interiors Are / Actually Made" — keep two short lines), no crumbs/eyebrow/desc/buttons; explicit banner image (CNC router / factory floor; 2.86:1 desktop + 429×746 mobile). 503px @1440, 679 @390. Remove anchor `#visit` CTA (visit CTA becomes modal/locations section).
-2. **Factory overview = `#FactorySection` clone**: `bg-[#f8f8f8] pt-[38px] pb-0 min-[576px]:pt-[55px] min-[992px]:pt-[70px] min-[992px]:pb-[90px] min-[1441px]:pt-[90px] min-[1441px]:pb-[102px]`; inner `mx-auto max-w-[1365px]`; centred (mobile left) `h2`/`h4` "A Fully Equipped, In-House Modular Furniture Factory" with `text-[22px] leading-[28px] font-bold text-black min-[992px]:text-[37px] min-[992px]:leading-[38px] min-[992px]:font-normal min-[992px]:text-center mb-[18px] min-[992px]:mb-[35px]`; justified paragraph 16/26 `#4c4c4c` (fold the stats into prose naturally, e.g. "0.1 mm CNC tolerance, four core machines, 100% checked before dispatch, typical 8-day production window for standard packages*"); **photo grid**: `grid grid-cols-1 min-[768px]:grid-cols-2 gap-[6px] min-[768px]:gap-[10px] min-[992px]:gap-4 min-[1441px]:gap-[26px]` with cells `relative h-[390px] min-[576px]:h-[390px] min-[768px]:h-[440px] min-[992px]:h-[500px] min-[1200px]:h-[560px] min-[1441px]:h-[595px] min-[1551px]:h-[630px]` and `SmartImage` cover from `factoryImages` (fallback `Placeholder`) — 4–6 real factory/CNC/assembly photos, AOS fade-up. Remove the separate machinery card grid and the stats band.
-3. **Machines = `#DesignListing` rows** (shared `DlSplitRow`, same component as `/design-and-build`): 4 alternating rows — Cold Press & Lamination, CNC Nesting/Cutting, Edge Banding, Side Boring & Assembly — each with 660px tall flush photo (row heights driven by content, target 374–576px), `h3` 34/400 `#000` mb 20, 3–4 bullets each (`MADE` list 19/32 `#4c4c4c` with 6px purple dots, pl 20, gap 5px) from `MACHINES[i].desc` + factory facts, and a purple `DlButton` (row CTAs can open the visit modal with a prefilled interest, e.g. "Book a Factory Visit" / "Get a Free Estimate" / "Talk to Our Team" / "Request a Quote"). Backgrounds: row 1 `#f8f8f8` img left → row 2 `#fff` img right → row 3 `#f8f8f8` img left → row 4 `#fff` img right. Mobile: full-bleed image first, text `38px 20px`, centred CTA.
+**P0 - rewrite `src/app/(frontend)/factory/page.tsx`**
+1. **`PageHero`** title-only: `<strong>Inside Our Factory</strong><br><span>Where Precision Is Made</span>` (or "Where Your Interiors Are / Actually Made" - keep two short lines), no crumbs/eyebrow/desc/buttons; explicit banner image (CNC router / factory floor; 2.86:1 desktop + 429×746 mobile). 503px @1440, 679 @390. Remove anchor `#visit` CTA (visit CTA becomes modal/locations section).
+2. **Factory overview = `#FactorySection` clone**: `bg-[#f8f8f8] pt-[38px] pb-0 min-[576px]:pt-[55px] min-[992px]:pt-[70px] min-[992px]:pb-[90px] min-[1441px]:pt-[90px] min-[1441px]:pb-[102px]`; inner `mx-auto max-w-[1365px]`; centred (mobile left) `h2`/`h4` "A Fully Equipped, In-House Modular Furniture Factory" with `text-[22px] leading-[28px] font-bold text-black min-[992px]:text-[37px] min-[992px]:leading-[38px] min-[992px]:font-normal min-[992px]:text-center mb-[18px] min-[992px]:mb-[35px]`; justified paragraph 16/26 `#4c4c4c` (fold the stats into prose naturally, e.g. "0.1 mm CNC tolerance, four core machines, 100% checked before dispatch, typical 8-day production window for standard packages*"); **photo grid**: `grid grid-cols-1 min-[768px]:grid-cols-2 gap-[6px] min-[768px]:gap-[10px] min-[992px]:gap-4 min-[1441px]:gap-[26px]` with cells `relative h-[390px] min-[576px]:h-[390px] min-[768px]:h-[440px] min-[992px]:h-[500px] min-[1200px]:h-[560px] min-[1441px]:h-[595px] min-[1551px]:h-[630px]` and `SmartImage` cover from `factoryImages` (fallback `Placeholder`) - 4–6 real factory/CNC/assembly photos, AOS fade-up. Remove the separate machinery card grid and the stats band.
+3. **Machines = `#DesignListing` rows** (shared `DlSplitRow`, same component as `/design-and-build`): 4 alternating rows - Cold Press & Lamination, CNC Nesting/Cutting, Edge Banding, Side Boring & Assembly - each with 660px tall flush photo (row heights driven by content, target 374–576px), `h3` 34/400 `#000` mb 20, 3–4 bullets each (`MADE` list 19/32 `#4c4c4c` with 6px purple dots, pl 20, gap 5px) from `MACHINES[i].desc` + factory facts, and a purple `DlButton` (row CTAs can open the visit modal with a prefilled interest, e.g. "Book a Factory Visit" / "Get a Free Estimate" / "Talk to Our Team" / "Request a Quote"). Backgrounds: row 1 `#f8f8f8` img left → row 2 `#fff` img right → row 3 `#f8f8f8` img left → row 4 `#fff` img right. Mobile: full-bleed image first, text `38px 20px`, centred CTA.
 4. **Quality = `#HomeInteriorSec`-style two-row block** (or one row + customerSupport close): Row on `#f8f8f8` with image left (604×613: QC measurement/checklist photo) + right `h2` "Quality Checked at Every Stage, Not Just at the End" (32/33.6 fw400 `#000` mb 28) + 6 bullets (Material intake, dimensional accuracy, surface finish, hardware trial fit, protective packing, handover checklist) as 18/30 purple-dot list gap 10 + purple CTA "See Our Quality Process" (modal or scroll to visit). **Delete the dark `#4c4c4c` section and its 6 translucent cards** (no dark section exists in D'LIFE's page vocabulary).
-5. **Process = `DesignSteps` strip** (shared with `/design-and-build`, §4.2.2): white section, centred h2 "A Process Built to Remove Surprises" / "From Brief to Handover" 34/38 fw400 mb 65 desktop + 5-step icon strip with 3s fill animation; footnote "*Typical production window…" centred 12px muted below (`mt-6 text-center text-xs text-muted`). Alternatively use the `CompanyStepSlider` (5 circles + auto card) — pick the strip to match `/design-and-build`; the 5-circle slider can be used on `/about`.
+5. **Process = `DesignSteps` strip** (shared with `/design-and-build`, §4.2.2): white section, centred h2 "A Process Built to Remove Surprises" / "From Brief to Handover" 34/38 fw400 mb 65 desktop + 5-step icon strip with 3s fill animation; footnote "*Typical production window…" centred 12px muted below (`mt-6 text-center text-xs text-muted`). Alternatively use the `CompanyStepSlider` (5 circles + auto card) - pick the strip to match `/design-and-build`; the 5-circle slider can be used on `/about`.
 6. **Visit = `#BranchLocation` split**: `bg-[#f8f8f8] pt-0 pb-8 min-[576px]:pb-12 min-[1200px]:pt-20 min-[1200px]:pb-[72px]`; mobile image first (`h-[255px] min-[576px]:h-[300px] min-[992px]:h-[390px]` cover); desktop 2 cols: left text `pr-10`: `h2` "Walk Through Our Factory & Experience Centre" (34/38 fw400 `#000` mb 30 desktop; mobile 22/28 bold centred), paragraph 16/26 justified mb 7 (address, hours, "tell us when you'd like to visit"), `DlButton` "Book a Factory Visit" → modal (replaces inline `LeadForm`), optional inline text link "Open in Google Maps" (`link-underline`, not an outline button); right image 652×390 (showroom/factory visit photo). Remove contact-icon list (icons/outline button) and inline form.
-7. **Remove** `LeadForm`, `CtaBand` (not present), stats band, icon rows, `Reveal` card wrappers; keep `<JsonLd>` (breadcrumb, AboutPage, HowTo — update HowTo step titles to match `DesignSteps` if changed).
+7. **Remove** `LeadForm`, `CtaBand` (not present), stats band, icon rows, `Reveal` card wrappers; keep `<JsonLd>` (breadcrumb, AboutPage, HowTo - update HowTo step titles to match `DesignSteps` if changed).
 
 **P1**
 - Provide 4–6 factory photos for the overview grid (≥1300×1120 for 595–630px-tall cells at 2 cols) and 4 row photos (660×~450)+ 604×613 + 660×441 + 652×390. Existing `factoryAlbum` images can seed the grid; new on-site photography is the main asset dependency.
@@ -741,22 +741,22 @@ No CtaBand on `/factory`. Totals: 3828 desktop / 7172 mobile.
 
 These pages are out of scope for rebuild, but two templates are worth harvesting for Gracewood (news/careers/FAQ/quality sections etc.).
 
-### 8.1 `/procedures/` — "white accordion-card grid" (`.procedurePage`)
+### 8.1 `/procedures/` - "white accordion-card grid" (`.procedurePage`)
 
 - **Banner:** standard `#InnerBanner` with two-line title (`D'LIFE Makes Your Dream a Reality` / `We Design and Create Stylish Interiors`), 503px at 1440.
 - **Section `#Procedures`:** BG `#f8f8f8`; padding `60px 0 80px` at 1440 (44/40 mobile, 40/65 ≥576, 75/95 ≥1441). Centred `h1` "Procedures": 34/38 **fw 500** `#000`, `margin-bottom: 50px` (20 mobile, 70 ≥576, 50 ≥992).
 - **Grid `.procedureSec .accordion .listingSec`:** flex wrap, margin −8px, items 50% width with 8px padding (16px gutters) at ≥992; single column `<992` (padding 5px, 10px gutters).
 - **Each card `.accordion-item`:** white, height 100%, **border 0, radius 0 at ≥992** (radius 10px `<992`); no shadow.
-  - Desktop: `.accordion-header` is **hidden** — all cards render open as a static 2-col grid. Card body padding `40px 30px 55px 35px` at 1200–1440 (30 30 35 30 ≥992; 60 60 80 45 ≥1441; mobile `5px 12px 30px 22px`).
+  - Desktop: `.accordion-header` is **hidden** - all cards render open as a static 2-col grid. Card body padding `40px 30px 55px 35px` at 1200–1440 (30 30 35 30 ≥992; 60 60 80 45 ≥1441; mobile `5px 12px 30px 22px`).
   - Body `.cntSec`: flex wrap; left `.LftSec .icon` = **purple circle 80×80px at 1200–1440** (65 ≥992, 105 ≥1441; hidden `<992`) holding a white 45px icon; right `.RitSec` = `calc(100% − 80px)` with `padding-left: 34px` (38px ≥1441): **h2 28px fw 500 `#000` mb 20** (25/15 ≥992; 30/25 ≥1441; hidden `<992`), paragraph **16/30 `#4c4c4c` left-aligned** (15/25 mobile).
 - **Mobile (`<992`) = real accordion:** button row `padding: 15px 48px 12px 24px`, **18px fw 500 `#000`**, 45px purple circular icon (25px white icon) + 15px gap + label, chevron 15px at `right: 26px` (rotates 180° when `aria-expanded="true"`), collapse panel with the same body content (h2 hidden because the button repeats it).
 - **Reuse:** FAQ-style "How we work / Procedures / Quality checks" grids on `/faq`, `/design-and-build` or `/factory`; can replace any bento of bordered cards. Accessibility: use `<details>`/`<summary>` or button+`aria-expanded` with `hidden` panel; on desktop render all open (like D'LIFE).
 
-### 8.2 `/csr/` — text-led banner, quote band, priority blocks (`.SignaturePage`)
+### 8.2 `/csr/` - text-led banner, quote band, priority blocks (`.SignaturePage`)
 
-- **`#MainBanner` (text-only hero):** white band, large top padding (`130px → 334px` top, `40–103px` bottom across breakpoints), inside container `.bannerContent`: purple kicker **h3 `#814882`, uppercase, fw 300**, 24/28 → 40/50 at 1440 (44/50 ≥1551), followed by **h1 `#814882`, uppercase, fw 700, 35/30 → 100/90 at 1440** (120/110 ≥1441, 139/135 ≥1551). Useful pattern for text-only landing pages or the CSR/careers-style hub — **not** used on company/design/custom pages (those use photo banners).
+- **`#MainBanner` (text-only hero):** white band, large top padding (`130px → 334px` top, `40–103px` bottom across breakpoints), inside container `.bannerContent`: purple kicker **h3 `#814882`, uppercase, fw 300**, 24/28 → 40/50 at 1440 (44/50 ≥1551), followed by **h1 `#814882`, uppercase, fw 700, 35/30 → 100/90 at 1440** (120/110 ≥1441, 139/135 ≥1551). Useful pattern for text-only landing pages or the CSR/careers-style hub - **not** used on company/design/custom pages (those use photo banners).
 - **`#bannerSec`:** full-bleed image band with `.imgInnr img { transition: .8s all }` zoom-on-hover; `#ourProperty` priority strip (`padding: 80px 0 55px` at 1200, `128px 0 65px` ≥1560) with `.ourPropertSec` intro.
-- **`#Tagline .tagDtl`:** centred pull-quote — italic 700 22/28 → 32px at 1440 in `#814882` (Source Sans Pro), attribution line below; reusable for a mission quote on `/about` or testimonials band.
+- **`#Tagline .tagDtl`:** centred pull-quote - italic 700 22/28 → 32px at 1440 in `#814882` (Source Sans Pro), attribution line below; reusable for a mission quote on `/about` or testimonials band.
 - **`#videoSec`:** full-width video band; **`#aboutSec .dFlx`:** two-column "About us" with committee boxes (`.csrCommitteBox`) using `.btn.hoveranim` buttons; **`#sliderSec`:** Swiper image carousel inside container.
 - The `.jobPopup` enquiry modal is shared by CSR CTAs exactly as on company pages (§2.7).
 
@@ -783,7 +783,7 @@ These pages are out of scope for rebuild, but two templates are worth harvesting
 **Existing files to reuse as-is or lightly extend**
 - `Reveal` (`src/components/ui/Reveal.tsx`) for AOS fade-up on tiles/rows.
 - `SmartImage` (`src/components/ui/SmartImage.tsx`) + `Placeholder` for every photo (explicit `sizes`).
-- `.btn-sweep` (`globals.css:316–338`) for the hover sweep — no new animation code needed.
+- `.btn-sweep` (`globals.css:316–338`) for the hover sweep - no new animation code needed.
 - `LeadForm` (`src/components/forms/LeadForm.tsx`, compact variant, posts to `/api/leads`) inside `EnquiryModal`; consider adding optional Email/City/Requirement fields to match D'LIFE's modal inputs (keep consent, Turnstile, SLA line).
 - `Reveal`, `WaLink` etc. unchanged.
 - **Stop using on these five pages:** `CtaBand`, `SectionHeading` (eyebrow/uppercase), `ProcessSteps` (numeric circles), `ServiceCard`, `prose-gracewood` (about), `PageHero` with crumbs/eyebrow/description/buttons, yellow `brass` primary buttons, `whatsapp`/outline/ghost body buttons, `tone="dark"` Section, beige aside card.
@@ -791,7 +791,7 @@ These pages are out of scope for rebuild, but two templates are worth harvesting
 ### 9.2 CSS additions to `src/app/(frontend)/globals.css`
 
 ```css
-/* 1) D'LIFE gutters (see §2.1) — replaces current :root --page-gutter + .container-page rules */
+/* 1) D'LIFE gutters (see §2.1) - replaces current :root --page-gutter + .container-page rules */
 :root { --page-gutter: 1.25rem; }
 @media (min-width: 768px)  { :root { --page-gutter: 3.75rem; } }
 @media (min-width: 1441px) { :root { --page-gutter: 6.25rem; } }
@@ -823,12 +823,12 @@ These pages are out of scope for rebuild, but two templates are worth harvesting
 .dl-dots > li::before { content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: #814882; }
 .dl-dots--lg > li::before { width: 7px; height: 7px; top: 11px; }
 ```
-(Everything else can be expressed with Tailwind arbitrary variants using D'LIFE's own breakpoints `min-[468px]:`, `min-[576px]:`, `min-[768px]:`, `min-[992px]:`, `min-[1200px]:`, `min-[1441px]:` — these work out of the box in Tailwind v4.) Keep `.dl-banner-title em` for other pages until `PageHero` is migrated globally; do not break pages outside this scope.
+(Everything else can be expressed with Tailwind arbitrary variants using D'LIFE's own breakpoints `min-[468px]:`, `min-[576px]:`, `min-[768px]:`, `min-[992px]:`, `min-[1200px]:`, `min-[1441px]:` - these work out of the box in Tailwind v4.) Keep `.dl-banner-title em` for other pages until `PageHero` is migrated globally; do not break pages outside this scope.
 
 ### 9.3 Rollout order
 
 1. **Foundation:** gutter change + `DlButton`/`EnquiryModal` + `InnerBanner` + `DlHeading`; visual check at 1440 and 390 on one page.
-2. **`/design-and-build`** (`DlSplitRow`, `DesignSteps`) — highest-visibility page; validates inner banner, heading, button, modal.
+2. **`/design-and-build`** (`DlSplitRow`, `DesignSteps`) - highest-visibility page; validates inner banner, heading, button, modal.
 3. **`/services`** (`MosaicTiles`, `DlValueRow`).
 4. **`/services/[slug]`** (composition of 2 + 3).
 5. **`/about`** (`CompanyStepSlider`, `FactoryPhotoGrid`, comparison block, locations/support sections; replace `CmsPage` for about only).
@@ -854,7 +854,7 @@ These pages are out of scope for rebuild, but two templates are worth harvesting
 
 ---
 
-## 10. Appendix — evidence & measurement notes
+## 10. Appendix - evidence & measurement notes
 
 - **Screenshots:** `/tmp/pages/dlife-company-1440.png`, `dlife-design-build-1440.png`, `dlife-custom-made-1440.png`, `dlife-csr-1440.png`; ours `/tmp/pages/ours-company-1440.png` (`/about`), `ours-design-build-1440.png`, `ours-services-1440.png`, `ours-factory-1440.png`, `ours-service-1440.png`; mobile 390 set in `/tmp/pages390/` (`dlife-*`, `ours-*`).
 - **Computed-style dumps:** `/tmp/dlife/{company,design-and-build,custom-made,csr,procedures}-1440.json`, `/tmp/dlife/{company,design-and-build,custom-made}-390.json`; ours `/tmp/dlife/ours_{about,design-and-build,services,services_cnc-cutting,factory}-{1440,390}.json`.
@@ -862,11 +862,11 @@ These pages are out of scope for rebuild, but two templates are worth harvesting
 - **CSS queries:** `/tmp/dlife-all.css` parsed with media context via `/tmp/cssq.py` (cache `/tmp/dlife-rules-unique.json`). Key selectors used: `.container`, `#InnerBanner`, `.HeadingSec`, `.companyPage *`, `.designPage *`, `.customHomePage *`, `.procedurePage *`, `.SignaturePage *`, `.jobPopup *`, `button[type=submit], .btn, .MainBtn`, `.hoveranim`.
 - **Key measured facts to remember:**
   - D'LIFE company total height 5511 @1440 vs ours 2799; design-and-build 3820 vs 4121; custom-made 4240 vs services 3068; service detail 3743; factory 3828. Mobile: 7236 vs 4410; 5511 vs 6145; 5316 vs 5309; 6021; 7172.
-  - D'LIFE live-page JS gaps: `#implementThumbSplide`/`#implementMainSplide` not initialised (no `.is-initialized`), `.CompletionSteps.owl-carousel` `display:none` (0×0) — both blank in screenshots; implement the CSS-specified working widgets.
-  - D'LIFE `#InteriorSec .Ritsec .infoBx` has `height:230px; overflow:auto` between 1360–1550px (inner scroll) — deliberate CSS but poor UX; ship unclipped text.
-  - D'LIFE `#FactorySection .imgListing` is empty on the live company page (section 399px tall); CSS defines a 2-col tall photo grid (560px cells at 1200–1440, 10px gaps) — populate on Gracewood.
+  - D'LIFE live-page JS gaps: `#implementThumbSplide`/`#implementMainSplide` not initialised (no `.is-initialized`), `.CompletionSteps.owl-carousel` `display:none` (0×0) - both blank in screenshots; implement the CSS-specified working widgets.
+  - D'LIFE `#InteriorSec .Ritsec .infoBx` has `height:230px; overflow:auto` between 1360–1550px (inner scroll) - deliberate CSS but poor UX; ship unclipped text.
+  - D'LIFE `#FactorySection .imgListing` is empty on the live company page (section 399px tall); CSS defines a 2-col tall photo grid (560px cells at 1200–1440, 10px gaps) - populate on Gracewood.
   - Ours `/about` is CMS-driven (`pages` slug `about`, Lexical content) via `CmsPage`; `/services` and `/services/[slug]` are data-driven via `getServices()`/`getServiceBySlug()`; `/factory` has `MACHINES` + `factoryAlbum`.
-  - Gracewood font weights loaded: Roboto 300/400/500/700/900 (`src/app/(frontend)/layout.tsx:14–20`) — covers all D'LIFE weights (300, 500, 700, 900).
+  - Gracewood font weights loaded: Roboto 300/400/500/700/900 (`src/app/(frontend)/layout.tsx:14–20`) - covers all D'LIFE weights (300, 500, 700, 900).
 
 
 

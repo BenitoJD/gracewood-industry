@@ -8,63 +8,50 @@ import { cn } from '@/lib/format'
 import { Logo } from './Logo'
 
 export type HeaderRoom = { name: string; slug: string; tagline?: string | null }
-export type HeaderLocation = { city: string; slug: string; state?: string | null; phone?: string | null }
-
+export type HeaderPackage = { title: string; slug: string; bhk: string; offerPrice: number }
 export type HeaderProps = {
+  siteName: string
   phone: string
   phoneE164: string
+  whatsappHref: string
+  email: string
+  hours: string
+  addressLines: string[]
   tickerCities: string[]
+  mapsUrl: string
   rooms: HeaderRoom[]
-  locations: HeaderLocation[]
+  packages: HeaderPackage[]
 }
 
 const WHAT_WE_DO_LINKS = [
-  { label: 'Customized Interiors', href: '/products' },
-  { label: 'Design and Build', href: '/design-and-build' },
+  { label: 'What We Machine', href: '/products' },
+  { label: 'How Job Work Works', href: '/design-and-build' },
 ]
 
 /** D'LIFE `.deskCatDropdown` (#Cat0): 6-row white 225px utility list under the desktop hamburger. */
 const DESKTOP_UTILITY_LINKS = [
-  { label: 'Instant Estimate', href: '/estimate' },
-  { label: 'Style Quiz', href: '/style-quiz' },
-  { label: 'Referral Programme', href: '/referrals' },
+  { label: 'Instant Job Estimate', href: '/estimate' },
+  { label: 'Finish Finder', href: '/style-quiz' },
+  { label: 'Trade Partners', href: '/referrals' },
   { label: 'Testimonials', href: '/testimonials' },
-  { label: "FAQ's", href: '/faq' },
+  { label: 'FAQs', href: '/faq' },
   { label: 'Careers', href: '/careers' },
 ]
 
-const PRODUCT_ORDER = ['kitchen', 'bedroom', 'dining-room', 'living-room', 'decorative-units', 'kids-room']
-
-/**
- * Gracewood's factory/service-area ticker. The CMS fallback historically holds only the two
- * seed cities; we top it up with real Gracewood service towns so the top strip wraps at
- * 992–1339px exactly like D'LIFE's long city ticker (and stays one line from 1340px).
- */
-const TICKER_FALLBACK = [
-  'Nagercoil',
-  'Kanyakumari',
-  'Tirunelveli',
-  'Thiruvananthapuram',
-  'Suchindram',
-  'Kottar',
-  'Thovalai',
-  'Vallioor',
-  'Nanguneri',
-  'Parassala',
+const PRODUCT_ORDER = [
+  'kitchen-components',
+  'wardrobe-components',
+  'furniture-parts',
+  'shutters-doors',
+  'feature-panels',
+  'drawer-hardware-parts',
 ]
+
+const TICKER_FALLBACK = ['Chettikulam, Nagercoil', 'Factory & Pickup Point', 'Mon–Sat · 9:00 AM – 7:00 PM', 'Pickup or delivery at actuals']
 
 function buildTickerCities(cities: string[]) {
   const base = cities.map((c) => c.trim()).filter(Boolean)
-  if (base.length > 2) return base
-  const merged = [...base]
-  for (const city of TICKER_FALLBACK) {
-    if (!merged.some((x) => x.toLowerCase() === city.toLowerCase())) merged.push(city)
-  }
-  return merged
-}
-
-function shortCity(city: string) {
-  return city.trim().toLowerCase() === 'thiruvananthapuram' ? 'Trivandrum' : city
+  return base.length ? base.slice(0, 6) : TICKER_FALLBACK
 }
 
 /** Routes that start with a plain white header instead of an image banner. Everything else starts with PageHero or the home hero. */
@@ -147,26 +134,10 @@ function HeaderHamburger({
   )
 }
 
-function prettyPhone(raw: string | null | undefined, fallback: string) {
-  if (!raw) return fallback
-  const d = raw.replace(/\D/g, '')
-  if (d.length === 12 && d.startsWith('91')) return `+91 ${d.slice(2, 7)} ${d.slice(7)}`
-  if (d.length === 10) return `+91 ${d.slice(0, 5)} ${d.slice(5)}`
-  return raw
-}
-
-function telHref(raw: string | null | undefined, fallback: string) {
-  if (!raw) return fallback
-  const d = raw.replace(/\D/g, '')
-  if (d.length === 10) return `+91${d}`
-  if (d.length >= 11) return `+${d}`
-  return fallback
-}
-
-type MenuId = 'wwd' | 'products' | 'locations'
+type MenuId = 'wwd' | 'products'
 
 export function HeaderClient(props: HeaderProps) {
-  const { phone, phoneE164, rooms, locations, tickerCities } = props
+  const { phone, phoneE164, rooms, tickerCities, addressLines, hours, mapsUrl } = props
   const [open, setOpen] = useState(false)
   const [drawerMounted, setDrawerMounted] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -194,7 +165,7 @@ export function HeaderClient(props: HeaderProps) {
 
   const onHero = !scrolled && hasHero
   const lightText = onHero
-  const navText = lightText ? 'text-white' : scrolled ? 'text-black' : 'text-[#4c4c4c]'
+  const navText = lightText ? 'text-white' : scrolled ? 'text-black' : 'text-[#4a4038]'
 
   const openDrawer = (opener?: HTMLElement | null) => {
     drawerOpenerRef.current = opener ?? (document.activeElement as HTMLElement | null)
@@ -364,7 +335,7 @@ export function HeaderClient(props: HeaderProps) {
   const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href + '/'))
   const whatWeDoActive = pathname === '/products' || pathname === '/design-and-build' || pathname.startsWith('/design-and-build/')
   const productsActive = pathname.startsWith('/products/')
-  const locationsActive = pathname.startsWith('/locations') || pathname.startsWith('/showrooms')
+  const visitActive = pathname.startsWith('/locations') || pathname.startsWith('/showrooms')
 
   const tickerList = buildTickerCities(tickerCities)
   const citiesText = tickerList.length ? tickerList.map((c) => c.toUpperCase()).join(' - ') : TICKER_FALLBACK.join(' - ').toUpperCase()
@@ -382,13 +353,6 @@ export function HeaderClient(props: HeaderProps) {
     for (const r of rooms) if (!used.has(r.slug)) ordered.push(r)
     return ordered
   })()
-
-  const groupedLocations = locations.reduce<Record<string, HeaderLocation[]>>((acc, l) => {
-    const key = l.state || 'Tamil Nadu'
-    acc[key] = acc[key] || []
-    acc[key].push(l)
-    return acc
-  }, {})
 
   const menuOpen = (id: MenuId) => pinnedMenu === id || hoverMenu === id
   const utilityVisible = utilityPinned || utilityHover
@@ -486,18 +450,18 @@ export function HeaderClient(props: HeaderProps) {
   const triggerItemCls =
     'relative inline-flex items-center whitespace-nowrap uppercase leading-[normal] transition-colors duration-300 px-[7px] py-[18px] min-[1200px]:px-[10px] min-[1200px]:py-[20px] min-[1340px]:px-[12px] min-[1441px]:px-4 min-[1551px]:px-4 min-[1681px]:px-5 min-[1760px]:px-[25px] min-[1760px]:py-[22px]'
   const panelCls =
-    'invisible pointer-events-none absolute top-full z-50 translate-y-[13px] bg-white normal-case tracking-normal text-[#212529] opacity-0 transition-all duration-300'
+    'invisible pointer-events-none absolute top-full z-50 translate-y-[13px] bg-white normal-case tracking-normal text-[#241c16] opacity-0 transition-all duration-300'
   const panelOpenCls = 'visible pointer-events-auto translate-y-0 opacity-100'
   const dropLinkCls =
-    'block border-b border-[#e3e3e3] px-5 py-[15px] text-[14px] font-medium uppercase leading-[normal] text-black transition-colors duration-300 last:border-b-0 hover:bg-[#814882] hover:text-white'
+    'block border-b border-[#e3e3e3] px-5 py-[15px] text-[14px] font-medium uppercase leading-[normal] text-black transition-colors duration-300 last:border-b-0 hover:bg-[#1f3d30] hover:text-white'
 
   return (
     <>
       <header
         className={cn(
           'inset-x-0 top-0 z-[60] w-full transition-[background-color,box-shadow,color] duration-300',
-          scrolled ? 'fixed max-[991px]:bg-[#814882] min-[992px]:bg-white max-[467px]:h-0 max-[467px]:overflow-hidden' : 'absolute',
-          !scrolled && (onHero ? 'bg-transparent text-white' : 'bg-white text-[#4c4c4c]'),
+          scrolled ? 'fixed max-[991px]:bg-[#1f3d30] min-[992px]:bg-white max-[467px]:h-0 max-[467px]:overflow-hidden' : 'absolute',
+          !scrolled && (onHero ? 'bg-transparent text-white' : 'bg-white text-[#4a4038]'),
           scrolled && 'header-sticky-in shadow-[0_0_25px_rgba(0,0,0,0.1)]',
         )}
       >
@@ -518,7 +482,7 @@ export function HeaderClient(props: HeaderProps) {
           {/* D'LIFE .LogoSec: white mobile block with purple wordmark; purple desktop block with white wordmark */}
           <div
             className={cn(
-              'flex shrink-0 items-center justify-center bg-white transition-[width,height] duration-300 min-[992px]:self-stretch min-[992px]:bg-[#814882]',
+              'gw-header-logo flex shrink-0 items-center justify-center bg-white transition-[width,height] duration-300 min-[992px]:self-stretch min-[992px]:bg-[#1f3d30]',
               scrolled
                 ? 'h-[75px] w-[160px] min-[769px]:h-[80px] min-[769px]:w-[170px] min-[992px]:h-auto min-[992px]:w-[130px] min-[1200px]:w-[160px] min-[1441px]:w-[200px] max-[467px]:hidden'
                 : 'h-[84px] w-[152px] min-[576px]:h-[95px] min-[576px]:w-[175px] min-[992px]:h-auto min-[992px]:w-[130px] min-[1200px]:w-[160px] min-[1441px]:w-[200px]',
@@ -548,7 +512,7 @@ export function HeaderClient(props: HeaderProps) {
           <div className="flex min-w-0 flex-1 flex-col">
             {/* Mobile: 60px purple strip with hamburger flush to the right edge */}
             {!scrolled ? (
-              <div className="ml-auto hidden h-[84px] w-[60px] items-center justify-center bg-[#814882] min-[468px]:flex min-[576px]:h-[95px] min-[992px]:hidden">
+              <div className="gw-header-burger-strip ml-auto hidden h-[84px] w-[60px] items-center justify-center bg-[#1f3d30] min-[468px]:flex min-[576px]:h-[95px] min-[992px]:hidden">
                 <HeaderHamburger
                   className="text-white"
                   open={false}
@@ -558,7 +522,7 @@ export function HeaderClient(props: HeaderProps) {
                 />
               </div>
             ) : (
-              <div className="ml-auto flex h-[75px] w-[60px] items-center justify-center bg-[#814882] min-[769px]:h-[80px] min-[992px]:hidden max-[467px]:hidden">
+              <div className="gw-header-burger-strip ml-auto flex h-[75px] w-[60px] items-center justify-center bg-[#1f3d30] min-[769px]:h-[80px] min-[992px]:hidden max-[467px]:hidden">
                 <HeaderHamburger
                   className="text-white"
                   open={false}
@@ -574,7 +538,7 @@ export function HeaderClient(props: HeaderProps) {
               <div
                 className={cn(
                   'hidden min-h-[41px] items-center justify-end border-b px-0 py-[7px] text-[14px] min-[992px]:flex min-[1551px]:text-[15px]',
-                  lightText ? 'border-white/20 text-white' : 'border-[#e5e5e5] text-[#4c4c4c]',
+                  lightText ? 'border-white/20 text-white' : 'border-[#e9e0d3] text-[#4a4038]',
                 )}
               >
                 <p className="m-0 min-w-0 uppercase leading-[26px]">{citiesText}</p>
@@ -599,10 +563,10 @@ export function HeaderClient(props: HeaderProps) {
                     onClick={toggleCall}
                     className={cn(
                       'flex h-[25px] items-center transition-colors duration-300',
-                      lightText ? 'text-white' : 'text-[#4c4c4c]',
+                      lightText ? 'text-white' : 'text-[#4a4038]',
                     )}
                   >
-                    <span className="mr-2.5 grid size-[25px] place-items-center rounded-full bg-[#814882]">
+                    <span className="mr-2.5 grid size-[25px] place-items-center rounded-full bg-[#1f3d30]">
                       <Phone className="size-[11px] fill-white text-white" aria-hidden="true" />
                     </span>
                     <span className="text-[14px] uppercase leading-none min-[1551px]:text-[15px]">Call Now</span>
@@ -610,28 +574,31 @@ export function HeaderClient(props: HeaderProps) {
                   <div
                     id="header-callnow-panel"
                     className={cn(
-                      'absolute right-0 top-full z-50 w-[195px] origin-top rounded-[6px] border border-black/[0.176] bg-white px-[15px] py-3 text-[10px] font-normal leading-[normal] text-[#212529] transition-all duration-300',
+                      'absolute right-0 top-full z-50 w-[252px] origin-top rounded-[6px] border border-black/[0.176] bg-white px-[16px] py-3.5 text-[11px] font-normal leading-[17px] text-[#241c16] shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300',
                       callVisible ? 'visible pointer-events-auto translate-y-0 opacity-100' : 'invisible pointer-events-none translate-y-[13px] opacity-0',
                     )}
                   >
-                    {(locations.length ? locations : []).map((l) => (
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#1f3d30]">
+                      Nagercoil factory &amp; pickup point
+                    </p>
+                    <a
+                      href={`tel:${phoneE164}`}
+                      onClick={dismissCall}
+                      className="mt-1.5 block text-[14px] font-medium leading-[20px] text-[#241c16] transition-colors hover:text-[#1f3d30]"
+                    >
+                      {phone}
+                    </a>
+                    <p className="mt-1.5 text-[10px] leading-[15px] text-[#4a4038]">{addressLines.slice(0, 2).join(', ')}</p>
+                    <p className="mt-1 text-[10px] leading-[15px] text-[#6e665c]">{hours}</p>
+                    {mapsUrl ? (
                       <a
-                        key={l.slug}
-                        href={`tel:${telHref(l.phone, phoneE164)}`}
+                        href={mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         onClick={dismissCall}
-                        className="mb-[5px] flex items-center text-[10px] font-normal leading-[normal] text-[#212529] transition-colors last:mb-0 hover:bg-[#f8f9fa] hover:text-[#212529]"
+                        className="mt-2 inline-flex text-[10px] font-medium uppercase tracking-[0.08em] text-[#1f3d30] hover:underline"
                       >
-                        <span className="min-w-[80px] shrink-0 pr-[5px] font-normal uppercase">{shortCity(l.city)}</span>
-                        <span className="whitespace-nowrap">{prettyPhone(l.phone, phone)}</span>
-                      </a>
-                    ))}
-                    {!locations.length ? (
-                      <a
-                        href={`tel:${phoneE164}`}
-                        onClick={dismissCall}
-                        className="block text-[10px] font-normal leading-[normal] text-[#212529] hover:bg-[#f8f9fa] hover:text-[#212529]"
-                      >
-                        {phone}
+                        Get directions →
                       </a>
                     ) : null}
                   </div>
@@ -639,7 +606,7 @@ export function HeaderClient(props: HeaderProps) {
               </div>
             ) : null}
 
-            {/* Desktop navigation: 992px ladder — 13/15/17/16/18/19/20px with padding-driven row heights */}
+            {/* Desktop navigation: 992px ladder - 13/15/17/16/18/19/20px with padding-driven row heights */}
             <nav
               aria-label="Primary"
               className={cn(
@@ -682,7 +649,7 @@ export function HeaderClient(props: HeaderProps) {
                   onClick={() => toggleMenu('wwd')}
                   className={cn(triggerItemCls, navText)}
                 >
-                  What We Do
+                  Job Work
                   <DlChevron className={cn('ml-[6px] min-[1200px]:ml-[10px]', menuOpen('wwd') && 'rotate-180')} />
                   <span className="dl-nav-underline" data-active={whatWeDoActive ? 'true' : 'false'} aria-hidden="true" />
                 </button>
@@ -712,7 +679,7 @@ export function HeaderClient(props: HeaderProps) {
                   onClick={() => toggleMenu('products')}
                   className={cn(triggerItemCls, navText)}
                 >
-                  Products
+                  Components
                   <DlChevron className={cn('ml-[6px] min-[1200px]:ml-[10px]', menuOpen('products') && 'rotate-180')} />
                   <span className="dl-nav-underline" data-active={productsActive ? 'true' : 'false'} aria-hidden="true" />
                 </button>
@@ -730,7 +697,7 @@ export function HeaderClient(props: HeaderProps) {
                 aria-current={isActive('/offers') ? 'page' : undefined}
                 className={cn(triggerWrapCls, triggerItemCls, navText)}
               >
-                Offers
+                Packages
                 <span className="dl-nav-underline" data-active={isActive('/offers') ? 'true' : 'false'} aria-hidden="true" />
               </Link>
 
@@ -743,70 +710,21 @@ export function HeaderClient(props: HeaderProps) {
                 <span className="dl-nav-underline" data-active={isActive('/gallery') ? 'true' : 'false'} aria-hidden="true" />
               </Link>
 
-              <div
-                data-gw-menu-root
-                data-open={menuOpen('locations')}
-                className={triggerWrapCls}
-                onMouseEnter={() => enterMenu('locations')}
-                onMouseLeave={() => leaveMenu('locations')}
-                onBlur={onMenuWrapperBlur}
+              <Link
+                href="/locations"
+                aria-current={visitActive ? 'page' : undefined}
+                className={cn(triggerWrapCls, triggerItemCls, navText)}
               >
-                <button
-                  type="button"
-                  aria-haspopup="true"
-                  aria-expanded={menuOpen('locations')}
-                  aria-controls="desk-menu-locations"
-                  aria-current={locationsActive ? 'true' : undefined}
-                  onClick={() => toggleMenu('locations')}
-                  className={cn(triggerItemCls, navText)}
-                >
-                  Locations
-                  <DlChevron className={cn('ml-[6px] min-[1200px]:ml-[10px]', menuOpen('locations') && 'rotate-180')} />
-                  <span className="dl-nav-underline" data-active={locationsActive ? 'true' : 'false'} aria-hidden="true" />
-                </button>
-                <div
-                  id="desk-menu-locations"
-                  className={cn(
-                    panelCls,
-                    'left-auto right-0 w-[600px] max-w-[calc(100vw-24px)] p-5',
-                    menuOpen('locations') && panelOpenCls,
-                  )}
-                >
-                  <div className="grid grid-cols-4 gap-0">
-                    {Object.entries(groupedLocations).map(([state, list]) => (
-                      <div key={state} className="min-w-0">
-                        <p className="mb-[6px] text-[16px] font-bold uppercase leading-[19px] text-[#555]">{state}</p>
-                        <div>
-                          {list.map((l) => (
-                            <Link
-                              key={l.slug}
-                              href={`/locations/${l.slug}`}
-                              onClick={dismissMenus}
-                              className="block py-[6px] text-[13px] font-normal uppercase leading-[normal] text-black transition-colors duration-300 hover:text-[#814882]"
-                            >
-                              {l.city}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                    {locations.length === 0 ? (
-                      <div className="min-w-0">
-                        <Link href="/locations" className={dropLinkCls} onClick={dismissMenus}>
-                          All locations
-                        </Link>
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
+                Visit
+                <span className="dl-nav-underline" data-active={visitActive ? 'true' : 'false'} aria-hidden="true" />
+              </Link>
 
               <Link
                 href="/blog"
                 aria-current={isActive('/blog') ? 'page' : undefined}
                 className={cn(triggerWrapCls, triggerItemCls, navText)}
               >
-                Blogs
+                Guides
                 <span className="dl-nav-underline" data-active={isActive('/blog') ? 'true' : 'false'} aria-hidden="true" />
               </Link>
 
@@ -834,7 +752,7 @@ export function HeaderClient(props: HeaderProps) {
               >
                 <HeaderHamburger
                   variant="desktop"
-                  className={cn(lightText ? 'text-white' : scrolled ? 'text-black' : 'text-[#814882]')}
+                  className={cn(lightText ? 'text-white' : scrolled ? 'text-black' : 'text-[#1f3d30]')}
                   open={false}
                   expanded={utilityVisible}
                   ariaControls="desk-utility-panel"
@@ -878,7 +796,7 @@ export function HeaderClient(props: HeaderProps) {
           id="gw-mobile-drawer"
           inert={!open}
           style={{ transform: open ? 'translateX(0)' : 'translateX(-100%)', transition: 'transform 0.3s ease-out' }}
-          className="absolute inset-y-0 left-0 flex w-[calc(100vw-60px)] flex-col overflow-hidden bg-[#814882] text-white"
+          className="absolute inset-y-0 left-0 flex w-[calc(100vw-60px)] flex-col overflow-hidden bg-[#1f3d30] text-white"
         >
           <button
             ref={drawerCloseRef}
@@ -914,15 +832,15 @@ export function HeaderClient(props: HeaderProps) {
               <MobileLink href="/about" onNavigate={closeDrawer}>
                 Company
               </MobileLink>
-              <MobileGroup title="What We Do" href="/design-and-build" onNavigate={closeDrawer} links={WHAT_WE_DO_LINKS} />
+              <MobileGroup title="Job Work" href="/design-and-build" onNavigate={closeDrawer} links={WHAT_WE_DO_LINKS} />
               <MobileGroup
-                title="Products"
+                title="Components"
                 href="/products"
                 onNavigate={closeDrawer}
                 links={orderedRooms.map((r) => ({ label: r.name, href: `/products/${r.slug}` }))}
               />
               <MobileLink href="/offers" onNavigate={closeDrawer}>
-                Offers
+                Packages
               </MobileLink>
               <MobileLink href="/gallery" onNavigate={closeDrawer}>
                 Gallery
@@ -930,18 +848,12 @@ export function HeaderClient(props: HeaderProps) {
               <MobileLink href="/testimonials" onNavigate={closeDrawer} className="min-[991px]:hidden">
                 Testimonials
               </MobileLink>
-              <MobileGroup
-                title="Locations"
-                href="/locations"
-                onNavigate={closeDrawer}
-                links={[
-                  { label: 'All Locations', href: '/locations' },
-                  ...locations.map((l) => ({ label: `Interiors in ${l.city}`, href: `/locations/${l.slug}` })),
-                ]}
-              />
-              <MobileGroup title="More" href="/estimate" onNavigate={closeDrawer} links={DESKTOP_UTILITY_LINKS} />
+              <MobileLink href="/locations" onNavigate={closeDrawer}>
+                Factory &amp; Pickup Point
+              </MobileLink>
+              <MobileGroup title="Quick Links" href="/estimate" onNavigate={closeDrawer} links={DESKTOP_UTILITY_LINKS} />
               <MobileLink href="/blog" onNavigate={closeDrawer}>
-                Blogs
+                Guides
               </MobileLink>
               <MobileLink href="/contact" onNavigate={closeDrawer}>
                 Contact
@@ -1008,7 +920,7 @@ function MobileGroup({
             key={l.href}
             href={l.href}
             onClick={onNavigate}
-            className="block px-[50px] py-[5px] text-[14px] font-normal uppercase leading-[normal] text-white transition-colors hover:bg-[#814882] hover:text-white"
+            className="block px-[50px] py-[5px] text-[14px] font-normal uppercase leading-[normal] text-white transition-colors hover:bg-[#1f3d30] hover:text-white"
           >
             {l.label}
           </Link>

@@ -1,11 +1,11 @@
-# 14 · Responsive & breakpoint visual consistency — D'LIFE Interiors vs Gracewood Industry (v2)
+# 14 · Responsive & breakpoint visual consistency - D'LIFE Interiors vs Gracewood Industry (v2)
 
 **Snapshot:** 2026-12-19 09:05 IST · **Mode:** analysis only (no source files modified by this audit)
 **Audit target:** `http://localhost:3000` (next dev) vs live `https://dlifeinteriors.com`
 **Widths:** 360, 390, 430, 576, 768, 992, 1024, 1200, 1280, 1366, 1440, 1600, 1920 px
-**Artifacts:** `/tmp/audit2/` — Playwright screenshots (`our-*`, `ref-*`, `full-*`, `defect-*`) and raw metrics (`ours-measure.json` = 468 runs / 36 routes × 13 widths; `dlife-measure.json` = 338 runs / 26 templates × 13 widths; `probe-final.out`, `probe-2.out`, `defect-contact-1200-mosaic.jpg`).
+**Artifacts:** `/tmp/audit2/` - Playwright screenshots (`our-*`, `ref-*`, `full-*`, `defect-*`) and raw metrics (`ours-measure.json` = 468 runs / 36 routes × 13 widths; `dlife-measure.json` = 338 runs / 26 templates × 13 widths; `probe-final.out`, `probe-2.out`, `defect-contact-1200-mosaic.jpg`).
 
-> **Snapshot caveat.** The worktree was edited concurrently while this audit ran. Page/hero/chrome metrics were captured 08:12–08:30 IST. `Footer.tsx`/`FooterAccordion.tsx` changed at 08:36–08:42 and were re-probed at 08:50; `HeaderClient.tsx` changed at 09:00 (desktop utility dropdown) and `globals.css` was touched at 09:01; `CompletionSteps.tsx` got new icons at 08:57 (its responsive classes are unchanged); offers components changed at 09:02. Findings below were re-checked against the current files where they could have been affected. A sibling Markdown artifact temporarily introduced an unresolved Tailwind background candidate at 09:00 and broke dev CSS; the final `full-*` captures at 09:00 that are tiny error frames were discarded. No audit screenshot or metric quoted below comes from those frames. **Do not put literal Tailwind URL utility tokens in Markdown docs** — Tailwind scans `docs/` too.
+> **Snapshot caveat.** The worktree was edited concurrently while this audit ran. Page/hero/chrome metrics were captured 08:12–08:30 IST. `Footer.tsx`/`FooterAccordion.tsx` changed at 08:36–08:42 and were re-probed at 08:50; `HeaderClient.tsx` changed at 09:00 (desktop utility dropdown) and `globals.css` was touched at 09:01; `CompletionSteps.tsx` got new icons at 08:57 (its responsive classes are unchanged); offers components changed at 09:02. Findings below were re-checked against the current files where they could have been affected. A sibling Markdown artifact temporarily introduced an unresolved Tailwind background candidate at 09:00 and broke dev CSS; the final `full-*` captures at 09:00 that are tiny error frames were discarded. No audit screenshot or metric quoted below comes from those frames. **Do not put literal Tailwind URL utility tokens in Markdown docs** - Tailwind scans `docs/` too.
 
 ---
 
@@ -19,7 +19,7 @@
 6. **Only two banner systems are exact:** `ProductBanner` hub/category (`428/745` → `1920/670` at 468) and `OffersBanner`, plus the `1366/621` subcategory ratio, match D'LIFE's measured heights at all 13 widths. `ProductBanner` captions still miss the 468 (`20/26`) and 768 (`29/36`) typography steps; `PageHero` and `HeroSlider` do not match.
 7. **Real horizontal overflow exists on `/contact` at 1200 px** (37 px clipped; `bodySW 1237`), caused by `MosaicGallery` fixed children `796 + 6 + 375 = 1177 px` inside a 1080 px content box. From 1237–1296 px the mosaic overflows its container (up to 97 px) and at 1366/1440 it still exceeds the 1171 px parent by 6 px. Everything else in the 468-run sweep had `document.scrollWidth <= viewport`; the `about@576` `bodySW 579` is only a clipped negative-margin scroller (docSW 576) and not scrollable.
 8. **Fixed/mobile chrome collides with content.** At 360–430 the right fixed rail sits **84 px higher** than D'LIFE and is 10 px wider (49 vs 39 px), covering body copy on white-header pages and footer phone numbers. At 1024–1440 the desktop rail is 37 px higher than D'LIFE and its `Free Estimate` button covers the product intro paragraph, third home package card, contact intro copy, project sidebar scope card, estimate summary disclaimer, and footer Quick Links at 1024. D'LIFE's rail is also overlay-based, but our offset/size makes the collisions earlier and more frequent.
-9. **Hydration layout shift on mobile:** `GalleryGrid` server-renders **16 tiles** (`useState(true)` desktop default) then collapses to **6** after hydration. Measured at 390×844: 16 tiles / section 6905 px at DOMContentLoaded and through +600 ms, then 6 tiles / section 4220 px at hydration (~2.1 s in dev) — a **2685 px** collapse. `TestimonialCarousel` similarly defaults to 6-up on first render.
+9. **Hydration layout shift on mobile:** `GalleryGrid` server-renders **16 tiles** (`useState(true)` desktop default) then collapses to **6** after hydration. Measured at 390×844: 16 tiles / section 6905 px at DOMContentLoaded and through +600 ms, then 6 tiles / section 4220 px at hydration (~2.1 s in dev) - a **2685 px** collapse. `TestimonialCarousel` similarly defaults to 6-up on first render.
 10. **Tap targets:** 10×10 px carousel dots, 18 px-high `Read more..`, 26 px social circles, 30×30 rail icons and 13px/18px-high footer links. After desktop footer expansion every page has 32–35 visible controls under 24 px high. D'LIFE's reference has the same small dots/links, so this is an accessibility-hardening delta rather than pure parity.
 
 ### Priority counts
@@ -47,7 +47,7 @@
 ### D'LIFE's own responsive caveats (do not copy the breakage)
 
 - D'LIFE writes several breakpoints as inclusive `max-width: 992px` / `max-width: 576px` / `max-width: 468px` while also using `min-width: 992px`. At **exactly 992 px** both sets apply and later mobile rules win. Measured at 992: header collapses to a **52 px** compact strip with no ticker/hamburger (`ref-home-992.jpg`), products hub mosaic disappears below the intro (`ref-products-992.jpg`), product-room page height balloons to 12,190 px, blog index drops its desktop grid. **The intended ladder is still 468/576/768/992/1200/1441**; implement it with clean `min-width` steps and use `max-width: 991px` (not 992) for "below" rules.
-- At **1024–1280 px** D'LIFE's long city ticker wraps to two lines and pushes the header to **118–125 px** (measured 118 @1024, 125 @1200/1280; back to 101 @1366, 102 @1600, 109 @1920). Our truncated single-line ticker/101 px header is an intentional improvement — keep it.
+- At **1024–1280 px** D'LIFE's long city ticker wraps to two lines and pushes the header to **118–125 px** (measured 118 @1024, 125 @1200/1280; back to 101 @1366, 102 @1600, 109 @1920). Our truncated single-line ticker/101 px header is an intentional improvement - keep it.
 - D'LIFE's `Owl Carousel` sections (`PackageOff` packages at some widths, `customerSec`, process carousel, blogs slider) are not initialised in headless Nitro, so **D'LIFE total page heights for carousel sections are unreliable**; use its CSS rules and 1024+ rendered grids (which are present for gallery/blog/products/testimonials/FAQ) plus reference screenshots. Structural/CSS facts below are from the bundled stylesheet and measured static boxes.
 - D'LIFE `#InnerBanner` uses `<picture>` with source media `(min-width: 468px)`; the ratio switch happens at **468**, not 576. `576` is the caption/typography step. This was confirmed live at 468/500/575 (gallery 163.3/174.5/200.6 px).
 
@@ -65,10 +65,10 @@
 | Contact | 428×745 | 960×351 | 626.6 | 678.8 | 748.5 | 210.9 | 281.2 | 363.2 | 374.9 | 439.4 | 527.3 | 703.0 |
 | About | 428×746 | 1280×477 | 626.0 | 678.2 | 747.7 | 214.8 | 286.4 | 369.9 | 381.8 | 447.5 | 537.0 | 716.0 |
 | Location / city | 750×1400 | 1920×670 | 672.0 | 728.0 | 802.7 | 201.0 | 268.0 | 346.2 | 357.3 | 418.8 | 502.5 | 670.0 |
-| Product subcategory (`L-shape kitchen`, etc.) | 1366×621 at **all** widths | — | 163.7 | 177.3 | 195.5 | 261.8 | 349.1 | 451.0 | 465.5 | 545.5 | 654.6 | 872.8 |
-| Careers / Jobs | 1920×800 at **all** widths | — | 150.0 | 162.5 | 179.2 | 240.0 | 320.0 | 413.3 | 426.7 | 500.0 | 600.0 | 800.0 |
-| Product model / post / testimonial detail / thank-you | **no banner** | — | — | — | — | — | — | — | — | — | — | — |
-| Referrals / platinum landing | full viewport (`svh`) | — | — | — | — | — | — | — | — | — | — | — |
+| Product subcategory (`L-shape kitchen`, etc.) | 1366×621 at **all** widths | - | 163.7 | 177.3 | 195.5 | 261.8 | 349.1 | 451.0 | 465.5 | 545.5 | 654.6 | 872.8 |
+| Careers / Jobs | 1920×800 at **all** widths | - | 150.0 | 162.5 | 179.2 | 240.0 | 320.0 | 413.3 | 426.7 | 500.0 | 600.0 | 800.0 |
+| Product model / post / testimonial detail / thank-you | **no banner** | - | - | - | - | - | - | - | - | - | - | - |
+| Referrals / platinum landing | full viewport (`svh`) | - | - | - | - | - | - | - | - | - | - | - |
 
 \* D'LIFE's exact-992 glitch aside; clean 992 height follows the same ratio (346.2 default, 484 home, 413.3 jobs).
 
@@ -77,8 +77,8 @@
 | Element | Base | 468 | 576 | 768 | 992 | 1200 | 1441 |
 |---|---|---|---|---|---|---|---|
 | Banner caption (hero, inner, product) | 26/32 (home caption 29/36) | **20/26** | 20/26 | **29/36** | **46/52** | **52/56** | 60/75 |
-| `.HeadingSec h1` / section H1 | 22/28 **700** | — | 28/34 **700** | 28/34 **700** | 34/38 **400** | 34/38 400 | 40/45 400 |
-| Body paragraph | 15/22 | — | 16/26 justified | 16/26 | 16/26 | 16/26 | 17/26 |
+| `.HeadingSec h1` / section H1 | 22/28 **700** | - | 28/34 **700** | 28/34 **700** | 34/38 **400** | 34/38 400 | 40/45 400 |
+| Body paragraph | 15/22 | - | 16/26 justified | 16/26 | 16/26 | 16/26 | 17/26 |
 | Home customer heading | 22 | 25 | 28 | 32 | **36** | **40** | 40 |
 | Home process heading | 22 | 28 | 30 | 30 | 30 | 40 | 40 |
 
@@ -108,24 +108,24 @@
 
 | Template | 360 | 390 | 430 | 576 | 768 | 992 | 1024 | 1200 | 1440 | 1920 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Home — D'LIFE** | 672 | 728 | 803 | 281 | 375 | 484 | 500 | 586 | 703 | 937 |
-| **Home — ours** | 728 | 728 | 728 | **728** | **728** | **728** | 500 | 586 | 703 | 937 |
+| **Home - D'LIFE** | 672 | 728 | 803 | 281 | 375 | 484 | 500 | 586 | 703 | 937 |
+| **Home - ours** | 728 | 728 | 728 | **728** | **728** | **728** | 500 | 586 | 703 | 937 |
 | Δ | +56 | 0 | −75 | **+447** | **+353** | **+244** | 0 | 0 | 0 | 0 |
-| **Default inner — D'LIFE** | 627 | 679 | 749 | 201 | 268 | 346 | 357 | 419 | 503 | 670 |
-| **PageHero default — ours** | **540** | **540** | **540** | **620** | **503** | **503** | **503** | **503** | 503 | **503** |
+| **Default inner - D'LIFE** | 627 | 679 | 749 | 201 | 268 | 346 | 357 | 419 | 503 | 670 |
+| **PageHero default - ours** | **540** | **540** | **540** | **620** | **503** | **503** | **503** | **503** | 503 | **503** |
 | Δ | −87 | −139 | −209 | **+419** | **+235** | **+157** | **+146** | **+84** | 0 | **−167** |
-| **Blog / FAQ — ours** (override) | 679 | 679 | 679 | 620 | 503 | 503 | 503 | 503 | 503 | 503 |
-| **Videos — ours** | 540 | 540 | 540 | 620 | 503 | 503 | 503 | 503 | 503 | 503 |
+| **Blog / FAQ - ours** (override) | 679 | 679 | 679 | 620 | 503 | 503 | 503 | 503 | 503 | 503 |
+| **Videos - ours** | 540 | 540 | 540 | 620 | 503 | 503 | 503 | 503 | 503 | 503 |
 | Δ vs D'LIFE video | +39 | −3 | −58 | +419 | +235 | +157 | +146 | +84 | 0 | −167 |
-| **Contact — ours vs D'LIFE** | 540/627 | 540/679 | 540/749 | 620/211 | 503/281 | 503/363 | 503/375 | 503/439 | 503/527 | 503/703 |
-| **About — ours vs D'LIFE** | 540/626 | 540/678 | 540/748 | 620/215 | 503/286 | 503/370 | 503/382 | 503/448 | 503/537 | 503/716 |
-| **Location-city — ours vs D'LIFE** | 540/672 | 540/728 | 540/803 | 620/201 | 503/268 | 503/346 | 503/357 | 503/419 | 503/503 | 503/670 |
-| **Careers plain — ours** | 163 | 163 | 163 | 163 | **600** | 600 | 600 | 600 | 600 | 600 |
-| Careers — D'LIFE | 150 | 163 | 179 | 240 | 320 | 413 | 427 | 500 | 600 | 800 |
+| **Contact - ours vs D'LIFE** | 540/627 | 540/679 | 540/749 | 620/211 | 503/281 | 503/363 | 503/375 | 503/439 | 503/527 | 503/703 |
+| **About - ours vs D'LIFE** | 540/626 | 540/678 | 540/748 | 620/215 | 503/286 | 503/370 | 503/382 | 503/448 | 503/537 | 503/716 |
+| **Location-city - ours vs D'LIFE** | 540/672 | 540/728 | 540/803 | 620/201 | 503/268 | 503/346 | 503/357 | 503/419 | 503/503 | 503/670 |
+| **Careers plain - ours** | 163 | 163 | 163 | 163 | **600** | 600 | 600 | 600 | 600 | 600 |
+| Careers - D'LIFE | 150 | 163 | 179 | 240 | 320 | 413 | 427 | 500 | 600 | 800 |
 | Δ | +13 | 0 | −16 | **−77** | **+280** | **+187** | **+173** | **+100** | 0 | **−200** |
-| **Offers / Products hub / Room — ours** | 627 | 679 | 749 | 201 | 268 | 346 | 357 | 419 | 503 | 670 |
+| **Offers / Products hub / Room - ours** | 627 | 679 | 749 | 201 | 268 | 346 | 357 | 419 | 503 | 670 |
 | Δ vs D'LIFE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Product-type subcategory — ours** | 164 | 177 | 196 | 262 | 349 | 451 | 466 | 546 | 655 | 873 |
+| **Product-type subcategory - ours** | 164 | 177 | 196 | 262 | 349 | 451 | 466 | 546 | 655 | 873 |
 | Δ vs D'LIFE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Take-aways: **ProductBanner (hub/category/subcategory) and OffersBanner are exact at every width.** All PageHero variants and the plain careers variant are wrong at 7–8 of 10 sampled widths. The banner jumps the wrong way at 468→768 (620 at 576, 503 at 768 while D'LIFE grows 201→268→346).
@@ -160,7 +160,7 @@ Header measurements:
 | 1441–1600 | 101, logo 200×101 | ✓ | 102 (200×102) | −1 |
 | 1920 | 101, 200×101 | ✓ | 109 (200×109, 20 px nav) | −8 minor |
 
-Our `--header-h` is **68 px below 380 px** (`globals.css:51`) while the logo cell is already 84 px; on white-header pages (`/offers/[slug]`, `/products/.../[model]`, `/blog/[slug]`, `/testimonials/[slug]`, `/thank-you`) `main` starts at y=68 under an 84 px header at 360 px — top **16 px** of the first block is painted behind the white header (measured `mainPT 68, headerH 84, firstSecY 68`; visible top crop on `product-model-360.jpg`). `--header-h` reaches 101 only at `@media 1024`, matching the late header switch.
+Our `--header-h` is **68 px below 380 px** (`globals.css:51`) while the logo cell is already 84 px; on white-header pages (`/offers/[slug]`, `/products/.../[model]`, `/blog/[slug]`, `/testimonials/[slug]`, `/thank-you`) `main` starts at y=68 under an 84 px header at 360 px - top **16 px** of the first block is painted behind the white header (measured `mainPT 68, headerH 84, firstSecY 68`; visible top crop on `product-model-360.jpg`). `--header-h` reaches 101 only at `@media 1024`, matching the late header switch.
 
 ### 3.3 Typography & H1 matrix (ours vs D'LIFE)
 
@@ -223,7 +223,7 @@ At 08:50 IST the current Footer ladder matches D'LIFE structurally:
 | 1440 | 660 / 330 / 330 | same | ✓ |
 | 1920 | 720 / 360 / 360 at x240, 960, 1320 (content 1440) | 860 / 430 / 430 at x100, 960, 1390 (content 1720) | **✗ container cap only** |
 
-Remaining footer issues are address fragmentation (`break-all` + fixed phone width at 576–1199) and rail overlay on the right column at 390/1024 — see P1/P2.
+Remaining footer issues are address fragmentation (`break-all` + fixed phone width at 576–1199) and rail overlay on the right column at 390/1024 - see P1/P2.
 
 ---
 
@@ -263,7 +263,7 @@ Legend: ✅ aligned · ⚠ parity/consistency defect · ❌ major breakdown.
 | 28 | Service detail `/services/cnc-cutting` | ❌ | PageHero wrong; mixed min-[992]/1200 plus `sm` at 640; CtaBand `lg` 1024; 992→1024 +371 and 1440→1600 +522 (scale jumps) |
 | 29 | Factory `/factory` | ❌ | PageHero wrong; body uses min-[992]/1200/1441 aligned; 992→1024 +350 from shared `lg` sections/CtaBand; 1440→1600 jumps scale |
 | 30 | Estimate `/estimate` | ❌ | PageHero 540/620/503 + rich hero copy/description/chips; D'LIFE `/one-minute-estimate/` has **no banner** and separate landing header; 9 `lg:` (Estimator grid line 175, sticky aside 396, page grids 130/146); 992→1024 −668 reflow; rail overlaps sticky disclaimer at 1440 |
-| 31 | Style Quiz `/style-quiz` | ❌ | PageHero 540/620/503 carries breadcrumbs + eyebrow + title + description + chips (fits now; would overflow at D'LIFE default 201 px @576 — keep a rich hero variant if product requires, but do not reuse D'LIFE's banner ladder for it); quiz `md` 768 grid fine |
+| 31 | Style Quiz `/style-quiz` | ❌ | PageHero 540/620/503 carries breadcrumbs + eyebrow + title + description + chips (fits now; would overflow at D'LIFE default 201 px @576 - keep a rich hero variant if product requires, but do not reuse D'LIFE's banner ladder for it); quiz `md` 768 grid fine |
 | 32 | Privacy `/privacy-policy` → `/privacy-policy/` | ❌ | ImageOnly PageHero fixed; D'LIFE has 627…670 ratio banner; legal prose ladder 15/22→16/26@576, paddings 576/992/1441 match D'LIFE; container 1920; 360 header var |
 | 33 | Terms `/terms` | ❌ | Same Legal/CmsPage shared; PageHero fixed even though legal content has sr-only H1 |
 | 34 | Sitemap `/sitemap/` → `/sitemap/` | ❌ | PageHero fixed; H1 `.dl-line-heading` thin at 576–991 (D'LIFE bold); site links columns 1 / 2@992 / 3@1200 ✓; text 18→19@576→20@1441; container 1440 cap at 1920 (`our-sitemap-1920.jpg`) |
@@ -281,7 +281,7 @@ Legend: ✅ aligned · ⚠ parity/consistency defect · ❌ major breakdown.
   - Mosaic row (`src/components/locations/MosaicGallery.tsx:40–50`) `max-w-[1171px] w-full` = 1080; children: left `min-[1200px]:w-[796px] min-[1200px]:flex-none` + 6 px gap + right `min-[1200px]:w-[375px] shrink-0` = **1177 px**.
   - Left child x60..856; right child x862..**1237**; `body.scrollWidth = 1237`; html `overflow-x: clip` hides **37 px** of the right tile and prevents scrolling.
   - At 1240–1296 px it still overflows the container (up to 97 px in the right gutter). At ≥1366 parent is 1171 px but children stay 1177 (6 px past parent).
-- **All other 468 runs:** `document.scrollWidth === viewport`; hidden inputs at `left:-9999px` are intentional honeypots (ignored). `about@576` reports `bodySW 579` vs docSW 576 due a negative-margin `snap-rail` child — clipped by html, not scrollable and no visible overflow; no action required (or normalise the rail negative margin if you want a clean `body.scrollWidth`).
+- **All other 468 runs:** `document.scrollWidth === viewport`; hidden inputs at `left:-9999px` are intentional honeypots (ignored). `about@576` reports `bodySW 579` vs docSW 576 due a negative-margin `snap-rail` child - clipped by html, not scrollable and no visible overflow; no action required (or normalise the rail negative margin if you want a clean `body.scrollWidth`).
 - **Text clipping:** automated scan found **0 unexpected clippings** in current layouts; 18 hits were intentional `line-clamp-2` testimonial quotes and `truncate` project card meta (`3BHK Independent Home · Tirunelveli`, etc.). **However**, while implementing P0-1/P0-2, D'LIFE's fluid heights will clip/overflow current in-banner copy: PageHero holds breadcrumbs + optional eyebrow + title + optional 1–3 line description + child chips/buttons (e.g. `estimate/page.tsx:81–98`, `style-quiz/page.tsx:33–48`). At 576 D'LIFE default banner is only **201 px** (inside a 95 px header); current content stacks ~300–430 px. Move copy/CTAs below the banner (D'LIFE does this) before adopting the aspect-ratio heights.
 
 ### 5.2 Fixed rail collisions, anchors & geometry
@@ -339,7 +339,7 @@ Other ordering: no mobile order reversal in offers/products/gallery; product hub
 
 ## 6. Prioritized fix list (concrete, with target classes)
 
-### P0 — release-blocking responsive parity
+### P0 - release-blocking responsive parity
 
 **P0-1 · Make PageHero ratio-driven at 468 and split caption from copy**
 - Files: `src/components/layout/PageHero.tsx:53–72, 77–139`; call sites for about/contact/city/videos/privacy; `src/app/(frontend)/blog/page.tsx:53`, `blog/category/[slug]/page.tsx`, `blog/page/[page]/page.tsx`, `faq/page.tsx:40`.
@@ -383,14 +383,14 @@ Other ordering: no mobile order reversal in offers/products/gallery; product hub
 - `src/app/(frontend)/globals.css:198–215`: delete both `@media { .container-page { max-width: ... } }` blocks (or set `max-width: none`); keep only `width:100%; padding-inline: var(--page-gutter)` with gutters 20 / 60 (≥768) / 100 (≥1441). Result: content at 1920 = 1720 px from x100 to x1820 matching D'LIFE header/footer/home grids; footer children at 1920 then become 860/430/430. Check `.container-page` callers that relied on the cap for wide text lines (unlikely; D'LIFE uses full width).
 - Also audit inner custom max-widths (`max-w-[1440px]` etc.) once container widens at 1920; gallery/referrals/home already designed against 1720 reference.
 
-### P1 — high-impact visible/layout defects
+### P1 - high-impact visible/layout defects
 
 **P1-1 · Fix `/contact` MosaicGallery overflow at 1200–1296 px**
 - `src/components/locations/MosaicGallery.tsx:40–50`: replace fixed children `796 + 375` with proportional grid: outer `grid grid-cols-[minmax(0,796fr)_minmax(0,375fr)] gap-[6px]` (or flex with `basis-[67.7%]` / `basis-[31.9%]` and `min-w-0`), keep `h-[310px] min-[1200px]:h-[710px]`, `max-w-[1171px]`. It will total exactly 1171 px at 1366+ and shrink cleanly inside the 1080 px content box at 1200. Section `lg:` padding/heading → `min-[992px]:`; CTA margin `lg:mt-[48px]` → `min-[992px]:mt-[48px]`.
 
 **P1-2 · FixedRail geometry, icons and viewport anchoring**
 - `src/components/layout/FixedRail.tsx:45–100`:
-  - Desktop wrapper (line 45): switch at `min-[992px]:flex` and `min-[992px]:hidden` for mobile; structure like D'LIFE: outer `fixed right-0 top-[55%] -translate-y-1/2` containing glass card `w-[57px] min-[1441px]:w-[66px] px-[6px] py-[10px] min-[1441px]:px-2.5 min-[1441px]:py-4` and button positioned 28 px below the card (`mt-[28px]`) rather than centring both cards together — this moves our glass/button down ~37 px to D'LIFE's measured 1440 position (glass y428..562, button y590..636 at 900 tall).
+  - Desktop wrapper (line 45): switch at `min-[992px]:flex` and `min-[992px]:hidden` for mobile; structure like D'LIFE: outer `fixed right-0 top-[55%] -translate-y-1/2` containing glass card `w-[57px] min-[1441px]:w-[66px] px-[6px] py-[10px] min-[1441px]:px-2.5 min-[1441px]:py-4` and button positioned 28 px below the card (`mt-[28px]`) rather than centring both cards together - this moves our glass/button down ~37 px to D'LIFE's measured 1440 position (glass y428..562, button y590..636 at 900 tall).
   - Mobile wrapper (line 75): anchor **visual bottom** at D'LIFE gaps: `bottom-[181px] min-[468px]:bottom-[129px] min-[577px]:bottom-[109px] min-[992px]:hidden` (remove `bottom-[190px] max-[467px]:bottom-[265px]`).
   - Mobile buttons: show three links `Call Back` (tel), `WhatsApp`, `Send Mail` at `min-[468px]`–`max-[991px]`; below 468 show Call Back + WhatsApp (keep). Icons `size-[30px] min-[468px]:size-[34px]`; glass `px-[5px] min-[468px]:px-[10px]` to reach 54 px width.
   - Tab: `px-3 py-[18px] text-[13px] min-[468px]:px-[14px] min-[468px]:py-4 min-[468px]:text-[15px]` tracking 1px; below 468 target width 39 px (`px-2.5`), ≥468 target 54 px (padding 16–18 px). This removes the 10 px phone overhang and 80 px upward shift.
@@ -404,7 +404,7 @@ Other ordering: no mobile order reversal in offers/products/gallery; product hub
 
 **P1-4 · Blog index/post/category: 992 desktop, 2→3 tile columns, sidebar ladder**
 - `src/app/(frontend)/blog/page.tsx:56–66`, `blog/category/[slug]/page.tsx:53–67`, `blog/page/[page]/page.tsx:49–63`, `blog/[slug]/page.tsx:83–85, 201`: replace all `lg:` with `min-[992px]:` (grid, sidebar visibility, sticky, background, padding, max-width wrapper); remove fixed `h-[679px] md:h-[503px]` on index/category/paginated PageHero.
-- `src/components/blog/BlogList.tsx:66,72,88,103`: `hidden min-[992px]:block` / `min-[992px]:hidden`; tiles wrappers `grid-cols-2 min-[1200px]:grid-cols-3` (instead of fixed `grid-cols-3`) for both tiles1 and tiles2 — kills the 160 px-wide overlapping tile cards at 1024–1199 (`our-blog-1024.jpg`).
+- `src/components/blog/BlogList.tsx:66,72,88,103`: `hidden min-[992px]:block` / `min-[992px]:hidden`; tiles wrappers `grid-cols-2 min-[1200px]:grid-cols-3` (instead of fixed `grid-cols-3`) for both tiles1 and tiles2 - kills the 160 px-wide overlapping tile cards at 1024–1199 (`our-blog-1024.jpg`).
 - `src/components/blog/BlogRow.tsx`: right-align with D'LIFE 1441 step: `min-[1441px]:w-[130px]` image, text `min-[1441px]:pl-[22px] min-[1441px]:pr-[22px]`, title sizes at 1200/1441 per CSS.
 - `src/components/blog/BlogSidebar.tsx:28–123`: replace `xl:` with `min-[1200px]:` (padding/font size 16/date mb).
 - `src/components/blog/LoadMorePosts.tsx:49`: `hidden min-[992px]:block`.
@@ -447,23 +447,23 @@ Other ordering: no mobile order reversal in offers/products/gallery; product hub
 **P1-11 · Product/Offer cards rail-safe gutters**
 - Add right padding of the page gutter + 110 px (CSS `padding-right` computed from `--page-gutter` plus 110px, or only on the intro section) at 1024–1919 where the 165 px button overlays text columns (products hub intro, contact intro, project aside cards, estimate summary, footer Quick Links at 1024). Do not change D'LIFE-matching width of the button; protect copy locally or anchor rail at D'LIFE's lower position (P1-2) and add a safe right gutter where collisions still occur.
 
-### P2 — polish & consistency
+### P2 - polish & consistency
 
-**P2-1 · BreadcrumbBar ladder** — `src/components/layout/Breadcrumbs.tsx:53–56`: `hidden sm:block` → `hidden min-[576px]:block`; `xl:py-5` → `min-[1200px]:py-5`; typography `lg:text-[16px]` → `min-[992px]:text-[16px]` (D'LIFE 14/15@768/16@992/17@1441). Currently hidden through 639 px and 16 px starts at 1024.
+**P2-1 · BreadcrumbBar ladder** - `src/components/layout/Breadcrumbs.tsx:53–56`: `hidden sm:block` → `hidden min-[576px]:block`; `xl:py-5` → `min-[1200px]:py-5`; typography `lg:text-[16px]` → `min-[992px]:text-[16px]` (D'LIFE 14/15@768/16@992/17@1441). Currently hidden through 639 px and 16 px starts at 1024.
 
-**P2-2 · Remaining `sm:` (640) grids → 576** — FAQ `sm:` section padding; offers page `sm:grid-cols-3`/`sm:grid-cols-2`; offers detail `sm:grid-cols-2`; blog related `sm:grid-cols-2`; career detail `sm:text-[16px]`; product detail `sm:` CTA wrap; videos CTA `sm:flex-row`/`sm:pt-[95px]`; testimonials row `sm:flex-row`; search form/results `sm:`; services/sitemap already mostly correct. Central rule: only use `sm:` where 640 is intended; otherwise `min-[576px]:`.
+**P2-2 · Remaining `sm:` (640) grids → 576** - FAQ `sm:` section padding; offers page `sm:grid-cols-3`/`sm:grid-cols-2`; offers detail `sm:grid-cols-2`; blog related `sm:grid-cols-2`; career detail `sm:text-[16px]`; product detail `sm:` CTA wrap; videos CTA `sm:flex-row`/`sm:pt-[95px]`; testimonials row `sm:flex-row`; search form/results `sm:`; services/sitemap already mostly correct. Central rule: only use `sm:` where 640 is intended; otherwise `min-[576px]:`.
 
-**P2-3 · Page spacing ladders** — `gallery/page.tsx` Section `sm/lg/2xl` → 576/992/1441; `videos/page.tsx:122–125`, `faq/page.tsx:43`, `blog/page.tsx:56` `sm:`/`lg:` → 576/992; `testimonials/[slug]:163`; `career/[slug]:89` `sm:`→576, `lg:`→992; use D'LIFE section padding values (e.g. gallery 35→45@576→55@768→65@992→75@1441; FAQ 46→50@576→75@992).
+**P2-3 · Page spacing ladders** - `gallery/page.tsx` Section `sm/lg/2xl` → 576/992/1441; `videos/page.tsx:122–125`, `faq/page.tsx:43`, `blog/page.tsx:56` `sm:`/`lg:` → 576/992; `testimonials/[slug]:163`; `career/[slug]:89` `sm:`→576, `lg:`→992; use D'LIFE section padding values (e.g. gallery 35→45@576→55@768→65@992→75@1441; FAQ 46→50@576→75@992).
 
-**P2-4 · 1920 header nav height** — optional: add `min-[1920px]`/`min-[1760px]` vertical padding 22 px & 20 px nav to reach D'LIFE 109 px header at 1920 (`our header 101` vs ref 109). At 1440/1600: 101/102 ✓.
+**P2-4 · 1920 header nav height** - optional: add `min-[1920px]`/`min-[1760px]` vertical padding 22 px & 20 px nav to reach D'LIFE 109 px header at 1920 (`our header 101` vs ref 109). At 1440/1600: 101/102 ✓.
 
-**P2-5 · Scrolled mobile header <468** — D'LIFE hides `.LogoSec` when sticky below 468 (`display:none`), keeping a thin purple bar; ours keeps the 140×70 white logo card in the fixed header (`HeaderClient.tsx:258`). Match if strict parity wanted; verify hamburger visibility (`hidden min-[469px]:flex` in scrolled branch currently hides hamburger <469 but shows logo card — check at 360 scroll: fixed header 70 px with no hamburger and bottom nav has Menu; D'LIFE same menu access via bottom nav; logo card difference only).
+**P2-5 · Scrolled mobile header <468** - D'LIFE hides `.LogoSec` when sticky below 468 (`display:none`), keeping a thin purple bar; ours keeps the 140×70 white logo card in the fixed header (`HeaderClient.tsx:258`). Match if strict parity wanted; verify hamburger visibility (`hidden min-[469px]:flex` in scrolled branch currently hides hamburger <469 but shows logo card - check at 360 scroll: fixed header 70 px with no hamburger and bottom nav has Menu; D'LIFE same menu access via bottom nav; logo card difference only).
 
-**P2-6 · Tap targets** — dots: wrap 10 px dot in 24–44 px button hit area (or `size-6` with inner span); `ReadMoreText` button (`ReadMoreText.tsx` used by home/factory) add `min-h-11 inline-flex items-center`; footer `listLinkCls` add `py-1.5`/`min-h-6 inline-flex items-center`; social icons wrap with 44 px hit area; rail mobile icon anchors 44×44; gallery filter chips 36 px → 40–44 px; breadcrumb links padding.
+**P2-6 · Tap targets** - dots: wrap 10 px dot in 24–44 px button hit area (or `size-6` with inner span); `ReadMoreText` button (`ReadMoreText.tsx` used by home/factory) add `min-h-11 inline-flex items-center`; footer `listLinkCls` add `py-1.5`/`min-h-6 inline-flex items-center`; social icons wrap with 44 px hit area; rail mobile icon anchors 44×44; gallery filter chips 36 px → 40–44 px; breadcrumb links padding.
 
-**P2-7 · Sticky sidebar height & padding** — `BlogSidebar` is 2120 px tall at 1440; `top-[101px]` sticky never pins once scrolled because element is taller than the viewport. Either shorten sidebar (collapse Popular/Recent lists) or make only Search/Categories sticky; when it scrolls under the 60 px scrolled header, its top 41 px are covered. Similarly `CmsPage` aside `lg:top-28`/Estimator aside `top-28` should use `min-[992px]:top-[76px]` (60 px sticky header + 16 gap) if you want pinned blocks aligned under the compact scrolled header; current 101/112 leaves a larger gap.
+**P2-7 · Sticky sidebar height & padding** - `BlogSidebar` is 2120 px tall at 1440; `top-[101px]` sticky never pins once scrolled because element is taller than the viewport. Either shorten sidebar (collapse Popular/Recent lists) or make only Search/Categories sticky; when it scrolls under the 60 px scrolled header, its top 41 px are covered. Similarly `CmsPage` aside `lg:top-28`/Estimator aside `top-28` should use `min-[992px]:top-[76px]` (60 px sticky header + 16 gap) if you want pinned blocks aligned under the compact scrolled header; current 101/112 leaves a larger gap.
 
-**P2-8 · Cleanup & verification** — remove unused ad-hoc breakpoint classes (`min-[1029px]`, `min-[1390px]` only where D'LIFE video uses it, `1600` etc. verify each), avoid `2xl:` (1536) and `xl:` (1280) in newly touched responsive classes, add Playwright assertions: at 992 all desktop nav + 3-col product grids + 3-col offers; at 1280 gallery 3/4 cols, home blogs 5; at 468 home/PageHero banners switch ratio; at 360 non-hero `firstSection.y >= 84`; at 1200 `body.scrollWidth <= 1200` for `/contact`; no nav switch between 992 and 1024; CTA/a11y tap size checks.
+**P2-8 · Cleanup & verification** - remove unused ad-hoc breakpoint classes (`min-[1029px]`, `min-[1390px]` only where D'LIFE video uses it, `1600` etc. verify each), avoid `2xl:` (1536) and `xl:` (1280) in newly touched responsive classes, add Playwright assertions: at 992 all desktop nav + 3-col product grids + 3-col offers; at 1280 gallery 3/4 cols, home blogs 5; at 468 home/PageHero banners switch ratio; at 360 non-hero `firstSection.y >= 84`; at 1200 `body.scrollWidth <= 1200` for `/contact`; no nav switch between 992 and 1024; CTA/a11y tap size checks.
 
 ---
 

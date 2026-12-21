@@ -6,8 +6,8 @@ import { revalidateAll } from '../lib/revalidate'
 
 /**
  * Two-level catalog taxonomy:
- *  - parent empty  → a "room" (Kitchen, Bedroom, Living Room, Dining Room, Kids Room, Decorative Units)
- *  - parent set    → a "type" inside that room (L-Shape Kitchen, Wardrobe, TV Unit …)
+ *  - parent empty  → a top-level component category (Kitchen Components, Wardrobe Components, Furniture Parts, Shutters & Doors, Feature Panels, Drawer & Hardware Parts)
+ *  - parent set    → a component type inside that category (Base & Wall Unit Panels, Kitchen Shutters, Drawer Box Kits …)
  */
 export const ProductCategories: CollectionConfig = {
   slug: 'product-categories',
@@ -16,7 +16,7 @@ export const ProductCategories: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'parent', 'sortOrder', 'isActive'],
     group: 'Catalog',
-    description: 'Rooms (top level) and types inside each room (nested).',
+    description: 'Component categories (top level) and types inside each category (nested).',
   },
   access: {
     read: anyone,
@@ -34,13 +34,13 @@ export const ProductCategories: CollectionConfig = {
       relationTo: 'product-categories',
       admin: {
         position: 'sidebar',
-        description: 'Leave empty for a top-level room. Pick a room to make this a type within it.',
+        description: 'Leave empty for a top-level component category. Pick a category to make this a component type within it.',
       },
     },
     { name: 'tagline', type: 'text', admin: { description: 'Short one-line description shown on cards.' } },
     { name: 'description', type: 'textarea' },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
-    { name: 'icon', type: 'text', admin: { description: 'Optional icon key (e.g. kitchen, bed, sofa, dining, kids, decor).' } },
+    { name: 'icon', type: 'text', admin: { description: 'Optional icon key (e.g. kitchen, bedroom, living, dining, kids, decor).' } },
     { name: 'sortOrder', type: 'number', defaultValue: 0, admin: { position: 'sidebar' } },
     { name: 'isActive', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar' } },
     seoField,

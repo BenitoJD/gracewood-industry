@@ -1,9 +1,9 @@
-# 04 · Products parity audit — D'LIFE Interiors vs Gracewood Industry
+# 04 · Products parity audit - D'LIFE Interiors vs Gracewood Industry
 
 **Date:** 2026-12-19
 **Scope:** D'LIFE `/custom-made/` hub, room/category pages (`kitchen`, `bedroom`, `living-room`, `dining-room`, `decorative-units`), subcategory pages (`kitchen/l-shape-kitchen`, `kitchen/u-shape-kitchen`), and model pages (`kitchen/l-shape-kitchen/sunray`) vs Gracewood `/products` hub, `/products/[room]`, `/products/[room]/[type]`, `/products/[room]/[type]/[model]`.
 **Gracewood sample URLs used:** `/products`, `/products/kitchen`, `/products/kitchen/l-shape-kitchen`, `/products/kitchen/l-shape-kitchen/ivory-arch` (valid slug verified in Postgres `gracewood_app`: `products.slug = ivory-arch` under `l-shape-kitchen`).
-**Method:** live DOM + computed-style measurements at 1440×900 and 390×844 via Playwright; full-page screenshots (`/tmp/pages/*`); D'LIFE bundled CSS (`/tmp/dlife-all.css`); rendered HTML; Postgres schema/data audit. Analysis only — no source files modified.
+**Method:** live DOM + computed-style measurements at 1440×900 and 390×844 via Playwright; full-page screenshots (`/tmp/pages/*`); D'LIFE bundled CSS (`/tmp/dlife-all.css`); rendered HTML; Postgres schema/data audit. Analysis only - no source files modified.
 
 ---
 
@@ -37,7 +37,7 @@ Cross-cutting mismatches:
 | Effective content width @1440 | 1320px (x=60…1380) | 1320px ✓ |
 | Effective content width @390 | 350px (x=20…370) | 360px (x=15…375) |
 | Header height | 101px desktop, 84px mobile | `--header-h`: 101px ≥1024, 84px ≥380, 68px below ✓ |
-| Breakpoints used in product CSS | 468, 576, 768, 992, 1200, 1441, 1551, 1681 | Tailwind defaults (sm 640, md 768, lg 1024, xl 1280) — **not aligned** with D'LIFE's 576/992/1200/1441 ladder |
+| Breakpoints used in product CSS | 468, 576, 768, 992, 1200, 1441, 1551, 1681 | Tailwind defaults (sm 640, md 768, lg 1024, xl 1280) - **not aligned** with D'LIFE's 576/992/1200/1441 ladder |
 
 ### 1.2 Typography
 
@@ -118,19 +118,19 @@ All product CTAs (hub “Get 100% Customized Interiors” / “Reach Our Expert 
 | Template | D'LIFE header | Gracewood today |
 |---|---|---|
 | Hub / Category / Subcategory | `position:absolute` transparent over the photo banner, white nav text, white logo block, scrolls into white sticky at `y ≥ 400` | `HeaderClient` does this via `.hero-under-header` detection ✓ (same approach, threshold 400) |
-| Model | **`whiteHeader`** — solid white `#fff` header at top, `position:absolute; top:0; z-index:4`, full 101px (84 mobile) | Still transparent overlay because `PageHero` has `.hero-under-header` ✗. `HeaderClient.tsx` `NO_HERO_RE` (line ~51) does not cover `/products/[room]/[type]/[model]`, and initial state defaults to `hasHero=true` so a model page without hero would flash transparent for one frame. |
+| Model | **`whiteHeader`** - solid white `#fff` header at top, `position:absolute; top:0; z-index:4`, full 101px (84 mobile) | Still transparent overlay because `PageHero` has `.hero-under-header` ✗. `HeaderClient.tsx` `NO_HERO_RE` (line ~51) does not cover `/products/[room]/[type]/[model]`, and initial state defaults to `hasHero=true` so a model page without hero would flash transparent for one frame. |
 
 D'LIFE model page offsets: `.pageWrapper` starts at `margin-top:141px; padding-top:40px` at desktop (header 101px + gap), `margin-top:84px; padding-top:15px` at 390px; wrapper background `#f8f8f8`; page ends before footer.
 
 ---
 
-## 2. Template A — Hub: D'LIFE `/custom-made/` vs Gracewood `/products`
+## 2. Template A - Hub: D'LIFE `/custom-made/` vs Gracewood `/products`
 
 ### 2.1 D'LIFE anatomy (measured 1440 / 390)
 
 **Page wrapper:** `#pageWrapper.customHomePage`; sections: `SECTION#InnerBanner`, `SECTION#custom-made-home`, `SECTION#HomeInteriorSec`. Header transparent overlay.
 
-**1. Banner `#InnerBanner` — 1440×503 desktop / 390×679 mobile**
+**1. Banner `#InnerBanner` - 1440×503 desktop / 390×679 mobile**
 - Desktop image `<source media="(min-width:468px)">` 1920×670 (`Custom-made-home-banner.jpg`); mobile fallback image 428×745 portrait (`...-mobile-banner.jpg`); `object-fit:cover; width:100%; height:100%`.
 - Height at 1440 = **503px**; at 390 = **679px** (portrait asset natural ratio).
 - Caption `.caption`: absolutely positioned overlay, `display:flex; align-items:flex-end`, container gutters (x=60 desktop, x=20 mobile), `transform: translateY(-70px)` (992–1440), `-125px` at ≥1441, `-45%` base, `-5%` ≥468, `-25px` ≥576, `-40px` ≥768.
@@ -138,7 +138,7 @@ D'LIFE model page offsets: `.pageWrapper` starts at `margin-top:141px; padding-t
 - Mobile 390: title 26/32 at x=20, y=309–373 (same 2-line pattern).
 - **No breadcrumbs, no eyebrow, no description, no buttons inside the banner.**
 
-**2. Intro + room mosaic `#custom-made-home` — 503 → 1787 at 1440 (height 1284)**
+**2. Intro + room mosaic `#custom-made-home` - 503 → 1787 at 1440 (height 1284)**
 - Section padding at 1440: **70px top / 90px bottom** (35/60 mobile; 50/75 ≥576; 95/105 ≥1441). Background `#fff`.
 - `.container` 1320 content width.
 - `HeadingSec.cntr h1`: “Custom-Made Home Interiors”, **34px/38, fw400, #000, centered**, margin-bottom `35px` (`15px` mobile, `25px` ≥576).
@@ -153,10 +153,10 @@ D'LIFE model page offsets: `.pageWrapper` starts at `margin-top:141px; padding-t
   - Tiles link to: Living→`living-room`, Bedroom→`bedroom`, Kitchen→`kitchen`, **Partition→`living-room/living-dining-partition`**, Dining→`dining-room`, Kidsroom→`kids-room`.
 - Tile anatomy: `.Box` block; `.ImgBox` 100% h, relative, overflow hidden; image `object-fit:cover`, `transition:all .5s`; `.Title` absolutely centered (50%/50% translate), **uppercase, fw900, white, 58px at 1200–1440** (46px 992–1200, 64px ≥1441, 72px ≥1551, 80px ≥1681).
 - **Hover** (the signature interaction): `.Box:hover .ImgBox { background:#fff }`; `img { opacity:.2; transform:scale(1.1); transition:.5s }`; `.Title { color:#814882; transition:.5s }` → image washes to white while title turns purple.
-- **Mobile <992**: `.boxDesk` hidden; `.boxMob .customMadeListing` shown: flex-wrap, each `.GridItm` **50% width, height 146px** (190px ≥576, 240px ≥768), 2px padding (`-2px` margin); title **32px at 390** (38 ≥468, 40 ≥576, 42 ≥768). Measured 390: container 350px, tiles 173×142 with 4px gaps, first tile y=1142. Section 503? no — mobile hub starts after 679px banner; uppercase title overlay.
+- **Mobile <992**: `.boxDesk` hidden; `.boxMob .customMadeListing` shown: flex-wrap, each `.GridItm` **50% width, height 146px** (190px ≥576, 240px ≥768), 2px padding (`-2px` margin); title **32px at 390** (38 ≥468, 40 ≥576, 42 ≥768). Measured 390: container 350px, tiles 173×142 with 4px gaps, first tile y=1142. Section 503? no - mobile hub starts after 679px banner; uppercase title overlay.
 - Desktop image files for mosaic (useful reference for Gracewood room hero seeding): living `living2x.jpg`, bedroom `bedroom-mob.png`, kitchen `IMAGE_WEB-1-1-jpg.webp`, partition `Living-dining-room-partition-design-in-Kollam.jpg`, dining `dining2x.jpg`, kids `Kids-room-bunk-bed-design-in-Coimbatore.jpg`.
 
-**3. Editorial rows `#HomeInteriorSec` — 1787 → 3215 at 1440 (two rows, 798 + 631 px)**
+**3. Editorial rows `#HomeInteriorSec` - 1787 → 3215 at 1440 (two rows, 798 + 631 px)**
 - Two `.item` rows, each contains `.mobSec` (mobile image, hidden ≥1200) + `.container > .interorSec`:
   - Row 1 background **`#f8f8f8`**; Row 2 transparent/white. `.interorSec` flex-wrap; each child 100% width <1200, **50% width ≥1200**; row 2 has `flex-direction:row-reverse` ≥992 (image right, text left).
   - Padding: row 1 (odd) **95px 0 90px** at 1440 (44/42 mobile, 56/60 ≥576, 115/105 ≥1441); row 2 (even) **90px 0 100px** at 1440 (40/36 mobile, 56/60 ≥576, 100/110 ≥1441).
@@ -174,14 +174,14 @@ D'LIFE model page offsets: `.pageWrapper` starts at `margin-top:141px; padding-t
 - Section 3 `CtaBand` (purple `#814882`, `py-20`, 561px tall): eyebrow, uppercase H2 “SEND IT OVER, AND WE’LL SUGGEST LAYOUTS FOR EVERY ROOM.”, 3 check bullets, phone + WhatsApp buttons, hours/address; right 460px white “Request a callback” `LeadForm` (Name, Mobile, consent checkbox, SLA note, yellow submit “Request callback”).
 - Page total body height 3412px @1440 / 5833px @390; footer starts 2725 / 5011.
 
-### 2.3 Exact gaps — Hub
+### 2.3 Exact gaps - Hub
 
 | # | Gap | Detail |
 |---|---|---|
 | H1 | **Banner treatment** | D'LIFE: 503px desktop / 679px portrait mobile, 2-line caption only (bold underlined first line + light second line), no crumbs/eyebrow/description/CTA. Gracewood: 588px desktop / 600px mobile, 7 stacked elements + 2 buttons, editorial italic em, random gallery banner; mobile uses landscape crop at 600px rather than portrait 679px. |
 | H2 | **Breadcrumbs placement** | D'LIFE hub has **no breadcrumb** at all on `/custom-made/`; Gracewood shows `Home > Products` in hero. |
 | H3 | **Room discovery grid** | D'LIFE 6-tile **asymmetric mosaic** 1320×860 (62/38 split, 4/8px gaps) with uppercase white 58px centered titles, no taglines/badges/arrows, hover wash-to-white + purple title. Gracewood symmetric 3×2 card grid (3 rows on mobile), 24px left titles, tagline, arrow icon and `N types` badge; hover only scale 1.04. Mobile D'LIFE 2-col 142–240px tiles vs Gracewood 1-col stacked large cards (mobile hub section is 2,437px tall vs D'LIFE ~1,200px). |
-| H4 | **Tile mapping** | D'LIFE includes “Partition” linking directly to a subcategory (`living-room/living-dining-partition`). Gracewood has no partition tile and includes “Decorative Units” (different content; map Gracewood's 6 rooms incl. partition or keep 6 with partition replacing Decorative/Kids as fits brand — target is “Kitchen, Bedroom, Living Room, Living–Dining Partition, Dining Room, Kids Room”). |
+| H4 | **Tile mapping** | D'LIFE includes “Partition” linking directly to a subcategory (`living-room/living-dining-partition`). Gracewood has no partition tile and includes “Decorative Units” (different content; map Gracewood's 6 rooms incl. partition or keep 6 with partition replacing Decorative/Kids as fits brand - target is “Kitchen, Bedroom, Living Room, Living–Dining Partition, Dining Room, Kids Room”). |
 | H5 | **Second editorial section** | D'LIFE uses two full-bleed alternating editorial rows (image left/text right, then text left/image right), 50/50, `#f8f8f8` then white, 95/90 & 90/100 padding, 32px fw400 headings, 9-item purple-dot list with 18px/30px text, 18px/28px paragraph, 717 chars copy. Gracewood has a compact 2-col sand section (451px tall) + purple CtaBand with inline form. |
 | H6 | **CTAs & form** | D'LIFE 2+1 purple `.MainBtn`s (45px, 13px, radius 8, sweep) that open a modal. Gracewood has 2 yellow/outline hero buttons (50px, 15px), an inline estimate button, and a purple CtaBand with a 2-field callback form (487px card). No modal lead form. |
 | H7 | **Typography** | D'LIFE centered sentence-case 34px H1 + justified 16/26 intro; Gracewood uppercase 36.8px left H2 + left 16px description + eyebrow. |
@@ -189,7 +189,7 @@ D'LIFE model page offsets: `.pageWrapper` starts at `margin-top:141px; padding-t
 
 ---
 
-## 3. Template B — Category (room): D'LIFE `/custom-made/products/{room}/` vs Gracewood `/products/[room]`
+## 3. Template B - Category (room): D'LIFE `/custom-made/products/{room}/` vs Gracewood `/products/[room]`
 
 ### 3.1 D'LIFE anatomy (kitchen @1440 / 390; variations for bedroom/living/dining/decorative)
 
@@ -199,21 +199,21 @@ All room category pages share `#pageWrapper.kitchenPage.acts` and identical CSS.
 - Desktop: 1920×670 image source (`Custom-made-kitchen-banner.jpg`), rendered **1440×503**; mobile 428×745 portrait (`...-mobile-banner.jpg`) rendered **390×679**.
 - Caption two-line pattern (strong underlined + `<br>` + light span), 52/56 at 1200–1440, x=60, y=321–433 on desktop; 26/32 at 390 x=20, y=309–373.
 - Caption copy per category:
-  - Kitchen: **Customized Modular Kitchen** / Your Dream Home Deserves — H1 “Custom-made Modular Kitchen”
-  - Bedroom: **Customized Bedroom** / For Your Dream Home — H1 “Custom-made Bedroom”
-  - Living Room: **Customized Living Room** / Your Modern Life Deserves — H1 “CUSTOM-MADE LIVING ROOM” (source uppercase; visually sentence-case style)
-  - Dining Room: **Customized Dining Room** / For Your Modern Lifestyle — H1 “Custom-Made Dining Room”
-  - Decorative Units: **Customized Decorative Units** / Every Modern Home Deserves — H1 “Decorative Units”
+  - Kitchen: **Customized Modular Kitchen** / Your Dream Home Deserves - H1 “Custom-made Modular Kitchen”
+  - Bedroom: **Customized Bedroom** / For Your Dream Home - H1 “Custom-made Bedroom”
+  - Living Room: **Customized Living Room** / Your Modern Life Deserves - H1 “CUSTOM-MADE LIVING ROOM” (source uppercase; visually sentence-case style)
+  - Dining Room: **Customized Dining Room** / For Your Modern Lifestyle - H1 “Custom-Made Dining Room”
+  - Decorative Units: **Customized Decorative Units** / Every Modern Home Deserves - H1 “Decorative Units”
 
-**2. Breadcrumbs bar `.BreadCrumbs` — 503 → 562 (59px tall desktop)**
+**2. Breadcrumbs bar `.BreadCrumbs` - 503 → 562 (59px tall desktop)**
 - Full-width white strip below banner, container 60px; `padding:20px 0` (12px mobile, 16px ≥768); `D'LIFE > Kitchen`; links `#814882` 16px; active `#4c4c4c` 16px; arrow separator 12×8px; **`display:none` at ≤576px**.
 
-**3. Section `#custom-made` — 562 → end of content**
+**3. Section `#custom-made` - 562 → end of content**
 - Padding **35px 0 45px** at ≥992 (35px 0 base). Container 1320px.
 - Centered H1 (`HeadingSec.cntr`, margin-bottom 30px): **34px/38 fw400 #000** at 1440; **22px/28 fw700** at 390; 40/45 ≥1441.
 - Intro `.infoBx p` full width **16px/26px justify `#4c4c4c`** at 1440 (130px tall for 875 chars); **15px/22px** at 390 (396px tall). Copy lengths: kitchen 875, bedroom 953, living 715, dining 1,178, decorative 654 chars.
 - `.customMadeListing` margin-top **80px** (70 mobile), margin-bottom **55px** (30 mobile). Contains `.accordion` + centered CTA button + modal(s).
-- **Desktop accordion rows (≥992)** — `.accordion-item` stacked, `margin-bottom:8px`, `border-radius:5px`, border 0; all `.accordion-collapse` forced `display:block` (headers hidden):
+- **Desktop accordion rows (≥992)** - `.accordion-item` stacked, `margin-bottom:8px`, `border-radius:5px`, border 0; all `.accordion-collapse` forced `display:block` (headers hidden):
   - Odd rows (`:nth-child(odd)`) background **`#f8f8f8`** with full-bleed `::before` (left:-100%) and `::after` (right:-100%) same bg → band across viewport even though content is 1320 wide. Even rows transparent white.
   - `.accordion-body` padding **70px 0 50px**.
   - `.row`: left col `col-xl-4` = 33.33% (429px, includes `padding-right:20px`; 40px ≥1441), right col `col-xl-8` = 66.67% (875px, `.kitDetSecRit` `padding-left:22px` ≥1200 / 42px ≥1441 → measured `imgLists` at x=523, width 861).
@@ -232,11 +232,11 @@ All room category pages share `#pageWrapper.kitchenPage.acts` and identical CSS.
 
 - `PageHero` 503px desktop / 600px mobile: breadcrumbs (Home Products Kitchen), eyebrow “CUSTOM-MADE INTERIORS”, H1 “Kitchen” 52px, description (room.tagline, 1 line), 2 buttons “Get a free estimate for your kitchen” (yellow, 50px) + “Talk to a designer” (outline, 50px).
 - White section `py-20`: intro paragraph `max-w-3xl` 18/29 (105-char DB description), then `SectionHeading` (eyebrow “TYPES”, H2 uppercase “KITCHEN DESIGNS WE BUILD” 36.8px, description “Pick a type to see designs, materials and indicative prices.”), then **3-col grid of 5 type cards** (429×94 each: white bg, 1px `#e2e2e2` border, radius 2px, padding 20px, title 20px display font, tagline 14px, brass ArrowUpRight; **no images, no models, no descriptions**). Hover: `-translate-y-0.5`, border brass/60, shadow-soft.
-- Sand section `py-20`: `SectionHeading` eyebrow “POPULAR DESIGNS”, H2 “FEATURED KITCHEN DESIGNS” + link “See finished projects”; grid 2-col (because only 5 featured flattened products → 2 per type sliced 3, first 6 types) — each product rendered as a type-header bar (`L-SHAPE KITCHEN` 11px uppercase + “View all →”) followed by a **ProductCard** (429px wide, square image 429×429, white card, border, title 18px, materials 12px, “From ₹1,85,000” 14px purple, padding 16px). With only 2 products in kitchen DB, this section renders 2 huge cards (800px tall total).
+- Sand section `py-20`: `SectionHeading` eyebrow “POPULAR DESIGNS”, H2 “FEATURED KITCHEN DESIGNS” + link “See finished projects”; grid 2-col (because only 5 featured flattened products → 2 per type sliced 3, first 6 types) - each product rendered as a type-header bar (`L-SHAPE KITCHEN` 11px uppercase + “View all →”) followed by a **ProductCard** (429px wide, square image 429×429, white card, border, title 18px, materials 12px, “From ₹1,85,000” 14px purple, padding 16px). With only 2 products in kitchen DB, this section renders 2 huge cards (800px tall total).
 - `CtaBand` purple 561px with inline callback form.
 - Body heights: 3457 desktop / 4756 mobile; footer starts 2769 / 3933.
 
-### 3.3 Exact gaps — Category
+### 3.3 Exact gaps - Category
 
 | # | Gap | Detail |
 |---|---|---|
@@ -244,29 +244,29 @@ All room category pages share `#pageWrapper.kitchenPage.acts` and identical CSS.
 | C2 | **Type sections vs type cards** | D'LIFE renders each type as a full-width alternating row: left copy + View More, right 2-up photo previews of first two models (422×290, no borders, no labels, scale hover). Gracewood renders all types as small image-less bordered link cards (94px tall) in a 3-col grid, then a separate featured-products section duplicating a few products. |
 | C3 | **Mobile behavior** | D'LIFE: purple `#9a6c9a` collapsible header buttons (20px), full 3-col grid of **all** models per type (126px cards, names visible), bottom `View More` per type. Gracewood: type cards stack full-width (3-col grid → 1 col); featured section renders large 1-col square ProductCards; accordion behavior absent. |
 | C4 | **Missing preview data / empty types** | D'LIFE shows 2 previews per type desktop and all on mobile. Gracewood DB: 0 products for parallel/straight/island kitchen, 17 of 24 types overall; a like-for-like restructure needs either seeded models or a designed text-only row fallback (hide right grid when empty). |
-| C5 | **Views for living room/dining** | D'LIFE living has 8 types (including Bookshelves, Chairs, LCD Display Unit, Prayer Unit, Sofa & Single Chairs), dining 5 (Crockery Shelf, Wash, Bar Counter…), bedroom 3. Gracewood has 6 living types (tv-display-unit, living-dining-partition, pooja-unit, shoe-rack, centre-table, sofa), 4 dining (no wash/crockery), 3 bedroom — structurally same template, content/taxonomy differs. |
+| C5 | **Views for living room/dining** | D'LIFE living has 8 types (including Bookshelves, Chairs, LCD Display Unit, Prayer Unit, Sofa & Single Chairs), dining 5 (Crockery Shelf, Wash, Bar Counter…), bedroom 3. Gracewood has 6 living types (tv-display-unit, living-dining-partition, pooja-unit, shoe-rack, centre-table, sofa), 4 dining (no wash/crockery), 3 bedroom - structurally same template, content/taxonomy differs. |
 | C6 | **CTA + form** | D'LIFE single centered `MainBtn` “Talk to our Interior designing expert” → modal form. Gracewood CtaBand (561px) + inline form, plus 2 hero buttons. |
 | C7 | **Typography/section chrome** | D'LIFE centered 34px sentence-case + justified 16/26 intro + no eyebrow. Gracewood uppercase 36.8px left, eyebrow, sub-description, cards use display headings. |
 
 ---
 
-## 4. Template C — Subcategory: D'LIFE `/custom-made/products/kitchen/l-shape-kitchen/` vs Gracewood `/products/kitchen/l-shape-kitchen`
+## 4. Template C - Subcategory: D'LIFE `/custom-made/products/kitchen/l-shape-kitchen/` vs Gracewood `/products/kitchen/l-shape-kitchen`
 
-Valid model in D'LIFE sitemap: `/custom-made/products/kitchen/l-shape-kitchen/sunray/` (sitemap `interior_products-sitemap.xml`; 23 L-Shape models: Talisman, Cyclone, Ebony, Sapphire, Sunray, Harlequin, Erin, Arizona, Licorice, Biege, Wave, Cocoa, Peru, Amber, Snow, Ochre, Buff, Candy, Cerulean, Champagne, Emerald, Hickory, Cedar). Also checked `/kitchen/u-shape-kitchen/` (14 models, 590-char intro) — identical template.
+Valid model in D'LIFE sitemap: `/custom-made/products/kitchen/l-shape-kitchen/sunray/` (sitemap `interior_products-sitemap.xml`; 23 L-Shape models: Talisman, Cyclone, Ebony, Sapphire, Sunray, Harlequin, Erin, Arizona, Licorice, Biege, Wave, Cocoa, Peru, Amber, Snow, Ochre, Buff, Candy, Cerulean, Champagne, Emerald, Hickory, Cedar). Also checked `/kitchen/u-shape-kitchen/` (14 models, 590-char intro) - identical template.
 
 ### 4.1 D'LIFE anatomy
 
 **Wrapper:** `#pageWrapper.kitchenPage.customIsland`; transparent overlay header; 3 blocks: `SECTION#InnerBanner`, `DIV.BreadCrumbs`, `SECTION#island-made`.
 
-**1. Banner `#InnerBanner` — no caption, natural image ratio**
-- `<picture><source media="(min-width:468px)" ... l-shape-banner.jpg (1366×621)><img ... l-shape-banner.jpg></picture>` — same landscape image on mobile, **no portrait variant**, **no `.caption`**.
+**1. Banner `#InnerBanner` - no caption, natural image ratio**
+- `<picture><source media="(min-width:468px)" ... l-shape-banner.jpg (1366×621)><img ... l-shape-banner.jpg></picture>` - same landscape image on mobile, **no portrait variant**, **no `.caption`**.
 - Rendered height = natural aspect: **655px @1440** (1320? image spans 1440 full width: 1440 × 621/1366 = 655), **177px @390**. `object-fit:cover`.
 - No overlay text. Contrast with hub/category 503px/679px.
 
-**2. Breadcrumbs `.BreadCrumbs` — 655 → 714 at 1440 (59px)**
+**2. Breadcrumbs `.BreadCrumbs` - 655 → 714 at 1440 (59px)**
 - `D'LIFE > Kitchen > L Shape Kitchen`, 16px links purple `#814882`, active `#4c4c4c`, padding 20px 0; hidden ≤576px.
 
-**3. `SECTION#island-made` — padding 35px 0 80px at ≥576 (30px 0 50px mobile)**
+**3. `SECTION#island-made` - padding 35px 0 80px at ≥576 (30px 0 50px mobile)**
 - `HeadingSec.cntr`: margin-bottom **55px mobile / 64 ≥576 / 72 ≥992 / 80 ≥1441**. H1 “L Shape Kitchen” **22/28 fw700 mobile; 34/38 fw400 desktop; #000; centered; margin-bottom 15px (20 ≥576, 25 ≥992, 30 ≥1441)**.
 - Intro `.infoBx p`: 498 chars (“Kitchen of a house should be made and maintained…”), **15/22 mobile / 16/26 desktop, justify, `#4c4c4c`**, full 1320px width; measured 1320×78 at desktop (y=812), 350×220 mobile (y=250).
 - **Grid `#islandList.islandListing`**:
@@ -300,7 +300,7 @@ $("#loadMore").click(function (i) {
 - Purple `CtaBand` (`#enquiry`) 561px desktop / 1,091px mobile with eyebrow “NEED A CUSTOM L-SHAPE KITCHEN?”, uppercase 3-line H2, bullets, phone/WhatsApp, inline callback form.
 - Body heights: 2578 desktop / 3388 mobile; footer 1891 / 2565.
 
-### 4.3 Exact gaps — Subcategory
+### 4.3 Exact gaps - Subcategory
 
 | # | Gap | Detail |
 |---|---|---|
@@ -314,7 +314,7 @@ $("#loadMore").click(function (i) {
 
 ---
 
-## 5. Template D — Model: D'LIFE `/custom-made/products/kitchen/l-shape-kitchen/sunray/` vs Gracewood `/products/kitchen/l-shape-kitchen/ivory-arch`
+## 5. Template D - Model: D'LIFE `/custom-made/products/kitchen/l-shape-kitchen/sunray/` vs Gracewood `/products/kitchen/l-shape-kitchen/ivory-arch`
 
 This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDPs; they are catalog detail pages inside the same visual system.
 
@@ -324,13 +324,13 @@ This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDP
 
 **1. No banner/hero.** No caption, no eyebrow, no buttons above the fold.
 
-**2. Breadcrumbs `.BreadCrumbs` — y 181…240 at 1440 (59px)**
+**2. Breadcrumbs `.BreadCrumbs` - y 181…240 at 1440 (59px)**
 - `D'LIFE > Kitchen > L Shape Kitchen > Sunray`, padding 20px 0 (16px mobile hidden ≤576), 16px, links `#814882`, active `#4c4c4c`; hidden at 390 (`display:none`).
 
-**3. Detail section `#island-made-details` — padding 15px 0 85px at 1440 (15px 0 55px mobile)**
+**3. Detail section `#island-made-details` - padding 15px 0 85px at 1440 (15px 0 55px mobile)**
 - **Hero image `.imgBox`:** width 1320px (container gutters 60px), **height 590px at 1200–1440** (510px 992–1200, 420px 768–992, 320px 576–768, 200px mobile; 680px ≥1441, 745px ≥1551), `margin-bottom:50px` (40/34/28/22px lower, 58/68 ≥1441/1551); `img object-fit:cover; width:100%; height:100%`; **no radius, no border, no gallery thumbnails, no overlay text**. Measured [60,255,1320,590]. Ratio ~2.24:1.
 - **Description card `.cntBox`:** white `#fff`, measured [60,895,1320,281]; padding **40px 60px 65px**, `margin-bottom:60px` at 1200–1440 (mobile 25px 15px 55px / mb20; ≥576 32 30 60 / mb40; ≥1441 50 90 70 / mb80).
-  - `HeadingSec.cntr h1`: “Sunray” — **34px/38 fw400 #000 centered**, margin-bottom **24px** desktop (30 ≥1441, 12 mobile; 22/28 fw700 at 390 with mb12).
+  - `HeadingSec.cntr h1`: “Sunray” - **34px/38 fw400 #000 centered**, margin-bottom **24px** desktop (30 ≥1441, 12 mobile; 22/28 fw700 at 390 with mb12).
   - `.infoBx p`: single 496-char paragraph; **16px/26px, justify, `#4c4c4c`** desktop; 15/22 mobile; measured 1200×? inside card (x=120..1320).
   - Nothing else inside the card: no price, no spec list, no CTA, no gallery.
 - **“View More” section divider `.HeadSec.cntr.linez`:**
@@ -339,7 +339,7 @@ This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDP
   - `h3` “View More”: relative z-1, inline-block fit-content, **background `#f8f8f8`** (masks the line), padding **0 38px** at 992–1440 (30px mobile, 48px ≥1441), **26px fw400 #000 centered** (20 mobile, 23 ≥576, 30 ≥1441).
 - **Sibling model grid `#islandList.islandListing`:** identical classes/sizes to subcategory (§4.1): 4-col desktop, 3-col mobile, fixed heights 126/170/200/230/290/340/396, gradient + `.code` name overlay, hover scale 1.08, 12px gaps @1440. **Data = all other models in the same type** (22 for Sunray: Talisman, Cyclone, Ebony, Sapphire, Harlequin, Erin, Arizona, Licorice, Biege, Wave, Cocoa, Peru, Amber, Snow, Ochre, Buff, Candy, Cerulean, Champagne, Emerald, Hickory, Cedar). Initial visible: **4 desktop / 6 mobile**; click `#loadMore` → **+4 desktop / +3 mobile**; hides when exhausted (exact JS: slice(0, desktop?4:6) initially; click slice(0, desktop?4:3)).
 - **Load More `#loadMore.loadBtn.hoveranim`**: same fixed measurements as §4.1 (right-aligned; 165×40, 18px, bg `#f5eaf5`, purple, mt 24px @1440; chevron 13×8).
-- **CTA**: `<a href="#" class="btn ComnBtn hoveranim" data-bs-toggle="modal" data-bs-target="#Design-Consultant"><span>Talk to an Interior Design Consultant</span></a>` — centered below grid; **45px tall desktop / 38px mobile**, 13px/12px fw500, radius 8/5, padding 9 20 / 9 15, bg `#814882`, sweep `#996c9a`; measured 254×45 desktop, 227×38 mobile. Opens `#Design-Consultant` modal: title “Talk to an Interior Design Consultant”, subtitle, 4 fields (Name, Contact Number, Email Address, Project Location), Submit `.MainBtn`.
+- **CTA**: `<a href="#" class="btn ComnBtn hoveranim" data-bs-toggle="modal" data-bs-target="#Design-Consultant"><span>Talk to an Interior Design Consultant</span></a>` - centered below grid; **45px tall desktop / 38px mobile**, 13px/12px fw500, radius 8/5, padding 9 20 / 9 15, bg `#814882`, sweep `#996c9a`; measured 254×45 desktop, 227×38 mobile. Opens `#Design-Consultant` modal: title “Talk to an Interior Design Consultant”, subtitle, 4 fields (Name, Contact Number, Email Address, Project Location), Submit `.MainBtn`.
 - **Page scroll/height:** content wrapper 1371px tall at 1440 before items (footer at 1512); with all 22 items loaded, grid adds 6 rows.
 
 ### 5.2 Gracewood today (`/products/kitchen/l-shape-kitchen/ivory-arch`, 1440/390)
@@ -354,7 +354,7 @@ This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDP
 - No modal, no load more, no photo-tile grid, no full-bleed image.
 - Body heights 3113 desktop / 4224 mobile; footer at 2426 / 3401.
 
-### 5.3 Exact gaps — Model
+### 5.3 Exact gaps - Model
 
 | # | Gap | Detail |
 |---|---|---|
@@ -379,13 +379,13 @@ This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDP
 | Room descriptions | 97–115 chars (1–2 lines) | D'LIFE category intros are 654–1,178 chars and hub intro 746 chars + 717-char editorial paragraph. Need expanded copy in `product_categories.description` / `short_description`. |
 | Product names | “Ivory Arch L-Shape Kitchen” | D'LIFE model overlay names are single-word codes (“Sunray”, “Talisman”). If keeping long Graceville names, the bottom-centered overlay label needs line-clamp or shorter `modelName` field. |
 | Gallery images | 2 images for ivory-arch (1 after main) | D'LIFE model page shows a single main image only; decide whether to keep a subtle thumbnail strip or match single-image. |
-| Sitemaps/routes | `/products/[room]/[type]/[model]` params OK | `generateStaticParams` only on room/type, model is dynamic (`force-dynamic`) — no parity issue. |
+| Sitemaps/routes | `/products/[room]/[type]/[model]` params OK | `generateStaticParams` only on room/type, model is dynamic (`force-dynamic`) - no parity issue. |
 
 ---
 
 ## 7. Prioritized fix list
 
-### P0 — Structural parity (do first)
+### P0 - Structural parity (do first)
 
 **P0-1. New shared product chrome (`src/components/products/ProductChrome.tsx` or split files)**
 - **`ProductBanner`** (server, keeps `hero-under-header` class so HeaderClient stays transparent):
@@ -416,7 +416,7 @@ This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDP
 - Keep JSON-LD.
 
 **P0-3. Category `/products/[room]/page.tsx`**
-- Replace `PageHero` with `ProductBanner variant="category"` + caption copy map per room (e.g. Kitchen: strong “Customized Modular Kitchen”, light “Your Dream Home Deserves”; define Gracewood copy for each room or put fields in `product_categories`). Add `<BreadcrumbBar crumbs={[{name:'Products', path:'/products'}, {name: room.name, path:...}]} />` (D'LIFE first crumb D'LIFE links home; ours Home > Products > Room or brand > Products > Room — ensure crumbs reflect hierarchy; current hero used Products > Room because Home auto-prepended).
+- Replace `PageHero` with `ProductBanner variant="category"` + caption copy map per room (e.g. Kitchen: strong “Customized Modular Kitchen”, light “Your Dream Home Deserves”; define Gracewood copy for each room or put fields in `product_categories`). Add `<BreadcrumbBar crumbs={[{name:'Products', path:'/products'}, {name: room.name, path:...}]} />` (D'LIFE first crumb D'LIFE links home; ours Home > Products > Room or brand > Products > Room - ensure crumbs reflect hierarchy; current hero used Products > Room because Home auto-prepended).
 - White `#custom-made` equivalent: `pt-[35px] pb-[45px]`; centered H1 `text-[22px] leading-[28px] font-bold lg:text-[34px] lg:leading-[38px] lg:font-normal text-black text-center mb-[30px]`; intro `<p className="text-[15px] leading-[22px] lg:text-[16px] lg:leading-[26px] text-[#4c4c4c] text-justify">` with expanded copy (715–1,178 chars target; current DB 97–115 chars → seed/CMS)
 - `TypeShowcase` list (`src/components/products/TypeShowcase.tsx`): fetch all types via `getTypesForRoom(room.id)` **and products for every type** (`Promise.all(types.map(t => getProductsByType(t.id)))`), not slice(0,6)/slice(0,3).
   - Wrapper `mt-[70px] lg:mt-[80px] mb-[30px] lg:mb-[55px] space-y-2`.
@@ -425,10 +425,10 @@ This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDP
     - left `xl:col-span-4 pr-5 min-[1441px]:pr-10`: `<h3 className="hidden xl:block text-[30px] leading-[1.2] font-bold text-black mb-[30px]">{type.name}</h3>`; paragraph `hidden xl:block text-[16px] leading-[26px] text-[#4c4c4c] text-justify mb-[30px]` (needs type description; fallback to tagline/room description until seeded); `View More` link `hidden xl:flex items-center justify-center w-[120px] h-[38px] text-[17px] text-white bg-evergreen hover:btn-sweep [--sweep-color:#996c9a] btn-sweep` → `/products/${room}/${type}`.
     - right `xl:col-span-8 min-[1200px]:pl-[22px] min-[1441px]:pl-[42px]`: preview grid `flex flex-wrap -m-1` with first **2** products, each `w-1/2 p-1`; card fixed height `h-[230px] xl:h-[290px] min-[1441px]:h-[340px] min-[1551px]:h-[396px]` image cover + hover `group-hover:scale-[1.08] transition-transform duration-600` (no labels, no borders); if fewer than 2 products, show available count or a placeholder tile.
   - Mobile (`xl:hidden`): `<details open className="group bg-[#f2f2f2] rounded-[5px]">` with `<summary>` styled as D'LIFE accordion button: `flex cursor-pointer list-none items-center justify-between px-5 py-4 text-[20px] font-medium text-black bg-[#f2f2f2] rounded-[5px] group-open:bg-[#9a6c9a] group-open:text-white group-open:rounded-b-none [&::-webkit-details-marker]:hidden` + ChevronDown white when open (or Bootstrap-like ::after). Inside: `px-5 pt-[30px] pb-[30px]`: paragraph 15/22 justify; `h4` `text-[18px] font-medium text-black mb-[18px]` “{type.name} Models”; 3-col grid `flex flex-wrap -mx-[2px] -mb-[22px]` all products as `ModelCard` `w-1/3 p-[2px]` with `h-[126px]`, code 12px/pb-2; centered `View More` button `bg-[#9a6c9a] text-white w-[120px] h-[38px] rounded-[5px] text-[17px] hoveranim` `mt-0 mx-auto`.
-  - Desktop note: on desktop `<details>` content forced open via CSS (`xl:[&]:open`? native details closed would hide; better use client `TypeRow` with `useState` open + `matchMedia` or CSS only: render `<details open>` uncontrolled with summary `hidden xl:hidden`? If user can't close because summary hidden, content stays open — but on resize from desktop open persists; fine: `<details open>` default, summary hidden `xl:hidden`; desktop content always visible if user hasn't closed on mobile then resized? If closed on mobile and resized to desktop, content remains closed since details closed; add CSS `@media (min-width:1280px){ details.product-type-row > div { display:block !important } }` or simply force with `open` attribute on desktop via CSS not possible. Use a small client component `TypeDisclosure` that sets `open=true` when `matchMedia('(min-width:1280px)').matches`.)
+  - Desktop note: on desktop `<details>` content forced open via CSS (`xl:[&]:open`? native details closed would hide; better use client `TypeRow` with `useState` open + `matchMedia` or CSS only: render `<details open>` uncontrolled with summary `hidden xl:hidden`? If user can't close because summary hidden, content stays open - but on resize from desktop open persists; fine: `<details open>` default, summary hidden `xl:hidden`; desktop content always visible if user hasn't closed on mobile then resized? If closed on mobile and resized to desktop, content remains closed since details closed; add CSS `@media (min-width:1280px){ details.product-type-row > div { display:block !important } }` or simply force with `open` attribute on desktop via CSS not possible. Use a small client component `TypeDisclosure` that sets `open=true` when `matchMedia('(min-width:1280px)').matches`.)
 - After rows: centered CTA `<ProductCtaButton label="Talk to our Interior designing expert" />` opening modal.
 - Remove `Featured` section, `SectionHeading`, `CtaBand`, old type link cards. Keep `JsonLd`.
-- **Fallback for 14 empty types:** show copy + `View More` without preview grid; on mobile hide “Models” grid and hide `View More` (or show “Designs coming soon” text) — decide and document; D'LIFE doesn't have empty types so use minimal empty tile or omit the right column.
+- **Fallback for 14 empty types:** show copy + `View More` without preview grid; on mobile hide “Models” grid and hide `View More` (or show “Designs coming soon” text) - decide and document; D'LIFE doesn't have empty types so use minimal empty tile or omit the right column.
 
 **P0-4. Subcategory `/products/[room]/[type]/page.tsx`**
 - Replace `PageHero` with `ProductBanner variant="subcategory"` + `<BreadcrumbBar crumbs=[Products, Room, Type] />` (hidden mobile per D'LIFE).
@@ -464,7 +464,7 @@ This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDP
   - ensure `duration-600` doesn't exist in Tailwind default (use `[transition-duration:600ms]` or `duration-[600ms]`).
 - `HeaderClient.tsx`: update `NO_HERO_RE` for model routes as above.
 
-### P1 — Content, data and component polish
+### P1 - Content, data and component polish
 
 1. **Seed/author content**:
    - 24 type descriptions (`product_categories.description`): 350–600 chars each, editorial intro style like D'LIFE (no keyword stuffing; include model names, layouts, materials, finishes).
@@ -477,11 +477,11 @@ This is the **largest structural gap**. D'LIFE model pages are not ecommerce PDP
 5. **Image assets**:
    - Hub/category banners: dedicated desktop 1920×670 + portrait mobile 428×745 assets per room/hub (currently PageHero uses random gallery album images); subcategory banner 1366×621 caption-less per type (fallback to type heroImage/room hero).
    - Product galleries: ensure primary photo suits 1320×590 crop; render mobile 350×200.
-6. **Empty states**: define for zero-product types on category rows and subcategory grids (D'LIFE has none; Gracewood currently 14 types). Recommendation: category row shows left copy + View More and hides right preview grid if 0 products; subcategory shows editorial intro + CTA modal with “Designs coming soon — tell us your requirement” and no Load More. Sibling divider hidden when no siblings.
+6. **Empty states**: define for zero-product types on category rows and subcategory grids (D'LIFE has none; Gracewood currently 14 types). Recommendation: category row shows left copy + View More and hides right preview grid if 0 products; subcategory shows editorial intro + CTA modal with “Designs coming soon - tell us your requirement” and no Load More. Sibling divider hidden when no siblings.
 7. **SEO/schema**: keep `CollectionPage`/`ItemList`/`Product`/`BreadcrumbList` JSON-LD; update model page Product schema image to new hero image; keep h1 single per page.
 8. **Fixed rail overlap check**: verify Free Estimate button (right x=1275–1440 at ≥1200) doesn't cover Load More/desktop View More buttons or modal; reserve right margin or keep CTA widths within content like D'LIFE.
 
-### P2 — QA & fidelity verification
+### P2 - QA & fidelity verification
 
 1. Screenshot-compare at **390, 576, 768, 992, 1200, 1440, 1441, 1600** after build (`node /tmp/batch-shot.mjs`).
 2. Verify measurements:

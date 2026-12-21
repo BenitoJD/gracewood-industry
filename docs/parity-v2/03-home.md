@@ -1,4 +1,4 @@
-# 03 · Home page parity audit v2 — D'LIFE Interiors vs Gracewood Industry
+# 03 · Home page parity audit v2 - D'LIFE Interiors vs Gracewood Industry
 
 **Date:** 2026-12-19 · **Scope:** D'LIFE `https://dlifeinteriors.com/` vs Gracewood `http://localhost:3000/` at **1440×900** and **390×844**.
 **Mode:** analysis only (no source files edited). Report written to `docs/parity-v2/03-home.md`.
@@ -11,7 +11,7 @@
 ### 0.1 Live truth vs prior assumptions (independently verified)
 
 1. **Testimonials at 1440 are 5-up, not 6-up.** Live D'LIFE Owl config (`customerSlider`): `items:2, margin:10; 575:{3,15}; 992:{4}; 1200:{5,margin:20}; 1551:{6,margin:20}`. Measured at 1440: **5 cards visible, each 247.7px wide, 20px gap, 2 dots** (dot 10px, 50px gap). Gracewood renders **6 cards of 203.3px static grid with 0 dots** (`perViewFor()` returns 6 at ≥1200 and `maxIndex===0` falls back to a non-carousel grid). Section height D **594** vs ours **534** (−60).
-2. **Blogs at 1440 are 3-up live, not 5-up.** Live D'LIFE `blogSlider`: `items:1, margin:10; 576:{2,15}; 768:{2,20}; 992:{3,25}; 1200:{3,35}; 1551:{3,50}`, autoplay 3500, loop, hover pause, no dots/nav. Measured: **3 cards × 416.3px, 35px gap** at 1440. Gracewood renders **5 cards × 244px, 25px gap**. At 390 D'LIFE is a **1-up horizontal carousel (section 398px)**; Gracewood stacks all 5 cards (**1606px**, +1208px). *Note: the brief called D'LIFE a “5-card row”; that does not match live 1440 behaviour — likely an older/fallback screenshot. Recommendation: match live 3-up and confirm with product.*
+2. **Blogs at 1440 are 3-up live, not 5-up.** Live D'LIFE `blogSlider`: `items:1, margin:10; 576:{2,15}; 768:{2,20}; 992:{3,25}; 1200:{3,35}; 1551:{3,50}`, autoplay 3500, loop, hover pause, no dots/nav. Measured: **3 cards × 416.3px, 35px gap** at 1440. Gracewood renders **5 cards × 244px, 25px gap**. At 390 D'LIFE is a **1-up horizontal carousel (section 398px)**; Gracewood stacks all 5 cards (**1606px**, +1208px). *Note: the brief called D'LIFE a “5-card row”; that does not match live 1440 behaviour - likely an older/fallback screenshot. Recommendation: match live 3-up and confirm with product.*
 3. **What We Do mobile does NOT replace the mosaic with an intro block.** At 390 D'LIFE still renders the full mosaic (`#WatVDo` height **702**: KITCHEN 350×195, BEDROOM 173.5×155, LIVING 173.5×155, DINING 350×195, 3px gaps) **plus** an additional `#FlxSection.FlxSectionMob` intro block (**499px**, located before `#WatVDo`, hidden ≥468px). The main `#FlxSection` after `#ProjCompletion` shows **only the second editorial row, text only (380px)** at <468px. Gracewood has no intro block, puts both editorial rows after process (1330px) and shows the mosaic at 715px.
 4. **D'LIFE live video is an auto-playing YouTube iframe, not a poster/overlay/modal.** `#videoSec .videoBx` holds a `1320×750` (390: `350×285`, letterboxed 16:9) iframe `youtube.com/embed/HohSXHPC5-c?autoplay=1&mute=0&controls=1&modestbranding=1&rel=0&showinfo=0` inserted after 1s. `.contentBx` overlay CSS exists in the stylesheet, but its DOM is commented out. Our overlay/play circle matches the **dormant** D'LIFE `.contentBx` CSS (77px circle etc.), not the live site.
 5. **Stats / hover / read-more behaviours match well** (3s rotation + hover select, hover zoom 1.08, mosaic 1.1 + 0.2 opacity + white bg + purple title, package shine, button sweep `#996c9a` 0.6s, Read more/Read less toggle). Remaining gaps are mostly mobile layout/spacing, carousels and a few typography details.
@@ -23,7 +23,7 @@
 | Hero | 702.6 | 702.6 | 0 ✓ | 728 | 728 | 0 ✓ |
 | Stats | 296 | 296 | 0 ✓ | 381 | 383 | +2 |
 | Package offers | 543 | 543 | 0 ✓ | 1190 | 1236 | +46 (mobile padding) |
-| FlxSectionMob (intro) | 0 (hidden) | missing | — | 499 | — | missing at <468 |
+| FlxSectionMob (intro) | 0 (hidden) | missing | - | 499 | - | missing at <468 |
 | What We Do | 904 | 904 | 0 ✓ | 702 | 715 | +13 |
 | Project completion | 326 | 326 | 0 ✓ | 279 | 282 | +3 |
 | Editorial (main) | 1003.6 | 1002.9 | −0.7 ✓ | 380 | 1330 | +950 / wrong order |
@@ -32,7 +32,7 @@
 | Factory | 612 | 613 | +1 ✓ | 1097 | 1138 | +41 |
 | Blogs | 622 | 622 | 0 ✓ | 398 | 1606 | **+1208** |
 
-(Global y positions match at 1440 until Testimonials; at 390 cumulative drift follows the deltas above. Ours Footer 883 vs D 1025 at 1440 and 771 vs 1005 at 390 — chrome/footer out of primary scope but visibly shorter.)
+(Global y positions match at 1440 until Testimonials; at 390 cumulative drift follows the deltas above. Ours Footer 883 vs D 1025 at 1440 and 771 vs 1005 at 390 - chrome/footer out of primary scope but visibly shorter.)
 
 ### 0.3 Priority overview
 
@@ -44,7 +44,7 @@
 
 ## 1. Prioritized discrepancies with exact values + fixes
 
-### P0 — major layout/UX gaps
+### P0 - major layout/UX gaps
 
 #### P0-1 · Editorial rows: desktop clip + completely different mobile structure/order
 **File:** `src/app/(frontend)/page.tsx` (`case 'editorial'`), `src/components/home/ReadMoreText.tsx`, `globals.css`.
@@ -68,7 +68,7 @@
 
 #### P0-2 · Blogs: wrong column count at 1440 and stacked list on mobile
 **File:** `src/app/(frontend)/page.tsx` (`case 'blogs'`).
-- **Live D'LIFE 1440:** 3 cards, each **416.3×380**, 35px gaps; images 255px; title 20px, mt24/mb18, 2-line clamp; meta divider 1px `#e6e6e6` pt15; date 16px `#814882`; section 75/90 padding; heading 40px, 45px outlined button 148px wide. Ours: 5 cards 244px with 25px gap — all card *styles* are correct but density/wrap differs. At ≥1551 D'LIFE config stays 3 items (margin 50). Change grid to 3 columns at ≥992 with gaps 25px @992, 35px @1200, 50px @1551; remove `xl:grid-cols-5`. (If product deliberately wants 5-up per old brief, document it as intentional; live D'LIFE is 3-up.)
+- **Live D'LIFE 1440:** 3 cards, each **416.3×380**, 35px gaps; images 255px; title 20px, mt24/mb18, 2-line clamp; meta divider 1px `#e6e6e6` pt15; date 16px `#814882`; section 75/90 padding; heading 40px, 45px outlined button 148px wide. Ours: 5 cards 244px with 25px gap - all card *styles* are correct but density/wrap differs. At ≥1551 D'LIFE config stays 3 items (margin 50). Change grid to 3 columns at ≥992 with gaps 25px @992, 35px @1200, 50px @1551; remove `xl:grid-cols-5`. (If product deliberately wants 5-up per old brief, document it as intentional; live D'LIFE is 3-up.)
 - **Live D'LIFE 390:** `blogSlider` 1 card per view, autoplay/loop 3500ms, swipe, no dots; section **398px**, one card 350×262 (image 180, title 16/2-line, date 13). Ours: 5-card single-column grid = **1606px**. Need a responsive carousel: items **1 base / 2 ≥576 / 3 ≥992**, margins **10 / 15–20 / 25–35–50**, loop/autoplay 3500/hover pause/no dots. Card internal values already match D'LIFE exactly (350×262 mobile, 380 desktop, title 16/20, date 13/16, image 180/255).
 - Heading row/button already match (D 30px row, button 104×30 mobile / 148×45 desktop, 2px `#bbb`, 16px desktop; ours identical).
 
@@ -82,7 +82,7 @@
   - Quote badge: D'LIFE has it **7px inside** the ring border box (`::before bottom:0;right:0` inside `.roundBx` with 7px border); ours sits at outer edge (`right-0 bottom-0` on wrapper) → move to `bottom-[7px] right-[7px]` (sizes 28/32/36/40 and icon 13/15/17/19 match).
   - Photos: seed actual customer photos for the 6 items (D'LIFE shows photos for all 5 visible items); initials fallback remains grey `#f3f3f3`. Optional copy: D'LIFE count label “16000+” vs ours “500+”.
 
-### P1 — visible high-impact mismatches
+### P1 - visible high-impact mismatches
 
 #### P1-1 · Hero caption: position/scale/badge/note and slide count
 **File:** `src/components/home/HeroSlider.tsx`.
@@ -109,7 +109,7 @@
   - What We Do CTA: D **191.5×38** x99.3 vs ours **214.6×45** x87.7.
   - Editorial row 2 CTA: D **166.6×38** radius 5 x111.7 vs ours **187.3×45** radius 8 x101.3.
   - Factory CTA: D **242.5×38** radius 5 x73.7 vs ours **270.5×45** radius 8 x59.8.
-- Fix `SIZES.md`: base `h-[38px] rounded-[5px] px-[15px] py-[9px] text-[12px] border border-evergreen`; `min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px]`; `min-[992px]:px-5`; remove tracking 0.005em (D has none). Keep existing `btn-sweep` (`#996c9a`, 0.6s) — verified matching. Desktop widths/heights already match (within 0.4px).
+- Fix `SIZES.md`: base `h-[38px] rounded-[5px] px-[15px] py-[9px] text-[12px] border border-evergreen`; `min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px]`; `min-[992px]:px-5`; remove tracking 0.005em (D has none). Keep existing `btn-sweep` (`#996c9a`, 0.6s) - verified matching. Desktop widths/heights already match (within 0.4px).
 
 #### P1-4 · Package offers mobile section padding
 **File:** `src/app/(frontend)/page.tsx` (`case 'packages'`).
@@ -119,12 +119,12 @@
 #### P1-5 · What We Do mobile gaps (and button)
 **File:** `src/app/(frontend)/page.tsx` (`case 'rooms'`).
 - At 390 D'LIFE grid gap is **3px** (`.GridFlx { margin:-1.5px }`, children `padding:1.5px`; outer width 353 at x18.5; tile boxes still x20..370) → tile sizes KITCHEN 350×195, BEDROOM/LIVING **173.5×155**, DINING 350×195, grid 551px. Ours gap **6px** → tiles 172×155, grid 557px, section 715 vs 702 (+13 including 7px button height from P1-3).
-- Fix: outer and left-inner grid gaps `gap-[3px] min-[576px]:gap-[6px]`; button fixed via P1-3. Desktop geometry already matches (70/30, 320/320/646, 80px/900 titles, CTA 214.6×45 at y2370.6; D 214.8×45). Optional P2: title `line-height:normal` (D box 94px) vs ours `leading-none` (80px) — same optical center.
+- Fix: outer and left-inner grid gaps `gap-[3px] min-[576px]:gap-[6px]`; button fixed via P1-3. Desktop geometry already matches (70/30, 320/320/646, 80px/900 titles, CTA 214.6×45 at y2370.6; D 214.8×45). Optional P2: title `line-height:normal` (D box 94px) vs ours `leading-none` (80px) - same optical center.
 
 #### P1-6 · Video band: live model differs; modal video collapses before metadata
 **Files:** `src/components/home/HomeVideoBand.tsx`, `page.tsx` video fallback.
 - Dimensions match exactly: frame **1320×750** at 1440 and **350×285** at 390, zero extra section padding. `CTA overlay`: ours has gradient scrim + pulsing white circle (77px @1440, 44px @390) + “Watch Our Story” (24px/300 @1440) + extra title line, and opens a modal. D'LIFE live has no overlay: inline YouTube iframe auto-playing (16:9 → letterboxed with black bars top/bottom inside the 350×285 mobile box), no modal, click `.videoBx` adds `.vdoSec` with no CSS effect. Our overlay values actually match D'LIFE's *commented-out* `.contentBx` CSS (playBtn 34/44/55/66/77/88, watchBtn 12/15/18/22/24). **Decision needed:** keep performance/privacy modal as intentional deviation, or swap to inline YouTube iframe for live parity.
-- If keeping modal: add explicit `aspect-video` (or width/height 1920×1080) to the `<video>` — in live 1440 test the video element rendered **1024×0** for several seconds while the 6MB MP4 metadata loaded, leaving an empty dark panel (only title/description visible; at 390 it loaded 358×201 correctly). Give it `aspect-video h-auto w-full` + poster so it never collapses; current close/Escape/background-click/body-lock all work.
+- If keeping modal: add explicit `aspect-video` (or width/height 1920×1080) to the `<video>` - in live 1440 test the video element rendered **1024×0** for several seconds while the 6MB MP4 metadata loaded, leaving an empty dark panel (only title/description visible; at 390 it loaded 358×201 correctly). Give it `aspect-video h-auto w-full` + poster so it never collapses; current close/Escape/background-click/body-lock all work.
 
 #### P1-7 · Factory mobile spacing, image gap, CTA margin
 **File:** `src/app/(frontend)/page.tsx` (`case 'factory'`).
@@ -137,13 +137,13 @@
   - Image sizes at 390: both **350×350** square, aligned x20, object-fit cover + bottom ✓.
   - P2: desktop caption inset measured from D's baked art ≈ right 38px / bottom 28px (mobile proportionally ≈26/19) vs ours `right-16px; bottom-14px`; text-shadow ours explicit, D baked. Move inset if visual parity wanted. Breakpoint columns: D switches two columns at ≥992 (Bootstrap lg), ours `lg` = 1024 (992–1023 mismatch).
 
-### P2 — minor typography/spacing/polish
+### P2 - minor typography/spacing/polish
 
-1. **Stats (StatsCircles / page.tsx):** Desktop positions/circles (138px, 18/14px, `#814882`, border `#e2e2e2`, 188px cells) match exactly. Mobile: D `.ProList { margin:-5px }` + `.panel { padding:5px }` → row pitch 128px, **10px gap** between rows, total 381px; ours `mx-[-5px]` + `row-gap:12px` → 383px (+2). Change to negative vertical margin + li padding. D mobile circles at x20/140/260 (D's `.Round` overflows the 110px padded cell left-aligned, ending at x378); ours centered x16/136/256..374 (`justify-center`) — 4px left shift. Optional. Stats heading: D 28px padding 0 40px at desktop, ours 0 20px (no visible wrap difference); add `min-[1200px]:px-10` and mobile first-span 22px markup if strict.
+1. **Stats (StatsCircles / page.tsx):** Desktop positions/circles (138px, 18/14px, `#814882`, border `#e2e2e2`, 188px cells) match exactly. Mobile: D `.ProList { margin:-5px }` + `.panel { padding:5px }` → row pitch 128px, **10px gap** between rows, total 381px; ours `mx-[-5px]` + `row-gap:12px` → 383px (+2). Change to negative vertical margin + li padding. D mobile circles at x20/140/260 (D's `.Round` overflows the 110px padded cell left-aligned, ending at x378); ours centered x16/136/256..374 (`justify-center`) - 4px left shift. Optional. Stats heading: D 28px padding 0 40px at desktop, ours 0 20px (no visible wrap difference); add `min-[1200px]:px-10` and mobile first-span 22px markup if strict.
 2. **Packages:** see P1-4 quirks. TitleBox width min values match CSS; only copy length differs.
 3. **What We Do:** desktop outer grid x60 921/393 gap6 vs D x57 928.2/397.8 (0.6–1.2px rounding); title line-height normal vs none; hover verified identical effect.
 4. **Project completion breakpoints:** circle 94px at 468–991 / 150px at 992–1199 vs our 84/100; icon 40px to 1023 vs D 50px from 577; label 15/22 from 1200 vs ours 1024. Desktop/mobile target values otherwise fixed by P1-2.
-5. **Testimonials:** badge inset 7px; circle margin/name margin responsive; heading line-height/mb — all in P0-3. Message/name fonts/colors match (20px/16px `#814882`, 15px/13px `#4c4c4c`).
+5. **Testimonials:** badge inset 7px; circle margin/name margin responsive; heading line-height/mb - all in P0-3. Message/name fonts/colors match (20px/16px `#814882`, 15px/13px `#4c4c4c`).
 6. **Typography tokens:** D'LIFE standard CTA has 1px border `#814882` and no letter-spacing; ours has no border and `tracking-[0.005em]` (box sizes equal at desktop). Set border + remove tracking in `Button.tsx`.
 7. **Hero slide 4 / copy:** add if content parity desired (D 4 slides vs ours 3).
 8. **Chrome/footer (outside requested section scope, observed):** D'LIFE footer 1025px desktop / 1005px mobile vs Gracewood 883 / 771; unchanged header/rail/drawer gaps from `docs/parity/01-home.md` remain unless separately assigned.

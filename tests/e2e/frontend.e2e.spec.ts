@@ -22,12 +22,6 @@ const PUBLIC_ROUTES = [
   '/blog/home-interior-cost-nagercoil-2026',
   '/blog/category/kitchen-ideas',
   '/locations',
-  '/locations/nagercoil',
-  '/locations/kanyakumari',
-  '/locations/tirunelveli',
-  '/locations/thiruvananthapuram',
-  '/locations/nagercoil/services/kitchen-wardrobes',
-  '/locations/tirunelveli/services/cnc-cutting',
   '/showrooms/nagercoil',
   '/services',
   '/services/cnc-cutting',
@@ -128,10 +122,16 @@ test.describe('Public site smoke tests', () => {
     expect(robotsTxt).toContain('Sitemap:')
   })
 
-  test('city × service landing page and blog quick answer render', async ({ page }) => {
-    await page.goto('/locations/nagercoil/services/kitchen-wardrobes', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1').first()).toContainText('Kitchen & Wardrobes in Nagercoil')
-    await expect(page.getByRole('heading', { name: 'What’s included' })).toBeVisible()
+  test('retired city pages redirect and blog quick answer renders', async ({ page, request }) => {
+    const retiredCity = await request.get('/locations/kanyakumari', { maxRedirects: 0 })
+    expect(retiredCity.status()).toBe(308)
+    expect(retiredCity.headers()['location']).toContain('/locations')
+    const retiredService = await request.get('/locations/tirunelveli/services/cnc-cutting', { maxRedirects: 0 })
+    expect(retiredService.status()).toBe(308)
+    expect(retiredService.headers()['location']).toBe('/services/cnc-cutting')
+    const nagercoilAlias = await request.get('/locations/nagercoil', { maxRedirects: 0 })
+    expect(nagercoilAlias.status()).toBe(308)
+    expect(nagercoilAlias.headers()['location']).toBe('/showrooms/nagercoil')
 
     await page.goto('/blog/home-interior-cost-nagercoil-2026', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('Quick answer')

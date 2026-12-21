@@ -5,7 +5,6 @@ import {
   getBlogCategories,
   getBlogPosts,
   getJobs,
-  getLocations,
   getPackages,
   getProjects,
   getRooms,
@@ -18,8 +17,24 @@ import { SITE_URL } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
+type DateInput = string | Date | null | undefined
+
+function validDate(value?: DateInput): Date | undefined {
+  if (!value) return undefined
+  const date = value instanceof Date ? value : new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date
+}
+
+function latest(...values: DateInput[]): Date | undefined {
+  const times = values
+    .map(validDate)
+    .filter((date): date is Date => Boolean(date))
+    .map((date) => date.getTime())
+  return times.length ? new Date(Math.max(...times)) : undefined
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [packages, rooms, allCats, products, services, projects, posts, categories, locations, showrooms, jobs, testimonials] = await Promise.all([
+  const [packages, rooms, allCats, products, services, projects, posts, categories, showrooms, jobs, testimonials] = await Promise.all([
     getPackages(),
     getRooms(),
     getAllCategories(),
@@ -28,44 +43,67 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getProjects(),
     getBlogPosts({ limit: 500, page: 1 }),
     getBlogCategories(),
-    getLocations(),
     getShowrooms(),
     getJobs(),
     getTestimonials(),
   ])
 
-  const now = new Date()
   const entries: MetadataRoute.Sitemap = []
 
   const add = (
     path: string,
-    opts?: { lastmod?: string | Date | null; priority?: number; changeFrequency?: MetadataRoute.Sitemap[number]['changeFrequency'] },
+    opts?: { lastmod?: DateInput; priority?: number; changeFrequency?: MetadataRoute.Sitemap[number]['changeFrequency'] },
   ) => {
-    entries.push({
+    const entry: MetadataRoute.Sitemap[number] = {
       url: `${SITE_URL}${path}`,
-      lastModified: opts?.lastmod ? new Date(opts.lastmod) : now,
       changeFrequency: opts?.changeFrequency ?? 'weekly',
       priority: opts?.priority ?? 0.6,
-    })
+    }
+    const lastModified = validDate(opts?.lastmod)
+    if (lastModified) entry.lastModified = lastModified
+    entries.push(entry)
   }
 
-  // Static pages
-  add('/', { priority: 1.0, changeFrequency: 'daily' })
-  add('/offers', { priority: 0.9 })
-  add('/estimate', { priority: 0.9 })
-  add('/products', { priority: 0.8 })
-  add('/projects', { priority: 0.7 })
+  const packagesUpdated = latest(...packages.map((p) => p.updatedAt))
+  const productsUpdated = latest(
+    ...rooms.map((room) => room.updatedAt),
+    ...allCats.map((category) => category.updatedAt),
+    ...products.map((product) => product.updatedAt),
+  )
+  const postsUpdated = latest(...posts.docs.map((post) => post.updatedAt || post.publishedAt))
+  const projectsUpdated = latest(...projects.map((project) => project.updatedAt))
+  const servicesUpdated = latest(...services.map((service) => service.updatedAt))
+  const showroomsUpdated = latest(...showrooms.map((showroom) => showroom.updatedAt))
+  const testimonialsUpdated = latest(...testimonials.map((testimonial) => testimonial.updatedAt))
+  const jobsUpdated = latest(...jobs.map((job) => job.updatedAt || job.postedAt))
+  const siteUpdated = latest(
+    packagesUpdated,
+    productsUpdated,
+    postsUpdated,
+    projectsUpdated,
+    servicesUpdated,
+    showroomsUpdated,
+    jobsUpdated,
+    testimonialsUpdated,
+  )
+
+  // Static pages. Hubs inherit the latest CMS update where a relevant collection exists.
+  add('/', { lastmod: siteUpdated, priority: 1.0, changeFrequency: 'daily' })
+  add('/offers', { lastmod: packagesUpdated, priority: 0.9 })
+  add('/estimate', { lastmod: packagesUpdated, priority: 0.9 })
+  add('/products', { lastmod: productsUpdated, priority: 0.8 })
+  add('/projects', { lastmod: projectsUpdated, priority: 0.7 })
   add('/gallery', { priority: 0.6 })
-  add('/testimonials', { priority: 0.6 })
-  add('/blog', { priority: 0.8 })
-  add('/locations', { priority: 0.7 })
-  add('/services', { priority: 0.7 })
+  add('/testimonials', { lastmod: testimonialsUpdated, priority: 0.6 })
+  add('/blog', { lastmod: postsUpdated, priority: 0.8 })
+  add('/locations', { lastmod: showroomsUpdated, priority: 0.7 })
+  add('/services', { lastmod: servicesUpdated, priority: 0.7 })
   add('/about', { priority: 0.6 })
   add('/factory', { priority: 0.6 })
   add('/contact', { priority: 0.8 })
   add('/faq', { priority: 0.6 })
-  add('/careers', { priority: 0.5 })
-  add('/style-quiz', { priority: 0.7 })
+  add('/careers', { lastmod: jobsUpdated, priority: 0.5 })
+  add('/style-quiz', { lastmod: projectsUpdated, priority: 0.7 })
   add('/design-and-build', { priority: 0.7 })
   add('/videos', { priority: 0.6 })
   add('/referrals', { priority: 0.4 })
@@ -94,33 +132,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     add(`/products/${room.slug}/${type.slug}/${p.slug}`, { lastmod: p.updatedAt, priority: 0.6 })
   })
 
-  // Portfolio & content
+  // Portfolio and content
   projects.forEach((p) => add(`/projects/${p.slug}`, { lastmod: p.updatedAt, priority: 0.7 }))
   posts.docs.forEach((p) => add(`/blog/${p.slug}`, { lastmod: p.updatedAt || p.publishedAt, priority: 0.7 }))
-  categories.forEach((c) => add(`/blog/category/${c.slug}`, { priority: 0.5 }))
+  categories.forEach((c) => add(`/blog/category/${c.slug}`, { lastmod: c.updatedAt, priority: 0.5 }))
   for (let i = 2; i <= posts.totalPages; i++) add(`/blog/page/${i}`, { priority: 0.4 })
 
   // Client stories (detail pages)
   testimonials.forEach((t) => add(`/testimonials/${t.slug}`, { lastmod: t.updatedAt, priority: 0.5 }))
 
-  // Local (city hubs + city × service landing pages + showrooms)
-  locations.forEach((l) => add(`/locations/${l.slug}`, { lastmod: l.updatedAt, priority: 0.8 }))
-  locations.forEach((l) => {
-    services.forEach((s) => add(`/locations/${l.slug}/services/${s.slug}`, { lastmod: l.updatedAt, priority: 0.7 }))
-  })
-  showrooms.forEach((s) => add(`/showrooms/${s.slug}`, { lastmod: s.updatedAt, priority: 0.7 }))
+  // Single Nagercoil factory and pickup point (the /locations hub is listed above).
+  showrooms.forEach((s) => add(`/showrooms/${s.slug}`, { lastmod: s.updatedAt, priority: 0.8 }))
 
-  // Careers & legal
-  jobs.forEach((j) => add(`/careers/${j.slug}`, { lastmod: j.postedAt, priority: 0.5 }))
+  // Careers and legal
+  jobs.forEach((j) => add(`/careers/${j.slug}`, { lastmod: j.updatedAt || j.postedAt, priority: 0.5 }))
   add('/privacy-policy', { priority: 0.2, changeFrequency: 'yearly' })
   add('/terms', { priority: 0.2, changeFrequency: 'yearly' })
   add('/sitemap', { priority: 0.3 })
 
-  // de-dupe by URL
+  // De-dupe by URL while preserving order.
   const seen = new Set<string>()
-  return entries.filter((e) => {
-    if (seen.has(e.url)) return false
-    seen.add(e.url)
+  return entries.filter((entry) => {
+    if (seen.has(entry.url)) return false
+    seen.add(entry.url)
     return true
   })
 }

@@ -1,0 +1,173 @@
+import type { Payload } from 'payload'
+import type {
+  AgentCategory,
+  AgentDraftRecord,
+  AgentRunRecord,
+  AgentStore,
+  SourcedImage,
+} from './types'
+
+async function loadPayload(): Promise<Payload> {
+  const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')])
+  return getPayload({ config })
+}
+
+/**
+ * Payload-backed storage for the daily content agent. Accepts an existing Payload instance
+ * (used by tests, the CLI script and the API route); otherwise loads the shared instance lazily.
+ */
+export function createPayloadAgentStore(
+  payload?: Payload,
+  opts: { authorSlug?: string } = {},
+): AgentStore {
+  let cached: Payload | null = payload ?? null
+  const authorSlug = opts.authorSlug ?? process.env.AGENT_AUTHOR_SLUG ?? 'gracewood-production-team'
+  const db = async () => {
+    if (!cached) cached = await loadPayload()
+    return cached
+  }
+
+  return {
+    async getAgentSettings() {
+      const p = await db()
+      const settings = await p.findGlobal({ slug: 'agent-settings', depth: 0 })
+      return {
+        provider: settings.provider ?? null,
+        apiKey: settings.apiKey ?? null,
+        customBaseUrl: settings.customBaseUrl ?? null,
+        model: settings.model ?? null,
+      }
+    },
+
+    async findExistingTitles(limit) {
+      const p = await db()
+      const res = await p.find({ collection: 'blog-posts', limit, depth: 0, sort: '-createdAt', draft: true })
+      return res.docs.map((doc) => doc.title).filter(Boolean)
+    },
+
+    async findAiDraftSince(since) {
+      const p = await db()
+      const where = {
+        and: [
+          { aiGenerated: { equals: true } },
+          { createdAt: { greater_than_equal: since.toISOString() } },
+        ],
+      }
+      const [drafts, published] = await Promise.all([
+        p.find({ collection: 'blog-posts', where: where as never, limit: 1, depth: 0, sort: '-createdAt', draft: true }),
+        p.find({ collection: 'blog-posts', where: where as never, limit: 1, depth: 0, sort: '-createdAt' }),
+      ])
+      const doc = drafts.docs[0] ?? published.docs[0]
+      return doc ? { id: doc.id, title: doc.title } : null
+    },
+
+    async slugExists(slug) {
+      const p = await db()
+      const res = await p.find({
+        collection: 'blog-posts',
+        where: { slug: { equals: slug } },
+        limit: 1,
+        depth: 0,
+        draft: true,
+      })
+      return res.totalDocs > 0
+    },
+
+    async listCategories(): Promise<AgentCategory[]> {
+      const p = await db()
+      const res = await p.find({ collection: 'blog-categories', limit: 100, depth: 0, sort: 'name' })
+      return res.docs.map((doc) => ({ id: Number(doc.id), slug: doc.slug, name: doc.name }))
+    },
+
+    async findOrCreateAuthor() {
+      const p = await db()
+      const existing = await p.find({ collection: 'authors', where: { slug: { equals: authorSlug } }, limit: 1, depth: 0 })
+      if (existing.docs[0]) return Number(existing.docs[0].id)
+      const anyAuthor = await p.find({ collection: 'authors', limit: 1, depth: 0 })
+      if (anyAuthor.docs[0]) return Number(anyAuthor.docs[0].id)
+      const created = await p.create({
+        collection: 'authors',
+        context: { disableRevalidate: true },
+        data: {
+          name: 'Gracewood Production Team',
+          slug: authorSlug,
+          role: 'CNC & Production, Gracewood Industry',
+          bio: 'Our machinists and production team share practical job-work knowledge from the CNC shop floor in Nagercoil, serving trade partners across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
+        } as never,
+      })
+      return Number(created.id)
+    },
+
+    async createMedia(image: SourcedImage) {
+      const p = await db()
+      const created = await p.create({
+        collection: 'media',
+        context: { disableRevalidate: true },
+        data: {
+          alt: image.alt,
+          caption: image.caption,
+          credit: image.credit,
+          sourceUrl: image.sourceUrl,
+          license: image.license,
+        } as never,
+        file: {
+          data: image.buffer,
+          mimetype: image.mimeType,
+          name: image.filename,
+          size: image.buffer.length,
+        },
+      })
+      return created ? { id: Number(created.id) } : null
+    },
+
+    async createDraft(input: AgentDraftRecord) {
+      const p = await db()
+      const created = await p.create({
+        collection: 'blog-posts',
+        draft: true,
+        context: { disableRevalidate: true },
+        data: {
+          title: input.title,
+          slug: input.slug,
+          excerpt: input.excerpt,
+          quickAnswer: input.quickAnswer,
+          keyTakeaways: input.keyTakeaways,
+          author: input.authorId ?? undefined,
+          category: input.categoryId ?? undefined,
+          heroImage: input.heroImageId ?? undefined,
+          content: input.content,
+          publishedAt: input.publishedAt.toISOString(),
+          readTimeMinutes: input.readTimeMinutes,
+          isFeatured: false,
+          aiGenerated: true,
+          aiSources: input.aiSources,
+          seo: {
+            title: input.seoTitle,
+            description: input.seoDescription,
+            noIndex: false,
+          },
+          _status: 'draft',
+        } as never,
+      })
+      return { id: Number(created.id) }
+    },
+
+    async logRun(run: AgentRunRecord) {
+      const p = await db()
+      await p.create({
+        collection: 'agent-runs',
+        context: { disableRevalidate: true },
+        data: {
+          status: run.status,
+          startedAt: run.startedAt.toISOString(),
+          finishedAt: run.finishedAt.toISOString(),
+          topic: run.topic || 'Daily agent run',
+          model: run.model,
+          post: run.postId ?? undefined,
+          summary: run.summary,
+          error: run.error,
+        } as never,
+      })
+    },
+  }
+}

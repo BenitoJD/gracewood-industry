@@ -1,0 +1,68 @@
+import { timingSafeEqual } from 'node:crypto'
+import { NextResponse } from 'next/server'
+import { AgentConfigError, runDailyAgent, type DailyAgentResult } from '@/agent'
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+export const maxDuration = 300
+
+let inFlight: Promise<DailyAgentResult> | null = null
+
+function providedSecret(req: Request): string {
+  const auth = req.headers.get('authorization') || ''
+  if (auth.toLowerCase().startsWith('bearer ')) return auth.slice(7).trim()
+  return (req.headers.get('x-agent-secret') || '').trim()
+}
+
+function secretMatches(provided: string, expected: string): boolean {
+  if (!provided) return false
+  const a = Buffer.from(provided)
+  const b = Buffer.from(expected)
+  return a.length === b.length && timingSafeEqual(a, b)
+}
+
+/**
+ * Daily content agent trigger. Call from cron / GitHub Actions with:
+ *   Authorization: Bearer <AGENT_CRON_SECRET>
+ * Creates a single unpublished Payload draft per day (unless ?force=1) for admin review.
+ */
+export async function POST(req: Request) {
+  const expected = process.env.AGENT_CRON_SECRET || ''
+  if (!expected) {
+    return NextResponse.json(
+      { error: 'Daily agent is not configured: set AGENT_CRON_SECRET in the environment.' },
+      { status: 503 },
+    )
+  }
+  if (!secretMatches(providedSecret(req), expected)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  if (inFlight) {
+    return NextResponse.json({ error: 'A daily agent run is already in progress.' }, { status: 409 })
+  }
+
+  let body: { force?: boolean } = {}
+  try {
+    const parsed = (await req.json()) as { force?: boolean }
+    if (parsed && typeof parsed === 'object') body = parsed
+  } catch {
+    // empty / non-JSON body is fine
+  }
+  const force = new URL(req.url).searchParams.get('force') === '1' || body.force === true
+
+  const run = runDailyAgent({ force })
+  inFlight = run
+  try {
+    const result = await run
+    return NextResponse.json(result, { status: result.status === 'created' ? 201 : 200 })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Daily agent run failed'
+    console.error('[agent:daily] failed:', error)
+    return NextResponse.json(
+      { error: message },
+      { status: error instanceof AgentConfigError ? 503 : 500 },
+    )
+  } finally {
+    if (inFlight === run) inFlight = null
+  }
+}

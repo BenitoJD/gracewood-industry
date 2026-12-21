@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { PROCESS_STEPS } from '@/components/sections/ProcessSteps'
+import { DESIGN_STEPS } from '@/components/dl/designStepsData'
 import { cn } from '@/lib/format'
 
 type StripStep = {
@@ -12,20 +12,20 @@ type StripStep = {
 
 /** D'LIFE process icon assets (75×72 / 70×62 / 110×105 / 91×49 / 83×83 line-art SVGs). */
 const STEP_META: { lines: [string, string]; icon: StripStep['icon'] }[] = [
-  { lines: ['Talk to Our', 'Interior Designer'], icon: { src: '/icons/process/meeting.svg', width: 75, height: 72 } },
-  { lines: ['Drawings &', 'Approval'], icon: { src: '/icons/process/approved.svg', width: 70, height: 62 } },
-  { lines: ['Production at', 'Our Own Factory'], icon: { src: '/icons/process/production.svg', width: 110, height: 105 } },
-  { lines: ['Delivery &', 'Installation'], icon: { src: '/icons/process/truck.svg', width: 91, height: 49 } },
-  { lines: ['On-Time', 'Project Handover'], icon: { src: '/icons/process/deal.svg', width: 83, height: 83 } },
+  { lines: ['Send cut list / DXF', '& job details'], icon: { src: '/icons/process/meeting.svg', width: 75, height: 72 } },
+  { lines: ['File check, nesting', '& written quote'], icon: { src: '/icons/process/approved.svg', width: 70, height: 62 } },
+  { lines: ['Press, nest, band', '& bore in-house'], icon: { src: '/icons/process/production.svg', width: 110, height: 105 } },
+  { lines: ['First-piece check,', 'labelling & packing'], icon: { src: '/icons/process/deal.svg', width: 83, height: 83 } },
+  { lines: ['Pickup at Nagercoil', 'or delivery'], icon: { src: '/icons/process/truck.svg', width: 91, height: 49 } },
 ]
 
 const STEPS: StripStep[] = STEP_META.map((meta, i) => ({
   ...meta,
-  description: PROCESS_STEPS[i]?.description ?? '',
+  description: DESIGN_STEPS[i]?.description ?? '',
 }))
 
 const CIRCLE_CLASS =
-  'relative z-10 grid size-[84px] shrink-0 place-items-center rounded-full border border-[#707070] transition-colors duration-300 group-hover/step:bg-[#814882] min-[468px]:size-[94px] min-[992px]:size-[150px] min-[1200px]:size-[100px] min-[1441px]:size-[165px] mb-[15px] min-[468px]:mb-[18px] min-[768px]:mb-[25px] min-[992px]:mb-[35px] min-[1200px]:mb-[25px] min-[1441px]:mb-[35px]'
+  'relative z-10 grid size-[84px] shrink-0 place-items-center rounded-full border border-[#6e665c] transition-colors duration-300 group-hover/step:bg-[#1f3d30] min-[468px]:size-[94px] min-[992px]:size-[150px] min-[1200px]:size-[100px] min-[1441px]:size-[165px] mb-[15px] min-[468px]:mb-[18px] min-[768px]:mb-[25px] min-[992px]:mb-[35px] min-[1200px]:mb-[25px] min-[1441px]:mb-[35px]'
 
 const ICON_CLASS =
   'h-auto w-auto object-contain transition-[filter] duration-300 max-w-[36px] min-[468px]:max-w-[40px] min-[577px]:max-w-[50px] min-[1441px]:max-w-[75px]'
@@ -74,11 +74,11 @@ export function ProcessStrip({ className }: { className?: string }) {
     <span aria-hidden="true" className={CONNECTOR_CLASS}>
       <span
         className={cn(
-          'absolute inset-y-0 left-0 w-full origin-left bg-[#814882] transition-transform duration-[3000ms] ease-linear motion-reduce:transition-none',
+          'absolute inset-y-0 left-0 w-full origin-left bg-[#1f3d30] transition-transform duration-[3000ms] ease-linear motion-reduce:transition-none',
           isFilled ? 'scale-x-100' : 'scale-x-0',
         )}
       />
-      <span className={cn(ARROW_CLASS, isFilled ? 'border-[#814882] delay-[3000ms]' : 'border-black delay-0')} />
+      <span className={cn(ARROW_CLASS, isFilled ? 'border-[#1f3d30] delay-[3000ms]' : 'border-black delay-0')} />
     </span>
   )
 
@@ -113,14 +113,14 @@ export function ProcessStrip({ className }: { className?: string }) {
     >
       {/* Desktop (≥992px) */}
       <div className="hidden min-[992px]:block">
-        <ol className="flex w-full items-start" aria-label="Our five-step process">
+        <ol className="flex w-full items-start" aria-label="Our five-step job-work process">
           {STEPS.map((step, i) => {
             const isActive = i < count
             const isLast = i === STEPS.length - 1
             return (
               <li key={step.lines.join(' ')} className="group/step relative flex flex-1 flex-col items-center text-center">
                 {!isLast ? connector(i < count - 1) : null}
-                <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#814882]' : 'bg-white')}>{renderIcon(step, isActive)}</div>
+                <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#1f3d30]' : 'bg-white')}>{renderIcon(step, isActive)}</div>
                 {label(step)}
               </li>
             )
@@ -137,7 +137,7 @@ export function ProcessStrip({ className }: { className?: string }) {
             return (
               <div key={step.lines.join(' ')} className="group/step relative flex w-1/3 shrink-0 flex-col items-center text-center">
                 {!isLast ? connector(i < count - 1) : null}
-                <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#814882]' : 'bg-white')}>{renderIcon(step, isActive)}</div>
+                <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#1f3d30]' : 'bg-white')}>{renderIcon(step, isActive)}</div>
                 {label(step)}
               </div>
             )

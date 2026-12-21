@@ -114,7 +114,7 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
       <div className="overflow-hidden rounded-card border border-evergreen/15 bg-evergreen-deep text-canvas shadow-overlay">
         <div className="grid gap-0 md:grid-cols-[1.25fr_1fr]">
           <div className="p-7 md:p-10">
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/75">Your style match</p>
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/75">Your material profile</p>
             <h2 className="mt-2 font-display text-4xl text-canvas md:text-5xl">{style.name}</h2>
             <p className="mt-3 font-display text-xl text-white/75">{style.tagline}</p>
             <p className="mt-4 max-w-lg text-[0.9375rem] leading-relaxed text-canvas/75">{style.description}</p>
@@ -127,10 +127,10 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
             </ul>
             <div className="mt-7 flex flex-wrap gap-2.5">
               <Button variant="primary" size="lg" onClick={() => setShowForm(true)}>
-                Get this look: free estimate
+                Send my cut list for a quote
               </Button>
               <a
-                href={waLink(whatsappNumber, `Hi Gracewood Industry, my style quiz result is ${style.name}. I'd like to discuss interiors in this style.`)}
+                href={waLink(whatsappNumber, `Hi Gracewood Industry, my panel finish profile is ${style.name} (${style.tagline}). I have a cut list and would like a quote for CNC job work.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-[45px] items-center justify-center gap-2 rounded-[8px] bg-whatsapp px-5 text-[13px] font-medium text-white"
@@ -142,7 +142,7 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
                 onClick={restart}
                 className="inline-flex h-[45px] items-center justify-center gap-2 rounded-[8px] border border-white/25 px-5 text-[13px] font-medium text-canvas transition-colors hover:bg-canvas/10"
               >
-                <RotateCcw className="size-4" aria-hidden="true" /> Retake quiz
+                <RotateCcw className="size-4" aria-hidden="true" /> Retake finish finder
               </button>
             </div>
           </div>
@@ -171,10 +171,10 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
           <div className="mb-4 flex items-end justify-between gap-4">
             <div>
               
-              <h3 className="font-display text-2xl text-ink md:text-3xl">Homes & ideas that match your taste</h3>
+              <h3 className="font-display text-2xl text-ink md:text-3xl">Job-work examples that match your profile</h3>
             </div>
             <Link href="/projects" className="hidden text-sm font-semibold text-evergreen link-underline min-[576px]:block">
-              View all projects
+              View all job-work projects
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
@@ -201,11 +201,11 @@ export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinut
         <div id="quiz-lead-form">
           <LeadForm
             source="style_quiz"
-            interestLabel={`Style quiz: ${style.name}`}
+            interestLabel={`Finish finder: ${style.name}`}
             snapshot={{ kind: 'style_quiz', style: style.name, scores: result.scores }}
-            title={`Love the ${style.name} look?`}
-            subtitle="Tell us where to send your lookbook and estimate: we’ll also match products and finishes to your style."
-            submitLabel="Send me my lookbook"
+            title={`Want panels machined for the ${style.name} profile?`}
+            subtitle="Send us your cut list, sheet count and material notes: we’ll review the scope and reply with a written quote for machining your panels."
+            submitLabel="Send my cut list for a quote"
             slaMinutes={slaMinutes}
             phone={phone}
             phoneE164={phoneE164}

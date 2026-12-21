@@ -71,6 +71,7 @@ export interface Config {
     'blog-posts': BlogPost;
     'blog-categories': BlogCategory;
     authors: Author;
+    'agent-runs': AgentRun;
     projects: Project;
     'gallery-albums': GalleryAlbum;
     testimonials: Testimonial;
@@ -101,6 +102,7 @@ export interface Config {
     'blog-posts': BlogPostsSelect<false> | BlogPostsSelect<true>;
     'blog-categories': BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
+    'agent-runs': AgentRunsSelect<false> | AgentRunsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     'gallery-albums': GalleryAlbumsSelect<false> | GalleryAlbumsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
@@ -134,12 +136,14 @@ export interface Config {
     'site-settings': SiteSetting;
     'lead-settings': LeadSetting;
     'estimator-settings': EstimatorSetting;
+    'agent-settings': AgentSetting;
   };
   globalsSelect: {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'lead-settings': LeadSettingsSelect<false> | LeadSettingsSelect<true>;
     'estimator-settings': EstimatorSettingsSelect<false> | EstimatorSettingsSelect<true>;
+    'agent-settings': AgentSettingsSelect<false> | AgentSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -184,6 +188,9 @@ export interface Page {
   heroHeading?: string | null;
   heroSubheading?: string | null;
   heroImage?: (number | null) | Media;
+  /**
+   * Page body. Insert content blocks from the toolbar or by typing “/”: Callout box, Key takeaways, Image with caption, Pull quote, CTA banner.
+   */
   content?: {
     root: {
       type: string;
@@ -201,23 +208,23 @@ export interface Page {
   } | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -236,6 +243,18 @@ export interface Media {
    */
   alt: string;
   caption?: string | null;
+  /**
+   * Creator/photographer credit (for agent-sourced images).
+   */
+  credit?: string | null;
+  /**
+   * Original source page URL for agent-sourced images.
+   */
+  sourceUrl?: string | null;
+  /**
+   * License label, e.g. CC0 1.0 or Public Domain.
+   */
+  license?: string | null;
   tags?: string[] | null;
   updatedAt: string;
   createdAt: string;
@@ -292,7 +311,7 @@ export interface Media {
   };
 }
 /**
- * Articles and cost guides. Posts are drafted automatically until published.
+ * CNC job-work guides, rates notes and shop-floor explainers. Posts are drafted automatically until published.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "blog-posts".
@@ -323,6 +342,9 @@ export interface BlogPost {
   author?: (number | null) | Author;
   category?: (number | null) | BlogCategory;
   heroImage?: (number | null) | Media;
+  /**
+   * Write the article body. Insert content blocks from the toolbar or by typing “/”: Callout box, Key takeaways, Image with caption, Pull quote, CTA banner.
+   */
   content: {
     root: {
       type: string;
@@ -346,23 +368,38 @@ export interface BlogPost {
   relatedPosts?: (number | BlogPost)[] | null;
   isFeatured?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Created by the daily content agent. Review and edit before publishing.
+   */
+  aiGenerated?: boolean | null;
+  /**
+   * Sources the daily content agent used for this draft. Verify claims before publishing.
+   */
+  aiSources?:
+    | {
+        title?: string | null;
+        url: string;
+        publisher?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -396,7 +433,7 @@ export interface Author {
    */
   slug: string;
   /**
-   * e.g. Design Lead, Gracewood Industry
+   * e.g. CNC & Production, Gracewood Industry
    */
   role?: string | null;
   bio?: string | null;
@@ -420,6 +457,25 @@ export interface BlogCategory {
   createdAt: string;
 }
 /**
+ * History of the daily CNC & panel job-work content agent. Drafts awaiting review are in Blog Posts.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "agent-runs".
+ */
+export interface AgentRun {
+  id: number;
+  status: 'success' | 'failed' | 'skipped';
+  startedAt: string;
+  finishedAt?: string | null;
+  topic?: string | null;
+  model?: string | null;
+  post?: (number | null) | BlogPost;
+  summary?: string | null;
+  error?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
  */
@@ -431,7 +487,7 @@ export interface Project {
    */
   slug: string;
   /**
-   * e.g. "The Nair Family" (only with consent).
+   * e.g. "Modular kitchen studio" (only with consent).
    */
   client?: string | null;
   /**
@@ -440,23 +496,26 @@ export interface Project {
   city: string;
   propertyType?: ('apartment' | 'villa' | 'independent-house' | 'commercial') | null;
   /**
-   * e.g. 3BHK
+   * Batch size, e.g. 20 sheets
    */
   bhk?: string | null;
+  /**
+   * Numeric sheets figure for job-work case studies (UI copy reads it as sheets).
+   */
   areaSqft?: number | null;
   style?: ('Contemporary' | 'Warm Minimal' | 'Classic Indian' | 'Coastal' | 'Industrial' | 'Luxe') | null;
   budgetBand?: ('under-5l' | '5-10l' | '10-15l' | '15-25l' | '25l-plus') | null;
   startDate?: string | null;
   handoverDate?: string | null;
   /**
-   * e.g. Modular kitchen, Wardrobes, TV unit
+   * e.g. CNC nesting & cutting, Cold press lamination, Edge banding 2 mm, Side boring
    */
   scope?: string[] | null;
   challenge?: string | null;
   approach?: string | null;
   outcome?: string | null;
   /**
-   * Materials & finishes used
+   * Materials & finish options used
    */
   materials?: string[] | null;
   /**
@@ -476,42 +535,42 @@ export interface Project {
         image: number | Media;
         caption?: string | null;
         /**
-         * e.g. Kitchen, Living Room
+         * e.g. Nesting, Cold Press, Edge Banding
          */
         room?: string | null;
         id?: string | null;
       }[]
     | null;
   /**
-   * Optional walkthrough video link.
+   * Optional machine or job-work batch clip link.
    */
   videoUrl?: string | null;
   packageUsed?: (number | null) | Package;
   productsUsed?: (number | Product)[] | null;
   /**
-   * Linked client review shown on the case study.
+   * Linked trade partner review shown on the case study.
    */
   testimonial?: (number | null) | Testimonial;
   isFeatured?: boolean | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -519,7 +578,7 @@ export interface Project {
   createdAt: string;
 }
 /**
- * Package offers (e.g. 2BHK Essential, 3BHK Signature). Powers the offers pages and the estimator.
+ * Job-work packages (e.g. Cut & Nest, Complete Panel Kit, Production Partner). Powers the offers pages and the estimator.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "packages".
@@ -528,7 +587,7 @@ export interface Package {
   id: number;
   title: string;
   /**
-   * Small label above the title, e.g. "Everything"
+   * Small label above the title, e.g. "Starter · cutting only"
    */
   eyebrow?: string | null;
   /**
@@ -536,7 +595,7 @@ export interface Package {
    */
   slug: string;
   /**
-   * e.g. 2BHK or 3BHK
+   * Batch size note, e.g. 10+ sheets or 100+ sheets / month
    */
   bhk: string;
   /**
@@ -544,19 +603,19 @@ export interface Package {
    */
   badge?: string | null;
   /**
-   * e.g. Ideal for a family of 4
+   * e.g. Ideal for kitchen and wardrobe studios
    */
   people?: string | null;
   /**
-   * e.g. Essential woodwork for a 2BHK
+   * e.g. Pressed, nested, banded, bored and labelled
    */
   tagline: string;
   /**
-   * MRP in ₹ (e.g. 885000)
+   * Reference rate in ₹ per 8×4 sheet (same as offer price; no strike-through discount)
    */
   originalPrice: number;
   /**
-   * Offer price in ₹ (e.g. 637000)
+   * Starting rate in ₹ per 8×4 sheet (e.g. 450)
    */
   offerPrice: number;
   sortOrder?: number | null;
@@ -572,31 +631,31 @@ export interface Package {
    */
   highlights?: string[] | null;
   /**
-   * Room-by-room inclusions. The estimator uses these to build a custom package.
+   * Scope groups and inclusions (e.g. CNC Cutting & Nesting, Cold Press Lamination). The estimator uses these to build a custom job-work quote.
    */
   rooms: {
     /**
-     * e.g. Modular Kitchen
+     * e.g. CNC Cutting & Nesting
      */
     name: string;
     /**
-     * Anchor id, e.g. kitchen (auto-generated if blank)
+     * Anchor id, e.g. cnc-cutting (auto-generated if blank)
      */
     anchor?: string | null;
     note?: string | null;
     items: {
       name: string;
       /**
-       * e.g. 1 No, 2 Nos, 6 Nos
+       * e.g. Per 8×4 sheet, Per sheet, Approx. 8–9 running m / sheet
        */
       qty?: string | null;
       inclusionType?: ('included' | 'optional' | 'upgrade') | null;
       /**
-       * e.g. Hettich, Faber
+       * Optional tape / material brand (can be left empty)
        */
       brand?: string | null;
       /**
-       * e.g. 15-year warranty
+       * e.g. QC checked against approved cut list
        */
       warrantyNote?: string | null;
       /**
@@ -604,11 +663,11 @@ export interface Package {
        */
       allowRemove?: boolean | null;
       /**
-       * Credit in ₹ when removed
+       * Credit in per-sheet rate units when removed
        */
       removalCredit?: number | null;
       /**
-       * Price in ₹ for optional add-ons
+       * Add-on rate in per-sheet rate units
        */
       addOnPrice?: number | null;
       id?: string | null;
@@ -616,7 +675,7 @@ export interface Package {
     id?: string | null;
   }[];
   /**
-   * Explains how the package can be customised.
+   * Explains how the package can be adjusted to the customer cut list.
    */
   customisationNote?: string | null;
   footnotes?:
@@ -630,29 +689,29 @@ export interface Package {
       }[]
     | null;
   /**
-   * Optional offer end date.
+   * Optional quote validity date.
    */
   validUntil?: string | null;
   isFeatured?: boolean | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -671,7 +730,7 @@ export interface Product {
    */
   slug: string;
   /**
-   * Pick the type inside a room (e.g. L-Shape Kitchen).
+   * Pick the component type inside a category (e.g. Kitchen Shutters).
    */
   category: number | ProductCategory;
   /**
@@ -679,7 +738,7 @@ export interface Product {
    */
   shortDescription?: string | null;
   /**
-   * Full paragraph shown on the model page (materials, construction, use).
+   * Full paragraph shown on the component page (what we machine, materials, tolerances, inclusions).
    */
   description?: string | null;
   /**
@@ -687,11 +746,11 @@ export interface Product {
    */
   gallery?: (number | Media)[] | null;
   /**
-   * e.g. Gurjan plywood, HDHMR, Corian top
+   * e.g. 18mm MR plywood, HDHMR, particle board
    */
   materials?: string[] | null;
   /**
-   * e.g. Matte laminate, PU paint, Veneer
+   * e.g. Cold press laminate, 2mm PVC edge band
    */
   finishes?: string[] | null;
   specs?:
@@ -702,15 +761,15 @@ export interface Product {
       }[]
     | null;
   /**
-   * Indicative starting price in ₹. Leave blank to show "Price on request".
+   * Indicative starting price in ₹. Leave blank to show "Price on request"; component kits are quoted after cut-list review.
    */
   startingPrice?: number | null;
   /**
-   * Indicative production + installation lead time in days.
+   * Indicative machining lead time in days after cut-list approval.
    */
   leadTimeDays?: number | null;
   /**
-   * e.g. 10-year warranty on woodwork
+   * e.g. QC checked against approved cut list
    */
   warranty?: string | null;
   relatedProducts?: (number | Product)[] | null;
@@ -718,23 +777,23 @@ export interface Product {
   sortOrder?: number | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -742,7 +801,7 @@ export interface Product {
   createdAt: string;
 }
 /**
- * Rooms (top level) and types inside each room (nested).
+ * Component categories (top level) and types inside each category (nested).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "product-categories".
@@ -755,7 +814,7 @@ export interface ProductCategory {
    */
   slug: string;
   /**
-   * Leave empty for a top-level room. Pick a room to make this a type within it.
+   * Leave empty for a top-level component category. Pick a category to make this a component type within it.
    */
   parent?: (number | null) | ProductCategory;
   /**
@@ -765,29 +824,29 @@ export interface ProductCategory {
   description?: string | null;
   heroImage?: (number | null) | Media;
   /**
-   * Optional icon key (e.g. kitchen, bed, sofa, dining, kids, decor).
+   * Optional icon key (e.g. kitchen, bedroom, living, dining, kids, decor).
    */
   icon?: string | null;
   sortOrder?: number | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -807,7 +866,7 @@ export interface Testimonial {
   slug: string;
   city?: string | null;
   /**
-   * e.g. 3BHK Apartment
+   * Trade role and project note, e.g. Kitchen studio · 20-sheet batches
    */
   homeType?: string | null;
   rating: number;
@@ -823,39 +882,39 @@ export interface Testimonial {
    */
   sourceUrl?: string | null;
   /**
-   * The delivered project this review belongs to.
+   * The job-work batch this review belongs to.
    */
   project?: (number | null) | Project;
   packageUsed?: (number | null) | Package;
   /**
-   * Review collected from a delivered project with consent.
+   * Review collected from a delivered job-work batch with consent.
    */
   verified?: boolean | null;
   verifiedAt?: string | null;
   /**
-   * e.g. WhatsApp invite after handover
+   * e.g. WhatsApp check-in after dispatch
    */
   verifiedMethod?: string | null;
   isApproved?: boolean | null;
   isFeatured?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -863,7 +922,7 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
- * Curated albums. The public gallery page flattens all images and lets visitors filter by room, style and city.
+ * Curated albums of machined components and factory photos. The public gallery page flattens all images and lets visitors filter by process, style and city.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery-albums".
@@ -883,15 +942,15 @@ export interface GalleryAlbum {
         image: number | Media;
         caption?: string | null;
         /**
-         * Kitchen, Bedroom, Living Room…
+         * Nesting, Cold Press, Edge Banding, Side Boring, Shutters, Feature Panels…
          */
         room?: string | null;
         /**
-         * Contemporary, Warm Minimal…
+         * Production, Contemporary, Warm Minimal…
          */
         style?: string | null;
         /**
-         * Nagercoil, Tirunelveli…
+         * e.g. Nagercoil, Tirunelveli, customer/batch city
          */
         city?: string | null;
         id?: string | null;
@@ -903,7 +962,7 @@ export interface GalleryAlbum {
   createdAt: string;
 }
 /**
- * Videos shown on /videos and the homepage video band: YouTube links or self-hosted MP4 reels (e.g. from Instagram).
+ * Job-work videos shown on /videos and the homepage video band: machine clips, job-work batch tours and trade tips as YouTube links or self-hosted MP4 reels.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "videos".
@@ -951,23 +1010,23 @@ export interface Video {
   sortOrder?: number | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -975,7 +1034,7 @@ export interface Video {
   createdAt: string;
 }
 /**
- * Factory / fabrication services (CNC Cutting, Panel Processing …).
+ * Job-work services (CNC Cutting & Nesting, Cold Press Lamination, Edge Banding, Side Boring …).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services".
@@ -995,29 +1054,29 @@ export interface Service {
   description?: string | null;
   heroImage?: (number | null) | Media;
   /**
-   * What we offer: bullet list.
+   * What we machine and return to the customer: bullet list. No design, assembly or installation claims.
    */
   features?: string[] | null;
   sortOrder?: number | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -1025,7 +1084,7 @@ export interface Service {
   createdAt: string;
 }
 /**
- * City landing pages. Only add cities Gracewood genuinely serves: with unique local content.
+ * Trade service-area pages. Only add cities Gracewood genuinely serves with unique local content.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "locations".
@@ -1039,7 +1098,7 @@ export interface Location {
    */
   slug: string;
   /**
-   * e.g. Factory-direct interiors for homes in Nagercoil.
+   * e.g. CNC job work and panel processing for trade partners in Nagercoil.
    */
   tagline?: string | null;
   heroImage?: (number | null) | Media;
@@ -1064,31 +1123,34 @@ export interface Location {
    * Optional local WhatsApp number.
    */
   whatsapp?: string | null;
+  /**
+   * Legacy field, not used in the single-branch layout.
+   */
   nearbyLocations?: (number | Location)[] | null;
   sortOrder?: number | null;
   /**
-   * Service area (no physical showroom here).
+   * Legacy flag, keep off for the Nagercoil factory & pickup point.
    */
   isServiceArea?: boolean | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -1096,7 +1158,7 @@ export interface Location {
   createdAt: string;
 }
 /**
- * Physical experience centres / factory offices.
+ * Physical factory & pickup point, Nagercoil only. Do not add service areas here.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "showrooms".
@@ -1126,23 +1188,23 @@ export interface Showroom {
   sortOrder?: number | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -1150,7 +1212,7 @@ export interface Showroom {
   createdAt: string;
 }
 /**
- * Every enquiry from the website. Leads are created by the website forms (not manually).
+ * Every job-work enquiry from the website. Leads are created by the website forms (not manually).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "leads".
@@ -1168,11 +1230,11 @@ export interface Lead {
   message?: string | null;
   packageInterest?: (number | null) | Package;
   /**
-   * Free-text context, e.g. product or project name.
+   * Free-text context, e.g. package or component name.
    */
   interestLabel?: string | null;
   /**
-   * What the visitor built in the estimator / quiz, if any.
+   * What the visitor built in the job-work estimator, if any.
    */
   estimateSnapshot?:
     | {
@@ -1308,17 +1370,17 @@ export interface Job {
    */
   slug: string;
   /**
-   * e.g. Design, Production, Sales
+   * e.g. Production, CNC, Quality
    */
   department?: string | null;
   location?: string | null;
   employmentType?: ('full-time' | 'part-time' | 'contract' | 'internship') | null;
   /**
-   * e.g. 2–4 years
+   * e.g. 2+ years
    */
   experience?: string | null;
   /**
-   * Optional, e.g. ₹25,000–₹40,000 / month
+   * Optional, e.g. ₹20,000–₹32,000 / month
    */
   salaryRange?: string | null;
   description?: {
@@ -1340,23 +1402,23 @@ export interface Job {
   postedAt?: string | null;
   isActive?: boolean | null;
   /**
-   * Optional overrides. Defaults are generated from the page content.
+   * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
     /**
-     * Meta title (aim for ≤ 60 characters). Falls back to the page title.
+     * Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.
      */
     title?: string | null;
     /**
-     * Meta description (aim for 140–155 characters).
+     * Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.
      */
     description?: string | null;
     /**
-     * Open Graph image (1200×630 recommended).
+     * Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.
      */
     image?: (number | null) | Media;
     /**
-     * Hide this page from search engines.
+     * Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.
      */
     noIndex?: boolean | null;
   };
@@ -1364,7 +1426,7 @@ export interface Job {
   createdAt: string;
 }
 /**
- * Job applications submitted from the careers pages.
+ * Job applications submitted from the careers pages (production, CNC and shop-floor roles).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "applications".
@@ -1469,6 +1531,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'authors';
         value: number | Author;
+      } | null)
+    | ({
+        relationTo: 'agent-runs';
+        value: number | AgentRun;
       } | null)
     | ({
         relationTo: 'projects';
@@ -1632,6 +1698,15 @@ export interface BlogPostsSelect<T extends boolean = true> {
   readTimeMinutes?: T;
   relatedPosts?: T;
   isFeatured?: T;
+  aiGenerated?: T;
+  aiSources?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+        publisher?: T;
+        id?: T;
+      };
   seo?:
     | T
     | {
@@ -1665,6 +1740,22 @@ export interface AuthorsSelect<T extends boolean = true> {
   role?: T;
   bio?: T;
   avatar?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "agent-runs_select".
+ */
+export interface AgentRunsSelect<T extends boolean = true> {
+  status?: T;
+  startedAt?: T;
+  finishedAt?: T;
+  topic?: T;
+  model?: T;
+  post?: T;
+  summary?: T;
+  error?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1827,6 +1918,9 @@ export interface FaqsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
+  credit?: T;
+  sourceUrl?: T;
+  license?: T;
   tags?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2324,7 +2418,7 @@ export interface HomePage {
     | (
         | {
             /**
-             * Each slide appears as a full-bleed hero banner. If no image is chosen a suitable real project photo is used automatically.
+             * Each slide appears as a full-bleed hero banner. If no image is chosen a suitable machine or workshop photo is used automatically.
              */
             slides?:
               | {
@@ -2413,7 +2507,7 @@ export interface HomePage {
           }
         | {
             /**
-             * Shown in purple before the title, e.g. 500+
+             * Shown in accent colour before the title, e.g. 500+
              */
             countLabel?: string | null;
             title: string;
@@ -2492,14 +2586,14 @@ export interface SiteSetting {
     tagline?: string | null;
     logo?: (number | null) | Media;
     /**
-     * Home page hero visual (portrait 4:5 works best). Replace the seeded illustration with a real project photo when available.
+     * Home page hero visual (portrait 4:5 works best). Replace the seeded illustration with a real machine or machined-panel photo when available.
      */
     heroImage?: (number | null) | Media;
     defaultDescription?: string | null;
   };
   header?: {
     /**
-     * Shown in the header top bar, separated by hyphens. Keep it to the areas you serve (e.g. Nagercoil, Kanyakumari).
+     * Short single-branch highlights shown in the header top bar, separated by hyphens. Keep to factory address, hours, pickup/delivery or trade-only notes.
      */
     tickerCities?:
       | {
@@ -2528,7 +2622,7 @@ export interface SiteSetting {
     linkedin?: string | null;
   };
   /**
-   * Only publish numbers you can stand behind.
+   * Shop-floor facts only. Only publish numbers you can stand behind, e.g. 0.1 mm positioning accuracy, 4 core processes, 500+ jobs machined.
    */
   trustStats?:
     | {
@@ -2562,7 +2656,7 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
- * Notifications, SLA and messaging used by the lead engine.
+ * Notifications, response SLA and auto-reply copy used by the job-work enquiry engine.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "lead-settings".
@@ -2570,11 +2664,11 @@ export interface SiteSetting {
 export interface LeadSetting {
   id: number;
   /**
-   * Team inboxes notified when a new lead arrives.
+   * Team inboxes notified when a new job-work enquiry arrives.
    */
   notificationEmails?: string[] | null;
   /**
-   * Promised first-response time (minutes).
+   * Promised first-response time for quote enquiries (minutes).
    */
   responseSlaMinutes?: number | null;
   businessHours?: string | null;
@@ -2587,7 +2681,7 @@ export interface LeadSetting {
   createdAt?: string | null;
 }
 /**
- * Rate factors and EMI assumptions used by the Instant Estimate & Build-My-Package tool.
+ * Sheet-count factors, pickup/delivery zone factors and WhatsApp quote template used by the job-work estimator.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "estimator-settings".
@@ -2598,7 +2692,7 @@ export interface EstimatorSetting {
     | {
         label: string;
         /**
-         * Multiplier on the package offer price (e.g. 1, 1.35, 1.75)
+         * Multiplier on the per-sheet package rate (e.g. 5, 10, 20, 40)
          */
         factor: number;
         id?: string | null;
@@ -2608,7 +2702,7 @@ export interface EstimatorSetting {
     | {
         name: string;
         /**
-         * Cost-of-living / logistics multiplier (e.g. 1.0, 1.05)
+         * Pickup / delivery logistics multiplier (e.g. 1.0 for Nagercoil factory pickup, 1.04 for Kanyakumari delivery)
          */
         factor: number;
         id?: string | null;
@@ -2627,6 +2721,37 @@ export interface EstimatorSetting {
    * Placeholders: {tier} {bhk} {city} {total}
    */
   whatsappTemplate?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Choose the LLM provider for the daily CNC & panel job-work blog-draft agent and paste your own API key. Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. OpenCode Go keys: opencode.ai/console · Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "agent-settings".
+ */
+export interface AgentSetting {
+  id: number;
+  /**
+   * Pick where the agent sends your prompts. Command Code requires a GOAT, Pro or Max plan (the $1 Go plan has no Provider API access).
+   */
+  provider: 'opencode-go' | 'command-code' | 'custom';
+  /**
+   * Paste your own provider API key. It is encrypted at rest. Leave it untouched to keep the saved key.
+   */
+  apiKey?: string | null;
+  /**
+   * Used only for “Other OpenAI-compatible endpoint”, e.g. https://api.openai.com/v1 or a local Ollama URL (http://localhost:11434/v1).
+   */
+  customBaseUrl?: string | null;
+  /**
+   * Optional model ID override. Leave blank for the provider default (OpenCode Go plan: deepseek-v4.1-flash · Command Code (GOAT / Pro / Max): deepseek/deepseek-v4.1-flash). Custom endpoints fall back to AGENT_LLM_MODEL.
+   */
+  model?: string | null;
+  /**
+   * Check and save to delete the encrypted key and revert to the AGENT_LLM_* environment variables.
+   */
+  clearApiKey?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2884,6 +3009,20 @@ export interface EstimatorSettingsSelect<T extends boolean = true> {
       };
   disclaimer?: T;
   whatsappTemplate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "agent-settings_select".
+ */
+export interface AgentSettingsSelect<T extends boolean = true> {
+  provider?: T;
+  apiKey?: T;
+  customBaseUrl?: T;
+  model?: T;
+  clearApiKey?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -35,6 +35,16 @@ export const adminOrSelf: Access = ({ req }) => {
 /** Public read: anyone can read. Used for published-facing collections; pair with drafts for safety. */
 export const anyone: Access = () => true
 
+/**
+ * For draft-enabled collections: anonymous visitors only ever see published documents
+ * (Payload returns the main-table draft row unless `where._status` filters it out);
+ * staff sessions can read drafts, e.g. in the admin panel.
+ */
+export const staffOrPublished: Access = ({ req }) => {
+  if (hasRole(req.user as MaybeUser, ['admin', 'editor', 'sales', 'viewer'])) return true
+  return { _status: { equals: 'published' } }
+}
+
 export const authenticated: Access = ({ req }) => Boolean(req.user)
 
 /** Sales users may only touch leads that are assigned to them or unassigned. */

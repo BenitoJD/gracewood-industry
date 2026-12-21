@@ -7,8 +7,8 @@ import { buildMetadata } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug('terms')
   return buildMetadata({
-    title: page?.seo?.title || 'Terms of Service',
-    description: page?.seo?.description || 'Terms that apply when you use the Gracewood Industry website and services.',
+    title: page?.seo?.title || 'Terms of Job Work',
+    description: page?.seo?.description || 'Terms that apply to CNC job-work quotes, cut-list approvals, material supply, GST, payment, pickup and delivery.',
     path: '/terms',
     noIndex: page?.seo?.noIndex,
   })

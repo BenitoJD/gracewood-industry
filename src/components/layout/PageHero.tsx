@@ -19,12 +19,14 @@ function pickBannerImage(pool: Media[], seed: string): Media | null {
 
 type RatioKey = 'default' | 'about' | 'contact' | 'videos' | 'city'
 
+const UW_BANNER_CAP = 'min-[1921px]:aspect-auto min-[1921px]:h-[min(760px,72svh)]'
+
 const RATIO_CLASS: Record<RatioKey, string> = {
-  default: 'aspect-[428/745] min-[468px]:aspect-[1920/670]',
-  about: 'aspect-[428/746] min-[468px]:aspect-[1280/477]',
-  contact: 'aspect-[428/745] min-[468px]:aspect-[960/351]',
-  videos: 'aspect-[1006/1400] min-[468px]:aspect-[1920/670]',
-  city: 'aspect-[750/1400] min-[468px]:aspect-[1920/670]',
+  default: `aspect-[428/745] min-[468px]:aspect-[1920/670] ${UW_BANNER_CAP}`,
+  about: `aspect-[428/746] min-[468px]:aspect-[1280/477] ${UW_BANNER_CAP}`,
+  contact: `aspect-[428/745] min-[468px]:aspect-[960/351] ${UW_BANNER_CAP}`,
+  videos: `aspect-[1006/1400] min-[468px]:aspect-[1920/670] ${UW_BANNER_CAP}`,
+  city: `aspect-[750/1400] min-[468px]:aspect-[1920/670] ${UW_BANNER_CAP}`,
 }
 
 /**
@@ -88,8 +90,8 @@ export async function PageHero({
   const ratioKey: RatioKey = ratio || 'default'
 
   const sectionClass = cn(
-    'hero-under-header relative isolate overflow-hidden bg-[#2b172c] text-white',
-    isPlain ? 'aspect-[12/5]' : rich ? 'min-h-[540px] md:min-h-[503px]' : RATIO_CLASS[ratioKey],
+    'hero-under-header relative isolate overflow-hidden bg-[#2a1e16] text-white',
+    isPlain ? `aspect-[12/5] ${UW_BANNER_CAP}` : rich ? 'min-h-[540px] md:min-h-[503px]' : RATIO_CLASS[ratioKey],
     className,
   )
 

@@ -1,27 +1,19 @@
-import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ArrowRight, Clock, MessageCircle, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { PageHero } from '@/components/layout/PageHero'
-import { extraLandmark, showroomFaqs, showroomIntro } from '@/components/locations/content'
+import { showroomFaqs } from '@/components/locations/content'
 import { NumberedFaq } from '@/components/locations/NumberedFaq'
-import { PlanningCta } from '@/components/locations/PlanningCta'
+import { DirectionsPanel, VisitFacts } from '@/components/locations/SingleBranchSections'
 import { DlHeading } from '@/components/locations/typography'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SmartImage } from '@/components/ui/SmartImage'
-import {
-  getGalleryAlbums,
-  getLeadSettings,
-  getLocations,
-  getShowroomBySlug,
-  getShowrooms,
-  getSiteSettings,
-  one,
-} from '@/lib/data'
+import { getGalleryAlbums, getLeadSettings, getShowroomBySlug, getShowrooms, getSiteSettings, one } from '@/lib/data'
 import { waLink } from '@/lib/format'
 import type { Media } from '@/lib/types'
-import { breadcrumbSchema, buildMetadata, localBusinessSchema } from '@/lib/seo'
+import { breadcrumbSchema, buildMetadata, faqSchema, localBusinessSchema } from '@/lib/seo'
 
 export async function generateStaticParams() {
   const showrooms = await getShowrooms()
@@ -35,104 +27,110 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const showroom = await getShowroomBySlug(slug)
   if (!showroom) return {}
   return buildMetadata({
-    title: showroom.seo?.title || 'Visit Our Factory & Experience Centre',
+    title: showroom.seo?.title || `Factory & Pickup Point, Nagercoil`,
     description:
-      showroom.seo?.description || `Visit ${showroom.name}: ${showroom.address}. See materials, finishes and live CNC production. Book a free consultation.`,
+      showroom.seo?.description ||
+      `Visit Gracewood’s only factory and pickup point in Chettikulam, Nagercoil: hand over boards and cut lists, see the CNC machines run and collect labelled panels.`,
     path: `/showrooms/${showroom.slug}`,
     image: showroom.seo?.image || showroom.coverImage,
   })
 }
 
+const VISIT_POINTS = [
+  'Hand over boards, laminate, edge tape and a cut list or DXF/DWG at the pickup counter.',
+  'Review nesting, cut vs finished sizes, grain direction, banding and boring allowances, and the written quote.',
+  'Walk the floor to see cold press lamination, CNC nesting and cutting, edge banding and side boring run.',
+  'Check a first-article piece against your approved cut list, then collect labelled, bundle-packed panels.',
+]
+
+const BRING_POINTS = [
+  'Cut list (Excel / PDF)',
+  'DXF / DWG',
+  'Board thickness & laminate',
+  'Edge tape details',
+  'Boring drawing or template',
+  'Sheet count',
+  'Batch reference for pickup',
+]
+
 export default async function ShowroomPage({ params }: Props) {
   const { slug } = await params
-  const [showroom, site, leadSettings, locations, albums] = await Promise.all([
+  const [showroom, site, leadSettings, albums] = await Promise.all([
     getShowroomBySlug(slug),
     getSiteSettings(),
     getLeadSettings(),
-    getLocations(),
     getGalleryAlbums(),
   ])
   if (!showroom) notFound()
 
   const location = one(showroom.location)
   const locationObj = location && typeof location === 'object' ? location : null
-  const locationId = locationObj?.id
-  const currentLocation = locationObj || locations.find((l) => l.id === locationId) || locations[0] || null
-  const city = currentLocation?.city || 'Nagercoil'
+  const city = locationObj?.city || 'Nagercoil'
 
   const coverMedia = one(showroom.coverImage)
   const galleryMedia = (showroom.gallery || [])
     .map((g) => one(g))
     .filter((m): m is Media => Boolean(m && typeof m === 'object' && m.url))
-  const mediaList: Media[] = []
-  for (const m of [coverMedia, ...galleryMedia]) {
-    if (m && m.url && !mediaList.some((x) => x.id === m.id)) mediaList.push(m)
-  }
   const factoryImgs = albums
     .filter((a) => a.albumType === 'factory')
     .flatMap((a) => (a.images || []).map((i) => one(i.image)))
-    .filter((m): m is Media => Boolean(m && typeof m === 'object'))
-  const interiorImgs = albums
-    .filter((a) => a.albumType !== 'factory')
-    .flatMap((a) => (a.images || []).map((i) => one(i.image)))
-    .filter((m): m is Media => Boolean(m && typeof m === 'object'))
-  const editorialImage = factoryImgs[0] || interiorImgs[0] || coverMedia || null
+    .filter((m): m is Media => Boolean(m && typeof m === 'object' && m.url))
+
+  const mediaList: Media[] = []
+  for (const m of [coverMedia, ...galleryMedia, ...factoryImgs]) {
+    if (m && m.url && !mediaList.some((x) => x.id === m.id)) mediaList.push(m)
+    if (mediaList.length >= 5) break
+  }
+  const editorialImage = factoryImgs[0] || coverMedia || galleryMedia[0] || null
 
   const crumbs = [
-    { name: 'Locations', path: '/locations' },
-    { name: city, path: currentLocation ? `/locations/${currentLocation.slug}` : '/locations' },
-    { name: showroom.name, path: `/showrooms/${showroom.slug}` },
+    { name: 'Factory, pickup & service areas', path: '/locations' },
+    { name: 'Factory & Pickup Point', path: `/showrooms/${showroom.slug}` },
   ]
   const phone = showroom.phones?.[0] || site.phone
-  const phoneE164 = phone.replace(/[^\d+]/g, '')
-  const mapUrl = showroom.mapsUrl || site.mapsUrl
-  const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(showroom.address)}&output=embed`
-  const faqs = showroomFaqs(showroom, currentLocation)
-  const otherLocations = locations.filter((l) => l.id !== currentLocation?.id)
-  const coverageCopy = [currentLocation?.intro, currentLocation?.description]
-    .map((s) => (s || '').trim())
-    .filter(Boolean)
-    .join(' ')
-  const areas = (currentLocation?.areasServed || []).filter(Boolean)
-  const whyVisit = (currentLocation?.whyChooseUs || []).filter(Boolean)
-  const whyVisitFallback = [
-    'Walk into our factory and see exactly how your furniture is made',
-    'Compare materials, hardware and finishes in person',
-    'Talk layouts, budgets and timelines with our own designers',
-  ]
-  const whyVisitList = whyVisit.length ? whyVisit : whyVisitFallback
-  const landmarkText = extraLandmark(showroom)
+  const hours = showroom.hours || site.hours
+  const faqs = showroomFaqs(showroom, locationObj)
+  const whatsappHref = waLink(
+    showroom.whatsapp || site.whatsappNumber,
+    `Hi Gracewood Industry, I'd like to plan a factory visit or board drop-off at the Nagercoil factory.`,
+  )
 
   return (
     <>
       <JsonLd
         id="showroom-schema"
-        data={[breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]), localBusinessSchema(showroom, site)]}
+        data={[
+          breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
+          localBusinessSchema(showroom, site),
+          ...(faqs.length ? [faqSchema(faqs.map((f) => ({ question: f.question, answer: String(f.answer || '') })))] : []),
+        ]}
       />
 
       <PageHero
         ratio="city"
         title={
           <>
-            <span className="border-b-2 border-white">Gracewood Factory</span>{' '}
-            <em>&amp; Experience Centre</em>
+            <span className="border-b-2 border-white">Factory &amp; Pickup Point</span>{' '}
+            <em>Chettikulam, Nagercoil</em>
           </>
         }
         image={showroom.coverImage}
       />
 
-      {/* Intro + gallery showcase */}
-      <section className="bg-white pb-[18px] pt-[42px] min-[992px]:pb-[26px] min-[992px]:pt-[76px]">
+      {/* Working-floor intro + gallery + NAP facts */}
+      <section className="bg-white pb-[22px] pt-[36px] min-[992px]:pb-[30px] min-[992px]:pt-[66px]">
         <div className="container-page">
-          <DlHeading bold className="mb-[18px] min-[992px]:mb-[30px]">
-            Visit Our Factory &amp; Experience Centre In {city}
+          <DlHeading bold className="mb-[16px] min-[992px]:mb-[26px]">
+            A working CNC floor, not a furniture showroom.
           </DlHeading>
-          <p className="mx-auto mb-[26px] max-w-[1320px] text-justify font-display text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:mb-[34px] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
-            {showroomIntro(showroom, currentLocation)}
+          <p className="mx-auto mb-[24px] max-w-[1320px] text-justify font-display text-[15px] leading-[22px] text-[#4a4038] min-[992px]:mb-[32px] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+            This is the Chettikulam floor where your boards are pressed, nested, banded and bored, and the counter where
+            you hand over the cut list and collect labelled panels. It is a working CNC unit and pickup point, not a
+            furniture display. We machine components only: no design, assembly, finishing or installation.
           </p>
 
           {mediaList.length === 1 ? (
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#e9e4ea]">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#ece2d6]">
               <SmartImage
                 media={mediaList[0]}
                 label={showroom.name}
@@ -144,7 +142,7 @@ export default async function ShowroomPage({ params }: Props) {
           ) : mediaList.length === 2 ? (
             <div className="grid grid-cols-1 gap-[6px] min-[576px]:grid-cols-2">
               {mediaList.map((m, i) => (
-                <div key={m.id} className="relative aspect-[4/3] overflow-hidden bg-[#e9e4ea]">
+                <div key={m.id} className="relative aspect-[4/3] overflow-hidden bg-[#ece2d6]">
                   <SmartImage
                     media={m}
                     alt={m.alt || showroom.name}
@@ -159,130 +157,34 @@ export default async function ShowroomPage({ params }: Props) {
           ) : mediaList.length >= 3 ? (
             <div className="grid grid-cols-1 gap-[6px] min-[576px]:grid-cols-2 min-[992px]:grid-cols-3">
               {mediaList.map((m, i) => (
-                <div key={m.id} className="relative aspect-[4/3] overflow-hidden bg-[#e9e4ea]">
+                <div
+                  key={m.id}
+                  className={`relative overflow-hidden bg-[#ece2d6] ${i === 0 ? 'aspect-[16/10] min-[576px]:col-span-2 min-[576px]:aspect-[16/8]' : 'aspect-[4/3]'}`}
+                >
                   <SmartImage
                     media={m}
                     alt={m.alt || showroom.name}
                     label={showroom.name}
                     seed={`${showroom.slug}-${i}`}
-                    sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes={i === 0 ? '(min-width: 992px) 66vw, 100vw' : '(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw'}
                     priority={i === 0}
                   />
                 </div>
               ))}
             </div>
           ) : null}
-        </div>
-      </section>
 
-      {/* Template B 3-col info row: coverage | showroom address | map */}
-      <section className="bg-white pb-[34px] pt-[12px] min-[992px]:pb-[58px] min-[992px]:pt-[20px]">
-        <div className="container-page">
-          <div className="grid gap-[26px] min-[992px]:grid-cols-3 min-[992px]:gap-[16px]">
-            <div>
-              <h3 className="mb-[10px] text-[14px] font-medium uppercase leading-[18px] tracking-[0.02em] text-[#814882] min-[992px]:mb-[15px] min-[992px]:text-[20px] min-[992px]:leading-[24px]">
-                What You’ll Find
-              </h3>
-              <p className="text-justify text-[15px] leading-[26px] text-[#4c4c4c] min-[992px]:text-[17px] min-[992px]:leading-[26px]">
-                {coverageCopy ||
-                  `Our factory and experience centre brings design, manufacturing and finishes together under one roof, so you can see exactly how your interiors will be made before you commit.`}
-              </p>
-              {areas.length ? (
-                <p className="mt-3 text-[14px] leading-[24px] text-[#4c4c4c]/85 min-[992px]:text-[15px]">
-                  <span className="font-medium text-[#292929]">Areas we serve:</span> {areas.slice(0, 6).join(', ')}
-                  {areas.length > 6 ? ' and nearby towns' : ''}
-                </p>
-              ) : null}
-              {currentLocation ? (
-                <Link
-                  href={`/locations/${currentLocation.slug}`}
-                  className="mt-4 inline-flex text-[15px] font-medium text-[#814882] hover:underline"
-                >
-                  Explore interiors in {city} →
-                </Link>
-              ) : null}
-            </div>
-
-            <div>
-              <h3 className="mb-[10px] text-[14px] font-medium uppercase leading-[18px] tracking-[0.02em] text-[#814882] min-[992px]:mb-[15px] min-[992px]:text-[20px] min-[992px]:leading-[24px]">
-                Showroom Address:
-              </h3>
-              <p className="mb-[16px] text-[15px] leading-[26px] text-[#4c4c4c] min-[992px]:mb-[22px] min-[992px]:text-[17px] min-[992px]:leading-[26px]">
-                {showroom.address}
-                {landmarkText ? (
-                  <span className="mt-1 block text-[14px] leading-[22px] text-[#4c4c4c]/75">Landmark: {landmarkText}</span>
-                ) : null}
-              </p>
-              <p className="text-[15px] leading-[26px] text-[#4c4c4c] min-[992px]:text-[17px] min-[992px]:leading-[26px]">
-                Call:{' '}
-                <a href={`tel:${phoneE164}`} className="transition-colors hover:text-[#814882]">
-                  {phone}
-                </a>
-              </p>
-              {showroom.hours ? (
-                <p className="mt-3 flex items-start gap-2 whitespace-pre-line text-[14px] leading-[24px] text-[#4c4c4c]/85 min-[992px]:text-[15px]">
-                  <Clock className="mt-1 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
-                  <span>{showroom.hours}</span>
-                </p>
-              ) : null}
-              {showroom.email ? (
-                <p className="mt-2 flex items-start gap-2 text-[14px] leading-[24px] text-[#4c4c4c]/85 min-[992px]:text-[15px]">
-                  <Mail className="mt-1 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
-                  <a href={`mailto:${showroom.email}`} className="break-all hover:text-[#814882]">
-                    {showroom.email}
-                  </a>
-                </p>
-              ) : null}
-            </div>
-
-            <div>
-              <div className="h-[200px] w-full overflow-hidden bg-[#f2f2f2] min-[576px]:h-[240px] min-[992px]:h-[270px]">
-                <iframe
-                  title={`Map to ${showroom.name}`}
-                  src={mapEmbed}
-                  loading="eager"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-full w-full border-0"
-                />
-              </div>
-              <a
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 text-[15px] font-medium text-[#814882] hover:underline min-[992px]:text-[16px]"
-              >
-                <MapPin className="size-[18px]" strokeWidth={1.7} aria-hidden="true" /> Open in Google Maps
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-[26px] flex flex-wrap items-center justify-center gap-[12px] border-t border-[#ededed] pt-[24px] min-[992px]:mt-[36px]">
-            <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="dl-btn-main btn-sweep mx-0">
-              <MapPin className="size-4" aria-hidden="true" /> Get Directions
-            </a>
-            <a
-              href={`tel:${phoneE164}`}
-              className="dl-btn-main btn-sweep mx-0 border border-[#814882] bg-white text-[#814882] [--sweep-color:#814882] hover:border-[#814882] hover:text-white"
-            >
-              <Phone className="size-4" aria-hidden="true" /> Call {phone}
-            </a>
-            <a
-              href={waLink(showroom.whatsapp || site.whatsappNumber, `Hi Gracewood Industry, I would like to visit ${showroom.name}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2 text-[14px] font-medium text-[#814882] hover:underline min-[992px]:text-[15px]"
-            >
-              <MessageCircle className="size-4" aria-hidden="true" /> Book a visit on WhatsApp
-            </a>
+          <div className="mt-[28px] min-[992px]:mt-[38px]">
+            <VisitFacts showroom={showroom} site={site} />
           </div>
         </div>
       </section>
 
-      {/* Why visit editorial */}
-      <section className="bg-[#f8f8f8] pb-[38px] pt-[38px] min-[992px]:pb-[66px] min-[992px]:pt-[64px]">
+      {/* What trade partners can see and do */}
+      <section className="bg-[#f7f2e9] pb-[38px] pt-[36px] min-[992px]:pb-[66px] min-[992px]:pt-[60px]">
         <div className="container-page">
-          <div className="grid items-center gap-[26px] min-[992px]:grid-cols-2 min-[992px]:gap-[60px]">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#e9e4ea]">
+          <div className="grid items-center gap-[26px] min-[992px]:grid-cols-2 min-[992px]:gap-[52px]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ece2d6]">
               <SmartImage
                 media={editorialImage}
                 label={`Inside ${showroom.name}`}
@@ -291,26 +193,37 @@ export default async function ShowroomPage({ params }: Props) {
               />
             </div>
             <div className="min-w-0">
-              <h2 className="mb-[12px] font-display text-[22px] font-medium leading-[26px] text-[#212529] min-[992px]:mb-[15px] min-[992px]:text-[33px] min-[992px]:font-normal min-[992px]:leading-[33.6px]">
-                See the Machines, Touch the Materials, Meet the Makers
-              </h2>
-              <p className="text-left font-display text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-justify min-[992px]:text-[16px] min-[992px]:leading-[26px]">
-                A visit takes the guesswork out of your interiors. You can compare laminates, veneers, hardware and
-                finishes in person, see how panels are cut and edged on our own machines, and talk through layouts and
-                budgets with the designers who will handle your project. Bring your floor plan or measurements if you
-                have them; if not, our team can guide you on what to bring.
+              <DlHeading align="left" className="mb-[12px] min-[992px]:mb-[16px]">
+                What you can see and do on site
+              </DlHeading>
+              <p className="text-left text-[15px] leading-[23px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+                A visit shows you how your panels are machined. Bring your cut list, DXF or a sample board if you have one;
+                our production team will walk you through nesting, labelling and the written quote.
               </p>
               <ul className="mt-5 space-y-2.5">
-                {whyVisitList.map((w) => (
-                  <li key={w} className="flex items-start gap-3 text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
-                    <span className="mt-[8px] size-[6px] shrink-0 rounded-full bg-[#814882] min-[992px]:mt-[10px]" aria-hidden="true" />
-                    <span>{w}</span>
+                {VISIT_POINTS.map((point) => (
+                  <li key={point} className="flex items-start gap-3 text-[15px] leading-[22px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[25px]">
+                    <span className="mt-[8px] size-[6px] shrink-0 rounded-full bg-[#1f3d30]" aria-hidden="true" />
+                    <span>{point}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-[24px] min-[992px]:mt-[30px]">
-                <Link href="/gallery" className="dl-btn-main btn-sweep mx-0">
-                  Explore Our Interiors
+              <div className="mt-5 rounded-[8px] border border-[#d9cdbc] bg-white/65 p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">Bring to the counter</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {BRING_POINTS.map((item) => (
+                    <span key={item} className="rounded-full bg-white px-2.5 py-1 text-[12px] leading-[16px] text-[#4a4038]">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-[22px] flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Link href="#visit" className="dl-btn-main btn-sweep mx-0">
+                  Plan a factory visit
+                </Link>
+                <Link href="/gallery" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] hover:underline min-[992px]:text-[15px]">
+                  View machined gallery <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -319,20 +232,29 @@ export default async function ShowroomPage({ params }: Props) {
       </section>
 
       {/* Visit form */}
-      <section id="visit" className="bg-white pb-[40px] pt-[40px] min-[992px]:pb-[68px] min-[992px]:pt-[66px]">
+      <section id="visit" className="scroll-mt-[100px] bg-white pb-[34px] pt-[38px] min-[992px]:pb-[54px] min-[992px]:pt-[64px]">
         <div className="container-page grid gap-[26px] min-[992px]:grid-cols-[0.85fr_1.15fr] min-[992px]:items-center min-[992px]:gap-[50px]">
           <div className="min-w-0">
             <DlHeading align="left" className="mb-[14px] min-[992px]:mb-[18px]">
-              Book a Guided Walkthrough
+              Plan a factory visit or board drop-off
             </DlHeading>
-            <p className="text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
-              Tell us when you’d like to visit and what you’re planning. We’ll confirm your slot on WhatsApp and have
-              samples ready for your rooms.
+            <p className="text-[15px] leading-[23px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+              Walk-ins are welcome for board drop-off and pickup during business hours at our Nagercoil factory. For a guided
+              look at the machines or a first-article check, share your number and a preferred day. Our team will call or
+              WhatsApp you to confirm the slot.
             </p>
-            <p className="mt-4 flex items-start gap-2 text-[14px] leading-[24px] text-[#4c4c4c]/85 min-[992px]:text-[15px]">
-              <Clock className="mt-1 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
-              <span className="whitespace-pre-line">{showroom.hours || site.hours}</span>
+            <p className="mt-4 flex items-start gap-2 text-[14px] leading-[24px] text-[#4a4038]/85 min-[992px]:text-[15px]">
+              <Clock className="mt-1 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+              <span className="whitespace-pre-line">{hours}</span>
             </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium text-[#1f3d30] min-[992px]:text-[15px]">
+              <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="inline-flex items-center gap-1.5 hover:underline">
+                <Phone className="size-4" aria-hidden="true" /> Call {phone}
+              </a>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp us
+              </a>
+            </div>
           </div>
           <div className="min-w-0">
             <LeadForm
@@ -340,63 +262,76 @@ export default async function ShowroomPage({ params }: Props) {
               variant="compact"
               defaultCity={city}
               interestLabel={`Visit request: ${showroom.name}`}
-              title="Request a visit slot"
-              subtitle={`We’ll call you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours to confirm.`}
+              title="Request a factory visit slot"
+              subtitle={`Share your number and we’ll call or WhatsApp you within ${leadSettings.responseSlaMinutes || 5} minutes during business hours to confirm a visit slot.`}
               submitLabel="Request visit slot"
               slaMinutes={leadSettings.responseSlaMinutes || 5}
               phone={site.phone}
               phoneE164={site.phoneE164}
               whatsappNumber={site.whatsappNumber}
               turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-              className="rounded-[2px] border-[#e2e2e2] shadow-[0_2px_25px_rgba(0,0,0,0.07)]"
+              className="rounded-[2px] border-[#e4d9cb] shadow-[0_2px_25px_rgba(0,0,0,0.07)]"
             />
           </div>
         </div>
       </section>
 
+      <DirectionsPanel showroom={showroom} site={site} heading="Directions, hours & pickup" />
+
       {/* FAQ */}
-      <section className="border-t border-[#ededed] bg-white pb-[34px] pt-[32px] min-[992px]:pb-[46px] min-[992px]:pt-[46px]">
+      <section className="border-t border-[#f0e9de] bg-white pb-[34px] pt-[32px] min-[992px]:pb-[46px] min-[992px]:pt-[46px]">
         <div className="container-page">
-          <NumberedFaq title="Showroom FAQ" name={`showroom-faq-${showroom.slug}`} items={faqs} />
+          <NumberedFaq title="Visit, pickup & drop-off FAQ" name={`showroom-faq-${showroom.slug}`} items={faqs} />
         </div>
       </section>
 
-      {/* Nearby service areas */}
-      {otherLocations.length ? (
-        <section className="bg-white pb-[38px] min-[992px]:pb-[56px]">
-          <div className="container-page">
-            <DlHeading className="mb-[16px] min-[992px]:mb-[22px]">Nearby Service Areas We Cover</DlHeading>
-            <p className="mb-5 max-w-3xl text-[15px] leading-[24px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
-              Our Nagercoil factory and installation team also take up complete home interior projects across these
-              service areas. Site visits are by appointment, with the same factory-direct pricing.
+      {/* Service-area strip + closing CTA */}
+      <section className="bg-[#f7f2e9] pb-[30px] pt-[18px] min-[992px]:pb-[46px]">
+        <div className="container-page">
+          <div className="flex flex-col gap-4 border-t border-[#d9cdbc] pt-6 min-[992px]:flex-row min-[992px]:items-center min-[992px]:justify-between">
+            <p className="max-w-4xl text-[14px] leading-[23px] text-[#4a4038] min-[992px]:text-[15px] min-[992px]:leading-[25px]">
+              Coming from outside Nagercoil? Pickup stays at Chettikulam. Delivery/Porter is arranged to Kanyakumari district,
+              Tirunelveli and Thiruvananthapuram (Kerala) at actuals. These are service areas, not branches.
             </p>
-            <div className="grid gap-[14px] min-[576px]:grid-cols-2 min-[992px]:grid-cols-3">
-              {otherLocations.map((l) => (
-                <Link
-                  key={l.id}
-                  href={`/locations/${l.slug}`}
-                  className="group flex items-center justify-between gap-3 border border-[#e2e2e2] bg-white px-5 py-4 transition-colors hover:border-[#814882]"
-                >
-                  <div>
-                    <p className="text-[18px] font-medium leading-[24px] text-[#292929] transition-colors group-hover:text-[#814882]">
-                      {l.city}
-                    </p>
-                    <p className="mt-0.5 text-[13px] leading-[20px] text-[#818285]">
-                      {l.state || 'Tamil Nadu'} · Service area
-                    </p>
-                  </div>
-                  <ArrowRight className="size-4 shrink-0 text-[#814882] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-            <Link href="/locations" className="mt-5 inline-flex text-[15px] font-medium text-[#814882] hover:underline">
-              View all locations &amp; maps →
+            <Link
+              href="/locations#service-areas"
+              className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] hover:underline min-[992px]:text-[15px]"
+            >
+              See pickup &amp; service areas <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
 
-      <PlanningCta id="callback" href="/estimate" />
+      <section className="bg-evergreen py-[42px] text-white min-[992px]:py-[58px]">
+        <div className="container-page flex flex-col gap-6 min-[992px]:flex-row min-[992px]:items-center min-[992px]:justify-between min-[992px]:gap-10">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-[24px] font-medium leading-[29px] text-white min-[992px]:text-[32px] min-[992px]:leading-[37px]">
+              Have a cut list ready? Send it before you visit.
+            </h2>
+            <p className="mt-3 text-[15px] leading-[24px] text-white/80 min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+              Share your sheet count, material and edge-tape details for a nesting review and written quote, then collect
+              the labelled batch at Chettikulam or arrange delivery/Porter at actuals.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link
+              href="/contact#enquiry"
+              className="inline-flex h-[45px] items-center justify-center rounded-[8px] bg-white px-5 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#f7f2e9]"
+            >
+              Send your cut list
+            </Link>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[45px] items-center justify-center gap-2 rounded-[8px] bg-whatsapp px-5 text-[13px] font-medium text-white"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp your DXF
+            </a>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

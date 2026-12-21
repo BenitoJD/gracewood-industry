@@ -4,9 +4,9 @@ import { InclusionsDisclosure } from './InclusionsDisclosure'
 import { PriceTag } from './PriceTag'
 
 /**
- * D'LIFE package showpiece shared by /offers (anchored listing) and /offers/[slug] (detail):
- * full-bleed package image with bottom-centred translucent title/price plate, then the cream
- * inclusions panel with two-column room lists and the three outlined CTA buttons.
+ * Job-work package showpiece shared by /offers (anchored listing) and /offers/[slug] (detail):
+ * full-bleed package image with bottom-centred translucent title/rate plate, then the cream
+ * inclusions panel with two-column scope-group lists and the three outlined CTA buttons.
  */
 export function PackageShowcase({
   pkg,
@@ -27,11 +27,11 @@ export function PackageShowcase({
     <section id={pkg.slug} className={className}>
       <article className="relative bg-white text-center text-black">
         {/* Image + bottom-centred translucent plate */}
-        <div className="relative h-[260px] overflow-hidden min-[576px]:h-[320px] min-[768px]:h-[380px] min-[992px]:h-[calc(100vh_-_94px)]">
+        <div className="relative h-[260px] overflow-hidden min-[576px]:h-[320px] min-[768px]:h-[380px] min-[992px]:h-[68vh] min-[992px]:max-h-[660px] min-[992px]:min-h-[480px]">
           <SmartImage
             media={pkg.heroImage}
             label={pkg.title}
-            alt={`${pkg.title} package: ${pkg.tagline}`}
+            alt={`${pkg.title} job-work package: ${pkg.tagline}`}
             seed={pkg.slug}
             sizes="(min-width: 992px) 1320px, 100vw"
             priority={priority}
@@ -42,7 +42,7 @@ export function PackageShowcase({
                 {pkg.eyebrow}
               </div>
             ) : null}
-            <Heading className="py-1 text-[23px] font-black leading-[normal] text-[#814882] min-[576px]:text-[26px] min-[992px]:text-[30px] min-[1200px]:text-[35px]">
+            <Heading className="py-1 text-[23px] font-black leading-[normal] text-[#1f3d30] min-[576px]:text-[26px] min-[992px]:text-[30px] min-[1200px]:text-[35px]">
               {pkg.title}
             </Heading>
             {/* Desktop-only tagline + price live on the plate; mobile shows them in the cream panel */}

@@ -8,7 +8,7 @@ import { LoadMorePosts } from './LoadMorePosts'
 
 /**
  * Blog listing in two D'LIFE modes:
- * - `index`: desktop pinned 3 overlay tiles → 4 compact rows → next 3 tiles → load-more stream;
+ * - `index`: desktop pinned 3 overlay tiles (≥1200) → 4 compact rows → next 3 tiles → load-more stream;
  *   mobile single stacked list (6 initial, +2 per click).
  * - `archive` (category / paginated): title + horizontal row list (2 columns ≥1200) + load-more.
  */
@@ -30,12 +30,12 @@ export function BlogList({
   if (!posts.length) {
     return (
       <div>
-        {title ? <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[25px] text-[#212529] min-[992px]:mb-0 min-[992px]:font-normal">{title}</TitleTag> : null}
+        {title ? <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[25px] text-[#241c16] min-[1200px]:mb-0 min-[1200px]:font-normal">{title}</TitleTag> : null}
         <div className="py-12 text-center">
-          <p className="text-[22px] leading-[28px] text-[#212529]">No articles here yet</p>
-          <p className="mt-2 text-[15px] text-[#4c4c4c]">New guides are on the way. In the meantime, browse the latest articles.</p>
-          <Link href="/blog" className="mt-4 inline-flex text-[14px] font-medium text-[#814882] underline underline-offset-2">
-            View all articles
+          <p className="text-[22px] leading-[28px] text-[#241c16]">No trade guides in this category yet</p>
+          <p className="mt-2 text-[15px] text-[#4a4038]">Browse all trade guides for cut-list, material and job-work notes.</p>
+          <Link href="/blog" className="mt-4 inline-flex text-[14px] font-medium text-[#1f3d30] underline underline-offset-2">
+            View all trade guides
           </Link>
         </div>
       </div>
@@ -46,7 +46,7 @@ export function BlogList({
     return (
       <div>
         {title ? (
-          <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[22px] text-[#212529] min-[992px]:mb-[35px] min-[992px]:text-[22px] min-[992px]:font-normal min-[992px]:leading-[25px]">
+          <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[22px] text-[#241c16] min-[992px]:mb-[35px] min-[992px]:text-[22px] min-[992px]:font-normal min-[992px]:leading-[25px]">
             {title}
           </TitleTag>
         ) : null}
@@ -63,9 +63,9 @@ export function BlogList({
   return (
     <div>
       {/* Desktop index: pinned tiles + 4 rows + next 3 tiles + load more stream */}
-      <div className={cn(desktopOnlyPinned && 'hidden min-[992px]:block')}>
+      <div className={cn(desktopOnlyPinned && 'hidden min-[1200px]:block')}>
         {title ? (
-          <TitleTag className="mb-0 text-center text-[22px] font-normal leading-[25px] text-[#212529]">{title}</TitleTag>
+          <TitleTag className="mb-0 text-center text-[22px] font-normal leading-[25px] text-[#241c16]">{title}</TitleTag>
         ) : null}
 
         {tiles1.length ? (
@@ -100,9 +100,9 @@ export function BlogList({
       </div>
 
       {/* Mobile index: single column cards, 6 initial + 2 per click */}
-      <div className="min-[992px]:hidden">
+      <div className="min-[1200px]:hidden">
         {title ? (
-          <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[22px] text-[#212529]">{title}</TitleTag>
+          <TitleTag className="mb-[30px] text-center text-[22px] font-medium leading-[22px] text-[#241c16]">{title}</TitleTag>
         ) : null}
         <LoadMorePosts posts={posts} gridClassName="grid grid-cols-1 gap-y-8" streamId="blog-stream-mobile" />
       </div>

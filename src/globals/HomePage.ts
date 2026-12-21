@@ -9,7 +9,7 @@ const textarea = (name: string, label: string, extra: Partial<Field> = {}): Fiel
   ({ name, type: 'textarea', label, ...extra }) as Field
 
 const ctaFields: Field[] = [
-  text('ctaLabel', 'Button label', { defaultValue: 'Talk to Our Design Consultant' }),
+  text('ctaLabel', 'Button label', { defaultValue: 'Send Your Cut List' }),
   text('ctaHref', 'Button link', { defaultValue: '/contact' }),
 ]
 
@@ -23,7 +23,7 @@ const heroBlock: Block = {
       label: 'Slides',
       minRows: 1,
       maxRows: 6,
-      admin: { description: 'Each slide appears as a full-bleed hero banner. If no image is chosen a suitable real project photo is used automatically.' },
+      admin: { description: 'Each slide appears as a full-bleed hero banner. If no image is chosen a suitable machine or workshop photo is used automatically.' },
       fields: [
         { name: 'image', type: 'upload', relationTo: 'media', label: 'Background photo (landscape)' },
         text('title', 'Headline', { required: true }),
@@ -40,7 +40,7 @@ const statsBlock: Block = {
   slug: 'stats',
   labels: { singular: 'Trust stats strip', plural: 'Trust stats strips' },
   fields: [
-    text('heading', 'Heading', { defaultValue: 'Professional Home Interior Design Company', required: true }),
+    text('heading', 'Heading', { defaultValue: 'B2B CNC Job Work & Panel Processing', required: true }),
   ],
 }
 
@@ -48,19 +48,19 @@ const packagesBlock: Block = {
   slug: 'packages',
   labels: { singular: 'Package offers', plural: 'Package offers' },
   fields: [
-    text('heading', 'Heading', { defaultValue: 'Package Offers', required: true }),
-    text('intro', 'Optional intro line (legacy — not shown on the homepage)'),
+    text('heading', 'Heading', { defaultValue: 'Job-Work Packages', required: true }),
+    text('intro', 'Optional intro line (legacy, not shown on the homepage)'),
     { name: 'limit', type: 'number', label: 'Number of packages to show', defaultValue: 3, min: 1, max: 6 },
-    text('ctaLabel', 'Button label (legacy — not shown on the homepage)', { defaultValue: '' }),
+    text('ctaLabel', 'Button label (legacy, not shown on the homepage)', { defaultValue: '' }),
     text('ctaHref', 'Button link', { defaultValue: '/offers' }),
   ],
 }
 
 const roomsBlock: Block = {
   slug: 'rooms',
-  labels: { singular: 'What we do (room mosaic)', plural: 'Room mosaics' },
+  labels: { singular: 'What we machine (category mosaic)', plural: 'Category mosaics' },
   fields: [
-    text('heading', 'Heading', { defaultValue: 'What We Do', required: true }),
+    text('heading', 'Heading', { defaultValue: 'What We Machine', required: true }),
     ...ctaFields,
   ],
 }
@@ -69,8 +69,8 @@ const processBlock: Block = {
   slug: 'process',
   labels: { singular: 'Process timeline', plural: 'Process timelines' },
   fields: [
-    text('headingPrefix', 'Heading: first part', { defaultValue: 'Project Completion in' }),
-    text('headingAccent', 'Heading: highlighted part', { defaultValue: '40 Working Days*' }),
+    text('headingPrefix', 'Heading: first part', { defaultValue: 'From Blueprint to' }),
+    text('headingAccent', 'Heading: highlighted part', { defaultValue: 'Labelled Panels*' }),
     {
       name: 'steps',
       type: 'array',
@@ -86,16 +86,16 @@ const processBlock: Block = {
           label: 'Icon',
           defaultValue: 'design',
           options: [
-            { label: 'Design consultation', value: 'design' },
-            { label: 'Drawings & approval', value: 'drawing' },
-            { label: 'Factory production', value: 'factory' },
-            { label: 'Delivery & execution', value: 'delivery' },
-            { label: 'Handover', value: 'handover' },
+            { label: 'Cut list / enquiry', value: 'design' },
+            { label: 'File check & quote', value: 'drawing' },
+            { label: 'Machining in-house', value: 'factory' },
+            { label: 'First-piece check & packing', value: 'delivery' },
+            { label: 'Pickup / delivery', value: 'handover' },
           ],
         },
       ],
     },
-    textarea('note', 'Small footnote (legacy — not shown on the homepage)', {
+    textarea('note', 'Small footnote (legacy, not shown on the homepage)', {
       defaultValue: '',
     }),
   ],
@@ -116,10 +116,10 @@ const editorialBlock: Block = {
         text('heading', 'Heading', { required: true }),
         textarea('body', 'Body text', { required: true, admin: { description: 'Separate paragraphs with a blank line.' } }),
         { name: 'image', type: 'upload', relationTo: 'media', label: 'Photo (895:680 landscape works best)' },
-        text('imageCaption', 'Caption over photo (legacy — not shown over the photo)', {
+        text('imageCaption', 'Caption over photo (legacy, not shown over the photo)', {
           admin: { description: 'Kept for backwards compatibility. Photos now render clean without a caption overlay.' },
         }),
-        text('ctaLabel', 'Button label (shown from the second row onwards)', { defaultValue: 'Book a Free Consultation' }),
+        text('ctaLabel', 'Button label (shown from the second row onwards)', { defaultValue: 'Send Your Cut List' }),
         text('ctaHref', 'Button link', { defaultValue: '/contact' }),
       ],
     },
@@ -130,8 +130,8 @@ const testimonialsBlock: Block = {
   slug: 'testimonials',
   labels: { singular: 'Customer testimonials', plural: 'Customer testimonials' },
   fields: [
-    text('countLabel', 'Highlighted prefix', { defaultValue: '500+', admin: { description: 'Shown in purple before the title, e.g. 500+' } }),
-    text('title', 'Title', { defaultValue: 'Projects Delivered', required: true }),
+    text('countLabel', 'Highlighted prefix', { defaultValue: '500+', admin: { description: 'Shown in accent colour before the title, e.g. 500+' } }),
+    text('title', 'Title', { defaultValue: 'Jobs Machined', required: true }),
     { name: 'limit', type: 'number', label: 'Maximum testimonials', defaultValue: 6, min: 1, max: 12 },
   ],
 }
@@ -158,16 +158,16 @@ const factoryBlock: Block = {
   slug: 'factory',
   labels: { singular: 'Factory section', plural: 'Factory sections' },
   fields: [
-    text('heading', 'Heading', { defaultValue: 'Large Modular Furniture Factories', required: true }),
+    text('heading', 'Heading', { defaultValue: 'Inside our Nagercoil job-work factory', required: true }),
     textarea('body', 'Body text', { required: true, admin: { description: 'Separate paragraphs with a blank line.' } }),
     {
       name: 'checklist',
       type: 'array',
-      label: 'Checklist points (legacy — not shown on the homepage)',
+      label: 'Checklist points (legacy, not shown on the homepage)',
       admin: { description: 'Kept for backwards compatibility. The homepage renders the body copy with a Read more toggle instead.' },
       fields: [text('text', 'Point', { required: true })],
     },
-    text('ctaLabel', 'Button label', { defaultValue: 'Contact for Customized Home Interiors' }),
+    text('ctaLabel', 'Button label', { defaultValue: 'Send Your Cut List' }),
     text('ctaHref', 'Button link', { defaultValue: '/contact' }),
     {
       name: 'images',
@@ -187,8 +187,8 @@ const blogsBlock: Block = {
   slug: 'blogs',
   labels: { singular: 'Latest blogs', plural: 'Latest blogs' },
   fields: [
-    text('heading', 'Heading', { defaultValue: 'Latest Blogs', required: true }),
-    text('buttonLabel', 'Button label', { defaultValue: 'View All Blog' }),
+    text('heading', 'Heading', { defaultValue: 'Trade Guides & Job-Work Notes', required: true }),
+    text('buttonLabel', 'Button label', { defaultValue: 'View All Guides' }),
     text('buttonHref', 'Button link', { defaultValue: '/blog' }),
     { name: 'limit', type: 'number', label: 'Number of posts', defaultValue: 5, min: 1, max: 6 },
   ],

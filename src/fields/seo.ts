@@ -1,35 +1,41 @@
 import type { Field } from 'payload'
 
-/** SEO metadata group shared by all public-facing collections. */
+/** SEO and GEO metadata group shared by all public-facing collections. */
 export const seoField: Field = {
   name: 'seo',
   type: 'group',
-  label: 'SEO',
+  label: 'SEO & GEO',
   admin: {
-    description: 'Optional overrides. Defaults are generated from the page content.',
+    description:
+      'Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.',
   },
   fields: [
     {
       name: 'title',
       type: 'text',
-      admin: { description: 'Meta title (aim for ≤ 60 characters). Falls back to the page title.' },
+      admin: {
+        description: 'Meta title for search results and social cards. Aim for 50 to 60 characters. Falls back to the page title.',
+      },
     },
     {
       name: 'description',
       type: 'textarea',
-      admin: { description: 'Meta description (aim for 140–155 characters).' },
+      admin: {
+        description:
+          'Meta description for search results and AI answer snippets. Aim for 140 to 155 characters with concrete facts, rates or lead times.',
+      },
     },
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Open Graph image (1200×630 recommended).' },
+      admin: { description: 'Open Graph and social share image. Upload a 1200 x 630 image or leave blank for the default Gracewood card.' },
     },
     {
       name: 'noIndex',
       type: 'checkbox',
       defaultValue: false,
-      admin: { description: 'Hide this page from search engines.' },
+      admin: { description: 'Hide this page from search engines, AI crawlers and the sitemap. Use only for utility or legal pages that should not rank.' },
     },
   ],
 }
@@ -37,5 +43,5 @@ export const seoField: Field = {
 export const seoDefaults = {
   title: 'Gracewood Industry',
   description:
-    'Precision-made home interiors and custom furniture, direct from our Nagercoil factory. Modular kitchens, wardrobes, CNC furniture and complete home interiors.',
+    'Trade-only CNC job work in Nagercoil: cold press lamination, nesting and cutting, edge banding and side boring. Send your cut list or DXF and get labelled machined panels back.',
 }

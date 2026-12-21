@@ -1,0 +1,882 @@
+{
+  "photos": [
+    {
+      "file": "carcass-panel-set-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/7504592/",
+      "directUrl": "https://images.pexels.com/photos/7504592/pexels-photo-7504592.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "cottonbro studio",
+      "license": "Pexels Free License",
+      "subject": "Assorted cut wood panels and boards stacked upright against a white brick wall in a workshop",
+      "match": "related",
+      "suggestedSlugs": [
+        "carcass-panel-set",
+        "wardrobe-back-partition-set",
+        "tv-unit-carcass-kit"
+      ]
+    },
+    {
+      "file": "carcass-panel-set-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/10126389/",
+      "directUrl": "https://images.pexels.com/photos/10126389/pexels-photo-10126389.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Close-up of pale wooden panels marked with pencil lines and glue on a carpenter's workbench",
+      "match": "related",
+      "suggestedSlugs": [
+        "carcass-panel-set",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "pressed-kitchen-shutter-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/30580639/",
+      "directUrl": "https://images.pexels.com/photos/30580639/pexels-photo-30580639.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Karolina K",
+      "license": "Pexels Free License",
+      "subject": "Modern kitchen with wood-grain cabinets, open display shelves and a built-in oven",
+      "match": "related",
+      "suggestedSlugs": [
+        "pressed-kitchen-shutter",
+        "tall-pantry-panel-set",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "pressed-kitchen-shutter-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/3418998/",
+      "directUrl": "https://images.pexels.com/photos/3418998/pexels-photo-3418998.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Houzlook",
+      "license": "Pexels Free License",
+      "subject": "Indian kitchen with bright orange laminate cabinet shutters and patterned tile backsplash",
+      "match": "related",
+      "suggestedSlugs": [
+        "pressed-kitchen-shutter",
+        "two-mm-edge-banded-shutter",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "two-mm-edge-banded-shutter-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/5711767/",
+      "directUrl": "https://images.pexels.com/photos/5711767/pexels-photo-5711767.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Anna Shvets",
+      "license": "Pexels Free License",
+      "subject": "Close-up of a carpenter guiding a wooden plank past a router bit, trimming its edge with wood shavings",
+      "match": "related",
+      "suggestedSlugs": [
+        "two-mm-edge-banded-shutter",
+        "laminate-shutter-blank",
+        "pressed-wardrobe-shutter"
+      ]
+    },
+    {
+      "file": "two-mm-edge-banded-shutter-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/5711772/",
+      "directUrl": "https://images.pexels.com/photos/5711772/pexels-photo-5711772.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Anna Shvets",
+      "license": "Pexels Free License",
+      "subject": "Craftsman at a router table shaping the edge of a laminated wooden panel in a dark workshop",
+      "match": "related",
+      "suggestedSlugs": [
+        "two-mm-edge-banded-shutter",
+        "laminate-shutter-blank",
+        "pressed-kitchen-shutter"
+      ]
+    },
+    {
+      "file": "hinge-bored-wardrobe-side-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/7285932/",
+      "directUrl": "https://images.pexels.com/photos/7285932/pexels-photo-7285932.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Karola G",
+      "license": "Pexels Free License",
+      "subject": "Gloved woodworker drilling a hinge fixing into a pale wooden board with a power drill",
+      "match": "related",
+      "suggestedSlugs": [
+        "hinge-bored-wardrobe-side",
+        "hinge-bored-door-set"
+      ]
+    },
+    {
+      "file": "hinge-bored-wardrobe-side-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/7285920/",
+      "directUrl": "https://images.pexels.com/photos/7285920/pexels-photo-7285920.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Karola G",
+      "license": "Pexels Free License",
+      "subject": "Close-up of a power drill driving a screw into a metal hinge fixed to a timber rail",
+      "match": "related",
+      "suggestedSlugs": [
+        "hinge-bored-wardrobe-side",
+        "hinge-bored-door-set"
+      ]
+    },
+    {
+      "file": "shelf-panel-32mm-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/19878531/",
+      "directUrl": "https://images.pexels.com/photos/19878531/pexels-photo-19878531.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Lisa Anna",
+      "license": "Pexels Free License",
+      "subject": "Open oak wardrobe with wooden shelves, hanging rail and stored shoes and bags",
+      "match": "related",
+      "suggestedSlugs": [
+        "shelf-panel-32mm",
+        "wardrobe-back-partition-set",
+        "wardrobe-loft-panel"
+      ]
+    },
+    {
+      "file": "shelf-panel-32mm-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/6580394/",
+      "directUrl": "https://images.pexels.com/photos/6580394/pexels-photo-6580394.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Minimalist open wardrobe with empty wooden shelves, drawers and hanging space",
+      "match": "related",
+      "suggestedSlugs": [
+        "shelf-panel-32mm",
+        "wardrobe-back-partition-set",
+        "wardrobe-loft-panel"
+      ]
+    },
+    {
+      "file": "wardrobe-loft-panel-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/19878542/",
+      "directUrl": "https://images.pexels.com/photos/19878542/pexels-photo-19878542.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Lisa Anna",
+      "license": "Pexels Free License",
+      "subject": "Open wooden wardrobe interior with a top loft shelf, hanging rail and folded item",
+      "match": "related",
+      "suggestedSlugs": [
+        "wardrobe-loft-panel",
+        "shelf-panel-32mm"
+      ]
+    },
+    {
+      "file": "wardrobe-loft-panel-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/6585617/",
+      "directUrl": "https://images.pexels.com/photos/6585617/pexels-photo-6585617.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Long walk-in wardrobe corridor lined with wooden shelves and hanging rails",
+      "match": "related",
+      "suggestedSlugs": [
+        "wardrobe-loft-panel",
+        "wardrobe-back-partition-set",
+        "shelf-panel-32mm"
+      ]
+    },
+    {
+      "file": "fluted-feature-panel-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/19955388/",
+      "directUrl": "https://images.pexels.com/photos/19955388/pexels-photo-19955388.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Close-up of vertical fluted wooden wall panels in warm natural wood tones",
+      "match": "strong",
+      "suggestedSlugs": [
+        "fluted-feature-panel",
+        "wall-panelling-kit",
+        "cnc-carved-panel"
+      ]
+    },
+    {
+      "file": "fluted-feature-panel-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/14975208/",
+      "directUrl": "https://images.pexels.com/photos/14975208/pexels-photo-14975208.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Dark vertical wooden slat wall panels with narrow even ribs",
+      "match": "strong",
+      "suggestedSlugs": [
+        "fluted-feature-panel",
+        "wall-panelling-kit"
+      ]
+    },
+    {
+      "file": "cnc-jaali-panel-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/34229288/",
+      "directUrl": "https://images.pexels.com/photos/34229288/pexels-photo-34229288.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Geometric wooden lattice screen with diamond openings and sunlight filtering through",
+      "match": "strong",
+      "suggestedSlugs": [
+        "cnc-jaali-panel",
+        "pooja-mandir-panel-kit",
+        "cnc-carved-panel"
+      ]
+    },
+    {
+      "file": "cnc-jaali-panel-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/28180778/",
+      "directUrl": "https://images.pexels.com/photos/28180778/pexels-photo-28180778.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Timber lattice frame with repeating geometric openings in a modern interior",
+      "match": "related",
+      "suggestedSlugs": [
+        "cnc-jaali-panel",
+        "pooja-mandir-panel-kit",
+        "wall-panelling-kit"
+      ]
+    },
+    {
+      "file": "drawer-box-set-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/38311093/",
+      "directUrl": "https://images.pexels.com/photos/38311093/pexels-photo-38311093.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Open white kitchen drawers with cutlery organisers and internal drawer boxes pulled out",
+      "match": "strong",
+      "suggestedSlugs": [
+        "drawer-box-set",
+        "drawer-side-back-set",
+        "drawer-bottom-panel"
+      ]
+    },
+    {
+      "file": "drawer-box-set-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/6523280/",
+      "directUrl": "https://images.pexels.com/photos/6523280/pexels-photo-6523280.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Close-up of an open white drawer showing the metal runner and drawer box interior",
+      "match": "related",
+      "suggestedSlugs": [
+        "drawer-box-set",
+        "drawer-side-back-set",
+        "drawer-bottom-panel"
+      ]
+    },
+    {
+      "file": "bed-headboard-kit-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/17219740/",
+      "directUrl": "https://images.pexels.com/photos/17219740/pexels-photo-17219740.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Minimal bedroom with a light wooden bed frame and panelled headboard",
+      "match": "strong",
+      "suggestedSlugs": [
+        "bed-headboard-kit"
+      ]
+    },
+    {
+      "file": "bed-headboard-kit-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/17219683/",
+      "directUrl": "https://images.pexels.com/photos/17219683/pexels-photo-17219683.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Wooden bed frame with slatted base and matching headboard on a pale floor",
+      "match": "strong",
+      "suggestedSlugs": [
+        "bed-headboard-kit"
+      ]
+    },
+    {
+      "file": "wall-panelling-kit-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/26756410/",
+      "directUrl": "https://images.pexels.com/photos/26756410/pexels-photo-26756410.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Close-up of horizontal wooden wall panelling with warm reddish grain",
+      "match": "strong",
+      "suggestedSlugs": [
+        "wall-panelling-kit",
+        "fluted-feature-panel"
+      ]
+    },
+    {
+      "file": "wall-panelling-kit-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/3729227/",
+      "directUrl": "https://images.pexels.com/photos/3729227/pexels-photo-3729227.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Vertical orange-toned wooden wall panelling with even board joints",
+      "match": "strong",
+      "suggestedSlugs": [
+        "wall-panelling-kit",
+        "fluted-feature-panel",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "first-article-trial-panel-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/7505558/",
+      "directUrl": "https://images.pexels.com/photos/7505558/pexels-photo-7505558.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "cottonbro studio",
+      "license": "Pexels Free License",
+      "subject": "Hand picking a small wooden sample panel from a display shelf of material samples",
+      "match": "strong",
+      "suggestedSlugs": [
+        "first-article-trial-panel",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "first-article-trial-panel-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/6568684/",
+      "directUrl": "https://images.pexels.com/photos/6568684/pexels-photo-6568684.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "cottonbro studio",
+      "license": "Pexels Free License",
+      "subject": "Stack of wood veneer and laminate sample swatches fanned out on a table",
+      "match": "related",
+      "suggestedSlugs": [
+        "first-article-trial-panel",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "tall-pantry-panel-set-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/14714648/",
+      "directUrl": "https://images.pexels.com/photos/14714648/pexels-photo-14714648.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Wellington Silva",
+      "license": "Pexels Free License",
+      "subject": "Bright kitchen with tall wooden pantry cabinets and drawers in a warm wood finish",
+      "match": "related",
+      "suggestedSlugs": [
+        "tall-pantry-panel-set",
+        "carcass-panel-set",
+        "pressed-kitchen-shutter"
+      ]
+    },
+    {
+      "file": "tall-pantry-panel-set-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/20600308/",
+      "directUrl": "https://images.pexels.com/photos/20600308/pexels-photo-20600308.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Kitchen with tall pantry cabinets, open shelves and wooden worktops",
+      "match": "related",
+      "suggestedSlugs": [
+        "tall-pantry-panel-set",
+        "shelf-panel-32mm"
+      ]
+    },
+    {
+      "file": "pressed-wardrobe-shutter-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/38697208/",
+      "directUrl": "https://images.pexels.com/photos/38697208/pexels-photo-38697208.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "McFollis",
+      "license": "Pexels Free License",
+      "subject": "Minimalist light-wood wardrobe with tall flat shutters and slim black handles in a bedroom",
+      "match": "strong",
+      "suggestedSlugs": [
+        "pressed-wardrobe-shutter",
+        "two-mm-edge-banded-shutter",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "pressed-wardrobe-shutter-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/38697207/",
+      "directUrl": "https://images.pexels.com/photos/38697207/pexels-photo-38697207.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "McFollis",
+      "license": "Pexels Free License",
+      "subject": "Modern bedroom with a wall of light-wood fitted wardrobe doors",
+      "match": "strong",
+      "suggestedSlugs": [
+        "pressed-wardrobe-shutter",
+        "wardrobe-back-partition-set"
+      ]
+    },
+    {
+      "file": "wardrobe-back-partition-set-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/7214465/",
+      "directUrl": "https://images.pexels.com/photos/7214465/pexels-photo-7214465.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Max Vakhtbovych",
+      "license": "Pexels Free License",
+      "subject": "Empty walk-in wardrobe with wooden shelving, glass partitions and mirrored doors",
+      "match": "related",
+      "suggestedSlugs": [
+        "wardrobe-back-partition-set",
+        "wardrobe-loft-panel"
+      ]
+    },
+    {
+      "file": "wardrobe-back-partition-set-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/9646754/",
+      "directUrl": "https://images.pexels.com/photos/9646754/pexels-photo-9646754.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Open white wardrobe with shelves, hanging rails, baskets and partitions",
+      "match": "related",
+      "suggestedSlugs": [
+        "wardrobe-back-partition-set",
+        "shelf-panel-32mm"
+      ]
+    },
+    {
+      "file": "tv-unit-carcass-kit-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/9646752/",
+      "directUrl": "https://images.pexels.com/photos/9646752/pexels-photo-9646752.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Wall-mounted TV over a wooden TV unit with open display shelves and warm lighting",
+      "match": "strong",
+      "suggestedSlugs": [
+        "tv-unit-carcass-kit",
+        "carcass-panel-set"
+      ]
+    },
+    {
+      "file": "tv-unit-carcass-kit-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/6020432/",
+      "directUrl": "https://images.pexels.com/photos/6020432/pexels-photo-6020432.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Flat-screen TV mounted on a wall above a slim wooden console table",
+      "match": "related",
+      "suggestedSlugs": [
+        "tv-unit-carcass-kit",
+        "study-table-panel-kit"
+      ]
+    },
+    {
+      "file": "study-table-panel-kit-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/13051218/",
+      "directUrl": "https://images.pexels.com/photos/13051218/pexels-photo-13051218.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pu Ca Adryan",
+      "license": "Pexels Free License",
+      "subject": "Wooden study desk with drawers, a laptop and a chair in a home workspace",
+      "match": "strong",
+      "suggestedSlugs": [
+        "study-table-panel-kit",
+        "drawer-side-back-set",
+        "drawer-bottom-panel"
+      ]
+    },
+    {
+      "file": "study-table-panel-kit-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/6550408/",
+      "directUrl": "https://images.pexels.com/photos/6550408/pexels-photo-6550408.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Tima Miroshnichenko",
+      "license": "Pexels Free License",
+      "subject": "Open textbooks and a laptop on a light wooden study desk top",
+      "match": "related",
+      "suggestedSlugs": [
+        "study-table-panel-kit"
+      ]
+    },
+    {
+      "file": "pooja-mandir-panel-kit-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/5960536/",
+      "directUrl": "https://images.pexels.com/photos/5960536/pexels-photo-5960536.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Space WeDecor",
+      "license": "Pexels Free License",
+      "subject": "Lit wooden mandir jali panel with an Om cut-out and floral pattern, photographed in Noida India",
+      "match": "strong",
+      "suggestedSlugs": [
+        "pooja-mandir-panel-kit",
+        "cnc-jaali-panel",
+        "cnc-carved-panel"
+      ]
+    },
+    {
+      "file": "pooja-mandir-panel-kit-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/37011185/",
+      "directUrl": "https://images.pexels.com/photos/37011185/pexels-photo-37011185.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Indian craftsman carving an ornate floral jaali design into a wooden panel in Saharanpur",
+      "match": "related",
+      "suggestedSlugs": [
+        "pooja-mandir-panel-kit",
+        "cnc-jaali-panel",
+        "cnc-carved-panel"
+      ]
+    },
+    {
+      "file": "laminate-shutter-blank-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/9467701/",
+      "directUrl": "https://images.pexels.com/photos/9467701/pexels-photo-9467701.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Capped X",
+      "license": "Pexels Free License",
+      "subject": "Stacked wood-grain laminate sample sheets in several finishes on a table in India",
+      "match": "related",
+      "suggestedSlugs": [
+        "laminate-shutter-blank",
+        "pressed-kitchen-shutter",
+        "pressed-wardrobe-shutter"
+      ]
+    },
+    {
+      "file": "laminate-shutter-blank-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/7504590/",
+      "directUrl": "https://images.pexels.com/photos/7504590/pexels-photo-7504590.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "cottonbro studio",
+      "license": "Pexels Free License",
+      "subject": "Assorted cut wooden panels and laminate boards displayed on a white shelf",
+      "match": "related",
+      "suggestedSlugs": [
+        "laminate-shutter-blank",
+        "first-article-trial-panel"
+      ]
+    },
+    {
+      "file": "hinge-bored-door-set-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/5691502/",
+      "directUrl": "https://images.pexels.com/photos/5691502/pexels-photo-5691502.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Karola G",
+      "license": "Pexels Free License",
+      "subject": "Handyman using a power drill to fit a metal hinge onto a wooden door frame",
+      "match": "strong",
+      "suggestedSlugs": [
+        "hinge-bored-door-set",
+        "hinge-bored-wardrobe-side"
+      ]
+    },
+    {
+      "file": "hinge-bored-door-set-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/5691498/",
+      "directUrl": "https://images.pexels.com/photos/5691498/pexels-photo-5691498.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Karola G",
+      "license": "Pexels Free License",
+      "subject": "Close-up of hands driving screws to fit a metal butt hinge on a door",
+      "match": "related",
+      "suggestedSlugs": [
+        "hinge-bored-door-set",
+        "hinge-bored-wardrobe-side"
+      ]
+    },
+    {
+      "file": "bwp-moisture-resistant-shutter-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/36777600/",
+      "directUrl": "https://images.pexels.com/photos/36777600/pexels-photo-36777600.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Curtis Adams",
+      "license": "Pexels Free License",
+      "subject": "Light wood bathroom vanity cabinet with a white basin and brass tap in a bright bathroom",
+      "match": "related",
+      "suggestedSlugs": [
+        "bwp-moisture-resistant-shutter",
+        "pressed-kitchen-shutter"
+      ]
+    },
+    {
+      "file": "bwp-moisture-resistant-shutter-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/7479035/",
+      "directUrl": "https://images.pexels.com/photos/7479035/pexels-photo-7479035.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "cottonbro studio",
+      "license": "Pexels Free License",
+      "subject": "Close-up of layered plywood sheet edges showing the grain of each ply",
+      "match": "related",
+      "suggestedSlugs": [
+        "bwp-moisture-resistant-shutter",
+        "drawer-bottom-panel",
+        "carcass-panel-set"
+      ]
+    },
+    {
+      "file": "cnc-carved-panel-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/32820923/",
+      "directUrl": "https://images.pexels.com/photos/32820923/pexels-photo-32820923.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Carved wooden panel with an intricate Islamic geometric pattern",
+      "match": "strong",
+      "suggestedSlugs": [
+        "cnc-carved-panel",
+        "cnc-jaali-panel",
+        "pooja-mandir-panel-kit"
+      ]
+    },
+    {
+      "file": "cnc-carved-panel-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/19208266/",
+      "directUrl": "https://images.pexels.com/photos/19208266/pexels-photo-19208266.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Hand-carved decorative wooden panels lying on a workbench in a workshop",
+      "match": "related",
+      "suggestedSlugs": [
+        "cnc-carved-panel",
+        "pooja-mandir-panel-kit",
+        "cnc-jaali-panel"
+      ]
+    },
+    {
+      "file": "drawer-side-back-set-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/39144903/",
+      "directUrl": "https://images.pexels.com/photos/39144903/pexels-photo-39144903.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Close-up of an open wardrobe drawer showing its wooden sides and metal runner mechanism",
+      "match": "related",
+      "suggestedSlugs": [
+        "drawer-side-back-set",
+        "drawer-box-set",
+        "drawer-bottom-panel"
+      ]
+    },
+    {
+      "file": "drawer-side-back-set-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/4185557/",
+      "directUrl": "https://images.pexels.com/photos/4185557/pexels-photo-4185557.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Damian Apanasowicz",
+      "license": "Pexels Free License",
+      "subject": "Partially open white drawer showing wooden interior, screws and runner",
+      "match": "related",
+      "suggestedSlugs": [
+        "drawer-side-back-set",
+        "drawer-bottom-panel",
+        "drawer-box-set"
+      ]
+    },
+    {
+      "file": "drawer-bottom-panel-1.jpg",
+      "sourcePage": "https://www.pexels.com/photo/7479036/",
+      "directUrl": "https://images.pexels.com/photos/7479036/pexels-photo-7479036.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "cottonbro studio",
+      "license": "Pexels Free License",
+      "subject": "Close-up of stacked thick plywood/board edges with natural wood grain",
+      "match": "related",
+      "suggestedSlugs": [
+        "drawer-bottom-panel",
+        "carcass-panel-set"
+      ]
+    },
+    {
+      "file": "drawer-bottom-panel-2.jpg",
+      "sourcePage": "https://www.pexels.com/photo/33930726/",
+      "directUrl": "https://images.pexels.com/photos/33930726/pexels-photo-33930726.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Full-frame close-up of a wooden OSB panel surface texture",
+      "match": "generic",
+      "suggestedSlugs": [
+        "drawer-bottom-panel",
+        "carcass-panel-set",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "category-kitchen-components.jpg",
+      "sourcePage": "https://www.pexels.com/photo/3926542/",
+      "directUrl": "https://images.pexels.com/photos/3926542/pexels-photo-3926542.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Blue modular kitchen with base and wall cabinets, chimney and breakfast counter, shot in Bengaluru India",
+      "match": "strong",
+      "suggestedSlugs": [
+        "pressed-kitchen-shutter",
+        "carcass-panel-set",
+        "tall-pantry-panel-set",
+        "drawer-box-set"
+      ]
+    },
+    {
+      "file": "category-wardrobe-components.jpg",
+      "sourcePage": "https://www.pexels.com/photo/30465909/",
+      "directUrl": "https://images.pexels.com/photos/30465909/pexels-photo-30465909.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "raumplus India",
+      "license": "Pexels Free License",
+      "subject": "Modern walk-in wardrobe with glass sliding doors, wooden shelving and hanging rails in Mumbai India",
+      "match": "strong",
+      "suggestedSlugs": [
+        "pressed-wardrobe-shutter",
+        "hinge-bored-wardrobe-side",
+        "wardrobe-back-partition-set",
+        "wardrobe-loft-panel",
+        "shelf-panel-32mm"
+      ]
+    },
+    {
+      "file": "category-furniture-parts.jpg",
+      "sourcePage": "https://www.pexels.com/photo/6790939/",
+      "directUrl": "https://images.pexels.com/photos/6790939/pexels-photo-6790939.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Tima Miroshnichenko",
+      "license": "Pexels Free License",
+      "subject": "High-angle view of a carpenter using a drill and hammer to fit a wooden table top with a clamp",
+      "match": "related",
+      "suggestedSlugs": [
+        "study-table-panel-kit",
+        "tv-unit-carcass-kit",
+        "bed-headboard-kit",
+        "pooja-mandir-panel-kit"
+      ]
+    },
+    {
+      "file": "category-shutters-doors.jpg",
+      "sourcePage": "https://www.pexels.com/photo/40825922/",
+      "directUrl": "https://images.pexels.com/photos/40825922/pexels-photo-40825922.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Wooden cabinet shutter doors with round knobs lit by warm dappled sunlight and casting slatted shadows",
+      "match": "strong",
+      "suggestedSlugs": [
+        "pressed-kitchen-shutter",
+        "pressed-wardrobe-shutter",
+        "hinge-bored-door-set",
+        "two-mm-edge-banded-shutter",
+        "bwp-moisture-resistant-shutter"
+      ]
+    },
+    {
+      "file": "category-feature-panels.jpg",
+      "sourcePage": "https://www.pexels.com/photo/33898343/",
+      "directUrl": "https://images.pexels.com/photos/33898343/pexels-photo-33898343.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Modern office lobby wall clad in vertical wooden slat panels above a stone counter",
+      "match": "strong",
+      "suggestedSlugs": [
+        "fluted-feature-panel",
+        "wall-panelling-kit",
+        "cnc-jaali-panel",
+        "cnc-carved-panel"
+      ]
+    },
+    {
+      "file": "category-drawer-hardware-parts.jpg",
+      "sourcePage": "https://www.pexels.com/photo/11643074/",
+      "directUrl": "https://images.pexels.com/photos/11643074/pexels-photo-11643074.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "Solid wood sideboard with rows of drawers, doors and metal handles against a plain wall",
+      "match": "related",
+      "suggestedSlugs": [
+        "drawer-box-set",
+        "drawer-side-back-set",
+        "drawer-bottom-panel",
+        "shelf-panel-32mm",
+        "first-article-trial-panel"
+      ]
+    },
+    {
+      "file": "service-quality-control.jpg",
+      "sourcePage": "https://www.pexels.com/photo/35383622/",
+      "directUrl": "https://images.pexels.com/photos/35383622/pexels-photo-35383622.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Ruslan Alekso",
+      "license": "Pexels Free License",
+      "subject": "Factory worker in uniform examining large white sheets on a production line in a brightly lit plant",
+      "match": "related",
+      "suggestedSlugs": [
+        "first-article-trial-panel",
+        "carcass-panel-set",
+        "laminate-shutter-blank"
+      ]
+    },
+    {
+      "file": "blog-cut-list.jpg",
+      "sourcePage": "https://www.pexels.com/photo/6790085/",
+      "directUrl": "https://images.pexels.com/photos/6790085/pexels-photo-6790085.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Tima Miroshnichenko",
+      "license": "Pexels Free License",
+      "subject": "Craftsman reviewing workshop sketches, a notebook, laptop and timber plans at a workbench",
+      "match": "strong",
+      "suggestedSlugs": [
+        "carcass-panel-set",
+        "first-article-trial-panel",
+        "study-table-panel-kit"
+      ]
+    },
+    {
+      "file": "factory-floor-wide.jpg",
+      "sourcePage": "https://www.pexels.com/photo/15016530/",
+      "directUrl": "https://images.pexels.com/photos/15016530/pexels-photo-15016530.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Mandiri Abadi",
+      "license": "Pexels Free License",
+      "subject": "Worker at the control console of a long woodworking panel machine inside a high-roofed factory",
+      "match": "strong",
+      "suggestedSlugs": [
+        "carcass-panel-set",
+        "pressed-kitchen-shutter",
+        "two-mm-edge-banded-shutter"
+      ]
+    },
+    {
+      "file": "workshop-craftsman.jpg",
+      "sourcePage": "https://www.pexels.com/photo/18947392/",
+      "directUrl": "https://images.pexels.com/photos/18947392/pexels-photo-18947392.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "GOWTHAM AGM",
+      "license": "Pexels Free License",
+      "subject": "Senior Indian carpenter sanding a wooden frame in a traditional carpentry workshop with timber stacked behind him",
+      "match": "strong",
+      "suggestedSlugs": [
+        "bed-headboard-kit",
+        "cnc-carved-panel",
+        "pooja-mandir-panel-kit"
+      ]
+    },
+    {
+      "file": "workshop-team.jpg",
+      "sourcePage": "https://www.pexels.com/photo/3688760/",
+      "directUrl": "https://images.pexels.com/photos/3688760/pexels-photo-3688760.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Helena Lopes",
+      "license": "Pexels Free License",
+      "subject": "Three men discussing a furniture plan in a woodworking shop with a CNC machine and cut panels in the foreground",
+      "match": "strong",
+      "suggestedSlugs": [
+        "carcass-panel-set",
+        "tv-unit-carcass-kit",
+        "cnc-jaali-panel"
+      ]
+    },
+    {
+      "file": "plywood-stack-real.jpg",
+      "sourcePage": "https://www.pexels.com/photo/5089122/",
+      "directUrl": "https://images.pexels.com/photos/5089122/pexels-photo-5089122.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "cottonbro studio",
+      "license": "Pexels Free License",
+      "subject": "Close-up of a tall stack of cut plywood panels and boards in a workshop",
+      "match": "strong",
+      "suggestedSlugs": [
+        "carcass-panel-set",
+        "drawer-bottom-panel",
+        "drawer-box-set",
+        "wardrobe-back-partition-set"
+      ]
+    },
+    {
+      "file": "edge-banding-real.jpg",
+      "sourcePage": "https://www.pexels.com/photo/5711764/",
+      "directUrl": "https://images.pexels.com/photos/5711764/pexels-photo-5711764.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Anna Shvets",
+      "license": "Pexels Free License",
+      "subject": "Close-up of a craftsman trimming the edge of a wooden board at a workbench with wood shavings",
+      "match": "strong",
+      "suggestedSlugs": [
+        "two-mm-edge-banded-shutter",
+        "laminate-shutter-blank",
+        "pressed-wardrobe-shutter"
+      ]
+    },
+    {
+      "file": "cnc-screen-real.jpg",
+      "sourcePage": "https://www.pexels.com/photo/18471450/",
+      "directUrl": "https://images.pexels.com/photos/18471450/pexels-photo-18471450.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Pexels contributor",
+      "license": "Pexels Free License",
+      "subject": "CNC machine control panel with a digital display screen, keypad and switches beside the machine door",
+      "match": "related",
+      "suggestedSlugs": [
+        "cnc-jaali-panel",
+        "cnc-carved-panel",
+        "fluted-feature-panel",
+        "carcass-panel-set"
+      ]
+    },
+    {
+      "file": "wood-detail-real.jpg",
+      "sourcePage": "https://www.pexels.com/photo/5974276/",
+      "directUrl": "https://images.pexels.com/photos/5974276/pexels-photo-5974276.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "photographer": "Ono Kosuki",
+      "license": "Pexels Free License",
+      "subject": "Close-up of a carpenter's hands paring a joint in a hardwood plank with a chisel on the workbench",
+      "match": "strong",
+      "suggestedSlugs": [
+        "carcass-panel-set",
+        "drawer-box-set",
+        "drawer-side-back-set",
+        "bed-headboard-kit"
+      ]
+    }
+  ],
+  "notes": [
+    "All files are real photographs downloaded from Pexels (images.pexels.com) and covered by the Pexels Free License (free for commercial use, no attribution required; attribution recorded here as a courtesy).",
+    "No AI-generated images, illustrations, SVG or programmatically generated art were used. Every file was verified with sharp as a valid JPEG in sRGB colour space.",
+    "Product slots: 24/24 covered with two distinct photos each (48 files: <slug>-1.jpg cover, <slug>-2.jpg detail). All product files are at least 900 px on both sides, longest side 1600 px.",
+    "Category covers (6 files) are landscape 1600 px wide. Extras: 9 editorial/workshop photos. Total 63 unique Pexels photo IDs, no photo reused across outputs.",
+    "Match is honest and conservative: 'strong' = subject/object closely matches the product or category; 'related' = plausible real woodworking/CNC/cabinetry equivalent or finished-installation/process context; 'generic' = material/stock texture only.",
+    "Weakest matches: drawer-bottom-panel-2.jpg (OSB panel texture, generic), two-mm-edge-banded-shutter-1/2.jpg and edge-banding-real.jpg (real edge trimming/routing on wood, not a PVC edge-banding machine), hinge photos show butt-hinge fixing rather than cup-boring patterns, BWP shutter photos show a bathroom vanity and plywood plies rather than a stamped BWP board, and cnc-screen-real.jpg shows a generic CNC control panel rather than woodworking CAD software.",
+    "Photographer names are taken from Pexels page/embed metadata where visible; where not verifiable the field reads \"Pexels contributor\"."
+  ]
+}

@@ -4,11 +4,11 @@ import { revalidateAll } from '../lib/revalidate'
 
 export const FAQ_CATEGORIES = [
   { label: 'General', value: 'general' },
-  { label: 'Cost & Packages', value: 'cost' },
-  { label: 'Timeline & Process', value: 'process' },
-  { label: 'Warranty & Service', value: 'warranty' },
+  { label: 'Rates & Quotes', value: 'cost' },
+  { label: 'Turnaround & Process', value: 'process' },
+  { label: 'Quality & Rework', value: 'warranty' },
   { label: 'Locations', value: 'locations' },
-  { label: 'Products & Materials', value: 'products' },
+  { label: 'Components & Materials', value: 'products' },
   { label: 'Careers', value: 'careers' },
 ] as const
 

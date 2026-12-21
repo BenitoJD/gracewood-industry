@@ -136,7 +136,7 @@ describe('structured data builders', () => {
     const svc = serviceSchema({ name: 'CNC Cutting', slug: 'cnc-cutting', tagline: 'Precision' }, 'Nagercoil') as Record<string, any>
     expect(svc['@type']).toBe('Service')
     expect(svc.areaServed).toEqual({ '@type': 'City', name: 'Nagercoil' })
-    expect(svc.url).toContain('/locations/Nagercoil/services/cnc-cutting')
+    expect(svc.url).toContain('/services/cnc-cutting')
 
     const art = articleSchema(
       {

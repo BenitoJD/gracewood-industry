@@ -1,0 +1,92 @@
+import type { AgentCategory, GeneratedArticle, LlmClient, ResearchArticle, ResearchResult, TopicPlan, TrendSignal } from './types'
+import { AGENT_SYSTEM_PROMPT, buildArticlePrompt, buildPlanPrompt } from './prompts'
+import { countWordsInBlocks, parseGeneratedArticle, parseTopicPlan } from './schema'
+
+const PLAN_ATTEMPTS = 2
+const WRITE_ATTEMPTS = 2
+const MIN_ARTICLE_WORDS = 250
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
+export async function generatePlan(
+  llm: LlmClient,
+  input: {
+    research: ResearchResult
+    existingTitles: string[]
+    categories: AgentCategory[]
+    today: string
+  },
+): Promise<TopicPlan> {
+  const basePrompt = buildPlanPrompt({
+    signals: input.research.signals,
+    existingTitles: input.existingTitles,
+    categories: input.categories,
+    today: input.today,
+  })
+  let lastError = ''
+  for (let attempt = 0; attempt < PLAN_ATTEMPTS; attempt++) {
+    let user = basePrompt
+    if (attempt > 0) {
+      user += `\n\nYour previous reply was invalid (${lastError}). Reply again with ONLY a valid JSON object matching the exact shape.`
+    }
+    const raw = await llm.generate({
+      step: 'plan',
+      system: AGENT_SYSTEM_PROMPT,
+      user,
+      temperature: 0.45,
+      maxTokens: 1200,
+    })
+    try {
+      return parseTopicPlan(raw)
+    } catch (error) {
+      lastError = errorMessage(error)
+    }
+  }
+  throw new Error(`Topic planning failed after ${PLAN_ATTEMPTS} attempts: ${lastError}`)
+}
+
+export async function generateArticle(
+  llm: LlmClient,
+  input: {
+    plan: TopicPlan
+    today: string
+    research: ResearchResult
+    sources: { signals: TrendSignal[]; articles: ResearchArticle[] }
+    categories: AgentCategory[]
+  },
+): Promise<GeneratedArticle> {
+  const basePrompt = buildArticlePrompt({
+    plan: input.plan,
+    today: input.today,
+    sources: input.sources.signals,
+    articles: input.sources.articles,
+    categories: input.categories,
+  })
+  let lastError = ''
+  for (let attempt = 0; attempt < WRITE_ATTEMPTS; attempt++) {
+    let user = basePrompt
+    if (attempt > 0) {
+      user += `\n\nYour previous reply was invalid (${lastError}). Reply again with ONLY the valid JSON object matching the exact shape.`
+    }
+    const raw = await llm.generate({
+      step: 'write',
+      system: AGENT_SYSTEM_PROMPT,
+      user,
+      temperature: 0.75,
+      maxTokens: 6000,
+    })
+    try {
+      const article = parseGeneratedArticle(raw)
+      const words = countWordsInBlocks(article.blocks)
+      if (words < MIN_ARTICLE_WORDS) {
+        throw new Error(`article body is too short (${words} words)`)
+      }
+      return article
+    } catch (error) {
+      lastError = errorMessage(error)
+    }
+  }
+  throw new Error(`Article writing failed after ${WRITE_ATTEMPTS} attempts: ${lastError}`)
+}

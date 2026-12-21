@@ -15,7 +15,7 @@ export type ProductCtaButtonProps = {
 }
 
 /**
- * D'LIFE `.MainBtn.hoveranim` CTA that opens the shared product enquiry modal.
+ * D'LIFE `.MainBtn.hoveranim` CTA that opens the shared component quote request modal.
  * Mount once per CTA so each page can pre-fill its own interest/product snapshot.
  */
 export function ProductCtaButton({ label, interestLabel, snapshot, channels, className }: ProductCtaButtonProps) {
@@ -29,7 +29,7 @@ export function ProductCtaButton({ label, interestLabel, snapshot, channels, cla
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={cn('dl-btn-main btn-sweep relative z-[1] [--sweep-color:#996c9a] hover:text-white', className)}
+        className={cn('dl-btn-main btn-sweep relative z-[1] [--sweep-color:#3b6350] hover:text-white', className)}
       >
         <span className="relative z-[1]">{label}</span>
       </button>

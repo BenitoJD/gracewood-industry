@@ -7,12 +7,12 @@ import type { Media } from '@/lib/types'
  */
 export function OffersBanner({ media }: { media: Media | null }) {
   return (
-    <section className="hero-under-header relative isolate overflow-hidden bg-[#2b172c]" aria-label="Gracewood package offers">
-      <div className="relative aspect-[428/745] w-full min-[468px]:aspect-[1920/670]">
+    <section className="hero-under-header relative isolate overflow-hidden bg-[#2a1e16]" aria-label="Gracewood job-work packages">
+      <div className="relative aspect-[428/745] w-full min-[468px]:aspect-[1920/670] min-[1921px]:aspect-auto min-[1921px]:h-[min(760px,72svh)]">
         <SmartImage
           media={media}
           alt=""
-          label="Gracewood package offers"
+          label="Gracewood job-work packages"
           seed="offers-banner"
           sizes="100vw"
           priority

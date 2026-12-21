@@ -13,7 +13,7 @@ export type LandingSocials = {
 
 /**
  * Compact D'LIFE-style campaign footer for the standalone referral landing:
- * #212121, 127px tall at desktop / 159px at mobile, logo + copyright left and social icons right.
+ * #241c16, 127px tall at desktop / 159px at mobile, logo + copyright left and social icons right.
  */
 export function LandingFooter({
   socials,
@@ -30,12 +30,12 @@ export function LandingFooter({
   if (socials.instagram) items.push({ label: 'Instagram', href: socials.instagram, name: 'instagram' })
   items.push({
     label: 'WhatsApp',
-    href: waLink(whatsappNumber, 'Hi Gracewood Industry, I’d like to know more about the referral programme.'),
+    href: waLink(whatsappNumber, 'Hi Gracewood Industry, I’d like to know more about the Trade Partner Programme.'),
     name: 'whatsapp',
   })
 
   return (
-    <footer className="bg-[#212121] text-white">
+    <footer className="bg-[#241c16] text-white">
       <div className="mx-auto flex h-[159px] w-full max-w-[971px] flex-col items-center justify-center gap-[18px] px-10 min-[768px]:px-[60px] min-[992px]:h-[127px] min-[992px]:flex-row min-[992px]:justify-between min-[992px]:gap-0 min-[1200px]:px-0 min-[1551px]:max-w-[1223px]">
         <div className="flex flex-col items-center gap-[18px] min-[992px]:flex-row min-[992px]:gap-9">
           <Link href="/" aria-label="Gracewood Industry: Home" className="hidden min-[992px]:inline-flex">

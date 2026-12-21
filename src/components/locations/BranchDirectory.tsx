@@ -31,8 +31,8 @@ function PhoneOrCall({ branch, compact = false }: { branch: BranchCardEntry; com
     ? 'text-[16px] leading-[22px]'
     : 'text-[16px] leading-[26px]'
   return (
-    <p className={cn('text-[#4c4c4c]', label)}>
-      <a href={`tel:${branch.phoneE164}`} className="transition-colors hover:text-[#814882]">
+    <p className={cn('text-[#4a4038]', label)}>
+      <a href={`tel:${branch.phoneE164}`} className="transition-colors hover:text-[#1f3d30]">
         Call: {branch.phone}
       </a>
     </p>
@@ -44,39 +44,39 @@ function BranchCardBody({ branch, mobile = false }: { branch: BranchCardEntry; m
     <>
       <p
         className={cn(
-          'font-medium uppercase tracking-[0.12em] text-[#814882]',
+          'font-medium uppercase tracking-[0.12em] text-[#1f3d30]',
           mobile ? 'mb-1.5 text-[10px] leading-[14px]' : 'mb-2 text-[11px] leading-[15px]',
         )}
       >
-        {branch.kind === 'showroom' ? `${branch.city} · Factory & experience centre` : 'Service area'}
+        {branch.kind === 'showroom' ? `${branch.city} · Factory & pickup point` : 'Service area'}
       </p>
       <h4
         className={cn(
-          'font-display font-medium text-[#292929]',
+          'font-display font-medium text-[#241c16]',
           mobile ? 'mb-2 text-[20px] leading-[20.5px]' : 'mb-[18px] text-[24px] leading-[28.8px]',
         )}
       >
-        <Link href={branch.href} className="transition-colors hover:text-[#814882]">
+        <Link href={branch.href} className="transition-colors hover:text-[#1f3d30]">
           {branch.name}
         </Link>
       </h4>
 
-      <div className={cn('flex-1', mobile ? 'space-y-1.5 text-[16px] leading-[22px] text-[#4c4c4c]' : 'space-y-2 text-[16px] leading-[26px] text-[#4c4c4c]')}>
+      <div className={cn('flex-1', mobile ? 'space-y-1.5 text-[16px] leading-[22px] text-[#4a4038]' : 'space-y-2 text-[16px] leading-[26px] text-[#4a4038]')}>
         {branch.kind === 'showroom' ? (
           <>
             {branch.address ? <p>{branch.address}</p> : null}
             <PhoneOrCall branch={branch} compact={mobile} />
             {branch.hours ? (
-              <p className={cn('whitespace-pre-line text-[#4c4c4c]/80', mobile ? 'text-[14px] leading-[21px]' : 'text-[15px] leading-[24px]')}>
+              <p className={cn('whitespace-pre-line text-[#4a4038]/80', mobile ? 'text-[14px] leading-[21px]' : 'text-[15px] leading-[24px]')}>
                 {branch.hours}
               </p>
             ) : null}
           </>
         ) : (
           <>
-            <p>Service area: site visits by appointment.</p>
+            <p>Service area: pickup at Nagercoil or delivery/Porter at actuals.</p>
             {branch.areas?.length ? (
-              <p className={cn('text-[#4c4c4c]/80', mobile ? 'text-[14px] leading-[21px]' : 'text-[15px] leading-[24px]')}>
+              <p className={cn('text-[#4a4038]/80', mobile ? 'text-[14px] leading-[21px]' : 'text-[15px] leading-[24px]')}>
                 Areas served: {branch.areas.slice(0, 5).join(', ')}
               </p>
             ) : null}
@@ -87,7 +87,7 @@ function BranchCardBody({ branch, mobile = false }: { branch: BranchCardEntry; m
 
       <div
         className={cn(
-          'mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#e2e2e2]',
+          'mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#e4d9cb]',
           mobile ? 'pt-3.5' : 'pt-4',
         )}
       >
@@ -96,7 +96,7 @@ function BranchCardBody({ branch, mobile = false }: { branch: BranchCardEntry; m
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'inline-flex items-center gap-2 font-medium leading-none text-[#814882] transition-colors hover:text-[#6b3a6c]',
+            'inline-flex items-center gap-2 font-medium leading-none text-[#1f3d30] transition-colors hover:text-[#4b3929]',
             mobile ? 'text-[16px]' : 'text-[17px]',
           )}
         >
@@ -106,7 +106,7 @@ function BranchCardBody({ branch, mobile = false }: { branch: BranchCardEntry; m
         <Link
           href={branch.href}
           className={cn(
-            'font-medium text-[#814882] transition-colors hover:text-[#6b3a6c]',
+            'font-medium text-[#1f3d30] transition-colors hover:text-[#4b3929]',
             mobile ? 'text-[14px]' : 'text-[15px]',
           )}
         >
@@ -174,7 +174,7 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
   const double = activeBranches.length === 2
 
   return (
-    <section aria-label="Showroom and service area directory">
+    <section aria-label="Factory, pickup point and service area directory">
       {/* Desktop: state tabs + branch cards */}
       <div className="hidden min-[992px]:block">
         <div className="relative">
@@ -209,12 +209,12 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                       }}
                       className={cn(
                         'relative w-[244px] shrink-0 whitespace-nowrap px-6 py-5 text-left text-[24px] font-bold uppercase leading-[normal] transition-colors',
-                        selected ? 'text-[#814882]' : 'text-[#4c4c4c]/50 hover:text-[#4c4c4c]/80',
+                        selected ? 'text-[#1f3d30]' : 'text-[#4a4038]/50 hover:text-[#4a4038]/80',
                       )}
                     >
                       {group.state}
                       {selected ? (
-                        <span className="absolute inset-x-0 bottom-0 h-px bg-[#814882]" aria-hidden="true" />
+                        <span className="absolute inset-x-0 bottom-0 h-px bg-[#1f3d30]" aria-hidden="true" />
                       ) : null}
                     </button>
                   )
@@ -226,7 +226,7 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                   type="button"
                   aria-label="Previous states"
                   onClick={() => scrollTabs(-1)}
-                  className="absolute -left-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#4c4c4c] shadow-sm transition-colors hover:text-[#814882]"
+                  className="absolute -left-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#4a4038] shadow-sm transition-colors hover:text-[#1f3d30]"
                 >
                   <ChevronLeft className="size-6" strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -236,7 +236,7 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                   type="button"
                   aria-label="More states"
                   onClick={() => scrollTabs(1)}
-                  className="absolute -right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#4c4c4c] shadow-sm transition-colors hover:text-[#814882]"
+                  className="absolute -right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#4a4038] shadow-sm transition-colors hover:text-[#1f3d30]"
                 >
                   <ChevronRight className="size-6" strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -244,15 +244,15 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
             </div>
           </div>
           {/* Full-bleed hairlines */}
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#e2e2e2]" aria-hidden="true" />
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#e2e2e2]" aria-hidden="true" />
+          <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[#e4d9cb]" aria-hidden="true" />
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[#e4d9cb]" aria-hidden="true" />
         </div>
 
         <div
           role="tabpanel"
           id={`branch-panel-${activeGroup.state}`}
           aria-labelledby={`branch-tab-${activeGroup.state}`}
-          className="bg-[#f8f8f8] pb-[80px] pt-[35px]"
+          className="bg-[#f7f2e9] pb-[80px] pt-[35px]"
         >
           <div className="container-page">
             <div
@@ -295,7 +295,7 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                   onClick={() => setOpenState(open ? '' : group.state)}
                   className={cn(
                     'flex w-full items-center justify-between gap-3 rounded-[5px] px-4 py-4 text-left text-[20px] font-medium leading-[28.8px] transition-colors',
-                    open ? 'rounded-b-none bg-[#9a6c9a] text-white' : 'bg-[#f2f2f2] text-black',
+                    open ? 'rounded-b-none bg-[#58705c] text-white' : 'bg-[#f3ede3] text-black',
                   )}
                 >
                   <span>{group.state}</span>
@@ -306,7 +306,7 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                   />
                 </button>
                 {open ? (
-                  <div id={panelId} role="region" aria-labelledby={btnId} className="bg-[#f8f8f8] px-[15px] pb-[25px] pt-[18px]">
+                  <div id={panelId} role="region" aria-labelledby={btnId} className="bg-[#f7f2e9] px-[15px] pb-[25px] pt-[18px]">
                     <div className="grid gap-3">
                       {group.branches.map((branch) => (
                         <article key={branch.id} className="flex min-w-0 flex-col bg-white p-[26px_25px_24px]">

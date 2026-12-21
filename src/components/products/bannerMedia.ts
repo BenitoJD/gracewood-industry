@@ -7,18 +7,21 @@ function hashString(value: string) {
   return Math.abs(h)
 }
 
-/** Interior photos from active gallery albums, used as deterministic banner/editorial art. */
+/** Component and workshop photos from active gallery albums, used as deterministic banner/editorial art. */
 export async function getInteriorMediaPool(): Promise<Media[]> {
   try {
     const albums = await getGalleryAlbums()
-    const interior = albums
-      .filter((a) => a.albumType !== 'factory')
-      .flatMap((a) => (a.images || []).map((i) => one(i.image)))
-      .filter((m): m is Media => Boolean(m))
-    if (interior.length) return interior
-    return albums
-      .flatMap((a) => (a.images || []).map((i) => one(i.image)))
-      .filter((m): m is Media => Boolean(m))
+    const photosFor = (list: typeof albums) =>
+      list
+        .flatMap((a) =>
+          (a.images || [])
+            .filter((item) => (item.style || '').toLowerCase() !== 'material')
+            .map((item) => one(item.image)),
+        )
+        .filter((m): m is Media => Boolean(m))
+    const component = photosFor(albums.filter((a) => a.albumType !== 'factory'))
+    if (component.length) return component
+    return photosFor(albums)
   } catch {
     return []
   }

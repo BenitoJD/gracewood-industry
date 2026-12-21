@@ -4,8 +4,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 const LEGACY: Record<string, string> = {
   '/cnc_cutting.html': '/services/cnc-cutting',
   '/panel_processing.html': '/services/panel-processing',
-  '/furniture_manufacturing.html': '/services/furniture-manufacturing',
-  '/assembly.html': '/services/assembly',
+  '/furniture_manufacturing.html': '/products',
+  '/assembly.html': '/products',
   '/quality_control.html': '/services/quality-control',
   '/service-detail.html': '/services',
   '/index.html': '/',

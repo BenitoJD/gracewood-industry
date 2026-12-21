@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { pathname: '/media/**' },
       // Brand logo & static brand assets in /public
       { pathname: '/logo/**' },
+      // Factory & machine photography in /public/cnc
+      { pathname: '/cnc/**' },
     ],
     remotePatterns: [
       // YouTube thumbnails for the video gallery

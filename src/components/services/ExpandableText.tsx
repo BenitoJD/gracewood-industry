@@ -32,7 +32,7 @@ export function ExpandableText({
         aria-expanded={expanded}
         aria-controls={id}
         onClick={() => setExpanded((v) => !v)}
-        className="mt-2 text-[13px] font-medium text-[#814882] underline underline-offset-4 transition-colors hover:text-[#2b172c]"
+        className="mt-2 text-[13px] font-medium text-[#1f3d30] underline underline-offset-4 transition-colors hover:text-[#2a1e16]"
       >
         {expanded ? lessLabel : moreLabel}
       </button>

@@ -5,43 +5,42 @@ import { MosaicTiles, type MosaicTileItem } from '@/components/services/MosaicTi
 import { ValueRow } from '@/components/services/ValueRow'
 import { collectGalleryPhotos, orderServicesForMosaic, serviceTileLabel } from '@/components/services/catalog'
 import { Container } from '@/components/ui/Section'
-import { getGalleryAlbums, getServices } from '@/lib/data'
+import { getGalleryAlbums, getServices, one } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import type { Media } from '@/lib/types'
 
 export async function generateMetadata(): Promise<Metadata> {
   const services = await getServices()
   return buildMetadata({
-    title: 'Services: CNC Cutting, Panel Processing & Furniture Manufacturing',
+    title: 'Services: CNC Cutting, Cold Press Lamination, Edge Banding & Panel Processing',
     description:
-      'Gracewood Industry services: CNC cutting, panel processing, furniture manufacturing, kitchen & wardrobes, assembly and quality control: all under one roof in Nagercoil.',
+      'Gracewood Industry services for the trade: CNC nesting and cutting, cold press lamination, edge banding, side boring, complete panel processing and quality control, all under one roof in Nagercoil.',
     path: '/services',
     image: services[0]?.heroImage,
   })
 }
 
-const TILE_ALTS: Record<string, string> = {
-  'cnc-cutting': 'CNC router cutting a panel at the Gracewood factory',
-  'panel-processing': 'Craftsman finishing a panel in the Gracewood workshop',
-  'furniture-manufacturing': 'Custom teak dining table and chairs by Gracewood',
-  'kitchen-wardrobes': 'Full-height fitted wardrobe in a Gracewood home interior',
-  assembly: 'Gracewood technicians assembling a solid wood frame',
-  'quality-control': 'Quality inspection at a workbench in the Gracewood factory',
-}
+const ALT_CNC = 'CNC nesting machine cutting panels at the Gracewood job-work factory'
+const ALT_COLD_PRESS = 'Cold press lamination of panels at the Gracewood factory'
+const ALT_EDGE_BANDING = 'Edge banding machine finishing panels at Gracewood Industry'
+const ALT_SIDE_BORING = 'Side boring machine drilling hinge and shelf-pin holes at Gracewood Industry'
+const ALT_PANEL_GRID = '2x2 grid of cold press, CNC nesting, edge banding and side boring machines at Gracewood Industry'
+const ALT_QUALITY = 'Labelled bundles of quality-checked panels ready for dispatch at Gracewood Industry'
 
 const WHY_POINTS = [
-  'Layouts and sizes planned around your actual rooms, not a fixed catalogue template.',
-  'Materials, finishes and hardware chosen for your budget, lifestyle and coastal humidity.',
-  'Every panel is cut, pressed, edged and bored on our own machines in Nagercoil.',
-  'A single team owns your project from the first drawing to the final handover.',
-  'CAD drawings and itemised quotes approved by you before any board is cut.',
-  '0.1 mm CNC precision keeps joints tight, doors aligned and drawers gliding evenly.',
-  'Built-in storage solutions that make the most of every corner and full-height wall.',
-  'Factory-direct pricing with no dealer margins and no surprise add-ons.',
-  'Warranty documents, a care guide and lifetime service support after installation.',
+  'Cut lists, DXF, DWG, PDF and Excel files reviewed before you commit to a batch.',
+  'Both material options: bring your own boards, laminate and edge tape, or ask us to quote material separately.',
+  'Every panel pressed, cut, banded and bored on our own machines in Chettikulam, Nagercoil.',
+  '0.1 mm CNC positioning accuracy, with edge-band allowances confirmed on your cut list.',
+  'Indicative rates per 8×4 sheet, running metre or panel, GST extra, confirmed after cut-list review.',
+  'First-piece check, part labelling and bundle-wise packing before dispatch.',
+  'Standard 32 mm shelf-pin rows and hinge patterns, with custom hardware templates quoted separately.',
+  'Pickup at Nagercoil or delivery and Porter at actuals across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
+  'You keep the client and the design; we run the machines.',
 ]
 
 const PERSONAL_TOUCH_COPY =
-  'From the first conversation to the final installation, our designers and factory team work together to make your home feel unmistakably yours. Choose your layouts, finishes, handles and lighting, then watch your ideas move from approved 3D views to precision-cut panels and a clean, on-time handover. With our own CNC and panel-processing floor just minutes away, refinements and additions are easy to accommodate, and every wardrobe, kitchen or furniture piece is made to measure for the way you live. No middlemen, no generic packages: just practical craftsmanship built around your family, your storage needs and your budget.'
+  'From the first cut-list review to the labelled bundle at pickup, our production team works only on the machine side of your job. You send the drawings, sizes and edge details; we check finished versus cut sizes, plan the nesting, press the laminate, band the edges, bore the holes and pack the parts by batch. Bring your own boards and tape, or ask us to quote material separately. Because our CNC, cold press, edge banding and side boring floor sits in Chettikulam, Nagercoil, trial cuts and repeat batches are quick to schedule, and every panel comes back marked for your assembly team. No design service, no assembly, no installation, and no middlemen between your studio and the machines.'
 
 export default async function ServicesPage() {
   const [services, albums] = await Promise.all([getServices(), getGalleryAlbums()])
@@ -49,52 +48,62 @@ export default async function ServicesPage() {
   const ordered = orderServicesForMosaic(services)
   const bySlug = new Map(ordered.map((s) => [s.slug, s]))
 
-  const tileImage = (slug: string, gallery: typeof factory, index: number) => {
-    const service = bySlug.get(slug)
-    return gallery[index] ?? service?.heroImage ?? null
-  }
+  const heroOf = (slug: string): Media | null => one(bySlug.get(slug)?.heroImage)
+
+  const cncVisual = { image: heroOf('cnc-cutting') ?? factory[1] ?? interiors[0] ?? null, alt: ALT_CNC }
+  const coldPressVisual = { image: heroOf('cold-press-lamination') ?? factory[0] ?? interiors[1] ?? null, alt: ALT_COLD_PRESS }
+  const edgeBandingVisual = { image: heroOf('edge-banding') ?? factory[2] ?? interiors[2] ?? null, alt: ALT_EDGE_BANDING }
+  const sideBoringVisual = { image: heroOf('side-boring') ?? factory[3] ?? interiors[3] ?? null, alt: ALT_SIDE_BORING }
+  const panelProcessingHero = heroOf('panel-processing')
+  const panelProcessingVisual = panelProcessingHero
+    ? { image: panelProcessingHero, alt: ALT_PANEL_GRID }
+    : { image: interiors[0] ?? factory[1] ?? null, alt: ALT_CNC }
+  const qualityControlHero = heroOf('quality-control')
+  const qualityControlVisual = qualityControlHero
+    ? { image: qualityControlHero, alt: ALT_QUALITY }
+    : { image: factory[3] ?? interiors[3] ?? heroOf('side-boring') ?? null, alt: ALT_SIDE_BORING }
 
   const mosaicItems: MosaicTileItem[] = [
     {
       title: serviceTileLabel(bySlug.get('cnc-cutting')).toUpperCase(),
       href: '/services/cnc-cutting',
-      image: tileImage('cnc-cutting', factory, 0),
-      alt: TILE_ALTS['cnc-cutting'],
+      image: cncVisual.image,
+      alt: cncVisual.alt,
+    },
+    {
+      title: serviceTileLabel(bySlug.get('cold-press-lamination')).toUpperCase(),
+      href: '/services/cold-press-lamination',
+      image: coldPressVisual.image,
+      alt: coldPressVisual.alt,
+    },
+    {
+      title: serviceTileLabel(bySlug.get('edge-banding')).toUpperCase(),
+      href: '/services/edge-banding',
+      image: edgeBandingVisual.image,
+      alt: edgeBandingVisual.alt,
+    },
+    {
+      title: serviceTileLabel(bySlug.get('side-boring')).toUpperCase(),
+      href: '/services/side-boring',
+      image: sideBoringVisual.image,
+      alt: sideBoringVisual.alt,
     },
     {
       title: serviceTileLabel(bySlug.get('panel-processing')).toUpperCase(),
       href: '/services/panel-processing',
-      image: tileImage('panel-processing', factory, 2),
-      alt: TILE_ALTS['panel-processing'],
-    },
-    {
-      title: serviceTileLabel(bySlug.get('furniture-manufacturing')).toUpperCase(),
-      href: '/services/furniture-manufacturing',
-      image: tileImage('furniture-manufacturing', interiors, 3),
-      alt: TILE_ALTS['furniture-manufacturing'],
-    },
-    {
-      title: serviceTileLabel(bySlug.get('kitchen-wardrobes')).toUpperCase(),
-      href: '/services/kitchen-wardrobes',
-      image: tileImage('kitchen-wardrobes', interiors, 1),
-      alt: TILE_ALTS['kitchen-wardrobes'],
-    },
-    {
-      title: serviceTileLabel(bySlug.get('assembly')).toUpperCase(),
-      href: '/services/assembly',
-      image: tileImage('assembly', factory, 3),
-      alt: TILE_ALTS['assembly'],
+      image: panelProcessingVisual.image,
+      alt: panelProcessingVisual.alt,
     },
     {
       title: serviceTileLabel(bySlug.get('quality-control')).toUpperCase(),
       href: '/services/quality-control',
-      image: tileImage('quality-control', factory, 1),
-      alt: TILE_ALTS['quality-control'],
+      image: qualityControlVisual.image,
+      alt: qualityControlVisual.alt,
     },
   ]
 
-  const bannerDesktop = bySlug.get('cnc-cutting')?.heroImage ?? factory[0] ?? interiors[0] ?? null
-  const bannerMobile = factory[0] ?? interiors[0] ?? bannerDesktop
+  const bannerDesktop = cncVisual.image
+  const bannerMobile = bannerDesktop
 
   return (
     <>
@@ -114,7 +123,7 @@ export default async function ServicesPage() {
         titleTag="div"
         title={
           <>
-            <span className="border-b-2 border-white">Custom Wood Fabrication</span>{' '}
+            <span className="border-b-2 border-white">CNC Panel Job Work</span>{' '}
             <em>Under One Roof</em>
           </>
         }
@@ -126,14 +135,15 @@ export default async function ServicesPage() {
       <section className="bg-white pb-[60px] pt-[35px] min-[576px]:pb-[75px] min-[576px]:pt-[50px] min-[992px]:pb-[90px] min-[992px]:pt-[70px] min-[1441px]:pb-[105px] min-[1441px]:pt-[95px]">
         <Container>
           <h1 className="text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px]">
-            Custom-Made Interiors &amp; Wood Components
+            CNC Job Work &amp; Panel Processing Services
           </h1>
-          <p className="mx-auto mt-[15px] max-w-[1455px] text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:mt-[25px] min-[576px]:leading-[26px] min-[992px]:mt-[35px] min-[1200px]:text-base">
-            Whether you are a homeowner planning a complete interior or an architect, builder or hotel sourcing precision components, our six
-            services are built to work together under one roof. Start with a CAD drawing and a CNC-cut panel, add factory-finished wardrobes or
-            furniture, then let our own team handle delivery, installation and a final quality sign-off. Because every step runs through our
-            Nagercoil facility, we control the tolerance, the finish and the timeline from the first cut to the day you move in, with
-            factory-direct pricing, clear itemised quotes and no middlemen between you and the people building your space.
+          <p className="mx-auto mt-[15px] max-w-[1455px] text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:mt-[25px] min-[576px]:leading-[26px] min-[992px]:mt-[35px] min-[1200px]:text-base">
+            Whether you are a carpenter, a modular kitchen or wardrobe studio, an interior designer or a fit-out contractor, our six services
+            are built to work together under one roof. Start with a cut list or DXF file and CNC cutting, add cold press lamination, edge
+            banding and side boring, then let us check, label and pack the bundle, or send the whole batch through complete panel processing.
+            Because every step runs through our Chettikulam, Nagercoil factory, we control the nesting, the tolerance, the edges and the
+            timeline from the first cut to pickup. You keep the client and the design; we machine the panels, with clear written quotes and
+            no middlemen between your studio and the machines.
           </p>
           <MosaicTiles items={mosaicItems} className="mt-[55px] min-[992px]:mt-[65px]" />
         </Container>
@@ -142,32 +152,32 @@ export default async function ServicesPage() {
       {/* Two alternating value rows (#HomeInteriorSec) */}
       <ValueRow
         tone="sand"
-        title="Why Customized Interiors?"
+        title="Why Job Work With Gracewood?"
         body={{ type: 'bullets', items: WHY_POINTS }}
-        image={interiors[2] ?? bySlug.get('cnc-cutting')?.heroImage ?? null}
-        imageAlt="Living room interior with seating and lighting by Gracewood Industry"
+        image={cncVisual.image}
+        imageAlt={cncVisual.alt}
         imageSeed="services-why-customized"
         cta={{
-          label: 'Get 100% Customized Interiors',
-          modalTitle: 'Get 100% Customized Interiors',
-          subtitle: "Tell us about your rooms, timeline and budget. We'll call you back with a clear plan.",
-          interestLabel: 'Customized interiors enquiry',
+          label: 'Send Your Cut List',
+          modalTitle: 'Send Your Cut List',
+          subtitle: "Share your cut list, file format and sheet count. We'll call you back with a written quote.",
+          interestLabel: 'Job-work quote enquiry',
         }}
       />
 
       <ValueRow
         tone="white"
         reverse
-        title="Give a Personalized Touch to Your Dream Home"
+        title="Your Cut List In. Labelled Panels Out."
         body={{ type: 'paragraph', text: PERSONAL_TOUCH_COPY }}
-        image={interiors[6] ?? bySlug.get('kitchen-wardrobes')?.heroImage ?? null}
-        imageAlt="Blue and white modular kitchen designed and fitted by Gracewood Industry"
+        image={coldPressVisual.image}
+        imageAlt={coldPressVisual.alt}
         imageSeed="services-personalized-touch"
         cta={{
-          label: 'Reach Our Expert Designer',
-          modalTitle: 'Reach Our Expert Designer',
-          subtitle: 'Share your space and style. Our designer will call you to plan a free consultation.',
-          interestLabel: 'Design consultation enquiry',
+          label: 'Talk to Our Production Team',
+          modalTitle: 'Talk to Our Production Team',
+          subtitle: 'Questions about files, materials or rates? Our team will call you back during business hours.',
+          interestLabel: 'Job-work enquiry',
           source: 'contact',
         }}
       />

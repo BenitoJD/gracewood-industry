@@ -16,10 +16,10 @@ export type HeroSlide = {
 
 const FALLBACK_SLIDE: HeroSlide = {
   image: null,
-  title: 'Factory-made interiors, built to fit your home.',
-  badge: 'Get a Free Estimate',
-  note: 'Own CNC factory in Nagercoil',
-  href: '/estimate',
+  title: 'You design it. We machine it.',
+  badge: 'Send your cut list',
+  note: 'CNC job work in Nagercoil',
+  href: '/contact',
 }
 
 export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; autoplay?: boolean }) {
@@ -50,8 +50,8 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
     <section
       id="MainSlider"
       aria-roledescription="carousel"
-      aria-label="Featured Gracewood interiors"
-      className="hero-under-header relative isolate aspect-[15/28] w-full overflow-hidden bg-[#2b172c] text-white min-[468px]:aspect-[2560/1249]"
+      aria-label="Featured Gracewood CNC job work"
+      className="hero-under-header relative isolate aspect-[15/28] w-full overflow-hidden bg-[#2a1e16] text-white min-[468px]:aspect-[2560/1249] min-[1921px]:aspect-auto min-[1921px]:h-[min(760px,72svh)]"
     >
       {items.map((s, i) => (
         <div
@@ -81,22 +81,22 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
 
       <div className="container-page absolute inset-x-0 bottom-[45%] z-10 min-[468px]:bottom-[5%] min-[576px]:bottom-[55px] min-[768px]:bottom-[55px] min-[992px]:bottom-[75px] min-[1200px]:bottom-[125px] min-[1441px]:bottom-[165px]">
         <div className="mx-auto w-full max-w-[1140px] pl-5 min-[576px]:pl-0 min-[1200px]:pl-[10px]">
-          <div className="w-full max-w-[800px]">
-            <h1 className="text-[29px] font-medium leading-[36px] text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.5)] [text-wrap:wrap] min-[468px]:text-[20px] min-[468px]:leading-[26px] min-[768px]:text-[29px] min-[768px]:leading-[36px] min-[992px]:text-[46px] min-[992px]:leading-[52px] min-[1200px]:text-[52px] min-[1200px]:leading-[56px] min-[1441px]:text-[60px] min-[1441px]:leading-[75px]">
+          <div className="w-full max-w-[800px] min-[1441px]:max-w-[900px]">
+            <h1 className="text-[29px] font-medium leading-[36px] text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.5)] [text-wrap:balance] min-[468px]:text-[20px] min-[468px]:leading-[26px] min-[768px]:text-[29px] min-[768px]:leading-[36px] min-[992px]:text-[46px] min-[992px]:leading-[52px] min-[1200px]:text-[52px] min-[1200px]:leading-[56px] min-[1441px]:text-[60px] min-[1441px]:leading-[75px]">
               {active.title}
             </h1>
             {active.badge ? (
               <div className="mt-[28px] min-[992px]:mt-[30px]">
                 <Link
                   href={active.href}
-                  className="inline-flex h-[38px] max-w-full items-center justify-center rounded-[5px] bg-[#fcc524] px-[14px] text-center text-[21px] font-medium leading-[1.2] text-black shadow-none transition-colors duration-300 hover:bg-[#ffd449] min-[468px]:h-[27px] min-[468px]:px-[10px] min-[468px]:text-[15px] min-[992px]:h-[34px] min-[992px]:px-[13px] min-[992px]:text-[21px] min-[1200px]:h-[37px] min-[1200px]:text-[24px]"
+                  className="inline-flex h-[44px] max-w-full items-center justify-center rounded-[5px] bg-[#d9a441] px-[14px] text-center text-[21px] font-medium leading-[1.2] text-black shadow-none transition-colors duration-300 hover:bg-[#ffd449] min-[468px]:h-[27px] min-[468px]:px-[10px] min-[468px]:text-[15px] min-[992px]:h-[34px] min-[992px]:px-[13px] min-[992px]:text-[21px] min-[1200px]:h-[37px] min-[1200px]:text-[24px]"
                 >
                   {active.badge}
                 </Link>
                 {active.note ? (
                   <p className="mt-[20px] text-[13px] leading-[normal] text-white/90">
                     {/t&c\s*apply/i.test(active.note) && !/gst/i.test(active.note)
-                      ? `${active.note} · Starting prices exclude GST, electrical points and civil work.`
+                      ? `${active.note} · Indicative rates, GST extra; final quote confirmed after cut-list review.`
                       : active.note}
                   </p>
                 ) : null}
@@ -117,7 +117,7 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
               aria-current={i === index ? 'true' : undefined}
               className={cn(
                 'relative size-[10px] rounded-full border-0 p-0 transition-colors duration-300 after:absolute after:-inset-[7px] after:content-[""]',
-                i === index ? 'bg-[#814882]' : 'bg-white hover:bg-white/80',
+                i === index ? 'bg-[#1f3d30]' : 'bg-white hover:bg-white/80',
               )}
             />
           ))}

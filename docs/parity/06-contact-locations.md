@@ -1,4 +1,4 @@
-# 06 · Contact & Locations — UI/UX Parity Audit
+# 06 · Contact & Locations - UI/UX Parity Audit
 
 **Scope:** D'LIFE Interiors `/contacts/` + `/location/*` (two templates) + header "Call Now" phone dropdown / branch modal / fixed rails vs Gracewood Industry `/contact`, `/locations`, `/locations/[city]`, `/locations/[city]/services/[service]`, `/showrooms/[slug]`.
 
@@ -42,8 +42,8 @@
 |---|---|---|
 | `/contacts/` | `template-contacts`, `.contactPage` | `/contact` (`src/app/(frontend)/contact/page.tsx`) |
 | `/location/bangalore/`, `/location/nagercoil/`, `/location/coimbatore/` | `single-locations`, `.locationPage.location-banglore` (**Template A**) | `/locations/[city]` (`.../locations/[city]/page.tsx`) |
-| `/mumbai/`, `/pune/` (`/mumbai/navi-mumbai/` reverts to Template A) | `template-interior-designers-in-kochi`, `.locationPage.Location-Kochi.location-banglore` (**Template B**) | `/locations/[city]` (same file) — no Template B equivalent |
-| no direct equivalent | — | `/locations` index, `/locations/[city]/services/[service]`, `/showrooms/[slug]` |
+| `/mumbai/`, `/pune/` (`/mumbai/navi-mumbai/` reverts to Template A) | `template-interior-designers-in-kochi`, `.locationPage.Location-Kochi.location-banglore` (**Template B**) | `/locations/[city]` (same file) - no Template B equivalent |
+| no direct equivalent | - | `/locations` index, `/locations/[city]/services/[service]`, `/showrooms/[slug]` |
 
 ---
 
@@ -73,24 +73,24 @@
 
 ---
 
-## 4. D'LIFE `/contacts/` — section-by-section
+## 4. D'LIFE `/contacts/` - section-by-section
 
 Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + branch slides + `seeyousoonSec`) → `footer`. No form, no FAQ on this page.
 
-### 4.1 `#InnerBanner` — reception photo banner
+### 4.1 `#InnerBanner` - reception photo banner
 - Height **527px** desktop (locations use 503px); full-bleed `<img>` inside `.imgBx` at 1440×527.
 - Caption positioned bottom-left, container padding `0 60px`; two lines:
-  - `LEADING INTERIOR` — `52px`, fw 700/strong, uppercase, white.
-  - `Design Company in India` — `52px`, fw 300, white.
+  - `LEADING INTERIOR` - `52px`, fw 700/strong, uppercase, white.
+  - `Design Company in India` - `52px`, fw 300, white.
 - Mobile: photo aspect-cropped to ~679px tall, logo card top-left 152px wide; caption `22–26px`; no breadcrumb, no description, no CTA buttons.
 
-### 4.2 `#contactSec` + `.DescSec` — centered heading & intro
+### 4.2 `#contactSec` + `.DescSec` - centered heading & intro
 - `#contactSec` padding: **62px 0 115px** desktop (mobile 35px 0 45px).
 - `.HeadingSec.cntr` max-width 1320px, centered, `margin-bottom: 82px` desktop (mobile 42px).
 - `h1`: **34px/38px**, fw 400, `#000`, center, `margin-bottom: 38px` (mobile: 22px/28px, fw 700, margin-bottom 25px).
 - Intro copy: one paragraph, **16px/26px**, `#4c4c4c`, `text-align: justify`; 1320px wide desktop (mobile 15px/22px, 350px, justify). Copy is a long showroom-presence paragraph ("…expanded our showrooms to all over India… scroll down to find out more locations we serve…").
 
-### 4.3 State tabs + branch cards — desktop (`.locationSec.d-none.d-lg-block`)
+### 4.3 State tabs + branch cards - desktop (`.locationSec.d-none.d-lg-block`)
 - Container margin-top **75px** (mobile 25px).
 - **Tab rail (Splide)**:
   - 9 state tabs: `Karnataka`, `Kerala`, `Tamil Nadu`, `Telangana`, `Maharashtra`, `Gujarat`, `Haryana`, `Uttar Pradesh`, `Other Offices`.
@@ -109,14 +109,14 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
     - Map footer link: purple pin SVG **22×22** + "Location Map" label, **17px fw 500** in brand purple, links to Google Maps in a new tab.
   - Branch counts per state: Karnataka 5, Kerala 9 (Vyttila, Edappally, Kottayam, Trivandrum ×2, Calicut, Thrissur, Kollam, Kannur), Tamil Nadu 6 (Anna Nagar Chennai, ECR Chennai, Coimbatore, Madurai, Nagercoil, Tirunelveli), Telangana 2 (Banjara Hills, Kompally), Maharashtra 4 (Hinjawadi, Kharadi, Navi Mumbai, Mumbai Andheri East), Gujarat 1 (Ahmedabad), Haryana 1 (Gurgaon), Uttar Pradesh 1 (Noida), Other Offices (Head Office, Vyttila…). **31+ branch cards total.**
 
-### 4.4 State accordion — mobile (`.locationSec.d-block.d-lg-none`)
+### 4.4 State accordion - mobile (`.locationSec.d-block.d-lg-none`)
 - Tab rail hidden; replaced by Bootstrap accordion `#accordionLocs`, 9 state items, margin-top 25px.
 - Header button: **20px**, fw 500, `#000`, bg `#f2f2f2`, radius 5px, height ~54px, chevron icon at right (CSS points up; rotates on collapse); active/expanded header: bg **`#9a6c9a`**, white text, bottom radii 0. Default expanded state on load: **Kerala** (second tab) with 9 cards; Karnataka collapsed.
 - Expanded body: bg **`#f8f8f8`**, padding **18px 15px 25px**; cards stacked (single column, 12px vertical gaps via negative margin grid), each card white `padding: 26px 25px 24px`; h4 **20px/20.5px** fw 500; address/call **16px/22px**; Location Map link 16px fw 500 purple with pin.
 - Other state headers collapse to grey bars stacked with small gaps; one open at a time (`data-bs-parent`).
 - On mobile D'LIFE also shows: bottom fixed nav (72px: COMPANY / OFFERS / raised center logo / GALLERY / MENU), right vertical "Free Estimate" tab (39×129, `#814882`, writing-mode vertical, radius 8) above a 39×104 glass pill with call + WhatsApp circle buttons.
 
-### 4.5 `.seeyousoonSec` — "Let's Work on Your Dream Home Interiors" gallery CTA
+### 4.5 `.seeyousoonSec` - "Let's Work on Your Dream Home Interiors" gallery CTA
 - Margin-top **65px** desktop (mobile 45px); inside `#contactSec` before its 115px bottom padding.
 - `h2`: **34px/38px**, fw 400, center, `#000` (mobile 22px/28px, fw 500, max-width 350, wraps 2 lines).
 - `.spacingInner` → `.dlifeBx` → `.GridFlxs`:
@@ -125,7 +125,7 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
   - Right column **375px**: tall portrait **369×704** (plant corridor).
   - Images are `<a data-fancybox="group">` lightboxes (click opens gallery overlay); `object-fit: cover`.
   - Mobile: same 6-frame collage scaled to 350px wide, ~310px tall (2-col tight mosaic).
-- CTA button centered: "Start Planning Your Home Interiors Now" — **274×45**, `13px` fw 500, bg `#814882`, radius 8px, `padding: 9px 20px`, `margin-top: 48px`; on mobile **246×38**, 12px, radius 5px, margin-top 22px. Opens the `#Planning` modal (`Start Planning Your Home Interiors Now`) on D'LIFE.
+- CTA button centered: "Start Planning Your Home Interiors Now" - **274×45**, `13px` fw 500, bg `#814882`, radius 8px, `padding: 9px 20px`, `margin-top: 48px`; on mobile **246×38**, 12px, radius 5px, margin-top 22px. Opens the `#Planning` modal (`Start Planning Your Home Interiors Now`) on D'LIFE.
 
 ### 4.6 Footer showroom directory (shared with location pages)
 - Footer bg **`#ececec`**; 3-column layout inside content: "COMPANY DIRECT SHOWROOMS (*WE DON'T HAVE ANY FRANCHISE IN INDIA)" (two dense sub-columns of state/city/phone rows, 14px labels, 15+ showroom groups), "USEFUL LINKS" (location landing links), "QUICK LINKS"; bottom strip `#333`-ish dark gray with logo, copyright, and 6 coloured round social icons (Facebook, Pinterest, YouTube, LinkedIn, Instagram, WhatsApp).
@@ -145,10 +145,10 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
 - Nav row beneath: 60px, 15px uppercase links; hamburger opens `#HeaderMenu` modal (left slide-in menu, not part of this scope but reused on mobile).
 - On mobile the 41px utility bar is hidden; calling is handled by the fixed rail (Call Back modal) and mobile menu.
 
-### 5.2 `#cntactModal` — "Call Back" branch phone modal
+### 5.2 `#cntactModal` - "Call Back" branch phone modal
 - Triggered by the fixed right-rail **Call Back** item (`a.Call href="#" data-bs-toggle="modal" data-bs-target="#cntactModal"`), available on desktop and mobile.
 - Backdrop: `rgba(0,0,0,.7)`.
-- Dialog desktop: width **500px**, vertically centered; panel bg **`rgba(255,255,255,.82)`** (frosted translucent white), radius **5px**, overflow hidden; body padding **30px 25px**; a **5px purple `#814882` strip** pinned at the bottom of an absolutely-positioned close button? — measured: `.modal-body::before` bottom 0, full width, 5px `#814882`; close button `.btn-close` absolute top-right **26×32**, purple bg, white X.
+- Dialog desktop: width **500px**, vertically centered; panel bg **`rgba(255,255,255,.82)`** (frosted translucent white), radius **5px**, overflow hidden; body padding **30px 25px**; a **5px purple `#814882` strip** pinned at the bottom of an absolutely-positioned close button? - measured: `.modal-body::before` bottom 0, full width, 5px `#814882`; close button `.btn-close` absolute top-right **26×32**, purple bg, white X.
 - Content: vertical list of states, each:
   - `.subHead`: **18px**, fw 400, `#000`, uppercase, margin ~6px top.
   - `<ul class="OthrLocations">`: rows `display:flex`; **14px**, fw 300, `#4c4c4c`; city `span` flex-left with padding-right 15px; phone `span` right-aligned. Rows ~16px high, scrollable list.
@@ -160,38 +160,38 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
   - Glass column (`::before` background `hsla(0,0%,100%,.15)`, `backdrop-filter: blur(30px)`) with `ul` **57px wide**, padding **10px 6px**, three stacked items (icon 30–35px + tiny label): **Call Back**, **Whatsapp**, **Send Mail**. When scrolled `0.5s` transitions to tinted `rgba(154,109,155,.8)` (`.show` / `body.fixedRitClr`).
   - Separate purple "Free Estimate" tab anchored to viewport right, **165×46**, radius 8px, bg `#814882`, 15px fw 700 white, positioned just below/left of the glass column (measured x=1275..1440, y=590; `padding:14px 20px`), opens `#freeestimate` modal.
 - Mobile ≤992px: `.fixedRit` anchors lower (`bottom: 190px`; `bottom: 265px` at ≤467px); Free Estimate becomes a **39px wide × 129px tall vertical tab** (`writing-mode: vertical-lr; rotate(180deg)`, 13px fw 600 white, radius 8px, padding 18px 12px) stacked above a **39×104** glass pill containing Call (opens `#cntactModal`) and WhatsApp icons (30px circles).
-- Mobile `.fixedBottom` fixed bottom nav: **72px** tall, white, 5 columns — COMPANY, OFFERS, raised circular center logo overlapping above the bar, GALLERY, MENU; 10–11px uppercase labels.
+- Mobile `.fixedBottom` fixed bottom nav: **72px** tall, white, 5 columns - COMPANY, OFFERS, raised circular center logo overlapping above the bar, GALLERY, MENU; 10–11px uppercase labels.
 
 ---
 
-## 6. D'LIFE Location Template A — Bengaluru / Nagercoil / Coimbatore (`.locationPage.location-banglore`)
+## 6. D'LIFE Location Template A - Bengaluru / Nagercoil / Coimbatore (`.locationPage.location-banglore`)
 
 **Section order (11 blocks):**
 `#InnerBanner` → `HeadingSection` → `#PackageOff` → `#WatVDo` → `#LocationMaps` → `#ProjCompletion` → `#TestimonialLoc` → `#FlxSection` → `#Faq` → `#PlanningSec` → footer. (Nagercoil swaps copy headings, 10 FAQs, single experience-centre card; Bengaluru 3 branch cards, 9 FAQs.)
 
-### 6.1 `#InnerBanner` — 503px photo banner
+### 6.1 `#InnerBanner` - 503px photo banner
 - Full-bleed `<img>` 1440×503; caption block at x=60 bottom, two lines: `<strong>` 52px/56px fw 500 + `<span>` 52px/56px fw 300 (e.g. `D'LIFE Interiors` / `Interior Designers in Bangalore`; Nagercoil: `Contemporary Style` / `Interiors in Nagercoil`).
 - Mobile: banner **728px** tall, caption at x=20 y≈336, **26px/32px** fw 500/300, max-width 235px (2 lines), white; logo card top-left; no overlay button/breadcrumb.
 
-### 6.2 `.HeadingSection` — centered H1 + long SEO intro
+### 6.2 `.HeadingSection` - centered H1 + long SEO intro
 - Padding-top **76px** (mobile 42px); container `0 60px`.
 - `h1`: **34px/38px**, fw 400, `#000`, center, `margin-bottom: 30px` (br hidden on desktop); mobile **22px/28px**, fw 700, center, margin-bottom 18px.
 - `.infoBx p`: **16px / 26px**, `#4c4c4c`, **text-align: justify**, margin-bottom 30px; mobile **15px / 22px**. One long paragraph (~110–140 words) with city keywords.
 - Height: 248px Bangalore / 274px Nagercoil (mobile 446px).
 
-### 6.3 `#PackageOff` — "Buy Direct" packages band
+### 6.3 `#PackageOff` - "Buy Direct" packages band
 - Section padding **68px 0 72px** (mobile 40px 0 55px); white background on Template A.
 - `h2`: **34px / 38px**, fw 400, center, `#000`, margin-bottom **38px** (mobile 20px/28px fw 500, margin-bottom 24px); copies: Bangalore "Buy Direct - Get 30% Discount on Packages"; Nagercoil "Buy Direct - 30% Discount On Packages".
-- **3 package cards** (Owl carousel desktop 3×431px; mobile single-column stacked 350px cards, not a horizontal rail — cards sit vertically full-width):
+- **3 package cards** (Owl carousel desktop 3×431px; mobile single-column stacked 350px cards, not a horizontal rail - cards sit vertically full-width):
   - Card `.PackgBox`: width 431, height **390**, white bg, square; hover image zoom.
   - `.ImgBox`: **431×280** (`object-fit: cover`); centered title overlay `.TitleBox`: **265×110**, `rgba(255,255,255,.65)`, `padding: 18px 13px 10px`, absolute at bottom-center; inner `.Sub` **26px** fw 400 ("EVERYTHING" / "ELEGANZA") + `.Main` **35px** fw 900 ("ESSENTIAL" / "ELEGANZA" / "ELEGANZA PLUS"); uppercase, black. Mobile: ImgBox 350×258, TitleBox ~192×83, Sub 17px, Main 23px/900.
   - `.CBox`: padding **25px 15px 35px** desktop (mobile 22 15 28), centered.
     - Price row: `label` "Offer" **15px** `#4c4c4c` (margin-right 15px); `.APrice` struck-through MRP **22px** `#4c4c4c` with line-through (margin-right 17px); `.CPrice` **25px** fw 600 `#814882` (e.g. ₹6.37 Lac*).
     - `.Txt` descriptor **14px** black: "Essential woodwork for a 2BHK" etc.
   - Cards use values from the 3 packages across all cities (Essential ₹8.85→6.37 Lac; Eleganza ₹15.84→11.41 Lac; Eleganza Plus ₹24.03→16.82 Lac).
-- CTA below carousel: "Avail 30% Discount on Retail Price" — **240×45**, purple `#814882`, radius 8px, 13px fw 500, `margin-top: 45px` centered (mobile 215×38 radius 5px, margin-top 25px); opens `#Discount` modal.
+- CTA below carousel: "Avail 30% Discount on Retail Price" - **240×45**, purple `#814882`, radius 8px, 13px fw 500, `margin-top: 45px` centered (mobile 215×38 radius 5px, margin-top 25px); opens `#Discount` modal.
 
-### 6.4 `#WatVDo` — "100% Customized Interiors By Professionals" room mosaic
+### 6.4 `#WatVDo` - "100% Customized Interiors By Professionals" room mosaic
 - Section bg **`#f8f8f8`**, padding **65px 0 55px** (mobile 45px top/bottom 818px tall).
 - `.MainHead.center`: margin-bottom **70px**; `.Head` inline-block white `#fff` cutout, **28px**, fw 400, uppercase, black, `padding: 0 40px`, centered, with a full-width hairline behind (white block masks the rule under the text). Mobile: **26px/28px**, padding 0 20px, wraps 3 lines, no visible rule? (still white cutout).
 - Mosaic grid inside 1320 (`.GridFlx` with −3px margins, 6px gutters):
@@ -201,7 +201,7 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
 - CTA centered: "Talk to Our Design Consultant" **215×45**, purple, radius 8px, 13px fw 500, margin-top **52px** (mobile 191×38 radius 5px, margin-top 30px); opens `#free_consultation` modal.
 - **Mobile mosaic**: grid width 353px (content 350 with 2px gutters): KITCHEN 350×195 full width, BEDROOM 173×? + LIVING 173×? side-by-side (2-up), DINING 350×197 full width below; title font scales down (~36–40px, 900); total 554px tall.
 
-### 6.5 `#LocationMaps` — "Visit One Of Our Experience Centers in …"
+### 6.5 `#LocationMaps` - "Visit One Of Our Experience Centers in …"
 - Section padding **72px 0 98px** (mobile 42px 0 55px); white bg.
 - `h2`: **34px/38px** fw 400 center, margin-bottom **42px** (mobile 22px/28px fw 500, margin-bottom 24px). Copies: Bangalore "Visit One Of Our Experience Centers in Bangalore" (3 cards), Nagercoil "Visit Our Experience Centre In Nagercoil" (1 card, centered at 431px width).
 - Branch cards: Owl carousel 3-up (431px per card) with prev/next thin chevrons **18×64** at x=15 and x=1407, vertically centered on the card row (y≈2825).
@@ -211,17 +211,17 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
   - `.map`: width 100%, height **220px** desktop (180px mobile, 200px ≥576, 240px ≥1441) with Google Maps `<iframe>` filling it; sits below the text inside the card.
 - Nagercoil single card centered with arrows still visible; height 524 desktop.
 
-### 6.6 `#ProjCompletion` — "Design, Production & Execution By Just One Company"
+### 6.6 `#ProjCompletion` - "Design, Production & Execution By Just One Company"
 - No section padding; two containers: heading container + steps/paragraph container.
 - `h3`: **34px/38px** fw 400 center (mobile 22px/28px fw 700, wraps).
 - **5-step icon timeline** (Owl carousel; desktop all 5 fit in 1320: each `.Step` **263px** wide, 169px tall):
   - `.Round`: **100×100** circle, bg `#814882` for the first 4 / white with gray 1px border for the final step; thin gray border `1px solid #707070`, inside an icon image ~52px (line white icons: people/consult, drawing/approval, factory/CNC, delivery truck, handover hand).
   - `.Txt`: **15px/22px**, fw 300, `#000`, centered, 2 lines: "Talk to our Interior Designer & Get an Estimate" / "Detailed Drawing and Approval" / "Production at Own Factories" / "Material Delivery & Execution" / "On Time Project Hand Over".
-  - `.Progrs`: absolute connector — `.line` 1px high × 188px in `#814882` + `.Arrow` 25×25 px chevron arrowhead, sitting between circles and extending into next step (overall left-to-right arrow flow).
+  - `.Progrs`: absolute connector - `.line` 1px high × 188px in `#814882` + `.Arrow` 25×25 px chevron arrowhead, sitting between circles and extending into next step (overall left-to-right arrow flow).
 - `.infoBx p`: **16px/26px**, `#4c4c4c`, **justify**, margin-top ~26px; 3–5 lines describing branch coverage/localities.
 - Mobile: timeline is a horizontal swipe carousel (`Step` 116px wide, icon circle 84×84, text 15px centered; partially clipped off-screen right, inviting swipe). Section height ~? (proj completion block mobile 56+153).
 
-### 6.7 `#TestimonialLoc` — video testimonial + customer reviews + award copy
+### 6.7 `#TestimonialLoc` - video testimonial + customer reviews + award copy
 - Section padding **88px 0 68px** (mobile 45px 0 36px).
 - Top `.testiSec` → `.row` two equal 668px columns (`col-xl-6`, 16px gutters):
   - **Left `.testiLft`**: heading `h3` **34px/38px** fw 400 center, margin-bottom 30px ("Bangalore Loves D'LIFE" / "Video Testimonials" / copy varies); YouTube `<iframe>` **652×369** (16:9, autoplay=1 on click) at y≈3792; "View More" text link **18px** purple with chevron, margin-top 30px, left aligned under video (links to `/home-interior-videos/`).
@@ -233,7 +233,7 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
 - **Award block** `.HeadingSectio` (full width, margin-top 62px desktop): `h3` **34px/38px** fw 400 center, margin-bottom **40px** ("Award Winning Interior Design Company in Bangalore" / "Award-winning Interior Design Company in Nagercoil") + full-width SEO paragraph **16px/26px** `#4c4c4c`, left-aligned (note: unlike other intro paragraphs this block is left-aligned, x=60..1380, 6 lines desktop); mobile centered h3 22/28 fw 500 mb22, paragraph 15/22.
 - Section total: 946px desktop.
 
-### 6.8 `#FlxSection` — 2 alternating editorial rows
+### 6.8 `#FlxSection` - 2 alternating editorial rows
 - Section bg **`#f8f8f8`**, no vertical padding; two `.Sec` rows inside `container 0 60px`; each `.Flx` is flex 50/50 with images **660px** wide.
 - **Row 1** (`flex-direction: row-reverse` → text left, image right):
   - Text `.RitSec`: width 660, padding **25px 60px 25px 0**, vertically centered; `h3` **33px/33.6px** fw 400 `#212529`, margin-bottom 15px ("Our Approach To Interior Design" / "Complete Interior Design Solutions by Just One Company"); paragraph **16px/26px** `#4c4c4c`, **justify** (~7–10 lines); optional purple button below.
@@ -242,7 +242,7 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
   - Image **660×415** (Bangalore team photo / Nagercoil living room), text `.RitSec` right; `h3` 33px/33.6px fw 400 mb15 ("Contemporise Your Home Interiors With Us" / "Courteous and Reliable"); paragraph 16/26 justify; purple button **160×45** `border-radius 8px`, 13px fw 500, margin-top 30px ("Talk to Our Designer" / "Talk to Our Designer"); opens `#Talk` modal.
 - Mobile: section bg `#f8f8f8`; each `.Sec` becomes single column: image **350×169** on top (top: 6036), then text block below with padding **25px 0 32px**, `h3` **22px/24px** fw 500 mb10, paragraph **15px/22px** justify; button full copy below; two rows stack (total 1438px mobile).
 
-### 6.9 `#Faq` — numbered square FAQ accordion
+### 6.9 `#Faq` - numbered square FAQ accordion
 - Padding **75px 0 60px** (mobile 35px 0 50px); inner content width **1235px** (x=103..1338, centered in 1320 container).
 - `h2` "FAQ": **34px/38px**, fw **700**, left, `#000` (mobile 22px/28px fw 700, centered).
 - `.CommonAcco` → `#accordionFaq`: 9 questions (Bangalore) / 10 (Nagercoil); one open at a time (`data-bs-parent`); **first item open by default** (`collapse show`).
@@ -251,7 +251,7 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
   - Open body: padding **10px 25px 20px**; `.infoBx p` **16px/26px** `#4c4c4c`, **justify**; answers can include inline purple links (Mumbai Q1).
   - Mobile: button **16px/22px** fw 400, `padding: 15px 40px 15px 10px`, item margin-bottom 12px; body padding **0 25px 20px**; answer 16px/22? (mobile `.infoBx p` 14px/20px on ≤576 per CSS override; in Nagercoil screenshot body 14/20); h2 centered.
 
-### 6.10 `#PlanningSec` — lavender "Start Planning" CTA banner
+### 6.10 `#PlanningSec` - lavender "Start Planning" CTA banner
 - Padding `0 0 98px` desktop (mobile `0 0 28px`); container `0 60px`.
 - `.PlanningBox`: **1320×374**, bg **`rgba(129,72,130,.1)`** (reads as pale lavender `#f1eaf2`), **border-radius 10px**, `padding: 150px 0 120px`, `position: relative`, `overflow: hidden`.
   - `h2`: **30px / 33.6px**, fw 500, `#000`, center, margin-bottom 25px: "Start Planning Your Home Interiors Now".
@@ -266,7 +266,7 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
 | Banner | D'LIFE Interiors / Interior Designers in Bangalore | Contemporary Style / Interiors in Nagercoil |
 | Intro H1 | Interior Designers in Bangalore | Interior Designers in Nagercoil |
 | Package H2 | Buy Direct - Get 30% Discount on Packages | Buy Direct - 30% Discount On Packages |
-| Experience centre | "Visit One Of Our Experience Centers in Bangalore" — 3 cards, Owl | "Visit Our Experience Centre In Nagercoil" — 1 centered card, arrows visible |
+| Experience centre | "Visit One Of Our Experience Centers in Bangalore" - 3 cards, Owl | "Visit Our Experience Centre In Nagercoil" - 1 centered card, arrows visible |
 | ProjCompletion copy | branch locality coverage | experience-centre location narrative |
 | Testimonials | "Bangalore Loves D'LIFE" + video iframe; "16000+ Happy Customers" | "Video Testimonials" + "16000+ Happy Customers" (4 visible review names incl. Honey Rose, Prannoy HS…) |
 | Award H3 | Award Winning Interior Design Company in Bangalore | Award-winning Interior Design Company in Nagercoil |
@@ -275,32 +275,32 @@ Order: `#InnerBanner` → `#contactSec` (DescSec + desktop/mobile state tabs + b
 
 ---
 
-## 7. D'LIFE Location Template B — Mumbai / Pune (`.Location-Kochi.location-banglore`)
+## 7. D'LIFE Location Template B - Mumbai / Pune (`.Location-Kochi.location-banglore`)
 
 Additional body classes but distinct section order:
 `#InnerBanner` → `HeadingSection` (no ID) → `#PackageOff` → `#LocationMaps` (`locMapListing` rows) → `#ExecutionSec` → `#HomeInteriorSec` (2 rows) → `#testimonialSlideSec` → `#HomeInteriorSec` (2 rows) → `#customerSec` → `#Faq` → `#PlanningSec` → footer. Sections marked `.nitro-offscreen` and AOS fade-up.
 
-### 7.1 `#InnerBanner` — same 503px photo banner
+### 7.1 `#InnerBanner` - same 503px photo banner
 - Two-line caption: `D'LIFE INTERIORS` (strong 52 fw 500) / `Home Interiors in Mumbai` (span 52 fw 300). Pune: `Home Interiors in Pune`. Mobile 26/32.
 
-### 7.2 `.HeadingSection` — intro
+### 7.2 `.HeadingSection` - intro
 - Padding **66px 0 50px** (mobile 50px 0 42px; total 340px desktop / 603 mobile).
 - `h1`: 34/38 fw 400 center, margin-bottom 30px ("Best Home Interior Designers in Mumbai"); mobile 22/28 fw 700 center mb15.
 - Paragraph: **16px/26px** `#4c4c4c`, **justify**, with bold inline keyword spans ("interior designers in Mumbai"); mobile 15/22 justify, 440px tall. Copy ~180 words.
 
-### 7.3 `#PackageOff` — grey-band packages
+### 7.3 `#PackageOff` - grey-band packages
 - Background **`#f8f8f8`** (differs from Template A white); padding **50px 0 78px** (mobile 40px 0 55px).
 - `h2` "Buy Direct - 30% Discount": 34/38 fw 400 center, margin-bottom 38px; mobile 20px/28px fw 500.
 - Same `.PackageOffSlide` 3 cards 431×390 (image 280, TitleBox 265×110, prices 22/25, desc 14) and purple CTA **240×45** margin-top 45px "Avail 30% Discount on Retail Price"; mobile single-column 350px cards stacked, h2 20/28.
 - Total 684px desktop / 1311px mobile.
 
-### 7.4 `#LocationMaps` — experience-centre rows with maps
+### 7.4 `#LocationMaps` - experience-centre rows with maps
 - Padding **54px 0 75px** (mobile 30px 0 40px); white bg.
 - `h3`: 34/38 fw 400 center ("Visit Our Experience Centre in Mumbai" / "Visit Our Experience Centres in Pune"); mobile 22/28 fw 500 center.
 - `.locMapListing` → each branch `.locMapBx` (Mumbai 1 = Andheri East; Pune 2 = Kharadi + Hinjawadi), total 342px per branch row.
   - `.titleSecs`: margin-bottom **30px**; `.title` **29px** fw 500 black (`Andheri East` / `Kharadi`, `Hinjawadi`), white bg, `padding-right: 44px`; a hairline rule extends from the title to the right edge of content (flexized: title white block masks a full-width 1px line). Mobile title **26px**, padding-right 26px, mb30.
   - `.row`: flex 3 equal `<div class="col-lg-4">` columns, `margin: -8px` (each padded 8px → 429px wide on 1320).
-    - Col 1 `.lftSec`: paragraph **17px/26px** `#4c4c4c`, justify — local coverage areas + "Book a free consultation…" (mobile mb38).
+    - Col 1 `.lftSec`: paragraph **17px/26px** `#4c4c4c`, justify - local coverage areas + "Book a free consultation…" (mobile mb38).
     - Col 2 `.cntrSec`: `padding: 0 45px 0 35px` desktop (mobile 0, mb20):
       - `h5` "SHOWROOM ADDRESS:" **20px/24px** fw 500, uppercase, `#814882`, margin-bottom 15px (mobile 14px/18px fw 500 mb10).
       - Address `<p>` **17px/26px** `#4c4c4c`, justify, margin-bottom 33px (guarantees spacing to call).
@@ -308,7 +308,7 @@ Additional body classes but distinct section order:
     - Col 3 `.map`: **429×270** Google Maps iframe (`border: 0; width/height 100%`), loading lazy; mobile **350×200**.
   - Mobile: single column within 350px; row margin −5px, each col padded 5px; all blocks stack in order (coverage → showroom address/call → map).
 
-### 7.5 `#ExecutionSec` — 4-step photo process
+### 7.5 `#ExecutionSec` - 4-step photo process
 - Background **`#f8f8f8`**, padding **62px 0 50px** (mobile 38px 0 35px; height 885 desktop / 2369 mobile).
 - `h3`: 34/38 fw 400 center ("Smooth Design and Implementation" Mumbai / "Interior Design & Execution Process" Pune); mobile 22/28 fw 700 center.
 - `.executionListing`: flex row, `margin: -10px`, 4 `.item` columns 25% (335px each, padded 10px), items equal height 606px.
@@ -319,13 +319,13 @@ Additional body classes but distinct section order:
 - CTA centered: "Talk to Our Interior Designer" **205×45**, purple, radius 8px, fw 500 13px, `margin-top: 58px` (mobile 38px high); opens `#Talk` modal.
 - Mobile: `.executionListing` wraps to single column (`flex-wrap: wrap`), each item full-width 378px, image **350×350**, margin-bottom 25px; CTA below; section 2369px tall.
 
-### 7.6 `#HomeInteriorSec` — alternating editorial rows (×2 per section, 4 total)
+### 7.6 `#HomeInteriorSec` - alternating editorial rows (×2 per section, 4 total)
 - Each `.item` row inside `.interiorListing`; container 1320, `.interorSec` flex 50/50 with **padding: 70px 0 74px** (each row ~618–670px tall). Row backgrounds alternate: item 1 `#fff`, item 2 `#f8f8f8`; second `#HomeInteriorSec` repeats pattern (`#fff`, `#f8f8f8`).
 - Image `.imgBx`: **652×526** (`object-fit: cover`, 4:3-ish ratio 1.24); text column `.ritSec` width 668, `padding: 8px 85px 8px 8px` (desktop); row 1 text left/image right (`.lftSec` holds image, `.ritSec` text; row 2 reversed so image left, text right; row 3 text left/image right; row 4 image left/text right). Actual visual order (Mumbai):
-  1. "Mumbai's Best After-Sales Service for Home Interiors" — text left, living room image right. CTA "Get a Free Estimate" (opens `#Estimat` modal).
-  2. "Visit D'LIFE Experience Centre in Mumbai" — image left (yellow chairs living room), text right; CTA "Get a Free Estimate".
-  3. "Your Go-to Interior Design Company in Mumbai" — text left, kitchen image right; CTA "Get a Free Estimate".
-  4. "Best of Both: Maximalists and Minimalism" — image left, dining staircase image right; CTA "Get a Free Estimate".
+  1. "Mumbai's Best After-Sales Service for Home Interiors" - text left, living room image right. CTA "Get a Free Estimate" (opens `#Estimat` modal).
+  2. "Visit D'LIFE Experience Centre in Mumbai" - image left (yellow chairs living room), text right; CTA "Get a Free Estimate".
+  3. "Your Go-to Interior Design Company in Mumbai" - text left, kitchen image right; CTA "Get a Free Estimate".
+  4. "Best of Both: Maximalists and Minimalism" - image left, dining staircase image right; CTA "Get a Free Estimate".
   (Pune rows: "What Sets our Interior designers in Pune Apart" / "Bringing Excellence to Home Transformation since 2004" / "Experience World-Class After-Sales Service" / "Embark on Your Interior Design Journey Now with D'LIFE!" with respective CTAs.)
 - Text:
   - `h2`: **32px / 33.6px**, fw 400, `#000`, left, `margin-bottom: 28px` (2 lines).
@@ -333,7 +333,7 @@ Additional body classes but distinct section order:
   - CTA `a.btn.hoveranim`: **~156–215×45**, purple, radius 8px, 13px fw 500 padding 9px 20px, sits at bottom of text column (margin-top auto / ~0 after paragraph).
 - Mobile: `.lftSec` hidden; `.mobSec` duplicated image displayed full-width **350×305** above the text card; `.ritSec` 350px wide padding 5px; `h2` **22px/26px** fw 500 mb15; p **15px/25px** justify; section item 621px tall, `.interorSec` padding 38px 0 34px; CTA button 38px high; item backgrounds alternate white/#f8f8f8.
 
-### 7.7 `#testimonialSlideSec` — video testimonial carousel
+### 7.7 `#testimonialSlideSec` - video testimonial carousel
 - Padding **70px 0** (mobile 35px 0); white bg; h3 **34px/38px** fw 400 center "Client Testimonial" (mobile 22/28 fw 700 center).
 - `.slideSec` margin-top ~38px:
   - Main Splide: **1320×480** (mobile 350×175), 2.75:1 wide banner; each slide is a YouTube video link (`<a class="imgBox" data-fancybox>`) with a still thumbnail + overlaid headline ("STUNNING mumbai HOME"), small "+" circle and white translucent pill with client name ("Sangita Mishra"); prev/next large thin chevrons at x≈10 and x≈1410 vertically centered; slide width 100%.
@@ -341,7 +341,7 @@ Additional body classes but distinct section order:
   - Mobile: main slide 350×175, thumbnails 3-up in 353px strip (each ~117×~70, padding 3px), name pill smaller.
 - Total section 897px desktop.
 
-### 7.8 `#customerSec` — "16000+ SATISFIED CUSTOMERS" avatar carousel
+### 7.8 `#customerSec` - "16000+ SATISFIED CUSTOMERS" avatar carousel
 - Padding **90px 0 100px** (mobile 45px 0). White bg.
 - `.MainHead`: `margin-bottom: 35px`; `.Head` centered white cutout over full-width hairline: **40px**, fw 400, uppercase, black; first token `<span>` "16000+" **40px** in `#814882`; mobile **22px/28px** (span same size purple), wraps 2 lines.
 - `.customerSlider` (Owl carousel, 5 visible at 1320; 248px per item; 6432px stage) with dots centered below (10px circles, purple active `#814882`, inactive light gray `#dbdbdb`, 50px spacing; dots margin-top 50px, mobile 350px slider swipes 1–2 cards).
@@ -357,7 +357,7 @@ Additional body classes but distinct section order:
 
 ---
 
-## 8. Gracewood current implementation vs D'LIFE — exact gaps
+## 8. Gracewood current implementation vs D'LIFE - exact gaps
 
 ### 8.1 `/contact` vs D'LIFE `/contacts/`
 
@@ -392,10 +392,10 @@ Gaps vs D'LIFE `/contacts/`: no state tabs, no branch cards with addresses/phone
 
 Our structure (`src/app/(frontend)/locations/[city]/page.tsx`, 10 sections, docH 6471 for Nagercoil):
 1. `PageHero` 503: eyebrow (`Showroom & factory` / `Service area`), breadcrumb, H1 "Home Interior Designers in Nagercoil" (52/57.2 fw 500, single line), tagline description, 3 CTA buttons (brass `Get a free estimate`, outline phone, WhatsApp; 50px tall, stacked full-width mobile).
-2. Intro + why (`white`, `py-16` 64px): 2-col `[1.1fr_0.9fr]`; left long intro + description + "AREAS WE COVER" pill chips (`bg-sand rounded-full` 14px); right bordered card "Why Nagercoil families choose Gracewood" (check icons green, H2 24/32 fw500 — first H2 in page DOM).
-3. Showroom (`sand`, `py-16`): SectionHeading left uppercase "OUR NAGERCOIL SHOWROOM & FACTORY"; 1 bordered white card with name, address/phone/hours rows + 2 buttons (Get directions, Showroom details) — no map, no photo, no coverage copy.
+2. Intro + why (`white`, `py-16` 64px): 2-col `[1.1fr_0.9fr]`; left long intro + description + "AREAS WE COVER" pill chips (`bg-sand rounded-full` 14px); right bordered card "Why Nagercoil families choose Gracewood" (check icons green, H2 24/32 fw500 - first H2 in page DOM).
+3. Showroom (`sand`, `py-16`): SectionHeading left uppercase "OUR NAGERCOIL SHOWROOM & FACTORY"; 1 bordered white card with name, address/phone/hours rows + 2 buttons (Get directions, Showroom details) - no map, no photo, no coverage copy.
 4. Packages (`white`, `py-16`): SectionHeading left uppercase "PACKAGES, DELIVERED TO YOUR DOOR" + "Compare packages" outline button; `snap-rail` of 3 rich `PackageCard`s (image 536/358, corner OFFER/badge/Save% chips, white/70 title overlay eyebrow 15 + title 27, price row 13/18/22, tagline, inclusions, checklist, View details/Get quote buttons; height ~520 vs D'LIFE 390).
-5. Services (`white`, `py-16`): SectionHeading left uppercase "WHAT WE DO FOR NAGERCOIL HOMES"; 3-col grid of 6 plain arrow links (title + 1-line tagline) — no photos/mosaic.
+5. Services (`white`, `py-16`): SectionHeading left uppercase "WHAT WE DO FOR NAGERCOIL HOMES"; 3-col grid of 6 plain arrow links (title + 1-line tagline) - no photos/mosaic.
 6. Projects (`sand`, `py-16`): SectionHeading + 3-col `ProjectCard` (1 card rendered for Nagercoil; grid leaves 2 cols empty).
 7. Testimonials (`white`, `py-16`): SectionHeading "WHAT NAGERCOIL FAMILIES SAY"; 3-col `TestimonialCard` compact (stars, quote, compact name).
 8. FAQ + LeadForm (`sand`, `py-20` 80px, id `city-enquiry`): 2-col `[1fr_460px]`; left eyebrow + H2 "Good to know before you start" 38.4/42.24 fw500 non-uppercase + `Accordion` with **only 1 FAQ** (`locations` category has 1 record); right full 3-step `LeadForm` title "Get a free estimate for your Nagercoil home".
@@ -429,14 +429,14 @@ D'LIFE has **no city × service page**, so parity target = D'LIFE location-page 
   - Hero H1 single-line 52/57.2 fw500 vs D'LIFE two-tone caption; hero height 529 vs 503; mobile button stack 3×50px.
   - Section headings 36.8/44.16 uppercase vs 34/38 centered sentence case; section padding 64 vs D'LIFE 68–76/60–98 rhythm.
   - Packages cards differ from D'LIFE compact cards and D'LIFE puts packages in a styled band with centered H2 34/38 + CTA 240×45.
-  - No room/photo mosaic, no process steps (highly relevant for a factory CNC service — a photo-process section "Design → Nesting → CNC → Edge banding → Delivery" would map to D'LIFE `#ExecutionSec`/`#ProjCompletion`), no experience-centre map/coverage card, no Planning CTA.
+  - No room/photo mosaic, no process steps (highly relevant for a factory CNC service - a photo-process section "Design → Nesting → CNC → Edge banding → Delivery" would map to D'LIFE `#ExecutionSec`/`#ProjCompletion`), no experience-centre map/coverage card, no Planning CTA.
   - FAQ only 1 shared location FAQ (not service-specific); style diverges from D'LIFE numbered square accordion; FAQ + form split vs D'LIFE full-width FAQ.
-  - Extra `Internal linking` section is a strength (not in D'LIFE) — keep, restyle H2 24px → D'LIFE 24/28.8 fw500? D'LIFE related links typically not present; fine.
-  - Data: services exist (6: quality-control, assembly, kitchen-wardrobes, furniture-manufacturing, panel-processing, cnc-cutting) and all 4 city × 6 service combos work from shared code — ensure new components are shared so all 24 pages stay consistent.
+  - Extra `Internal linking` section is a strength (not in D'LIFE) - keep, restyle H2 24px → D'LIFE 24/28.8 fw500? D'LIFE related links typically not present; fine.
+  - Data: services exist (6: quality-control, assembly, kitchen-wardrobes, furniture-manufacturing, panel-processing, cnc-cutting) and all 4 city × 6 service combos work from shared code - ensure new components are shared so all 24 pages stay consistent.
 
 ### 8.5 `/showrooms/[slug]` (`nagercoil`)
 
-Our structure: PageHero (eyebrow "Showroom & factory", title "Gracewood Factory & Experience Centre", description = location tagline, crumbs, buttons Get directions (brass) + phone (outline)) → Section white 2-col `[1.05fr_0.95fr]`: left `SmartImage` cover 16/10 + gallery thumbs `grid-cols-3` from `gallery.slice(1,4)` (currently 1 thumbnail only — visually 1/3 filled, big white gap); right bordered card "Plan your visit" (address + landmark muted line, phone, email, hours, buttons "Book a visit on WhatsApp" green + "Open in Google Maps" outline, map iframe `h-64`=256px rounded-card border) → Section sand 2-col `[0.85fr_1.15fr]`: eyebrow "Book a visit" + H2 "Prefer a guided walkthrough? We'll keep time for you." 38.4/42.24 + copy; right compact `LeadForm` ("Request a visit slot") → footer (no CTA band after).
+Our structure: PageHero (eyebrow "Showroom & factory", title "Gracewood Factory & Experience Centre", description = location tagline, crumbs, buttons Get directions (brass) + phone (outline)) → Section white 2-col `[1.05fr_0.95fr]`: left `SmartImage` cover 16/10 + gallery thumbs `grid-cols-3` from `gallery.slice(1,4)` (currently 1 thumbnail only - visually 1/3 filled, big white gap); right bordered card "Plan your visit" (address + landmark muted line, phone, email, hours, buttons "Book a visit on WhatsApp" green + "Open in Google Maps" outline, map iframe `h-64`=256px rounded-card border) → Section sand 2-col `[0.85fr_1.15fr]`: eyebrow "Book a visit" + H2 "Prefer a guided walkthrough? We'll keep time for you." 38.4/42.24 + copy; right compact `LeadForm` ("Request a visit slot") → footer (no CTA band after).
 
 **Gaps vs D'LIFE experience-centre presentation (Template B rows / Template A map cards):**
 
@@ -444,7 +444,7 @@ Our structure: PageHero (eyebrow "Showroom & factory", title "Gracewood Factory 
 |---|---|---|
 | S1 | Gallery imbalance (1 thumbnail in 3-col grid) | Use actual gallery count: render `grid-cols-2` for 2–3 images or full mosaic with cover + all images; D'LIFE uses full-bleed mosaic (contacts 1171×710) / consistent 16:10 images. Keep aspect 4/3 thumbs, fill all columns (`showrooms/[slug]/page.tsx` lines 78–86). **P0 (visible bug)** |
 | S2 | Map sizing/context | D'LIFE maps: 220px (Template A card), 270px (Template B row, 429×270, mobile 200px). Ours: `h-64` 256px inside card; looks like an unexplained box. Set `h-[220px] md:h-[270px]`, square corners, subtle border `border-[#e2e2e2]`; add proper section heading/address column styling. **P1** |
-| S3 | Address presentation | D'LIFE inserts `SHOWROOM ADDRESS:` eyebrow **20px/24px fw500 uppercase `#814882` mb15** above 17/26 address, with "Call:" inline and 33px gap; Template A card centers name 18/24 uppercase `#814882`, address 17/26 centered, Call line, map. Ours uses icon rows inside a single bordered card. Restructure top into 3-col row (coverage intro | showroom address + call + hours | map) on desktop (`lg:grid-cols-3`), stacking on mobile — reuse for city pages. **P1** |
+| S3 | Address presentation | D'LIFE inserts `SHOWROOM ADDRESS:` eyebrow **20px/24px fw500 uppercase `#814882` mb15** above 17/26 address, with "Call:" inline and 33px gap; Template A card centers name 18/24 uppercase `#814882`, address 17/26 centered, Call line, map. Ours uses icon rows inside a single bordered card. Restructure top into 3-col row (coverage intro | showroom address + call + hours | map) on desktop (`lg:grid-cols-3`), stacking on mobile - reuse for city pages. **P1** |
 | S4 | Missing experience narrative / coverage | Add `location.intro`/`areasServed` coverage paragraph (17/26 justify) and link to `/locations/nagercoil`; use showroom gallery/mosaic + "why visit" bullets; D'LIFE Template B has H2 32/33.6 + 18/28 justify narrative + CTA. **P1** |
 | S5 | Page ends abruptly | After visit form, page ends at footer. Add D'LIFE-style Planning CTA box (or CtaBand) + FAQ (3–5 showroom FAQs) + nearby locations row / packages link to keep parity and internal linking. **P1** |
 | S6 | H2 type | "Prefer a guided walkthrough?" H2 38.4/42.24 fw500 non-uppercase vs D'LIFE 32/33.6 or 34/38 fw400; card title 24/32 vs D'LIFE 24/28.8 / 20/24. Align to 34/38 desktop, 22/28 mobile. **P2** |
@@ -458,7 +458,7 @@ Our structure: PageHero (eyebrow "Showroom & factory", title "Gracewood Factory 
 | **Call Back modal** | `#cntactModal`: 500px translucent white `rgba(255,255,255,.82)`, radius 5, pad 30 25, 5px purple bottom bar, purple close square 26×32, 18px state heads, 14px/300 name+phone rows, scrollable; mobile 75% width, pad 20 | FixedRail "Call Back" is `<Link href="/offers#callback">`; no branch phone modal anywhere | **P0:** new client component `BranchContactModal` (state-grouped by `location.state` or single "Showrooms / Service areas" groups) opened from FixedRail Call Back; include all `locations` + `showrooms` with `prettyPhone`; style as above. |
 | **Fixed rail desktop** | `.fixedRit` right top 55%, glass 57px wide ul pad 10px 6px, 3 items Call Back / Whatsapp / Send Mail; separate Free Estimate 165×46 purple anchored right at y≈590; tinted `rgba(154,109,155,.8)` on scroll | One flex column `right-0 top-[55%] -translate-y-1/2 gap-3`: glass card with Call Back / Whatsapp / Send Mail (labels 10px) + Free Estimate button `h-[46px] min-w-[165px] rounded-l-[8px]` below glass; tint via `is-scrolled` | P2: visual positions close enough; change "Call Back" to open modal (P0), match label casing "Whatsapp" (already), optionally tint on scroll `rgba(154,109,155,.82)` (already). |
 | **Fixed rail mobile** | vertical Free Estimate 39×129 (`13px fw600 white`, writing vertical, radius 8) above 39×104 glass pill with 30px Call + WhatsApp; anchored lower (`bottom:190px`; 265px ≤467px); call opens modal | `top-1/2` flex right-0; vertical tab `px-2.5 py-6 text-[13px] font-semibold` + glass pill with 38px phone + WhatsApp circles; phone is direct `tel:` | P2: anchor `bottom-[265px] max-[467px]:bottom-[265px] sm:bottom-[190px]` rather than top-1/2 (avoid covering content/heading on short screens); phone icon can stay direct tel or open modal. |
-| **Mobile bottom nav** | 72px white, 5 cols, raised 72px circular logo, 10–11px uppercase | `MobileBottomNav.tsx`: 72px grid 5 cols, raised 72px white circle with logo, labels 11px uppercase — **parity already good** | none (spacer `h-[74px]` in layout prevents overlap — good) |
+| **Mobile bottom nav** | 72px white, 5 cols, raised 72px circular logo, 10–11px uppercase | `MobileBottomNav.tsx`: 72px grid 5 cols, raised 72px white circle with logo, labels 11px uppercase - **parity already good** | none (spacer `h-[74px]` in layout prevents overlap - good) |
 | **Footer branch info** | 2 dense state-grouped sub-columns with city/area + phone (45+ branches), showroom heading 23px light uppercase, disclaimer 12px light uppercase, phone right-aligned; mobile accordion | `Footer.tsx`: 6-col card with heading 23px light + disclaimer + 2-col grid of 4 entries (Nagercoil showroom with address + 3 service areas) each with same phone; mobile accordion for links; showroom resets to full address line | P2: group entries (`Showroom` + `Service areas`), avoid repeating identical phone on all 4 rows or show "Service area" for the 3; add `enquiry@` email line on mobile like D'LIFE; keep existing structure. |
 | **Header nav locations dropdown** | state-grouped 2-col with all cities | `Locations` panel 600px, state groups (`groupedLocations`), 4 cities; fine for current data | none |
 
@@ -480,107 +480,107 @@ Our structure: PageHero (eyebrow "Showroom & factory", title "Gracewood Factory 
 
 ## 9. Prioritized fix list (concrete, file-level)
 
-### P0 — Parity-critical (visible structure / branch info / broken modules)
+### P0 - Parity-critical (visible structure / branch info / broken modules)
 
-1. **Branch directory component (desktop tabs + cards, mobile accordion)** — new `src/components/locations/BranchDirectory.tsx` (client) + use in `src/app/(frontend)/contact/page.tsx` (replace/enhance "We serve these locations" block) and `src/app/(frontend)/locations/page.tsx`.
+1. **Branch directory component (desktop tabs + cards, mobile accordion)** - new `src/components/locations/BranchDirectory.tsx` (client) + use in `src/app/(frontend)/contact/page.tsx` (replace/enhance "We serve these locations" block) and `src/app/(frontend)/locations/page.tsx`.
    - Group `locations` by `state` + `showrooms` (showroom city card gets address/phone/maps; service areas get city/coverage + phone).
    - Desktop (`lg:`): tab row `h-[68px]`, buttons `text-[24px] font-bold uppercase py-5 text-[#4c4c4c]/50 aria-selected:text-[#814882]`, active underline `h-px bg-[#814882] bottom-0 inset-x-0`; full-bleed hairline `before/after h-px bg-[#e2e2e2]`; tab state via `useState`; active tab = first state (Tamil Nadu).
    - Panel: `bg-[#f8f8f8] py-[35px] pb-[80px]` contained width 1320; grid `grid-cols-3 gap-[20px]` (cards padded 10px inside; 50% md, 100% base); card `bg-white p-[36px_32px_25px] min-h-[299px] flex flex-col`; name `text-[24px] leading-[28.8px] font-medium text-[#292929] mb-[18px]`; address `text-[16px] leading-[26px] text-[#4c4c4c]` with `Call: <a href=tel>`; footer `mt-auto border-t border-[#e2e2e2] pt-4 flex items-center gap-2 text-[17px] font-medium text-[#814882]` with MapPin 22px linking to `showroom.mapsUrl || site.mapsUrl` (or `https://www.google.com/maps?q=address` for service areas).
    - Mobile: accordion per state, header `text-[20px] font-medium bg-[#f2f2f2] rounded-[5px] px-4 py-4`, expanded `bg-[#9a6c9a] text-white rounded-b-none`; body `bg-[#f8f8f8] px-[15px] pt-[18px] pb-[25px]`; cards `p-[26px_25px_24px]` single column, h4 `text-[20px] leading-[20.5px]`, p `text-[16px] leading-[22px]`.
    - Could reuse in `/locations` + `/contact` so both have the directory; avoid duplicating data fetches.
 
-2. **Mosaic gallery CTA ("Let's Work on Your Dream Home Interiors")** — new `src/components/sections/MosaicGallery.tsx` (server) rendered at bottom of `/contact` before footer (and optionally on `/locations`).
+2. **Mosaic gallery CTA ("Let's Work on Your Dream Home Interiors")** - new `src/components/sections/MosaicGallery.tsx` (server) rendered at bottom of `/contact` before footer (and optionally on `/locations`).
    - Copy: H2 `What We Do`-style heading `text-[34px] leading-[38px] font-normal text-center text-black` + mobile `text-[22px] leading-[28px] font-medium`; margin-top `mt-[65px]`.
-   - Grid wrapper `mx-auto w-full max-w-[1171px] h-[710px] max-lg:h-[310px] flex gap-[6px] p-[3px]`; left `w-[796px] max-lg:flex-1` flex-col: top image `h-[491px] max-lg:h-[?]` + bottom row 2 images `h-[207px]`; right `w-[375px] max-lg:w-[?]` one tall image. Use gallery album images (interior/factory mix) via `SmartImage`/`next/image`, `object-cover`; links `href="/gallery"` (no need for Fancybox unless adding a lightbox — can use `<a>` wrapping full-size with `target` or existing gallery page).
+   - Grid wrapper `mx-auto w-full max-w-[1171px] h-[710px] max-lg:h-[310px] flex gap-[6px] p-[3px]`; left `w-[796px] max-lg:flex-1` flex-col: top image `h-[491px] max-lg:h-[?]` + bottom row 2 images `h-[207px]`; right `w-[375px] max-lg:w-[?]` one tall image. Use gallery album images (interior/factory mix) via `SmartImage`/`next/image`, `object-cover`; links `href="/gallery"` (no need for Fancybox unless adding a lightbox - can use `<a>` wrapping full-size with `target` or existing gallery page).
    - CTA below: title "Start Planning Your Home Interiors Now", button `mx-auto mt-12 h-[45px] w-[274px] rounded-[8px] bg-[#814882] px-5 py-2 text-[13px] font-medium text-white` (mobile `mt-[22px] h-[38px] w-[246px] rounded-[5px] text-[12px]`), `href="/estimate"` or `#enquiry`.
 
-3. **City pages: full-width FAQ restyle + real city FAQ content** — update `src/components/ui/Accordion.tsx` (add optional `variant="dl"` / `numbered`, `className` pass-through, `defaultFirst`), and `src/app/(frontend)/locations/[city]/page.tsx` + `.../services/[service]/page.tsx`.
+3. **City pages: full-width FAQ restyle + real city FAQ content** - update `src/components/ui/Accordion.tsx` (add optional `variant="dl"` / `numbered`, `className` pass-through, `defaultFirst`), and `src/app/(frontend)/locations/[city]/page.tsx` + `.../services/[service]/page.tsx`.
    - Target style: container `mx-auto w-full max-w-[1235px]`; H2 `text-[34px] leading-[38px] font-bold text-left max-lg:text-center max-lg:text-[22px] max-lg:leading-[28px]`; item `border border-[#d6d6d6] bg-white mb-3 rounded-none`; summary `flex items-start gap-0 px-[70px] py-[19px] pl-[25px] text-[19px] leading-[22px] font-normal text-black max-lg:px-10 max-lg:py-[15px] max-lg:pl-[10px] max-lg:text-[16px]`; number span `w-[38px] pr-[22px] font-medium text-[#814882] text-[19px]`; icon simple minus/plus on right (replace chevron for this variant) `absolute right-[25px]`; answer `px-[25px] pt-[10px] pb-[20px] text-[16px] leading-[26px] text-[#4c4c4c] text-justify max-lg:px-[25px] max-lg:pt-0 max-lg:text-[14px] max-lg:leading-[20px]`; defaultFirst = true, single-open (native `<details name>` already enforces one-at-a-time).
    - Remove FAQ column from 2-col and make FAQ full width (in both city and city-service pages), moving `LeadForm` into a dedicated CTA section (see #8/#11) or below FAQ in a D'LIFE-style Planning band + form.
-   - **Content:** seed at least 8–10 city-specific FAQs per location (`src/scripts/seed-data.ts` / CMS `faqs` collection, `category: 'locations'`, add `location` relation if possible or filter per city) — currently only 1 `locations` FAQ exists (verified via `/api/faqs`). Without this, city FAQ sections cannot match D'LIFE's 9–12 Q depth.
+   - **Content:** seed at least 8–10 city-specific FAQs per location (`src/scripts/seed-data.ts` / CMS `faqs` collection, `category: 'locations'`, add `location` relation if possible or filter per city) - currently only 1 `locations` FAQ exists (verified via `/api/faqs`). Without this, city FAQ sections cannot match D'LIFE's 9–12 Q depth.
 
-4. **Call Back branch modal + FixedRail wiring** — new `src/components/layout/BranchContactModal.tsx` (client) + edit `src/components/layout/FixedRail.tsx` and `Header`.
+4. **Call Back branch modal + FixedRail wiring** - new `src/components/layout/BranchContactModal.tsx` (client) + edit `src/components/layout/FixedRail.tsx` and `Header`.
    - Props: locations (name/city/state/phone), phone fallback. Group by state; render as D'LIFE `#cntactModal`: backdrop `bg-black/70`, dialog `w-[500px] max-w-[calc(100vw-32px)] max-lg:w-[75%] rounded-[5px] bg-white/82 backdrop-blur` (use `bg-white/[0.82]`), body `relative p-[30px_25px] max-lg:p-5 max-h-[80vh] overflow-y-auto`, bottom purple bar `after:absolute after:inset-x-0 after:bottom-0 after:h-[5px] after:bg-[#814882]`, close button `absolute right-0 top-0 h-8 w-[26px] rounded-tr-[5px] bg-[#814882] text-white`; state head `text-[18px] text-black uppercase mb-1.5`; rows `flex text-[14px] font-light text-[#4c4c4c] py-0.5` with city `flex-1 pr-[15px]` and `<a href=tel>` phone.
    - In `FixedRail.tsx`: replace "Call Back" `<Link href="/offers#callback">` with button opening this modal (both desktop rail item and mobile rail call icon optionally). Wire state in a client wrapper or mount modal in `FixedRail` itself (it already receives `phone/email/whatsappHref`; pass locations or fetch from a serialized prop via layout/Header; simplest: render modal inside `HeaderClient` and dispatch a custom event `gw:open-branch-modal`, or make a small client component in layout that receives locations).
    - Also restyle Call Now dropdown rows/columns (P0 #5).
 
-5. **Header Call Now dropdown parity + accessibility** — `src/components/layout/HeaderClient.tsx` (Call Now block, ~lines 228–268).
+5. **Header Call Now dropdown parity + accessibility** - `src/components/layout/HeaderClient.tsx` (Call Now block, ~lines 228–268).
    - Use `locations` (all) instead of `tickerLocations` grouped or flat rows; each row: `<a href={telHref(l.phone, phoneE164)} className="flex items-center py-[2px] text-[10px] leading-none text-[#212529] hover:text-[#814882]"><span className="min-w-[80px] pr-[5px] font-medium uppercase">{l.city}</span><span>{prettyPhone(l.phone, phone)}</span></a>`.
    - Panel: `w-[195px] rounded-[6px] px-[15px] py-[12px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.14)]` (currently `w-[260px]`).
    - Add state `callOpen`, toggle on click, `aria-expanded`, close on Escape/outside; keep group-hover CSS optional.
 
-6. **City pages: room category mosaic ("100% Customized Interiors By Professionals")** — new `src/components/sections/RoomMosaic.tsx`; insert into `locations/[city]/page.tsx` (and optionally city-service page) replacing/augmenting plain services grid.
+6. **City pages: room category mosaic ("100% Customized Interiors By Professionals")** - new `src/components/sections/RoomMosaic.tsx`; insert into `locations/[city]/page.tsx` (and optionally city-service page) replacing/augmenting plain services grid.
    - Section `bg-[#f8f8f8] pt-[65px] pb-[55px] max-lg:pt-[45px] max-lg:pb-[45px]`; heading white cutout: wrapper `relative text-center mb-[70px]` with full-width hairline `before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-[#e2e2e2]`, `.Head` `relative inline-block bg-white px-10 text-[28px] leading-normal font-normal uppercase text-black` (mobile `text-[26px] leading-[28px] px-5`).
    - Mosaic grid `grid grid-cols-1` implemented as: desktop `grid-cols-[928fr_398fr] grid-rows-[320fr_320fr] gap-[6px]` with Kitchen spanning left top full width? Actually left 70% + right 30%, left split into 2 rows (top Kitchen full left width, bottom Bedroom + Living 2 cols), right Dining full height. Tailwind: outer `grid grid-cols-[70.3%_30.2%] gap-[6px]`; left `grid grid-rows-[320px_320px] gap-[6px]`; top Kitchen full; bottom row `grid grid-cols-2 gap-[6px]`; right Dining full; fixed heights `h-[652px]` container. Mobile: `flex flex-col gap-[3px]`, Kitchen `h-[195px]`, row Bedroom/Living `grid grid-cols-2 gap-[3px] h-[?]`, Dining `h-[197px]`.
    - Each tile `relative overflow-hidden` with `SmartImage` (use room heroImages from `getRooms`), caption `absolute inset-0 grid place-items-center text-white text-[80px] font-black uppercase tracking-tight drop-shadow` (scale to `text-[36px]` mobile), gradient overlay `bg-black/20`; link to `/products/[room.slug]`.
    - CTA centered "Talk to Our Design Consultant" `mx-auto mt-[52px] flex h-[45px] w-[215px] items-center justify-center rounded-[8px] bg-[#814882] px-5 text-[13px] font-medium text-white` (mobile `mt-[30px] h-[38px] w-[191px] rounded-[5px] text-[12px]`), link `#city-enquiry`.
 
-### P1 — High-impact layout/visual/content parity
+### P1 - High-impact layout/visual/content parity
 
-7. **City page heading system + section rhythm** — add `variant="dl"`/`DlSectionHeading` in `src/components/ui/Section.tsx` and apply in `locations/[city]/page.tsx`, `locations/[city]/services/[service]/page.tsx`, `locations/page.tsx`, `contact/page.tsx`.
+7. **City page heading system + section rhythm** - add `variant="dl"`/`DlSectionHeading` in `src/components/ui/Section.tsx` and apply in `locations/[city]/page.tsx`, `locations/[city]/services/[service]/page.tsx`, `locations/page.tsx`, `contact/page.tsx`.
    - Target desktop `text-[34px] leading-[38px] font-normal normal-case text-black text-center` (mobile `text-[22px] leading-[28px] font-medium`, FAQ heading fw700); eyebrow keep as small purple uppercase 12px (nice Gracewood addition), but section title sentence case.
-   - Section paddings on city/contact pages: intro `pt-[76px]` (B `pt-[66px] pb-[50px]`), packages `py-[68px]` or `pt-[50px] pb-[78px]`, mosaic `pt-[65px] pb-[55px]`, maps `pt-[72px] pb-[98px]`, process `pt-[62px] pb-[50px]`, reviews `py-[88px] pb-[68px]`, FAQ `pt-[75px] pb-[60px]`, Planning bottom `pb-[98px]`; mobile 42/45/38/35 etc. — simplest: switch our standard `py-12 md:py-16` (64) on these pages to `py-[48px] md:py-[72px]` and use explicit overrides where above.
+   - Section paddings on city/contact pages: intro `pt-[76px]` (B `pt-[66px] pb-[50px]`), packages `py-[68px]` or `pt-[50px] pb-[78px]`, mosaic `pt-[65px] pb-[55px]`, maps `pt-[72px] pb-[98px]`, process `pt-[62px] pb-[50px]`, reviews `py-[88px] pb-[68px]`, FAQ `pt-[75px] pb-[60px]`, Planning bottom `pb-[98px]`; mobile 42/45/38/35 etc. - simplest: switch our standard `py-12 md:py-16` (64) on these pages to `py-[48px] md:py-[72px]` and use explicit overrides where above.
    - Long-form paragraphs: `text-[16px] leading-[26px] text-justify text-[#4c4c4c] max-md:text-[15px] max-md:leading-[22px]`.
 
-8. **Experience-centre map cards / 3-col rows** — new `src/components/locations/ExperienceCentreCards.tsx` (or enhance city page showroom section in `locations/[city]/page.tsx`).
+8. **Experience-centre map cards / 3-col rows** - new `src/components/locations/ExperienceCentreCards.tsx` (or enhance city page showroom section in `locations/[city]/page.tsx`).
    - Template A card style (for 1–3 branch cities): heading 34/38 centered (Nagercoil "Visit Our Experience Centre In Nagercoil"; Nagercoil single card centered max-w-[431px]); card `bg-white shadow-[0_2px_6px_rgba(0,0,0,0.16)] p-[34px_36px_34px_34px] min-h-[524px] max-lg:p-[28px_24px_26px_26px]`; title `text-center text-[18px] leading-[24px] font-medium uppercase text-[#814882] mb-[18px]`; address + Call `text-[17px] leading-[26px] text-center text-[#4c4c4c]`; `Call:` inline `tel:`; map block `h-[220px] max-lg:h-[180px] mt-auto` with Google Maps iframe (`https://www.google.com/maps?q=<address>&output=embed`), fallback link "View on Google Maps"; apply to city showroom section instead of current plain bordered card (keep directions/WhatsApp/detail buttons as small links below or move to showroom page).
-   - Template B 3-col row style ready for future multi-branch: title `text-[29px] font-medium text-black pr-[44px] bg-white` over hairline; `grid grid-cols-3 gap-4` — col1 coverage paragraph, col2 `SHOWROOM ADDRESS:` `text-[20px] leading-[24px] font-medium uppercase text-[#814882] mb-[15px]` + address `text-[17px] leading-[26px] text-justify mb-[33px]` + Call, col3 map `h-[270px] max-lg:h-[200px]`.
+   - Template B 3-col row style ready for future multi-branch: title `text-[29px] font-medium text-black pr-[44px] bg-white` over hairline; `grid grid-cols-3 gap-4` - col1 coverage paragraph, col2 `SHOWROOM ADDRESS:` `text-[20px] leading-[24px] font-medium uppercase text-[#814882] mb-[15px]` + address `text-[17px] leading-[26px] text-justify mb-[33px]` + Call, col3 map `h-[270px] max-lg:h-[200px]`.
 
-9. **Process steps on city & city-service pages** — new `src/components/sections/DlProcessSteps.tsx` (or extend `ProcessSteps.tsx` + `CompletionSteps`), insert after experience cards on `locations/[city]/page.tsx` and on `[...services]/page.tsx`.
+9. **Process steps on city & city-service pages** - new `src/components/sections/DlProcessSteps.tsx` (or extend `ProcessSteps.tsx` + `CompletionSteps`), insert after experience cards on `locations/[city]/page.tsx` and on `[...services]/page.tsx`.
    - Template A 5-step circles: `h3` 34/38 fw400 center; `flex` 5 equal columns (desktop), each `relative text-center`; `.Round` `mx-auto size-[100px] rounded-full bg-[#814882] grid place-items-center text-white` (last step `bg-white border border-[#707070] text-[#814882]`) with line icons (can use lucide: `MessagesSquare`, `PencilRuler`, `Factory`, `Truck`, `Handshake` at 44px stroke 1.2); connector line `absolute top-1/2 left-[calc(50%+50px)] right-[calc(-50%+50px)] h-px bg-[#814882]` + arrow chevron at end (`›` border rotate); label `mt-[25px] text-[15px] leading-[22px] font-light text-black`; mobile horizontal scroll `flex overflow-x-auto snap-x` with each step `min-w-[116px]`, circle 84px.
    - Include justify 16/26 paragraph under; reuses `PROCESS_STEPS` copy (5 steps already exist in `ProcessSteps.tsx`!). For CNC service page, step titles can be tailored (Design → Nesting → CNC cutting → Edge banding/QC → Delivery & fitting).
 
-10. **Video/review split + award block** — new `src/components/sections/VideoReviews.tsx`; use on `locations/[city]/page.tsx` (replace/augment Testimonials section) using `getTestimonials()` + videos.
+10. **Video/review split + award block** - new `src/components/sections/VideoReviews.tsx`; use on `locations/[city]/page.tsx` (replace/augment Testimonials section) using `getTestimonials()` + videos.
     - Section `pt-[88px] pb-[68px] max-lg:pt-[45px] max-lg:pb-[36px]`; 2-col `grid lg:grid-cols-2 gap-4` max-w-[1336px].
     - Left: H3 "Nagercoil Loves Gracewood" (or city copy) `text-[34px] leading-[38px] text-center mb-[30px] max-lg:text-[22px] max-lg:leading-[28px] max-lg:font-medium`; 16:9 video embed `aspect-video w-full` (`iframe` if YouTube URL available in videos collection, else a video thumbnail card linking `/videos`); "View More" link `mt-[30px] text-[18px] text-[#814882] inline-flex items-center gap-1` with ChevronRight → `/videos` or `/testimonials`.
-    - Right: H3 "16000+ Happy Customers" (use honest number — e.g., "Families across South Tamil Nadu" or actual count from CMS; don't fabricate 16000+) + horizontally scrollable/auto cards: `border border-[#707070] bg-white p-[18px_26px_26px] flex gap-5 max-lg:p-[25px_30px_35px]`; avatar `size-[110px] rounded-full bg-white p-1.5 shadow-[0_3px_20px_rgba(0,0,0,0.1)]` + purple quote dot; name `text-[18px] leading-[24px] font-medium text-[#814882]`; stars gold `#f5b301`; snippet `text-[16px] leading-[26px] text-[#505050] text-justify line-clamp-2`; source row `text-[16px] text-[#afafaf]` + "more..." link `/testimonials/[slug]`.
+    - Right: H3 "16000+ Happy Customers" (use honest number - e.g., "Families across South Tamil Nadu" or actual count from CMS; don't fabricate 16000+) + horizontally scrollable/auto cards: `border border-[#707070] bg-white p-[18px_26px_26px] flex gap-5 max-lg:p-[25px_30px_35px]`; avatar `size-[110px] rounded-full bg-white p-1.5 shadow-[0_3px_20px_rgba(0,0,0,0.1)]` + purple quote dot; name `text-[18px] leading-[24px] font-medium text-[#814882]`; stars gold `#f5b301`; snippet `text-[16px] leading-[26px] text-[#505050] text-justify line-clamp-2`; source row `text-[16px] text-[#afafaf]` + "more..." link `/testimonials/[slug]`.
     - Award/SEO block: centered H3 34/38 + full-width justify paragraph 16/26 from location description; mobile H3 22/28 fw500 mb22, p 15/22.
 
-11. **Planning CTA box on city/service/showroom pages** — new `src/components/sections/PlanningCta.tsx` (or variant in `CtaBand.tsx`) placed before footer; keep `CtaBand` for home/other pages.
+11. **Planning CTA box on city/service/showroom pages** - new `src/components/sections/PlanningCta.tsx` (or variant in `CtaBand.tsx`) placed before footer; keep `CtaBand` for home/other pages.
     - Target: wrapper `pb-[98px] max-lg:pb-[28px]` + container; box `relative overflow-hidden rounded-[10px] bg-[rgba(129,72,130,0.1)] px-0 pt-[150px] pb-[120px] text-center max-lg:pt-[165px] max-lg:px-[35px] max-lg:pb-[195px]`; H2 `text-[30px] leading-[33.6px] font-medium mb-[25px] max-lg:text-[26px] max-lg:leading-[28.8px] max-lg:mb-[22px]` "Start Planning Your Home Interiors Now"; button `inline-flex h-[45px] w-[163px] items-center justify-center rounded-[8px] bg-[#814882] text-[13px] font-medium text-white max-lg:h-[38px] max-lg:w-[144px] max-lg:rounded-[5px] max-lg:text-[12px]` "Get a Quick Estimate" → `/estimate?city=<city>` (or open LeadForm); decorative images: can use existing gallery/SVG illustrations or simple lamp/armchair assets (left lamp `w-[90px] h-[148px] absolute left-[105px] top-0 max-lg:w-[76px] max-lg:h-[125px] max-lg:left-[70px]`, right chair `w-[300px] h-[229px] absolute right-[72px] bottom-[73px] max-lg:w-[198px] max-lg:h-[294px]`).
-    - On city/service pages, keep existing inline `LeadForm` accessible below/next to Planning CTA or as second block — recommended order like D'LIFE: FAQ full width → Planning CTA → (LeadForm in purple CtaBand or inside planning box on desktop) — but don't lose conversion form.
+    - On city/service pages, keep existing inline `LeadForm` accessible below/next to Planning CTA or as second block - recommended order like D'LIFE: FAQ full width → Planning CTA → (LeadForm in purple CtaBand or inside planning box on desktop) - but don't lose conversion form.
 
-12. **Alternating editorial rows (city pages)** — new `src/components/sections/EditorialRows.tsx`; use on city page for "Why Gracewood / Our approach / Factory / Craft" content.
+12. **Alternating editorial rows (city pages)** - new `src/components/sections/EditorialRows.tsx`; use on city page for "Why Gracewood / Our approach / Factory / Craft" content.
     - Desktop: bg `#f8f8f8`; two rows `grid md:grid-cols-2 items-stretch`; text column `flex flex-col justify-center py-[25px] pr-[60px]`; H3 `text-[33px] leading-[33.6px] font-normal text-[#212529] mb-[15px]`; p `text-[16px] leading-[26px] text-justify text-[#4c4c4c]`; button 45px purple mt-[30px]; image `h-[502px]`/`h-[415px]` `object-cover`; row 1 text-left/image-right, row 2 image-left/text-right; mobile image `h-[169px]` top, text `py-[25px] pb-[32px]`, H3 `text-[22px] leading-[24px] font-medium mb-[10px]`, p `text-[15px] leading-[22px] text-justify`.
     - For richer Template B variant: 4 rows image 526px high / width 50%, H2 32/33.6, p 18/28 justify, alternating white/`#f8f8f8`, mobile image 350×305 top.
 
-13. **City page intro + hero treatment** — `locations/[city]/page.tsx`:
+13. **City page intro + hero treatment** - `locations/[city]/page.tsx`:
     - Hero: pass two-tone title `<>Gracewood Industry <em>Interior Designers in {city}</em></>` (52/56 strong/light; PageHero already renders `em` block 300); reduce hero children on mobile to 1 primary CTA (`sm:` shows phone/WhatsApp inline; avoid 3 full-width stacked buttons) or move the 3 CTAs to intro section; PageHero mobile title `max-md:text-[26px] max-md:leading-[32px]`.
     - Replace/extend intro: centered H1-style H2 `text-[34px] leading-[38px] font-normal text-center mb-[30px]` + long justified paragraph 16/26 max-w-[1320px] (`location.intro` + `description`), then keep "Why choose" card + area chips as a 2-col row below (white bg, padding top 76 / bottom 30). Copy should have real SEO paragraph depth (D'LIFE 110–180 words; ours currently ~70–90).
     - Hero contact height 527 for contact (`PageHero` add `minH` prop / class `md:min-h-[527px]`).
 
-14. **Packages band alignment** — `locations/[city]/page.tsx` + `services/[service]/page.tsx` + `src/components/cards/Cards.tsx` `PackageCard`.
+14. **Packages band alignment** - `locations/[city]/page.tsx` + `services/[service]/page.tsx` + `src/components/cards/Cards.tsx` `PackageCard`.
     - Change section heading to D'LIFE band: white (service/A) or `bg-[#f8f8f8]` (city B optional), centered H2 34/38 "Buy Direct – 30% Discount on Packages" / "Packages for {city} Homes" + descriptive line; cards 3-col full width.
     - Add optional compact D'LIFE-style card mode: `ImgBox aspect` ~431×280 (ours 536/358 aspect gives ~258px at 431w; close), TitleBox `min-h-[110px] w-[265px] max-w-[70%] bg-white/65 px-[13px] pt-[18px] pb-[10px]`, Sub `text-[26px] font-normal`, Main `text-[35px] font-black leading-none`; price row Offer `text-[15px]`, MRP `text-[22px]`, price `text-[25px] font-semibold`; desc `text-[14px]`; remove/collapse highlights + two buttons for location pages via prop or render a simple `DlifePackageCard` variant, with centered CTA button "Avail 30% Discount on Retail Price" (`h-[45px] w-[240px] mx-auto mt-[45px] rounded-[8px] bg-[#814882] text-[13px] font-medium`) linking `/offers`.
-    - Mobile: D'LIFE stacks cards full width (not a horizontal rail) — switch location pages to `flex flex-col gap-5 lg:grid lg:grid-cols-3` or keep snap rail? Recommend stacked full-width cards at `<lg` for parity (`w-[350px] mx-auto`), section CTA h38 radius 5.
+    - Mobile: D'LIFE stacks cards full width (not a horizontal rail) - switch location pages to `flex flex-col gap-5 lg:grid lg:grid-cols-3` or keep snap rail? Recommend stacked full-width cards at `<lg` for parity (`w-[350px] mx-auto`), section CTA h38 radius 5.
 
-15. **Showroom page fixes** — `src/app/(frontend)/showrooms/[slug]/page.tsx`:
+15. **Showroom page fixes** - `src/app/(frontend)/showrooms/[slug]/page.tsx`:
     - Gallery: if `gallery.length === 2` render `grid-cols-2` (cover excluded), else render `grid-cols-3` filling slots; better use cover + all gallery images in contact-style mosaic (`h-[420px] grid` etc.) and never leave orphan columns (lines 78–86).
     - Top visit section: 3-col desktop row per Template B (`lg:grid-cols-[1.05fr_1.05fr_0.9fr]` or use `ExperienceCentreCards` with image + coverage + address card + map); add coverage paragraph `location.intro/areasServed` `text-[17px] leading-[26px] text-justify`, `SHOWROOM ADDRESS:` label `text-[20px] leading-[24px] font-medium uppercase text-[#814882] mb-[15px]`, address + Call inline 17/26, hours 15/24, map iframe `h-[220px] md:h-[270px]` rounded-none.
     - Add sections after visit form: FAQ (3–5 showroom FAQs from CMS/general) styled numbered, Planning CTA box, nearby locations links (reuse `LocationCard` or simple row), link back to `/locations/[city]` visible.
     - Keep compact `LeadForm` but align heading `text-[34px] leading-[38px] font-normal` and mobile `22/28`.
     - Pass real `defaultCity` + remember `phone` local; fine.
 
-16. **Contact page intro + direct cards + FAQ spacing** — `src/app/(frontend)/contact/page.tsx`:
+16. **Contact page intro + direct cards + FAQ spacing** - `src/app/(frontend)/contact/page.tsx`:
     - H2 "Contact The Best Home Interior Designers" → `text-[34px] leading-[38px] font-normal text-black text-center` (drop hairline span rule or keep subtle; D'LIFE no rule), add intro paragraph `text-[16px] leading-[26px] text-justify text-[#4c4c4c] mb-[82px]` with showroom-directory copy; spacing under heading 38px.
     - Add BranchDirectory (#1) between intro/form and mosaic; optionally place LeadForm below directory or keep form first but visually secondary (`order` on mobile: intro → directory → form? D'LIFE first screen shows intro then tabs; our form-first buries directory; recommend: intro → BranchDirectory → form+direct cards → mosaic).
     - Direct/Visit cards: align `h4`/H3 size to 20–24px, add "Location Map" pin link (purple 17/500) next to address, include inline `Call:` phone line, hours; visit card style white card or grey panel to match branch cards.
     - FAQ: if kept on contact, restyle via new Accordion numbered style; section H2 aligned 34/38.
     - Hero: 527px height option + two-tone title `Let's talk about <em>your home.</em>` already; note our H1 lh 57.2 vs 56 (fine); mobile 26/32.
 
-17. **Fix `/locations` hidden link & redundant data** — `locations/page.tsx` line 130 remove `<div className="hidden">` (link it visibly in "We also serve" copy or metadata). Reuse BranchDirectory + MosaicGallery; add FAQ? optional.
+17. **Fix `/locations` hidden link & redundant data** - `locations/page.tsx` line 130 remove `<div className="hidden">` (link it visibly in "We also serve" copy or metadata). Reuse BranchDirectory + MosaicGallery; add FAQ? optional.
 
-### P2 — Polish / readiness
+### P2 - Polish / readiness
 
-18. **Tokens & micro-typography** — `src/app/(frontend)/globals.css`:
+18. **Tokens & micro-typography** - `src/app/(frontend)/globals.css`:
     - `--page-gutter` mobile min 20px (`clamp(1.25rem, 3.2vw, 1.875rem)`; confirm desktop still 30px at 1440: 3.2vw = 46px capped 30px → 30px; outer container max-width 1380 keeps 60px offset at 1440; mobile content becomes 350px at 390).
     - Optional utility classes: `.dl-h2` (`font-size: clamp(1.375rem, 2.36vw, 2.125rem); line-height: 1.118; font-weight:400; text-transform:none;`), `.dl-btn` (`height:45px; padding:9px 20px; border-radius:8px; font-size:13px; font-weight:500;` mobile `height:38px; border-radius:5px; font-size:12px; padding:9px 15px`), `.dl-card-title` (`26px/28.8px fw500` / mobile 20/20.5).
     - Set card H2/H3 leading to 1.1 (`leading-[1.1]`) for D'LIFE card headings (24/28.8 vs our 24/32).
-19. **Fixed rail mobile anchor** — `FixedRail.tsx`: move mobile rail from `top-1/2` to `bottom-[265px] sm:bottom-[190px]` to match D'LIFE `.fixedRit` (`bottom:190px`, ≤467px `265px`); keeps it clear of headings/CTAs.
-20. **Footer grouping** — `Footer.tsx`: group "Showroom" vs "Service areas"; avoid 4 identical phones (show phone only for showroom or prefix with "Service area · phone"); add `enquiry` email line above accordions on mobile (D'LIFE shows `enquiry@dlifeinteriors.com` + franchise disclaimer); keep 45px+ light heading.
-21. **Template B components backlog** — when Gracewood opens multi-showroom cities: build (a) `ExecutionSec` 4-step photo cards (grey bg, 315×380 images, 30px/700 purple numbers 01–04, h3 22/28, p 16/22 justify, CTA 205×45 margin-top 58), (b) `TestimonialSlideSec` (1320×480 Splide/Embla main + 445×200 3-thumb strip, name pill overlay), (c) `CustomerAvatarCarousel` (white-cutout 40px heading with purple number span, circular 165px avatars + purple quote badge, name purple, 2-line snippet, 10px dots spaced 50px, 5-up desktop/1-up mobile), (d) multi-branch `locMapBx` rows (already in #8).
-22. **Accessibility notes** — Call Now dropdown click/Escape (P0 #5); mobile state accordion use `<button aria-expanded aria-controls>`; modal focus trap/Escape; FAQ uses native `<details>` (keyboard accessible) but add `aria-controls`/`id` if converting to buttons; keep our `:focus-visible` purple outline.
-23. **Data/analytics extras** — pass `source`/`interestLabel` into modal forms if replacing inline; track `branch_modal_open`, `call_now_click`, `location_map_click` events.
+19. **Fixed rail mobile anchor** - `FixedRail.tsx`: move mobile rail from `top-1/2` to `bottom-[265px] sm:bottom-[190px]` to match D'LIFE `.fixedRit` (`bottom:190px`, ≤467px `265px`); keeps it clear of headings/CTAs.
+20. **Footer grouping** - `Footer.tsx`: group "Showroom" vs "Service areas"; avoid 4 identical phones (show phone only for showroom or prefix with "Service area · phone"); add `enquiry` email line above accordions on mobile (D'LIFE shows `enquiry@dlifeinteriors.com` + franchise disclaimer); keep 45px+ light heading.
+21. **Template B components backlog** - when Gracewood opens multi-showroom cities: build (a) `ExecutionSec` 4-step photo cards (grey bg, 315×380 images, 30px/700 purple numbers 01–04, h3 22/28, p 16/22 justify, CTA 205×45 margin-top 58), (b) `TestimonialSlideSec` (1320×480 Splide/Embla main + 445×200 3-thumb strip, name pill overlay), (c) `CustomerAvatarCarousel` (white-cutout 40px heading with purple number span, circular 165px avatars + purple quote badge, name purple, 2-line snippet, 10px dots spaced 50px, 5-up desktop/1-up mobile), (d) multi-branch `locMapBx` rows (already in #8).
+22. **Accessibility notes** - Call Now dropdown click/Escape (P0 #5); mobile state accordion use `<button aria-expanded aria-controls>`; modal focus trap/Escape; FAQ uses native `<details>` (keyboard accessible) but add `aria-controls`/`id` if converting to buttons; keep our `:focus-visible` purple outline.
+23. **Data/analytics extras** - pass `source`/`interestLabel` into modal forms if replacing inline; track `branch_modal_open`, `call_now_click`, `location_map_click` events.
 
 ---
 

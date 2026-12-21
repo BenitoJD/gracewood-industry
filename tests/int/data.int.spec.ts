@@ -105,14 +105,15 @@ describe('content queries', () => {
     expect(Array.isArray(await data.getVideos())).toBe(true)
   })
 
-  it('locations & showroom', async () => {
+  it('locations & showroom (single Nagercoil branch)', async () => {
     const locs = await data.getLocations()
-    expect(locs.length).toBeGreaterThanOrEqual(4)
-    const nagercoil = await data.getLocationBySlug('nagercoil')
-    expect(nagercoil?.isServiceArea).toBe(false)
-    expect((await data.getLocationBySlug('kanyakumari'))?.isServiceArea).toBe(true)
+    expect(locs).toHaveLength(1)
+    expect(locs[0].slug).toBe('nagercoil')
+    expect(locs[0].isServiceArea).toBe(false)
+    expect(await data.getLocationBySlug('kanyakumari')).toBeNull()
     const showrooms = await data.getShowrooms()
-    expect(showrooms.length).toBeGreaterThanOrEqual(1)
+    expect(showrooms).toHaveLength(1)
+    expect(showrooms[0].slug).toBe('nagercoil')
     expect((await data.getShowroomBySlug('nagercoil'))?.address).toContain('Rajjakamangalam')
   })
 })
@@ -130,7 +131,8 @@ describe('site search', () => {
     const w = await data.searchSite('wardrobe')
     expect(w.products.length + w.packages.length).toBeGreaterThanOrEqual(1)
     const k = await data.searchSite('Kanyakumari')
-    expect(k.locations.length).toBeGreaterThanOrEqual(1)
+    expect(k.locations).toHaveLength(0)
+    expect(k.projects.length).toBeGreaterThanOrEqual(1)
   })
   it('returns empty results for nonsense or too-short queries', async () => {
     expect((await data.searchSite('zzzzqqxx')).total).toBe(0)
@@ -158,8 +160,7 @@ describe('sitemap, robots & GEO endpoints', () => {
       '/projects/chettikulam-courtyard-home',
       '/blog/home-interior-cost-nagercoil-2026',
       '/testimonials/priya-karthik',
-      '/locations/nagercoil',
-      '/locations/nagercoil/services/kitchen-wardrobes',
+      '/locations',
       '/showrooms/nagercoil',
       '/videos',
       '/referrals',
@@ -168,8 +169,9 @@ describe('sitemap, robots & GEO endpoints', () => {
     ]) {
       expect(urls, `sitemap missing ${path}`).toContain(`${SITE_URL}${path}`)
     }
-    // 4 locations × 6 services
-    expect(urls.filter((u) => /\/locations\/[^/]+\/services\//.test(u)).length).toBe(24)
+    // City × service doorway pages are retired - one factory, one service-page set.
+    expect(urls.filter((u) => /\/locations\/[^/]+\/services\//.test(u))).toHaveLength(0)
+    expect(urls.some((u) => /\/locations\/(?!$)/.test(u.replace(SITE_URL, '')))).toBe(false)
   })
 
   it('robots welcomes search + AI crawlers and blocks private areas', () => {
@@ -196,8 +198,8 @@ describe('sitemap, robots & GEO endpoints', () => {
     expect(text).toContain('+91 63740 43346')
     expect(text).toContain('Signature')
     expect(text).toContain('/offers/craft')
-    expect(text).toContain('## Products by room')
-    expect(text).toContain('/locations/nagercoil')
+    expect(text).toContain('## Machined components by category')
+    expect(text).toContain('/locations')
     expect(text).toContain('/llms-full.txt')
   })
 

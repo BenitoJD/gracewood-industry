@@ -61,6 +61,9 @@ export function ModelGrid({
     setVisible((v) => Math.min(items.length, v + step))
   }
 
+  const isSingle = items.length === 1
+  const isPair = items.length === 2
+
   return (
     <div>
       <style>{`@keyframes gwModelFade{from{opacity:0}to{opacity:1}}.gw-model-fade{animation:gwModelFade .6s ease both}`}</style>
@@ -78,12 +81,21 @@ export function ModelGrid({
               key={item.id}
               role="listitem"
               className={cn(
-                'w-1/3 p-[2px] min-[576px]:p-1 min-[992px]:w-1/4 min-[992px]:p-[5px] min-[1200px]:p-[6px] min-[1441px]:px-2 min-[1441px]:py-[7px]',
+                isSingle
+                  ? 'mx-auto w-1/2 min-w-[240px] max-w-[460px] p-[6px] min-[576px]:p-2 min-[992px]:p-3'
+                  : isPair
+                    ? 'w-1/2 p-[3px] min-[768px]:mx-auto min-[768px]:max-w-[560px] min-[768px]:p-2'
+                    : 'w-1/3 p-[2px] min-[576px]:p-1 min-[992px]:w-1/4 min-[992px]:p-[5px] min-[1200px]:p-[6px] min-[1441px]:px-2 min-[1441px]:py-[7px]',
                 hideOnDesktop && 'min-[992px]:hidden',
                 isNew && 'gw-model-fade',
               )}
             >
-              <ModelCard item={item} />
+              <ModelCard
+                item={item}
+                heightClass={isSingle ? 'h-[240px] min-[576px]:h-[300px] min-[992px]:h-[340px] min-[1200px]:h-[380px]' : undefined}
+                sizes={isSingle ? '(min-width: 992px) 460px, 50vw' : isPair ? '(min-width: 768px) 560px, 50vw' : undefined}
+                nameClass={isSingle ? 'pb-4 text-[16px] min-[576px]:pb-5 min-[576px]:text-[20px] min-[992px]:text-[24px]' : undefined}
+              />
             </div>
           )
         })}
@@ -95,7 +107,7 @@ export function ModelGrid({
             type="button"
             onClick={loadMore}
             aria-controls={gridId}
-            className="dl-load-btn btn-sweep h-7 min-h-0 min-w-[112px] rounded-none px-2 text-[14px] [--sweep-color:#996c9a] hover:text-white min-[576px]:h-8 min-[576px]:min-w-[128px] min-[576px]:px-3 min-[576px]:text-[15px] min-[992px]:h-9 min-[992px]:min-w-[144px] min-[992px]:text-[16px] min-[1200px]:h-10 min-[1200px]:min-w-[165px] min-[1200px]:text-[18px] min-[1441px]:h-[45px] min-[1441px]:min-w-[185px] min-[1441px]:text-[20px]"
+            className="dl-load-btn btn-sweep h-11 min-h-0 min-w-[112px] rounded-none px-2 text-[14px] [--sweep-color:#3b6350] hover:text-white min-[576px]:h-11 min-[576px]:min-w-[128px] min-[576px]:px-3 min-[576px]:text-[15px] min-[992px]:h-11 min-[992px]:min-w-[144px] min-[992px]:text-[16px] min-[1200px]:h-11 min-[1200px]:min-w-[165px] min-[1200px]:text-[18px] min-[1441px]:h-[45px] min-[1441px]:min-w-[185px] min-[1441px]:text-[20px]"
           >
             <span className="pr-2 min-[576px]:pr-4 min-[992px]:pr-5 min-[1200px]:pr-[25px]">Load More</span>
             <ChevronDown className="size-[9px] shrink-0 min-[576px]:size-[11px] min-[992px]:size-[13px]" aria-hidden="true" />

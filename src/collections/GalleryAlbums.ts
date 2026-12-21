@@ -10,7 +10,7 @@ export const GalleryAlbums: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'albumType', 'sortOrder', 'isActive'],
     group: 'Content',
-    description: 'Curated albums. The public gallery page flattens all images and lets visitors filter by room, style and city.',
+    description: 'Curated albums of machined components and factory photos. The public gallery page flattens all images and lets visitors filter by process, style and city.',
   },
   access: {
     read: anyone,
@@ -27,9 +27,9 @@ export const GalleryAlbums: CollectionConfig = {
       type: 'select',
       defaultValue: 'interior',
       options: [
-        { label: 'Interior', value: 'interior' },
-        { label: 'Factory & Machinery', value: 'factory' },
-        { label: 'Before / After', value: 'before-after' },
+        { label: 'Machined components', value: 'interior' },
+        { label: 'Factory & machinery', value: 'factory' },
+        { label: 'Trial & sample', value: 'before-after' },
       ],
       admin: { position: 'sidebar' },
     },
@@ -45,9 +45,9 @@ export const GalleryAlbums: CollectionConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'room', type: 'text', admin: { width: '34%', description: 'Kitchen, Bedroom, Living Room…' } },
-            { name: 'style', type: 'text', admin: { width: '33%', description: 'Contemporary, Warm Minimal…' } },
-            { name: 'city', type: 'text', admin: { width: '33%', description: 'Nagercoil, Tirunelveli…' } },
+            { name: 'room', type: 'text', admin: { width: '34%', description: 'Nesting, Cold Press, Edge Banding, Side Boring, Shutters, Feature Panels…' } },
+            { name: 'style', type: 'text', admin: { width: '33%', description: 'Production, Contemporary, Warm Minimal…' } },
+            { name: 'city', type: 'text', admin: { width: '33%', description: 'e.g. Nagercoil, Tirunelveli, customer/batch city' } },
           ],
         },
       ],

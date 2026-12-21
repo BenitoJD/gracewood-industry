@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { anyone, isAdminOrEditor } from '../access'
+import { anyone, isAdminOrEditor, staffOrPublished } from '../access'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { revalidateAll } from '../lib/revalidate'
@@ -13,7 +13,7 @@ export const Pages: CollectionConfig = {
     group: 'Content',
   },
   access: {
-    read: anyone,
+    read: staffOrPublished,
     create: isAdminOrEditor,
     update: isAdminOrEditor,
     delete: isAdminOrEditor,
@@ -27,7 +27,14 @@ export const Pages: CollectionConfig = {
     { name: 'heroHeading', type: 'text' },
     { name: 'heroSubheading', type: 'textarea' },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
-    { name: 'content', type: 'richText' },
+    {
+      name: 'content',
+      type: 'richText',
+      admin: {
+        description:
+          'Page body. Insert content blocks from the toolbar or by typing “/”: Callout box, Key takeaways, Image with caption, Pull quote, CTA banner.',
+      },
+    },
     { name: 'isActive', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar' } },
     seoField,
   ],

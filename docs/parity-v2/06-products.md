@@ -1,8 +1,8 @@
-# 06 · Products templates — D'LIFE vs Gracewood (v2 audit)
+# 06 · Products templates - D'LIFE vs Gracewood (v2 audit)
 
 **Date:** 2026-12-19
 **Scope:** D'LIFE `/custom-made/`, `/custom-made/products/kitchen/`, `/custom-made/products/kitchen/l-shape-kitchen/`, `/custom-made/products/kitchen/l-shape-kitchen/sunray/` vs Gracewood `/products`, `/products/kitchen`, `/products/kitchen/l-shape-kitchen`, `/products/kitchen/l-shape-kitchen/ivory-arch`; also `/products/bedroom` (room with empty type), `/products/bedroom/wardrobe` (2 products), `/products/bedroom/wardrobe/three-door-hinged` (sibling-grid state), `/products/bedroom/dressing-unit` (empty type).
-**Method:** live Playwright DOM + computed-style measurements at 1440×900 and 390×844, full-page screenshots, hover/click tests (mosaic/type-preview image hover, View More/CTA sweeps, mobile type accordion collapse/expand, Load More logic & button CSS, `ProductEnquiryModal` open/focus-trap/validation/mock-submit success/X/Esc/backdrop), and source comparison. Analysis only — no source files changed.
+**Method:** live Playwright DOM + computed-style measurements at 1440×900 and 390×844, full-page screenshots, hover/click tests (mosaic/type-preview image hover, View More/CTA sweeps, mobile type accordion collapse/expand, Load More logic & button CSS, `ProductEnquiryModal` open/focus-trap/validation/mock-submit success/X/Esc/backdrop), and source comparison. Analysis only - no source files changed.
 **Note on D'LIFE headless state:** D'LIFE's Nitro page did not load jQuery in headless Chromium (`window.jQuery === undefined`), so its `.item { display:none }` grids rendered empty and Bootstrap modals did not open on click. Grid geometry was therefore measured after forcing the first 4 (desktop) / 6 (mobile) `.item`s visible exactly as D'LIFE's inline script does; modal/product-form geometry was measured by forcing `.modal.show` and reading computed styles. Load More increments are taken from D'LIFE's inline script: subcategory `slice(0,3)` for both breakpoints, model `slice(0,3/4)` (4 desktop, 3 mobile).
 
 ---
@@ -13,13 +13,13 @@ The four product templates are now **structurally rebuilt and close to D'LIFE**;
 
 | Template | Verdict | Remaining gaps |
 |---|---|---|
-| **Hub** `/products` | **Near-parity** — banner 1440×503, mosaic 1320×860 with exact 6-tile geometry, editorial rows 1320 wide; overlay header ✓ | Row 2 paragraph wrong size/margin (18/28 mb50 vs 16/26 mb30 desktop; 15/25 mb40 vs 15/22 mb15 mobile); row 2 copy top-aligned instead of vertically centred; headings line-height 38.4/26.4 vs 33.6/28.8; row CTAs left-aligned on mobile (inline-flex defeats `mx-auto`); banner scrim not in D'LIFE |
-| **Category** `/products/[room]` | **Near-parity** — banner, H1/intro, alternating type rows, 2-up tiles, View More, mobile `#9a6c9a` accordion all present and interactive | Breadcrumb hierarchy + bar height (66 vs 59px); desktop row h3 line-height 36 vs 33.6, copy column 420 vs 409px, preview card 425×290 vs 422×290, p→button gap 34 vs 30; mobile summary 58 vs 61px (line-height 26 vs 28.8), mobile h4 23.4 vs 20.5px, p→h4 22 vs 20px; banner scrim |
-| **Subcategory** `/products/[room]/[type]` | **Near-parity** — caption-less banner aspect 1366:621 ✓ (655px / 177px), H1/intro ✓, 4-col 321×290 cards at 1440 and 114×126 at 390 ✓, hover scale 1.08 ✓, Load More logic matches | Model-card title line-height silently dropped by `twMerge` (`35.2px/19.2px` vs D'LIFE normal ≈26/14); breadcrumb hierarchy/height; Load More button CSS is larger than D'LIFE at mobile & 1200–1440 (hidden today because page has only 1 product); grid→Load More gap 2–6px; banner scrim |
-| **Model** `/products/[room]/[type]/[model]` | **Near-parity** — white desktop header ✓, hero 1320×590 / 350×200 ✓, white card padding 40/60/65 & 25/15/55 ✓, View More divider (h3 199×34, 26px, px 38, bg #f8f8f8) ✓, sibling cards 321×290 ✓ | Missing 40px white gap between header and `#f8f8f8` wrapper on desktop + 7px taller crumb bar ⇒ everything below sits **33px too high** (hero 222 vs 255, card 862 vs 895); wrapper has extra 10px bottom padding before footer; breadcrumb hierarchy; card H1→paragraph gap 24 vs 30px; p has no bottom margin (price strip replaces it); mobile header bg `#fff` vs `#f8f8f8`; modal differences below |
-| **Empty type** `/products/bedroom/dressing-unit` | **Graceful fallback** (no D'LIFE equivalent) | Same banner/crumb/H1/intro template; "Designs coming soon" + CTA; 0-product rows on room pages still show copy/View More (mobile shows fallback copy) — acceptable |
+| **Hub** `/products` | **Near-parity** - banner 1440×503, mosaic 1320×860 with exact 6-tile geometry, editorial rows 1320 wide; overlay header ✓ | Row 2 paragraph wrong size/margin (18/28 mb50 vs 16/26 mb30 desktop; 15/25 mb40 vs 15/22 mb15 mobile); row 2 copy top-aligned instead of vertically centred; headings line-height 38.4/26.4 vs 33.6/28.8; row CTAs left-aligned on mobile (inline-flex defeats `mx-auto`); banner scrim not in D'LIFE |
+| **Category** `/products/[room]` | **Near-parity** - banner, H1/intro, alternating type rows, 2-up tiles, View More, mobile `#9a6c9a` accordion all present and interactive | Breadcrumb hierarchy + bar height (66 vs 59px); desktop row h3 line-height 36 vs 33.6, copy column 420 vs 409px, preview card 425×290 vs 422×290, p→button gap 34 vs 30; mobile summary 58 vs 61px (line-height 26 vs 28.8), mobile h4 23.4 vs 20.5px, p→h4 22 vs 20px; banner scrim |
+| **Subcategory** `/products/[room]/[type]` | **Near-parity** - caption-less banner aspect 1366:621 ✓ (655px / 177px), H1/intro ✓, 4-col 321×290 cards at 1440 and 114×126 at 390 ✓, hover scale 1.08 ✓, Load More logic matches | Model-card title line-height silently dropped by `twMerge` (`35.2px/19.2px` vs D'LIFE normal ≈26/14); breadcrumb hierarchy/height; Load More button CSS is larger than D'LIFE at mobile & 1200–1440 (hidden today because page has only 1 product); grid→Load More gap 2–6px; banner scrim |
+| **Model** `/products/[room]/[type]/[model]` | **Near-parity** - white desktop header ✓, hero 1320×590 / 350×200 ✓, white card padding 40/60/65 & 25/15/55 ✓, View More divider (h3 199×34, 26px, px 38, bg #f8f8f8) ✓, sibling cards 321×290 ✓ | Missing 40px white gap between header and `#f8f8f8` wrapper on desktop + 7px taller crumb bar ⇒ everything below sits **33px too high** (hero 222 vs 255, card 862 vs 895); wrapper has extra 10px bottom padding before footer; breadcrumb hierarchy; card H1→paragraph gap 24 vs 30px; p has no bottom margin (price strip replaces it); mobile header bg `#fff` vs `#f8f8f8`; modal differences below |
+| **Empty type** `/products/bedroom/dressing-unit` | **Graceful fallback** (no D'LIFE equivalent) | Same banner/crumb/H1/intro template; "Designs coming soon" + CTA; 0-product rows on room pages still show copy/View More (mobile shows fallback copy) - acceptable |
 
-**Cross-cutting:** (1) D'LIFE breadcrumb = `D'LIFE > Kitchen [> Type] [> Model]` (2/3/4 levels); Gracewood = `Home > Products > …` (3/4/5 levels). (2) `.dl-btn-main` is `inline-flex`, so `margin-inline:auto` cannot centre it (D'LIFE `.MainBtn` is `display:flex`). (3) `ModelCard` uses `cn('… leading-[1.2] …', nameClass)` and `tailwind-merge` drops `leading-[1.2]` when `nameClass` contains arbitrary `text-[12px]`/`text-[22px]` — confirmed with `twMerge('leading-[1.2] text-[12px]')` → `'text-[12px]'`. (4) Modal form styling differs from D'LIFE's `.jobPopup` CF7 form. (5) Banner scrim (`from-black/45 via-black/10`) is not in D'LIFE (text-shadow only).
+**Cross-cutting:** (1) D'LIFE breadcrumb = `D'LIFE > Kitchen [> Type] [> Model]` (2/3/4 levels); Gracewood = `Home > Products > …` (3/4/5 levels). (2) `.dl-btn-main` is `inline-flex`, so `margin-inline:auto` cannot centre it (D'LIFE `.MainBtn` is `display:flex`). (3) `ModelCard` uses `cn('… leading-[1.2] …', nameClass)` and `tailwind-merge` drops `leading-[1.2]` when `nameClass` contains arbitrary `text-[12px]`/`text-[22px]` - confirmed with `twMerge('leading-[1.2] text-[12px]')` → `'text-[12px]'`. (4) Modal form styling differs from D'LIFE's `.jobPopup` CF7 form. (5) Banner scrim (`from-black/45 via-black/10`) is not in D'LIFE (text-shadow only).
 
 ---
 
@@ -29,53 +29,53 @@ The four product templates are now **structurally rebuilt and close to D'LIFE**;
 
 | Item | D'LIFE | Gracewood | Gap / fix |
 |---|---|---|---|
-| Hub/category banner desktop | 1440×503 (`aspect 1920/670`) | 1440×503 ✓ | — |
-| Hub/category banner mobile | 390×679 (`428/745`) | 390×679 ✓ | — |
-| Subcategory banner | natural 1366:621 → 1440×655, 390×177; **no caption** | 1440×655, 390×177; no caption ✓ | — |
-| Caption typography | 52px/56 fw500, strong underlined 2px white, light span fw300; mobile 26/32; `text-shadow:0 1px 3px rgba(0,0,0,.5)` | matches at 1440 & 390 (strong 52/56 + border-b-2; span 52/56 fw300; 26/32 mobile) ✓ | — |
+| Hub/category banner desktop | 1440×503 (`aspect 1920/670`) | 1440×503 ✓ | - |
+| Hub/category banner mobile | 390×679 (`428/745`) | 390×679 ✓ | - |
+| Subcategory banner | natural 1366:621 → 1440×655, 390×177; **no caption** | 1440×655, 390×177; no caption ✓ | - |
+| Caption typography | 52px/56 fw500, strong underlined 2px white, light span fw300; mobile 26/32; `text-shadow:0 1px 3px rgba(0,0,0,.5)` | matches at 1440 & 390 (strong 52/56 + border-b-2; span 52/56 fw300; 26/32 mobile) ✓ | - |
 | Caption vertical | strong/title box y=321 (1440), y=309 (390) | strong y=318/light y=377; y=310/341 | 3px desktop rounding only; visually equal |
-| Scrim | **None** (only title text-shadow) | `bg-gradient-to-t from-black/45 via-black/10 to-transparent` over full banner | **P2** — removes contrast dimming from photos; if kept for legibility, document as intentional deviation |
+| Scrim | **None** (only title text-shadow) | `bg-gradient-to-t from-black/45 via-black/10 to-transparent` over full banner | **P2** - removes contrast dimming from photos; if kept for legibility, document as intentional deviation |
 
 ### 1.2 Breadcrumb bar (`Breadcrumbs.tsx` → `BreadcrumbBar`)
 
 | Item | D'LIFE | Gracewood | Gap / fix |
 |---|---|---|---|
-| Levels — category | `D'LIFE > Kitchen` | `Home > Products > Kitchen` | **P1** — extra "Products" level; root should be a single brand/home crumb. Pass `[room]` only. |
-| Levels — subcategory | `D'LIFE > Kitchen > L Shape Kitchen` | `Home > Products > Kitchen > L-Shape Kitchen` | same (4 vs 3) |
-| Levels — model | `D'LIFE > Kitchen > L Shape Kitchen > Sunray` | `Home > Products > Kitchen > L-Shape Kitchen > Ivory Arch L-Shape Kitchen` | same (5 vs 4) |
-| Bar height desktop (≥576) | **59px** (`padding:20px 0`, list 19px high, font 16) | **66px** (`padding:20px 0`, list 25.6px high) | **P1** — add `leading-[normal]` (≈19px) to `ol`/links in `BreadcrumbBar`; fixes model-page 7px shift too. |
-| Mobile | hidden (`display:none`) at 390 | hidden ✓ (`hidden sm:block`) | — |
-| Colors/size | links `#814882`, active `#4c4c4c`, 16px desktop / 14px mobile, gap 8px | matches ✓ | — |
+| Levels - category | `D'LIFE > Kitchen` | `Home > Products > Kitchen` | **P1** - extra "Products" level; root should be a single brand/home crumb. Pass `[room]` only. |
+| Levels - subcategory | `D'LIFE > Kitchen > L Shape Kitchen` | `Home > Products > Kitchen > L-Shape Kitchen` | same (4 vs 3) |
+| Levels - model | `D'LIFE > Kitchen > L Shape Kitchen > Sunray` | `Home > Products > Kitchen > L-Shape Kitchen > Ivory Arch L-Shape Kitchen` | same (5 vs 4) |
+| Bar height desktop (≥576) | **59px** (`padding:20px 0`, list 19px high, font 16) | **66px** (`padding:20px 0`, list 25.6px high) | **P1** - add `leading-[normal]` (≈19px) to `ol`/links in `BreadcrumbBar`; fixes model-page 7px shift too. |
+| Mobile | hidden (`display:none`) at 390 | hidden ✓ (`hidden sm:block`) | - |
+| Colors/size | links `#814882`, active `#4c4c4c`, 16px desktop / 14px mobile, gap 8px | matches ✓ | - |
 
 ### 1.3 Header per template
 
 | Template | D'LIFE | Gracewood | Gap |
 |---|---|---|---|
-| Hub / Category / Subcategory desktop | header absolute, transparent, white logo block `160×101 #814882`, white nav text | absolute transparent, logo block `160×101 #814882`, white nav ✓ | — |
-| Hub / Category / Subcategory mobile | header absolute height 84; white logo block `x22,152×84`; rest transparent (banner starts y=0) | same geometry ✓ (`logo 152×84`, banner y=0) | Logo artwork differs (D'LIFE wordmark 120×52; Gracewood emblem 70×70) — global brand asset, not template |
-| Model desktop | header absolute, **white** `rgb(255,255,255)`; nav text `#4c4c4c` | absolute white, nav `#4c4c4c` ✓ | — |
-| Model mobile (390) | header bg **`#f8f8f8`** | header bg `#ffffff` | **P2** — set model mobile header bg to `#f8f8f8` if matching exactly |
+| Hub / Category / Subcategory desktop | header absolute, transparent, white logo block `160×101 #814882`, white nav text | absolute transparent, logo block `160×101 #814882`, white nav ✓ | - |
+| Hub / Category / Subcategory mobile | header absolute height 84; white logo block `x22,152×84`; rest transparent (banner starts y=0) | same geometry ✓ (`logo 152×84`, banner y=0) | Logo artwork differs (D'LIFE wordmark 120×52; Gracewood emblem 70×70) - global brand asset, not template |
+| Model desktop | header absolute, **white** `rgb(255,255,255)`; nav text `#4c4c4c` | absolute white, nav `#4c4c4c` ✓ | - |
+| Model mobile (390) | header bg **`#f8f8f8`** | header bg `#ffffff` | **P2** - set model mobile header bg to `#f8f8f8` if matching exactly |
 
-### 1.4 Product enquiry modal (`ProductEnquiryModal/Form`) — measured on hub/model CTAs
+### 1.4 Product enquiry modal (`ProductEnquiryModal/Form`) - measured on hub/model CTAs
 
 D'LIFE CTA labels/modals map correctly (title = CTA label; 4 fields: Name · Contact Number · Email Address · Project Location; `Submit`).
 
 | Element | D'LIFE (1440 / 390) | Gracewood (1440 / 390) | Gap / fix |
 |---|---|---|---|
 | Overlay | `rgba(54,54,54,.8)` | `bg-black/70` (`oklab(0 0 0/.7)`) | P2 minor |
-| Panel | 450px wide, radius 10; mobile **374px** (8px side margin) | 450px, radius 10 ✓; mobile **360px** (15px margin) | **P2** — mobile panel should be `calc(100vw-16px)` |
-| Header | padding 24/0/18, margin 0 40; mobile 25/0/20, margin 0 25; title 20px/**30px** desktop / 19px/**28.5px** mobile; close **20×20** / 18×18; header height 73 (1-line) / 103 (2-line) | padding 24/0/18 desktop ✓ but mobile 22/0/18; title 20/**27** / 19/**25.65**; close **32×32** circle; header 75 | **P2** — set title `leading-[1.5]`; header padding mobile 25/0/20; close icon 20×20 (18 mobile) |
-| Subtitle | 16px/26px, margin-bottom 30, color `#000`; mobile 15/22 mb15 | 15/22 mb20 color `#4c4c4c`; mobile 14/22 mb20 | **P1** — use `mb-[15px] text-[15px] leading-[22px] sm:mb-[30px] sm:text-[16px] sm:leading-[26px]`, color `#000` |
-| Inputs | 370×50; border **1px solid #707070**, radius **5px**; padding **10px 20px**, font **15px**; mobile 324×50, padding **5px 10px**, font **13px**; field gap/margin-bottom **10px** desktop / **12px** mobile | 370×50 desktop / 310×50 mobile; border `#d6d6d6`, radius 4; padding `0 20px` both; font 15 both; gap **15px** both | **P1/P2** — restyle `inputCls`: border `#707070`, radius 5, mobile font 13 + padding 5px 10px; grid gap `12px` base → `10px` at ≥576 |
-| Submit | **full-width** 370×45 desktop (font 15, mt 12, radius 8); mobile 324×38 (font 12, mt 20, radius 5) | **140px** wide centred button, 45/38 high; font 13/12; mt 20 | **P1** — make submit `w-full`; desktop font 15/mt 12; keep mobile mt 20 |
+| Panel | 450px wide, radius 10; mobile **374px** (8px side margin) | 450px, radius 10 ✓; mobile **360px** (15px margin) | **P2** - mobile panel should be `calc(100vw-16px)` |
+| Header | padding 24/0/18, margin 0 40; mobile 25/0/20, margin 0 25; title 20px/**30px** desktop / 19px/**28.5px** mobile; close **20×20** / 18×18; header height 73 (1-line) / 103 (2-line) | padding 24/0/18 desktop ✓ but mobile 22/0/18; title 20/**27** / 19/**25.65**; close **32×32** circle; header 75 | **P2** - set title `leading-[1.5]`; header padding mobile 25/0/20; close icon 20×20 (18 mobile) |
+| Subtitle | 16px/26px, margin-bottom 30, color `#000`; mobile 15/22 mb15 | 15/22 mb20 color `#4c4c4c`; mobile 14/22 mb20 | **P1** - use `mb-[15px] text-[15px] leading-[22px] sm:mb-[30px] sm:text-[16px] sm:leading-[26px]`, color `#000` |
+| Inputs | 370×50; border **1px solid #707070**, radius **5px**; padding **10px 20px**, font **15px**; mobile 324×50, padding **5px 10px**, font **13px**; field gap/margin-bottom **10px** desktop / **12px** mobile | 370×50 desktop / 310×50 mobile; border `#d6d6d6`, radius 4; padding `0 20px` both; font 15 both; gap **15px** both | **P1/P2** - restyle `inputCls`: border `#707070`, radius 5, mobile font 13 + padding 5px 10px; grid gap `12px` base → `10px` at ≥576 |
+| Submit | **full-width** 370×45 desktop (font 15, mt 12, radius 8); mobile 324×38 (font 12, mt 20, radius 5) | **140px** wide centred button, 45/38 high; font 13/12; mt 20 | **P1** - make submit `w-full`; desktop font 15/mt 12; keep mobile mt 20 |
 | Consent | none (D'LIFE) | agreement checkbox + privacy link (54px block, 16px gap) | **Keep** for DPDP compliance; document as intentional controlled addition (adds ~70px to panel height) |
-| Focus on open | — (Bootstrap: dialog/first control) | lands on **Close** button (querySelector matches header button before inputs) | **P2** — focus first field `Name` on open |
-| Focus trap | — | Tab/Shift+Tab cycles correctly within dialog ✓ | — |
-| Esc / X close | — | closes, restores focus to CTA ✓, restores `body` overflow ✓ | — |
-| Backdrop close | — | closes, but focus ends on `body` (click-through mouseup) and trigger focus not restored | **P2** — close on `click` (or `preventDefault` mousedown) and restore trigger focus |
-| Validation | CF7 inline response | alert `"Please enter your name"` shown; submit remains focused, no `aria-invalid`/focus move | **P2** — mark invalid fields + focus first invalid |
-| Success | CF7 response text | Gracewood-only success card: check icon, "Thank you, Audit!", reference, 5-min SLA, **Continue on WhatsApp** full-width `.dl-btn-main`, phone link, "Submit another enquiry". Verified with mocked `/api/leads` (`{ok:true, reference}`); payload carries interest, snapshot, pageUrl, consent, honeypot, formStartedAt ✓ | **Keep** — but move focus to success heading/status after substitution (currently `body`) |
-| Heading/body padding | desktop 25/40/40 ✓ | matches ✓ | — |
+| Focus on open | - (Bootstrap: dialog/first control) | lands on **Close** button (querySelector matches header button before inputs) | **P2** - focus first field `Name` on open |
+| Focus trap | - | Tab/Shift+Tab cycles correctly within dialog ✓ | - |
+| Esc / X close | - | closes, restores focus to CTA ✓, restores `body` overflow ✓ | - |
+| Backdrop close | - | closes, but focus ends on `body` (click-through mouseup) and trigger focus not restored | **P2** - close on `click` (or `preventDefault` mousedown) and restore trigger focus |
+| Validation | CF7 inline response | alert `"Please enter your name"` shown; submit remains focused, no `aria-invalid`/focus move | **P2** - mark invalid fields + focus first invalid |
+| Success | CF7 response text | Gracewood-only success card: check icon, "Thank you, Audit!", reference, 5-min SLA, **Continue on WhatsApp** full-width `.dl-btn-main`, phone link, "Submit another enquiry". Verified with mocked `/api/leads` (`{ok:true, reference}`); payload carries interest, snapshot, pageUrl, consent, honeypot, formStartedAt ✓ | **Keep** - but move focus to success heading/status after substitution (currently `body`) |
+| Heading/body padding | desktop 25/40/40 ✓ | matches ✓ | - |
 
 ---
 
@@ -125,20 +125,20 @@ D'LIFE CTA labels/modals map correctly (title = CTA label; 4 fields: Name · Con
 
 | # | Pri | D'LIFE | Gracewood now | Fix |
 |---|---|---|---|---|
-| S1 | **P1** | Grid card title line-height **normal** (22px → ≈25.8px; 12px → ≈14px) | **35.2px** desktop / **19.2px** mobile (inherited 1.6) — `leading-[1.2]` is dropped by `twMerge` because it precedes arbitrary `text-[12px]`/`text-[22px]` | In `ModelCard.tsx`, put leading **after** nameClass: `cn('line-clamp-2 font-medium text-white', nameClass ?? DEFAULT_NAME, 'leading-[1.2]')` (verified twMerge keeps it when last; or set `leading-[26px]` per breakpoint). D'LIFE uses `line-height: normal` |
+| S1 | **P1** | Grid card title line-height **normal** (22px → ≈25.8px; 12px → ≈14px) | **35.2px** desktop / **19.2px** mobile (inherited 1.6) - `leading-[1.2]` is dropped by `twMerge` because it precedes arbitrary `text-[12px]`/`text-[22px]` | In `ModelCard.tsx`, put leading **after** nameClass: `cn('line-clamp-2 font-medium text-white', nameClass ?? DEFAULT_NAME, 'leading-[1.2]')` (verified twMerge keeps it when last; or set `leading-[26px]` per breakpoint). D'LIFE uses `line-height: normal` |
 | S2 | **P1** | Breadcrumb `D'LIFE > Kitchen > L Shape Kitchen`, 59px | `Home > Products > Kitchen > L-Shape Kitchen`, 66px | Section 1.2 |
 | S3 | **P1** (latent) | Load More button: **112×28, font 14** mobile; 576: 128×32/15; 992: 144×36/16; 1200: **165×40/18**; 1441: 185×45/20; pale lilac `#f5eaf5`, purple text, radius 0 | CSS `.dl-load-btn`: **142×39/15** base; 992: 144×42/16; 1200: **165×43/18**; 1441: 185×45/20 | Button is **not rendered** on current content (1 product; needs >4 desktop / >6 mobile). Fix `globals.css` `.dl-load-btn` sizes: base height 28 / min-width 112 / font 14; add 576 (32/128/15), 992 (36/144/16), 1200 height 40; adjust mobile padding/span padding to fit 112 |
 | S4 | P2 | Grid bottom → Load button effective gap **18px** desktop / **6px** mobile (grid has `-6px`/`-2px` negative margin) | Wrapper margins 24px / 8px after a grid with no negative bottom margin | Add `-mb-[2px] min-[992px]:-mb-[6px]` to grid or reduce wrapper mt to 6/18 |
 | S5 | P2 | Card bg transparent until image paints | `bg-[#ececec]` | optional visual neutral |
 | S6 | P2 | No scrim | banner scrim | Section 1.1 |
 
-**Load More logic check (source):** initial 4 desktop / 6 mobile ✓; subcategory adds +3 desktop / +3 mobile ✓; model adds +4 desktop / +3 mobile ✓; 0.6s fade-in ✓; button hides when all items shown ✓ (D'LIFE also fades button out + adds `.spac` to `#Mainbtn`; ours hides immediately — trivial). D'LIFE currently exposes 23 L-shape models vs 1 Gracewood model, so Load More / multi-tile states are unexercised on current data.
+**Load More logic check (source):** initial 4 desktop / 6 mobile ✓; subcategory adds +3 desktop / +3 mobile ✓; model adds +4 desktop / +3 mobile ✓; 0.6s fade-in ✓; button hides when all items shown ✓ (D'LIFE also fades button out + adds `.spac` to `#Mainbtn`; ours hides immediately - trivial). D'LIFE currently exposes 23 L-shape models vs 1 Gracewood model, so Load More / multi-tile states are unexercised on current data.
 
 ---
 
 ## 5. Model `/products/[room]/[type]/[model]` (`[model]/page.tsx`, `ModelGrid.tsx`, `ModelCard.tsx`)
 
-**Matches:** desktop header white/absolute ✓ (mobile bg: see §1.3); wrapper `bg-[#f8f8f8]` ✓; section padding 15 0 85 desktop / 15 0 55 mobile ✓; container pad 60/20 ✓; hero **1320×590** desktop / **350×200** mobile, mb 50/22 ✓; white card padding **40 60 65** / **25 15 55**, margin-bottom 60/20 ✓; H1 34/38 400 / 22/28 700, mb 24/12 ✓; paragraph 16/26 justify / 15/22 ✓; View More divider at 1440: 1320×34, mb 45, h3 199×34, 26px/400, padding 0 38px, bg `#f8f8f8`, hairline `#ddd` at 50% ✓; sibling grid cells 333×302 padding 6, card 321×290 ✓; bottom CTA 254×45 centred, 15px top gap ✓; sibling page `/products/bedroom/wardrobe/three-door-hinged` correctly shows View More + 1 sibling card (and `ivory-arch` has 0 siblings so those blocks are absent — data, not template).
+**Matches:** desktop header white/absolute ✓ (mobile bg: see §1.3); wrapper `bg-[#f8f8f8]` ✓; section padding 15 0 85 desktop / 15 0 55 mobile ✓; container pad 60/20 ✓; hero **1320×590** desktop / **350×200** mobile, mb 50/22 ✓; white card padding **40 60 65** / **25 15 55**, margin-bottom 60/20 ✓; H1 34/38 400 / 22/28 700, mb 24/12 ✓; paragraph 16/26 justify / 15/22 ✓; View More divider at 1440: 1320×34, mb 45, h3 199×34, 26px/400, padding 0 38px, bg `#f8f8f8`, hairline `#ddd` at 50% ✓; sibling grid cells 333×302 padding 6, card 321×290 ✓; bottom CTA 254×45 centred, 15px top gap ✓; sibling page `/products/bedroom/wardrobe/three-door-hinged` correctly shows View More + 1 sibling card (and `ivory-arch` has 0 siblings so those blocks are absent - data, not template).
 
 **Remaining gaps:**
 
@@ -148,11 +148,11 @@ D'LIFE CTA labels/modals map correctly (title = CTA label; 4 fields: Name · Con
 | M2 | **P1** | Wrapper bottom padding 0 (section pb 85 ends at footer) | Wrapper has `pb-[10px]` → extra **10px** `#f8f8f8` strip before footer | Remove `pb-[10px]` |
 | M3 | **P1** | Breadcrumb 4 levels (`D'LIFE > Kitchen > L Shape Kitchen > Sunray`) on sand, 59px | 5 levels (`Home > Products > …`), 66px | Section 1.2 |
 | M4 | P2 | Paragraph starts **30px** below H1 (H1 bottom 973 → p 1003; H1 mb 24 + 6px extra in D) and has `margin-bottom:30px` | Paragraph starts 24px below H1; p has no bottom margin (price strip follows `mt-7 pt-6`) | Add 6px top spacing before description; keep controlled price strip but note its 38px desktop / 82px mobile height delta vs D'LIFE card |
-| M5 | P2 | View More grid starts at listing top with margin `-6px` all sides (grid y=1309) | Grid margin `-4px -6px 0` (2px lower relative to divider) | Add `-mt-[6px]` at ≥1200 in `ModelGrid` for model sibling grid (stay `-4px` for subcategory? D sub uses -6px too — use -6px at ≥1200) |
+| M5 | P2 | View More grid starts at listing top with margin `-6px` all sides (grid y=1309) | Grid margin `-4px -6px 0` (2px lower relative to divider) | Add `-mt-[6px]` at ≥1200 in `ModelGrid` for model sibling grid (stay `-4px` for subcategory? D sub uses -6px too - use -6px at ≥1200) |
 | M6 | P2 | Sibling card title line-height normal | 35.2px inherited | S1 |
 | M7 | P2 | Bottom CTA is `<a class="btn ComnBtn hoveranim">` | `<button class="dl-btn-main btn-sweep">` (same visuals) | optional semantic parity |
 | M8 | P2 | Model mobile header bg `#f8f8f8` | `#fff` | §1.3 |
-| M9 | — | Model has no price strip | Controlled Gracewood addition: "Indicative starting price / From ₹1,85,000 / lead time · warranty / Get exact price · WhatsApp" inside white card (verified renders at 1440/390; `Get exact price` opens modal title "Get exact price") | Keep as intentional conversion addition; it adds 38px desktop / 82px mobile to card height vs D'LIFE |
+| M9 | - | Model has no price strip | Controlled Gracewood addition: "Indicative starting price / From ₹1,85,000 / lead time · warranty / Get exact price · WhatsApp" inside white card (verified renders at 1440/390; `Get exact price` opens modal title "Get exact price") | Keep as intentional conversion addition; it adds 38px desktop / 82px mobile to card height vs D'LIFE |
 
 **Modal/interaction:** verified open from model CTA (`Talk to an Interior Design Consultant`), 450px/360px panel, 4 fields + consent, validation, mocked success (`GW-TEST-001`), focus trap, X/Esc close + trigger focus restore, scroll lock/restore; backdrop close focus loss; success focus loss (details §1.4). D'LIFE model CTA is an anchor; ours is button; both open their own title-matched modal.
 
@@ -160,18 +160,18 @@ D'LIFE CTA labels/modals map correctly (title = CTA label; 4 fields: Name · Con
 
 ## 6. Empty/fallback states
 
-- `/products/bedroom/dressing-unit` (0 products): renders subcategory banner (`aspect 1366/621`), crumbs, H1 "Dressing Unit", 16/26 intro, centred "Designs coming soon" + copy + "Contact Our Interior Designer for Details" CTA; screenshots `emptyG-1440/390.png`. No D'LIFE counterpart (all D'LIFE types have models) — acceptable.
-- `/products/bedroom` (3 types; Dressing Unit has 0 products): desktop row shows copy + View More + empty preview area; mobile accordion shows "Designs coming soon…" with View More; no errors (`roomG-1440/390.png`). Note: "View More" on a 0-product row leads to the empty type page (fine), but D'LIFE never shows an empty preview column; consider hiding the empty right grid (already hidden) and keep copy full-width? ours leaves blank 8-col area — acceptable.
+- `/products/bedroom/dressing-unit` (0 products): renders subcategory banner (`aspect 1366/621`), crumbs, H1 "Dressing Unit", 16/26 intro, centred "Designs coming soon" + copy + "Contact Our Interior Designer for Details" CTA; screenshots `emptyG-1440/390.png`. No D'LIFE counterpart (all D'LIFE types have models) - acceptable.
+- `/products/bedroom` (3 types; Dressing Unit has 0 products): desktop row shows copy + View More + empty preview area; mobile accordion shows "Designs coming soon…" with View More; no errors (`roomG-1440/390.png`). Note: "View More" on a 0-product row leads to the empty type page (fine), but D'LIFE never shows an empty preview column; consider hiding the empty right grid (already hidden) and keep copy full-width? ours leaves blank 8-col area - acceptable.
 - `/products/bedroom/wardrobe`: 2 products, no Load More, grid shows 2 cards; same template as kitchen subcategory.
 
 ---
 
 ## 7. Prioritised fix list
 
-### P0 — blockers
+### P0 - blockers
 - None. All four templates exist, hydrate, navigate and open the enquiry modal.
 
-### P1 — visible parity / functional defects
+### P1 - visible parity / functional defects
 1. **Model page top geometry**: add `min-[992px]:mt-10` to the model wrapper; remove `pb-[10px]`; reduce breadcrumb bar height to 59px (line-height normal). Restores hero y=255 (currently 222) and card y=895 (currently 862) at 1440.
 2. **Breadcrumb hierarchy**: single root crumb (brand/home) instead of `Home > Products`; pass room → type → model only. Category 2 levels, subcategory 3, model 4.
 3. **Hub row 2**: centre copy vertically (`self-center`), change paragraph to 16/26 mb30 desktop, 15/22 mb15 mobile; set hub H2 line-heights to 33.6px desktop / 28.8px mobile.
@@ -180,7 +180,7 @@ D'LIFE CTA labels/modals map correctly (title = CTA label; 4 fields: Name · Con
 6. **Modal styling**: subtitle 16/26 mb30 desktop (15/22 mb15 mobile, #000); inputs border `#707070`, radius 5, mobile font 13/padding 5px 10px, gap 12px→10px; submit full-width (`w-full`, desktop 15px, mt 12); mobile panel width 374px; title line-height 1.5; header mobile padding 25/0/20.
 7. **Load More button CSS** (latent): base 112×28/font14 and 1200 height 40 (currently 142×39/15 and 43) so seeded catalogs match D'LIFE.
 
-### P2 — polish / optional parity
+### P2 - polish / optional parity
 - Banner scrim removal (or document deviation).
 - Category desktop column gutters/widths (copy 409, preview 422.3), h3 leading 33.6, p→button gap 30.
 - Category mobile summary leading 28.8 (61px), h4 leading 20.5, p→h4 20px.

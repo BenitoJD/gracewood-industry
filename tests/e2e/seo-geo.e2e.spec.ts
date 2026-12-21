@@ -23,7 +23,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(xml).toContain('<urlset')
     expect(xml).toContain('</urlset>')
     const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1])
-    expect(locs.length).toBeGreaterThanOrEqual(80)
+    expect(locs.length).toBeGreaterThanOrEqual(70)
     expect(new Set(locs).size).toBe(locs.length)
     expect(locs.every((u) => u.startsWith(SITE))).toBe(true)
     for (const path of [
@@ -35,8 +35,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
       '/blog/home-interior-cost-nagercoil-2026',
       '/gallery',
       '/testimonials/priya-karthik',
-      '/locations/nagercoil',
-      '/locations/nagercoil/services/kitchen-wardrobes',
+      '/locations',
       '/showrooms/nagercoil',
       '/services/cnc-cutting',
       '/design-and-build',
@@ -46,8 +45,8 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     ]) {
       expect(locs, `sitemap missing ${path}`).toContain(`${SITE}${path}`)
     }
-    // 4 locations × 6 services
-    expect(locs.filter((u) => /\/locations\/[^/]+\/services\//.test(u))).toHaveLength(24)
+    // City × service doorway pages are retired - one factory, one service-page set.
+    expect(locs.filter((u) => /\/locations\/[^/]+\/services\//.test(u))).toHaveLength(0)
     // no admin/api/thank-you leakage
     expect(locs.some((u) => /\/(admin|api|thank-you|search)(\/|$)/.test(u.replace(SITE, '')))).toBe(false)
   })
@@ -62,7 +61,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(llmsText).toContain(`Canonical site: ${SITE}`)
     expect(llmsText).toContain('## Package offers')
     expect(llmsText).toContain(`${SITE}/offers/signature`)
-    expect(llmsText).toContain(`${SITE}/locations/nagercoil`)
+    expect(llmsText).toContain(`${SITE}/locations`)
     expect(llmsText).not.toContain('/locations/Nagercoil')
     expect(llmsText).toContain('## Frequently asked questions')
 
@@ -72,7 +71,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(fullText.length).toBeGreaterThan(8000)
     expect(fullText).toContain('### Signature (3BHK)')
     expect(fullText).toContain('Quick answer:')
-    expect(fullText).toContain('## Completed projects (case studies)')
+    expect(fullText).toContain('## Job-work case studies')
     expect(fullText).toContain('## Citation guidance')
 
     const feed = await request.get('/feed.xml')
@@ -101,9 +100,8 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
       ['/projects/chettikulam-courtyard-home', ['CreativeWork', 'BreadcrumbList']],
       ['/gallery', ['ImageGallery', 'BreadcrumbList']],
       ['/blog/home-interior-cost-nagercoil-2026', ['Article', 'FAQPage', 'BreadcrumbList']],
-      ['/locations/nagercoil', ['LocalBusiness', 'FAQPage', 'BreadcrumbList']],
-      ['/locations/nagercoil/services/kitchen-wardrobes', ['Service', 'FAQPage', 'BreadcrumbList']],
-      ['/showrooms/nagercoil', ['LocalBusiness']],
+      ['/locations', ['FAQPage', 'BreadcrumbList']],
+      ['/showrooms/nagercoil', ['LocalBusiness', 'FAQPage', 'BreadcrumbList']],
       ['/services/cnc-cutting', ['Service']],
       ['/factory', ['AboutPage', 'HowTo']],
       ['/careers/interior-design-consultant', ['JobPosting', 'BreadcrumbList']],
@@ -127,7 +125,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
 
   test('meta tags: canonical, Open Graph, one H1, en-IN and noindex where required', async ({ request }) => {
     test.setTimeout(120000)
-    const pages = ['/', '/offers', '/offers/signature', '/products', '/projects', '/gallery', '/blog', '/blog/home-interior-cost-nagercoil-2026', '/locations/nagercoil', '/contact', '/faq', '/estimate', '/design-and-build', '/videos', '/referrals', '/careers/interior-design-consultant']
+    const pages = ['/', '/offers', '/offers/signature', '/products', '/projects', '/gallery', '/blog', '/blog/home-interior-cost-nagercoil-2026', '/locations', '/showrooms/nagercoil', '/contact', '/faq', '/estimate', '/design-and-build', '/videos', '/referrals', '/careers/interior-design-consultant']
     for (const path of pages) {
       const html = await (await request.get(path)).text()
       // Next.js normalises the root canonical to the bare origin (no trailing slash)
@@ -139,7 +137,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
       expect((html.match(/<h1[\s>]/g) || []).length, `${path} single h1`).toBe(1)
     }
     // pages with hero media must expose an OG image
-    for (const path of ['/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/blog/home-interior-cost-nagercoil-2026', '/locations/nagercoil']) {
+    for (const path of ['/offers/signature', '/products/kitchen/l-shape-kitchen/ivory-arch', '/blog/home-interior-cost-nagercoil-2026', '/locations', '/showrooms/nagercoil']) {
       const html = await (await request.get(path)).text()
       expect(html, `${path} og:image`).toContain('property="og:image"')
     }

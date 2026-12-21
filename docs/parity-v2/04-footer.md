@@ -1,4 +1,4 @@
-# 04 — Footer Parity Audit (v2)
+# 04 - Footer Parity Audit (v2)
 
 **Date:** 2026-12-19
 **Scope:** Footer across D'LIFE (`https://dlifeinteriors.com`) and Gracewood (`http://localhost:3000`). Analysis only; no source files were modified.
@@ -63,7 +63,7 @@ Additional D'LIFE CSS rules (from `app.min.css`):
 Six icons in order: **Facebook, Pinterest, YouTube, LinkedIn, Instagram, WhatsApp**. Each is a 38×38-viewBox SVG circle, rendered at 26/30/34/38px per breakpoint (same size as the `<a>`), white glyph.
 Circle colours (D'LIFE): Facebook `#1976d2`, Pinterest `#cb2027`, YouTube `#ff0000`, LinkedIn `#007ab9`, WhatsApp `#67d449`, Instagram gradient `#fee411 → #fedb16 → #fec125 → #fe983d → #fe5f5e → #fe2181 → #9000dc` at ~135°, not the usual orange gradient.
 
-### 1.4 Mobile accordion — actual D'LIFE runtime behaviour
+### 1.4 Mobile accordion - actual D'LIFE runtime behaviour
 
 - DOM initially puts `show` on **all three** `.accordion-collapse` panels (`collapseFootLink1/2/3`); only the first button lacks `collapsed`, so Useful/Quick show **`+` while their panels are open**. At 390 the footer is 1707px tall because everything is expanded.
 - Reason: initial `.show` markup + icon state derived from `.collapsed`; the click handler only enforces single-open behaviour after a first tap.
@@ -125,7 +125,7 @@ Circle colours (D'LIFE): Facebook `#1976d2`, Pinterest `#cb2027`, YouTube `#ff00
 
 ## 3. Prioritized discrepancies and fixes
 
-### P0 — must fix for structural parity
+### P0 - must fix for structural parity
 
 #### P0-1. Responsive layout switches at 1024px instead of 576px; 768 layout is wrong
 - **Where:** `src/components/layout/Footer.tsx:134-135, 137-194`; `src/components/layout/FooterAccordion.tsx:27, 46`.
@@ -145,7 +145,7 @@ Circle colours (D'LIFE): Facebook `#1976d2`, Pinterest `#cb2027`, YouTube `#ff00
 - **Gracewood:** Showrooms button is **94px** (title 27px + 2px mt + subtitle 21px + 44px padding); closed Useful/Quick are **71px** with 27px line-height and 22/22 padding; subtitle is visible mixed-case at 390/468; icon is 26px `−`/`+`. Sections toggle independently, so all three can be open simultaneously (verified at 390/468/768). D'LIFE hides Useful/Quick on first load.
 - **Fix:** Hide subtitle inside the mobile accordion button (<576) and show the uppercase subtitle only in static headings ≥576 / mail block at <468. Use D'LIFE padding rules: `py-[15px] min-[400px]:py-[22px]` for closed; when open `pt-[22px] pb-[10px]` (not equal padding). Set heading `leading-[25px]` (mobile button) / `leading-[normal]` (desktop). Change icon to 18px `+`/`−`-equivalent ASCII `-` in 20×20 box, weight 300. Make accordion exclusive (lift active index to parent or controlled props) with Showrooms default open. Do not replicate D'LIFE's stale `+`/all-open first-load bug unless literal defect parity is desired; note it in QA.
 
-### P1 — visual parity and typography
+### P1 - visual parity and typography
 
 #### P1-1. Useful Links / Quick Links line box, pitch, and click target
 - **Where:** `src/components/layout/Footer.tsx:129-130` (`linkCls` `leading-normal`; `liCls` `mb-[5px] md:mb-[8px] xl:mb-[10px]`), `171, 184` (`ul pb-4 pt-0 lg:pb-0 lg:pt-[19px]`); `src/app/(frontend)/globals.css:111-115` (body line-height 1.6).
@@ -183,7 +183,7 @@ Circle colours (D'LIFE): Facebook `#1976d2`, Pinterest `#cb2027`, YouTube `#ff00
 - **Gracewood:** only 2 icons (Instagram, WhatsApp), gap 10px at all widths (44px center pitch at 1440 vs D'LIFE 46px); sizes match at the tested widths but size switch is at 1024 (`lg`) instead of 992. Instagram gradient `45deg #f09433…#bc1888` and WhatsApp `#25d366` differ from D'LIFE's yellow-purple Instagram gradient and `#67d449` WhatsApp. Even the dormant FB/YT/LI classes use `#1877f2` / `#0a66c2`, not D'LIFE's `#1976d2` / `#007ab9`.
 - **Fix:** Populate Facebook, YouTube, LinkedIn, Pinterest social URLs in site settings (add Pinterest field if not modelled), render in D'LIFE order; add icons only when present? Better always render WhatsApp/Instagram and configured others. Use D'LIFE breakpoints (`min-[992px]:size-[30px] min-[1200px]:size-[34px] min-[1441px]:size-[38px]`), gap `gap-[10px] min-[1200px]:gap-3 min-[1441px]:gap-5`; align colors to D'LIFE palette. If Gracewood intentionally only has 2 channels, keep 2 but align gap/size/colors; note content gap vs D'LIFE.
 
-### P2 — polish, semantics, and content issues
+### P2 - polish, semantics, and content issues
 
 #### P2-1. Desktop accordion buttons misreport ARIA state and remain focusable
 - **Where:** `FooterAccordion.tsx:23-45` (`aria-expanded={open}`, `lg:pointer-events-none`); `FooterAccordion.tsx:46` (panel forced visible with `lg:block`).
@@ -201,7 +201,7 @@ Circle colours (D'LIFE): Facebook `#1976d2`, Pinterest `#cb2027`, YouTube `#ff00
 
 #### P2-4. Useful Links content/duplication and hard-coded Nagercoil
 - **Where:** `Footer.tsx:89-117`.
-- **Findings:** All 27 unique internal URLs return 200 — **no broken internal links**. However:
+- **Findings:** All 27 unique internal URLs return 200 - **no broken internal links**. However:
   - Useful Links product labels hard-code `in Nagercoil` for all rooms (`Kitchen in Nagercoil`, etc.) even though Useful Links also targets Kanyakumari/Tirunelveli/Thiruvananthapuram; D'LIFE handy city-labelled SEO links per location.
   - Useful Links ends with `Gallery`, `Completed Projects`, `Design ’N’ Build` which duplicate Quick Links destinations (`Gallery`, `Projects`, `Design ’N’ Build`). Quick Links also has both `Custom Made -> /products` and `Products -> /products` (same destination twice); D'LIFE separates “Custom Made” (`/custom-made/`) and “Products” (placeholder `#` on D'LIFE).
   - D'LIFE has 19 Useful / 15 Quick; Gracewood 13 / 18. D'LIFE extras not present in Gracewood Quick: Testimonials, Video Gallery, Blogs, Refer a Friend, Privacy Policy, Terms of Service (Gracewood has these and D'LIFE does not); D'LIFE has Platinum Membership, CSR, Annual Return not in Gracewood (probably intentional). Align lists only if content parity is required.

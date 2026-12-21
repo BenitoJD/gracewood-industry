@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { CutoutHeading } from '@/components/locations/typography'
 import { SmartImage } from '@/components/ui/SmartImage'
+import { cn } from '@/lib/format'
 import type { ProductCategory } from '@/lib/types'
 
 type MosaicRoom = {
@@ -9,13 +10,13 @@ type MosaicRoom = {
 }
 
 const ROOM_SPEC: { slug: string; label: string; fallback: string }[] = [
-  { slug: 'kitchen', label: 'Kitchen', fallback: 'Kitchen' },
-  { slug: 'bedroom', label: 'Bedroom', fallback: 'Bedroom' },
-  { slug: 'living-room', label: 'Living', fallback: 'Living' },
-  { slug: 'dining-room', label: 'Dining', fallback: 'Dining' },
+  { slug: 'kitchen-components', label: 'Kitchen', fallback: 'Kitchen Components' },
+  { slug: 'wardrobe-components', label: 'Wardrobe', fallback: 'Wardrobe Components' },
+  { slug: 'furniture-parts', label: 'Furniture', fallback: 'Furniture Parts' },
+  { slug: 'shutters-doors', label: 'Shutters', fallback: 'Shutters & Doors' },
 ]
 
-function Tile({ item, className, sizes }: { item: MosaicRoom; className: string; sizes: string; big?: boolean }) {
+function Tile({ item, className, sizes, big }: { item: MosaicRoom; className: string; sizes: string; big?: boolean }) {
   return (
     <Link
       href={`/products/${item.room.slug}`}
@@ -24,7 +25,14 @@ function Tile({ item, className, sizes }: { item: MosaicRoom; className: string;
       <span className="absolute inset-0 overflow-hidden transition-all duration-500 ease-out group-hover:scale-[1.1] group-hover:opacity-20 group-focus-visible:scale-[1.1] group-focus-visible:opacity-20 motion-reduce:transition-none">
         <SmartImage media={item.room.heroImage} label={item.label} seed={item.room.slug} sizes={sizes} />
       </span>
-      <span className="absolute inset-0 z-10 grid place-items-center px-2 text-center font-display font-black uppercase leading-none tracking-tight text-white transition-colors duration-500 group-hover:text-[#814882] group-focus-visible:text-[#814882] text-[32px] min-[992px]:text-[56px] min-[1200px]:text-[68px] min-[1440px]:text-[80px]">
+      <span
+        className={cn(
+          'absolute inset-0 z-10 grid place-items-center px-3 text-center font-display font-bold uppercase leading-[1.05] tracking-normal text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.3)] transition-colors duration-500 group-hover:text-[#1f3d30] group-focus-visible:text-[#1f3d30]',
+          big
+            ? 'text-[32px] min-[992px]:text-[48px] min-[1200px]:text-[56px] min-[1440px]:text-[64px]'
+            : 'text-[24px] min-[992px]:text-[34px] min-[1200px]:text-[38px] min-[1440px]:text-[42px]',
+        )}
+      >
         {item.label}
       </span>
     </Link>
@@ -32,14 +40,14 @@ function Tile({ item, className, sizes }: { item: MosaicRoom; className: string;
 }
 
 /**
- * D'LIFE "100% Customized Interiors By Professionals" room mosaic.
- * 70/30 asymmetric layout (kitchen top-left; bedroom + living bottom-left; dining tall right).
+ * Component mosaic: kitchen, wardrobe, furniture and shutter categories we machine.
+ * 70/30 asymmetric layout (kitchen top-left; wardrobe + furniture bottom-left; shutters tall right).
  */
 export function RoomMosaic({
   rooms,
-  heading = '100% Customized Interiors By Professionals',
+  heading = 'Components We Machine for Trade Partners',
   ctaHref = '/contact#enquiry',
-  ctaLabel = 'Talk to Our Design Consultant',
+  ctaLabel = 'Send Your Cut List',
 }: {
   rooms: ProductCategory[]
   heading?: string
@@ -58,7 +66,7 @@ export function RoomMosaic({
   const [kitchen, bedroom, living, dining] = items
 
   return (
-    <section className="bg-[#f8f8f8] pb-[45px] pt-[45px] min-[992px]:pb-[55px] min-[992px]:pt-[65px]">
+    <section className="bg-[#f7f2e9] pb-[45px] pt-[45px] min-[992px]:pb-[55px] min-[992px]:pt-[65px]">
       <div className="container-page">
         <CutoutHeading>{heading}</CutoutHeading>
 

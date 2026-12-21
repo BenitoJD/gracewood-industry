@@ -12,9 +12,9 @@ import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 export async function generateMetadata(): Promise<Metadata> {
   const projects = await getProjects()
   return buildMetadata({
-    title: 'Style Quiz: Find Your Interior Style in 60 Seconds',
+    title: 'Panel Finish & Material Finder for CNC Job Work',
     description:
-      'Answer six quick questions and discover your interior style: Contemporary, Warm Minimal, Classic Indian, Coastal, Industrial or Luxe: with matching project ideas and a free estimate.',
+      'Answer six quick questions and find your panel finish and material profile: matte laminate, veneer, carved features, moisture-resistant boards, exposed ply or high-gloss acrylic. See matching job-work examples and send your cut list for a quote.',
     path: '/style-quiz',
     image: projects[0]?.heroImage,
   })
@@ -28,13 +28,13 @@ export default async function StyleQuizPage() {
     <>
       <JsonLd
         id="quiz-schema"
-        data={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Style quiz', path: '/style-quiz' }])]}
+        data={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Panel finish finder', path: '/style-quiz' }])]}
       />
       <PageHero
         title={
           <>
-            <span className="border-b-2 border-white">What’s your interior style?</span>{' '}
-            <em>Find out in 60 seconds.</em>
+            <span className="border-b-2 border-white">Find your panel finish</span>{' '}
+            <em>in under a minute.</em>
           </>
         }
       />
@@ -43,13 +43,13 @@ export default async function StyleQuizPage() {
         <Container>
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <p className="text-[15px] leading-[24px] text-body min-[576px]:text-[16px] min-[576px]:leading-[26px]">
-              Six quick questions. No sign-up. Get your style mix, matching home tours and finish ideas, then send the
-              result to us on WhatsApp or get a free estimate for your home.
+              Six quick questions. No sign-up. Get your panel finish and material profile, matching job-work examples and
+              machining notes, then send the result to us on WhatsApp or ask for a cut-list quote.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-body">
               <span className="inline-flex items-center gap-1.5"><Clock className="size-4 text-evergreen" aria-hidden="true" /> Takes under a minute</span>
-              <span className="inline-flex items-center gap-1.5"><Palette className="size-4 text-evergreen" aria-hidden="true" /> 6 styles, 6 questions</span>
-              <span className="inline-flex items-center gap-1.5"><Sparkles className="size-4 text-evergreen" aria-hidden="true" /> Free, no login</span>
+              <span className="inline-flex items-center gap-1.5"><Palette className="size-4 text-evergreen" aria-hidden="true" /> 6 profiles, 6 questions</span>
+              <span className="inline-flex items-center gap-1.5"><Sparkles className="size-4 text-evergreen" aria-hidden="true" /> No login needed</span>
             </div>
           </div>
           <StyleQuiz
@@ -63,7 +63,11 @@ export default async function StyleQuizPage() {
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Found your style?" title="Let’s turn it into a home you’ll love walking into." />
+      <CtaBand
+        eyebrow="Found your finish profile?"
+        title="Send your cut list and we’ll match panels and machining to it."
+        points={['Cut-list review with every quote', 'Written quote with clear inclusions and exclusions', 'Bring your own boards or ask us to quote material']}
+      />
     </>
   )
 }

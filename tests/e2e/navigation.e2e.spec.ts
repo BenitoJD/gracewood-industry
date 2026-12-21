@@ -28,12 +28,10 @@ test.describe('Desktop navigation & footer', () => {
     await expect(page.locator('#desk-menu-products')).toBeHidden()
 
     await page.goto('/', { waitUntil: 'networkidle' })
-    const locationsBtn = nav.getByRole('button', { name: /^Locations/ })
-    await locationsBtn.hover()
-    await expect(locationsBtn).toHaveAttribute('aria-expanded', 'true')
-    await expect(page.locator('#desk-menu-locations a')).toHaveCount(4)
-    await page.locator('header a[href="/locations/nagercoil"]').click()
-    await expect(page).toHaveURL(/\/locations\/nagercoil$/, { timeout: 15000 })
+    const visitLink = nav.getByRole('link', { name: 'Visit', exact: true })
+    await expect(visitLink).toHaveAttribute('href', '/locations')
+    await visitLink.click()
+    await expect(page).toHaveURL(/\/locations$/, { timeout: 15000 })
 
     await page.goto('/', { waitUntil: 'networkidle' })
     await nav.getByRole('link', { name: 'Company', exact: true }).click()
@@ -76,7 +74,7 @@ test.describe('Desktop navigation & footer', () => {
     const footer = page.locator('footer')
     await expect(footer).toContainText('+91 63740 43346')
     await expect(footer).toContainText('Rajjakamangalam Road, Chettikulam')
-    await expect(footer).toContainText('Company Direct Showrooms')
+    await expect(footer).toContainText('Our Factory & Pickup Point')
     await expect(footer.locator('a[href^="tel:"]').first()).toHaveAttribute('href', 'tel:+916374043346')
 
     await footer.getByRole('link', { name: 'Privacy Policy' }).click()
@@ -89,8 +87,8 @@ test.describe('Desktop navigation & footer', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('VIDEO GALLERY')
 
     await page.goto('/', { waitUntil: 'networkidle' })
-    await footer.getByRole('link', { name: 'Interior Designers in Tirunelveli' }).click()
-    await expect(page).toHaveURL(/\/locations\/tirunelveli$/)
+    await footer.getByRole('link', { name: 'Factory & Pickup Point' }).click()
+    await expect(page).toHaveURL(/\/showrooms\/nagercoil$/)
   })
 
   test('desktop hamburger opens the D’LIFE-style 225px utility dropdown with real Gracewood links (not the mobile drawer)', async ({ page }) => {

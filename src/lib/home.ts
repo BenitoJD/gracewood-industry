@@ -71,12 +71,12 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
         })
         break
       case 'stats':
-        out.push({ type: 'stats', heading: b.heading || 'Professional Home Interior Design Company' })
+        out.push({ type: 'stats', heading: b.heading || 'B2B CNC Job Work & Panel Processing' })
         break
       case 'packages':
         out.push({
           type: 'packages',
-          heading: b.heading || 'Package Offers',
+          heading: b.heading || 'Job-Work Packages',
           intro: b.intro,
           limit: b.limit ?? 3,
           ctaLabel: b.ctaLabel || '',
@@ -86,16 +86,16 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
       case 'rooms':
         out.push({
           type: 'rooms',
-          heading: b.heading || 'What We Do',
-          ctaLabel: b.ctaLabel || 'Talk to Our Design Consultant',
+          heading: b.heading || 'What We Machine',
+          ctaLabel: b.ctaLabel || 'Send Your Cut List',
           ctaHref: b.ctaHref || '/contact',
         })
         break
       case 'process':
         out.push({
           type: 'process',
-          headingPrefix: b.headingPrefix || 'Project Completion in',
-          headingAccent: b.headingAccent || '40 Working Days*',
+          headingPrefix: b.headingPrefix || 'From Blueprint to',
+          headingAccent: b.headingAccent || 'Labelled Panels*',
           note: b.note,
           steps:
             b.steps?.length
@@ -120,7 +120,7 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
         out.push({
           type: 'testimonials',
           countLabel: b.countLabel || null,
-          title: b.title || 'Projects Delivered',
+          title: b.title || 'Jobs Machined',
           limit: b.limit ?? 6,
         })
         break
@@ -135,10 +135,10 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
       case 'factory':
         out.push({
           type: 'factory',
-          heading: b.heading || 'Large Modular Furniture Factories',
+          heading: b.heading || 'Inside our Nagercoil job-work factory',
           body: b.body || '',
           checklist: (b.checklist || []).map((c) => c.text),
-          ctaLabel: b.ctaLabel || 'Contact for Customized Home Interiors',
+          ctaLabel: b.ctaLabel || 'Send Your Cut List',
           ctaHref: b.ctaHref || '/contact',
           images: (b.images || []).map((i) => ({ image: one(i.image), caption: i.caption })),
         })
@@ -146,8 +146,8 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
       case 'blogs':
         out.push({
           type: 'blogs',
-          heading: b.heading || 'Latest Blogs',
-          buttonLabel: b.buttonLabel || 'View All Blog',
+          heading: b.heading || 'Trade Guides & Job-Work Notes',
+          buttonLabel: b.buttonLabel || 'View All Guides',
           buttonHref: b.buttonHref || '/blog',
           limit: b.limit ?? 5,
         })
@@ -158,11 +158,11 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
 }
 
 export const DEFAULT_PROCESS_STEPS: { title: string; icon: HomeStepIcon }[] = [
-  { title: 'Talk to our Interior Designer\n& Get an Estimate', icon: 'design' },
-  { title: 'Detailed Drawing\nand Approval', icon: 'drawing' },
-  { title: 'Production at Own\nFactories', icon: 'factory' },
-  { title: 'Material Delivery\n& Execution', icon: 'delivery' },
-  { title: 'On Time Project\nHand Over', icon: 'handover' },
+  { title: 'Send cut list / DXF\n& job details', icon: 'design' },
+  { title: 'File check, nesting\n& written quote', icon: 'drawing' },
+  { title: 'Press, nest, band\n& bore in-house', icon: 'factory' },
+  { title: 'First-piece check,\nlabelling & packing', icon: 'delivery' },
+  { title: 'Pickup at Nagercoil\nor delivery', icon: 'handover' },
 ]
 
 /**
@@ -176,82 +176,89 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
     slides: [
       {
         image: null,
-        title: 'Factory-made interiors, built to fit your home.',
-        badge: 'Starting at ₹5.65 Lac*',
-        note: '*T&C Apply · Starting prices exclude GST, electrical points and civil work.',
+        title: 'You design it. We machine it.',
+        badge: 'CNC job work in Nagercoil',
+        note: 'Send your cut list or DXF. Get labelled panels back.',
         href: '/offers',
       },
       {
         image: null,
-        title: 'Spaces that feel like you, designed, built and installed by one team.',
-        badge: 'Book a Free Consultation',
-        note: 'Free site measurement across Nagercoil & Kanyakumari district',
-        href: '/contact',
+        title: 'Your cut list in. Machined panels out.',
+        badge: 'Press · Nest · Band · Bore',
+        note: 'Cold press lamination, nesting, edge banding and side boring under one roof.',
+        href: '/services',
       },
       {
         image: null,
-        title: 'Modular kitchens, wardrobes & complete home interiors. Honest, itemised pricing.',
-        badge: 'Get a Free Estimate',
-        note: 'Transparent factory-direct pricing with EMI options',
-        href: '/estimate',
+        title: 'Bring your own boards, or ask us to quote material.',
+        badge: 'Trade-only job work',
+        note: 'Customer-supplied or Gracewood-supplied material, priced separately.',
+        href: '/offers/complete-panel-kit',
       },
       {
         image: null,
-        title: 'See how your interiors are made at our own CNC factory in Nagercoil.',
-        badge: 'Visit Our Factory',
-        note: 'Precision panel processing at 0.1 mm accuracy',
-        href: '/about',
+        title: 'See the machines that make your panels.',
+        badge: 'Visit our Nagercoil factory',
+        note: 'Watch cold press, nesting, edge banding and side boring in action.',
+        href: '/factory',
       },
     ],
   },
-  { type: 'stats', heading: 'Professional Home Interior Design Company' },
+  { type: 'stats', heading: 'B2B CNC Job Work & Panel Processing' },
   {
     type: 'packages',
-    heading: 'Package Offers',
+    heading: 'Job-Work Packages',
     intro: null,
     limit: 3,
     ctaLabel: '',
     ctaHref: '/offers',
   },
-  { type: 'rooms', heading: 'What We Do', ctaLabel: 'Talk to Our Design Consultant', ctaHref: '/contact' },
+  { type: 'rooms', heading: 'What We Machine', ctaLabel: 'Send Your Cut List', ctaHref: '/contact' },
   {
     type: 'process',
-    headingPrefix: 'Project Completion in',
-    headingAccent: '40 Working Days*',
-    note: null,
+    headingPrefix: 'From Blueprint to',
+    headingAccent: 'Labelled Panels*',
+    note: 'Typical batch time 3–6 working days after cut-list approval; varies with queue and scope.',
     steps: DEFAULT_PROCESS_STEPS,
   },
   {
     type: 'editorial',
     rows: [
       {
-        heading: 'Contemporary Home Interior Designers and Contractors in Nagercoil',
-        body: 'Gracewood Industry is a factory-direct home interior company in Chettikulam, Nagercoil, designing and building complete interiors across Nagercoil and the Kanyakumari district. From modular kitchens and fitted wardrobes to TV units, pooja units and full-home woodwork, every panel is cut on our own CNC machines to 0.1 mm precision.\n\nWith in-house design, manufacturing and installation, there are no middlemen and no franchise markups. You get a clear, itemised quote, factory-finished modules and one accountable team from the first site visit to final handover.',
+        heading: 'CNC job work for carpenters, kitchen & wardrobe studios',
+        body: 'Gracewood Industry is a trade-only job-work partner in Chettikulam, Nagercoil. Send your cut list, blueprint or DXF and our machines return machined components: nested and cut panels, cold-press laminated sheets, edge-banded parts and side-bored panels, labelled ready for your assembly line.\n\nYou keep the client, the design and the finished job. We run the machines, check the first piece and pack the batch. Gracewood does not design, assemble, install or sell finished furniture or interiors.',
         image: null,
         imageCaption: null,
-        ctaLabel: null,
+        ctaLabel: 'Send Your Cut List',
         ctaHref: '/contact',
       },
       {
-        heading: 'Custom-made Home Interiors',
-        body: 'Every home is different, so every Gracewood interior is made to measure. Choose your layouts, materials, finishes and hardware: our designers turn them into detailed drawings and a transparent itemised quote before anything is cut.\n\nYour kitchen, wardrobes and furniture are then produced at our Nagercoil factory, quality-checked at every stage and installed by our own assembly team. One team, one clear process, from first sketch to handover.',
+        heading: 'Bring your own boards, or let us quote material separately',
+        body: 'Run pure job work with your own boards, laminate and edge tape, or ask us to quote material separately. Customer-supplied boards are machined at customer risk after our incoming inspection; Gracewood-supplied material is quoted as a separate line.\n\nWe work to your approved cut list and drawings. There is no shop drawing or design service included: our job is accurate machining, clean edges and parts that match the labels.',
         image: null,
         imageCaption: null,
-        ctaLabel: 'Book a Free Consultation',
+        ctaLabel: 'Send Your Cut List',
         ctaHref: '/contact',
       },
     ],
   },
-  { type: 'testimonials', countLabel: '500+', title: 'Projects Delivered', limit: 6 },
-  { type: 'video', enabled: true, video: null, description: null },
+  { type: 'testimonials', countLabel: '500+', title: 'Jobs Machined', limit: 6 },
+  { type: 'video', enabled: true, video: null, description: 'See our machines at work' },
   {
     type: 'factory',
-    heading: 'Large Modular Furniture Factories',
-    body: 'At Gracewood, we design and manufacture high-quality furniture and interior modules at our own facility in Chettikulam, Nagercoil. Our factory is equipped for precise panel processing: cold press, nesting, edge banding and side boring: so every cabinet, wardrobe and kitchen unit is built to exact measurement.\n\nFrom raw board to finished module, our team runs multi-stage quality checks before dispatch. Because we control design, production and installation under one roof, your interiors are delivered on schedule and finished to last.',
-    checklist: [],
-    ctaLabel: 'Contact for Customized Home Interiors',
+    heading: 'Inside our Nagercoil job-work factory',
+    body: 'Our Chettikulam workshop runs four core machine processes: cold press lamination, CNC nesting and cutting, edge banding and side boring. Each batch is checked against your approved cut list, labelled part by part and packed for pickup or delivery.\n\nFrom the first nesting layout to the final labelled bundle, our team checks edges, boring patterns and panel counts before dispatch. You can visit the factory to see the machines and the first-article check in person.',
+    checklist: [
+      'Cold press lamination',
+      'CNC nesting & cutting',
+      'Edge banding',
+      'Side boring',
+      'QC & part labelling',
+      'Pickup or delivery',
+    ],
+    ctaLabel: 'Send Your Cut List',
     ctaHref: '/contact',
     images: [],
   },
-  { type: 'blogs', heading: 'Latest Blogs', buttonLabel: 'View All Blog', buttonHref: '/blog', limit: 5 },
+  { type: 'blogs', heading: 'Trade Guides & Job-Work Notes', buttonLabel: 'View All Guides', buttonHref: '/blog', limit: 5 },
 ]

@@ -40,30 +40,53 @@ export type LeadFormProps = {
   id?: string
 }
 
+// Internal values stay aligned with the Leads collection enums; labels are job-work facing.
 const PROJECT_TYPES = [
-  { label: 'Apartment', value: 'apartment' },
-  { label: 'Villa', value: 'villa' },
-  { label: 'Independent house', value: 'independent-house' },
-  { label: 'Commercial', value: 'commercial' },
+  { label: 'CNC cutting & nesting', value: 'apartment' },
+  { label: 'Complete panel kit', value: 'villa' },
+  { label: 'Lamination / banding / boring', value: 'independent-house' },
+  { label: 'Regular batch production', value: 'commercial' },
+  { label: 'Not sure / need advice', value: 'other' },
 ]
-const BHK_OPTIONS = ['1BHK', '2BHK', '3BHK', '4BHK', 'Villa']
+const BHK_OPTIONS = [
+  { label: 'Up to 5 sheets', value: '1BHK' },
+  { label: '6–10 sheets', value: '2BHK' },
+  { label: '11–25 sheets', value: '3BHK' },
+  { label: '25+ sheets', value: '4BHK' },
+  { label: '100+ sheets / month', value: 'Villa' },
+]
 const BUDGET_OPTIONS = [
-  { label: 'Under ₹5 Lac', value: 'under-5l' },
-  { label: '₹5–10 Lac', value: '5-10l' },
-  { label: '₹10–15 Lac', value: '10-15l' },
-  { label: '₹15–25 Lac', value: '15-25l' },
-  { label: '₹25 Lac+', value: '25l-plus' },
-  { label: 'Not sure', value: 'not-sure' },
+  { label: 'Under ₹25,000', value: 'under-5l' },
+  { label: '₹25,000–₹50,000', value: '5-10l' },
+  { label: '₹50,000–₹1 Lakh', value: '10-15l' },
+  { label: '₹1–2 Lakh', value: '15-25l' },
+  { label: '₹2 Lakh+', value: '25l-plus' },
+  { label: 'Not sure yet', value: 'not-sure' },
 ]
 const TIMELINE_OPTIONS = [
-  { label: 'Immediately', value: 'immediate' },
-  { label: '1–3 months', value: '1-3-months' },
-  { label: '3–6 months', value: '3-6-months' },
-  { label: '6+ months', value: '6-plus-months' },
+  { label: 'This week (subject to queue)', value: 'immediate' },
+  { label: '1–3 weeks', value: '1-3-months' },
+  { label: '3–6 weeks', value: '3-6-months' },
+  { label: '6+ weeks / future batch', value: '6-plus-months' },
   { label: 'Just exploring', value: 'not-sure' },
 ]
 
-const STEP_LABELS = ['Your project', 'Scope & budget', 'Contact details']
+function normalizeBhk(raw?: string): string {
+  if (!raw) return '2BHK'
+  const trimmed = raw.trim()
+  const exact = BHK_OPTIONS.find((opt) => opt.value === trimmed || opt.label === trimmed)
+  if (exact) return exact.value
+  const lower = trimmed.toLowerCase()
+  if (lower.includes('100+') || lower.includes('month') || lower.includes('villa')) return 'Villa'
+  if (lower.includes('up to 5')) return '1BHK'
+  if (lower.includes('6–10') || lower.includes('6-10') || lower.includes('6 to 10')) return '2BHK'
+  if (lower.includes('11–25') || lower.includes('11-25') || lower.includes('11 to 25')) return '3BHK'
+  if (lower.includes('25+')) return '4BHK'
+  if (lower.includes('10+')) return '3BHK'
+  return '2BHK'
+}
+
+const STEP_LABELS = ['Your job', 'Scope & order value', 'Contact details']
 
 type LeadErrorField = 'name' | 'phone' | 'email' | 'city' | 'consent'
 
@@ -142,7 +165,7 @@ export function LeadForm({
   source,
   packageInterest,
   interestLabel,
-  defaultCity = '',
+  defaultCity = 'Nagercoil',
   defaultBhk = '',
   variant = 'full',
   snapshot,
@@ -164,7 +187,7 @@ export function LeadForm({
   const [values, setValues] = useState<Values>({
     city: defaultCity,
     projectType: 'apartment',
-    bhk: defaultBhk || '2BHK',
+    bhk: normalizeBhk(defaultBhk),
     budget: '',
     timeline: '',
     message: '',
@@ -324,7 +347,7 @@ export function LeadForm({
     setValues({
       city: defaultCity,
       projectType: 'apartment',
-      bhk: defaultBhk || '2BHK',
+      bhk: normalizeBhk(defaultBhk),
       budget: '',
       timeline: '',
       message: '',
@@ -338,20 +361,20 @@ export function LeadForm({
 
   /* ------------------------------ success ------------------------------ */
   if (result) {
-    const waMessage = `Hi Gracewood Industry, I just submitted an enquiry (${result.reference})${
+    const waMessage = `Hi Gracewood Industry, I just submitted a cut-list enquiry (${result.reference})${
       interestLabel ? ` about ${interestLabel}` : ''
     }. Please share the next steps.`
     return (
       <div id={id} className={cn('rounded-card border border-line bg-card p-6 text-center md:p-8', className)} role="status" aria-live="polite">
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#f5eaf5]">
-          <CheckCircle2 className="size-8 text-[#814882]" aria-hidden="true" />
+        <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#efe6d8]">
+          <CheckCircle2 className="size-8 text-[#1f3d30]" aria-hidden="true" />
         </span>
         <h3 ref={successRef} tabIndex={-1} className="mt-4 font-display text-2xl text-ink outline-none">Thank you, {values.name.split(' ')[0] || 'there'}!</h3>
         <p className="mt-2 text-sm text-body">
-          Your enquiry is in. Reference <strong className="text-ink">{result.reference}</strong>.
+          We received your cut-list enquiry. Reference <strong className="text-ink">{result.reference}</strong>.
         </p>
         <p className="mx-auto mt-3 max-w-sm text-sm text-body">
-          A Gracewood design consultant will call or WhatsApp you within <strong className="text-evergreen">{slaMinutes} minutes</strong> during business hours.
+          Our job-work team will call or WhatsApp you within <strong className="text-evergreen">{slaMinutes} minutes</strong> during business hours.
         </p>
         <div className="mt-6 flex flex-col gap-2.5 min-[576px]:flex-row min-[576px]:justify-center">
           <a
@@ -465,20 +488,20 @@ export function LeadForm({
                 aria-describedby={describedBy('city')}
               />
             </Field>
-            <Field label="What kind of property is it?" htmlFor={fid('project-type')}>
+            <Field label="What do you need machined?" htmlFor={fid('project-type')}>
               <ChipGroup
                 options={PROJECT_TYPES}
                 value={values.projectType}
                 onChange={(v) => set('projectType', v)}
-                ariaLabel="Property type"
+                ariaLabel="What do you need machined?"
               />
             </Field>
-            <Field label="Home size" htmlFor={fid('bhk')}>
+            <Field label="Job size / batch" htmlFor={fid('bhk')}>
               <ChipGroup
-                options={BHK_OPTIONS.map((b) => ({ label: b, value: b }))}
+                options={BHK_OPTIONS}
                 value={values.bhk}
                 onChange={(v) => set('bhk', v)}
-                ariaLabel="Home size"
+                ariaLabel="Job size / batch"
               />
             </Field>
           </div>
@@ -486,19 +509,19 @@ export function LeadForm({
 
         {!isCompact && step === 1 ? (
           <div className="grid gap-5">
-            <Field label="Approximate budget" htmlFor={fid('budget')}>
-              <ChipGroup options={BUDGET_OPTIONS} value={values.budget} onChange={(v) => set('budget', v)} ariaLabel="Budget" />
+            <Field label="Order value band" htmlFor={fid('budget')}>
+              <ChipGroup options={BUDGET_OPTIONS} value={values.budget} onChange={(v) => set('budget', v)} ariaLabel="Order value band" />
             </Field>
-            <Field label="When would you like to start?" htmlFor={fid('timeline')}>
-              <ChipGroup options={TIMELINE_OPTIONS} value={values.timeline} onChange={(v) => set('timeline', v)} ariaLabel="Timeline" />
+            <Field label="When do you need it?" htmlFor={fid('timeline')}>
+              <ChipGroup options={TIMELINE_OPTIONS} value={values.timeline} onChange={(v) => set('timeline', v)} ariaLabel="When do you need it?" />
             </Field>
-            <Field label="Anything specific we should know?" htmlFor={fid('message')} hint="Optional">
+            <Field label="Cut-list, board and finish notes" htmlFor={fid('message')} hint="Optional">
               <textarea
                 id={fid('message')}
                 name="message"
                 rows={3}
                 className={cn(inputCls, 'h-auto py-3')}
-                placeholder="Rooms you want to focus on, style you like, possession date…"
+                placeholder="Sheet count, board grade (MR / BWR / BWP), laminate or veneer, edge tape, hinge-boring notes…"
                 value={values.message}
                 onChange={(e) => set('message', e.target.value)}
               />
@@ -538,7 +561,7 @@ export function LeadForm({
                 aria-describedby={describedBy('phone')}
               />
             </Field>
-            <Field label="Email" htmlFor={fid('email')} hint="Optional: for your estimate copy" className="min-[576px]:col-span-2">
+            <Field label="Email" htmlFor={fid('email')} hint="Optional: for your quote copy" className="min-[576px]:col-span-2">
               <input
                 id={fid('email')}
                 name="email"
@@ -593,7 +616,7 @@ export function LeadForm({
         {isCompact ? (
           <div className="mt-6 flex flex-col gap-4">
             <p className="flex items-start gap-1.5 text-xs text-muted">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
               <span>Reply within {slaMinutes} min during business hours</span>
             </p>
             <button type="submit" disabled={submitting} className={DL_SUBMIT_FULL_CLASS}>
@@ -610,7 +633,7 @@ export function LeadForm({
             </div>
             <button type="submit" disabled={submitting} className={DL_SUBMIT_FULL_CLASS}>
               {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
-              {submitting ? 'Sending…' : submitLabel || 'Get my free estimate'}
+              {submitting ? 'Sending…' : submitLabel || 'Get my quote'}
             </button>
           </div>
         ) : (
@@ -621,8 +644,8 @@ export function LeadForm({
               </Button>
             ) : (
               <p className="flex items-start gap-1.5 text-xs text-muted">
-                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#814882]" aria-hidden="true" />
-                <span>Free · No obligation · Reply within {slaMinutes} min</span>
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                <span>No obligation · Reply within {slaMinutes} min</span>
               </p>
             )}
             <Button type="button" variant="primary" size="lg" onClick={next} className="w-full min-[576px]:w-auto">
@@ -656,7 +679,7 @@ function Field({
     <div className={className}>
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
         <label htmlFor={htmlFor} className="text-sm font-medium text-ink">
-          {label} {required ? <span className="text-[#814882]">*</span> : null}
+          {label} {required ? <span className="text-[#1f3d30]">*</span> : null}
         </label>
         {hint ? <span className="text-xs text-muted">{hint}</span> : null}
       </div>

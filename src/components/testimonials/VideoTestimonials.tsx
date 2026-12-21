@@ -56,12 +56,12 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
           {/* Heading + count */}
           <div className="mb-[26px] text-center min-[992px]:mb-[38px]">
             <h2 className="text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:font-normal min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
-              <span className="min-[576px]:font-bold">FACTORY REELS &amp; WORKSHOP CLIPS |</span> Gracewood in Motion
+              <span className="min-[576px]:font-bold">FACTORY REELS &amp; SHOP-FLOOR CLIPS |</span> Gracewood in Motion
             </h2>
-            <p className="mt-[5px] text-center text-[16px] leading-[normal] text-[#814882] min-[992px]:mt-[8px] min-[992px]:text-[18px]">
+            <p className="mt-[5px] text-center text-[16px] leading-[normal] text-[#1f3d30] min-[992px]:mt-[8px] min-[992px]:text-[18px]">
               {count === 1
-                ? '( 1 video · factory reels & workshop clips )'
-                : `( ${count} videos · factory reels & workshop clips )`}
+                ? '(1 video · factory reels & shop-floor clips)'
+                : `(${count} videos · factory reels & shop-floor clips)`}
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
               type="button"
               onClick={() => setPlaying(active)}
               aria-label={`Play video: ${active.title}`}
-              className="group relative block h-[175px] w-full overflow-hidden bg-[#2b172c] min-[576px]:h-[280px] min-[768px]:h-[340px] min-[992px]:h-[420px] min-[1200px]:h-[480px] min-[1441px]:h-[560px]"
+              className="group relative block h-[175px] w-full overflow-hidden bg-[#2a1e16] min-[576px]:h-[280px] min-[768px]:h-[340px] min-[992px]:h-[420px] min-[1200px]:h-[480px] min-[1441px]:h-[560px]"
             >
               {active.posterUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -81,10 +81,10 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
                   className="absolute inset-0 size-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.03]"
                 />
               ) : (
-                <span className="absolute inset-0 bg-gradient-to-br from-[#3b203c] via-[#814882] to-[#2b172c]" aria-hidden="true" />
+                <span className="absolute inset-0 bg-gradient-to-br from-[#3b203c] via-[#1f3d30] to-[#2a1e16]" aria-hidden="true" />
               )}
               <span
-                className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#814882] shadow-[0_8px_28px_rgba(0,0,0,0.35)] opacity-0 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100 md:size-[64px]"
+                className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#1f3d30] shadow-[0_8px_28px_rgba(0,0,0,0.35)] opacity-0 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100 md:size-[64px]"
                 aria-hidden="true"
               >
                 <Play className="ml-1 size-5 fill-current md:size-6" />
@@ -96,7 +96,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
                   type="button"
                   onClick={() => step(-1)}
                   aria-label="Previous video"
-                  className="absolute left-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#814882] shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#814882] hover:text-white md:left-5 md:size-12"
+                  className="absolute left-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#1f3d30] shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#1f3d30] hover:text-white md:left-5 md:size-12"
                 >
                   <ChevronLeft className="size-5" aria-hidden="true" />
                 </button>
@@ -104,7 +104,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
                   type="button"
                   onClick={() => step(1)}
                   aria-label="Next video"
-                  className="absolute right-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#814882] shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#814882] hover:text-white md:right-5 md:size-12"
+                  className="absolute right-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#1f3d30] shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#1f3d30] hover:text-white md:right-5 md:size-12"
                 >
                   <ChevronRight className="size-5" aria-hidden="true" />
                 </button>
@@ -128,7 +128,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
                       onClick={() => setActiveIndex(i)}
                       aria-label={`Show video: ${v.title}`}
                       aria-pressed={isActive}
-                      className="group relative block h-full w-full overflow-hidden bg-[#2b172c]"
+                      className="group relative block h-full w-full overflow-hidden bg-[#2a1e16]"
                     >
                       {v.posterUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -160,7 +160,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
           <div className="mt-[22px] flex justify-center min-[992px]:mt-11">
             <Link
               href="/videos"
-              className="inline-flex items-center gap-2 pr-4 text-[15px] leading-none text-[#814882] transition-colors duration-300 hover:text-[#fcc524] min-[992px]:text-[18px]"
+              className="inline-flex items-center gap-2 pr-4 text-[15px] leading-none text-[#1f3d30] transition-colors duration-300 hover:text-[#d9a441] min-[992px]:text-[18px]"
             >
               <span>View More Videos</span>
               <ChevronRight className="size-[13px] shrink-0" aria-hidden="true" strokeWidth={2} />
@@ -171,7 +171,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
 
       {playing ? (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#170d18]/95 p-4 backdrop-blur-sm md:p-8"
+          className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#1b1611]/95 p-4 backdrop-blur-sm md:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={playing.title}

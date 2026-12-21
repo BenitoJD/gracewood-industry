@@ -1,0 +1,286 @@
+import type { Payload } from 'payload'
+import { generateArticle, generatePlan } from './generate'
+import { createImageService } from './images'
+import { resolveLlmConfig, createLlmClient, llmModelFromEnv } from './llm'
+import { createMockServices } from './mock'
+import { buildLexicalContent } from './lexical'
+import { isSafeHttpUrl, createResearchService } from './research'
+import { countWordsInBlocks, slugifyTitle } from './schema'
+import { createPayloadAgentStore } from './store'
+import { formatLocalDate, startOfDayInTimeZone } from './time'
+import type {
+  AgentEnv,
+  AgentRunRecord,
+  AgentServices,
+  AgentStore,
+  AiSource,
+  DailyAgentResult,
+  SourcedImage,
+} from './types'
+
+export type RunDailyAgentOptions = {
+  /** Override persistence (tests). */
+  store?: AgentStore
+  /** Override LLM / research / image services (tests, mock runs). */
+  services?: AgentServices
+  /** Existing Payload instance for the default store (CLI script). */
+  payload?: Payload
+  env?: AgentEnv
+  /** Fixed clock for tests. */
+  now?: Date
+  /** Allow a second draft on the same day. */
+  force?: boolean
+  /** Hermetic mock mode (no network, no LLM key needed). */
+  mock?: boolean
+}
+
+function isTruthy(value: string | undefined): boolean {
+  return Boolean(value && ['1', 'true', 'yes', 'on'].includes(value.toLowerCase()))
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
+async function createProductionServices(env: AgentEnv, store: AgentStore): Promise<AgentServices> {
+  let settings = null
+  if (store.getAgentSettings) {
+    try {
+      settings = await store.getAgentSettings()
+    } catch (error) {
+      console.warn('[agent:daily] could not read admin agent settings, using env config:', errorMessage(error))
+    }
+  }
+  const llmConfig = resolveLlmConfig(settings, env)
+  return {
+    llm: createLlmClient(llmConfig),
+    research: createResearchService(env),
+    images: createImageService(env),
+    model: llmConfig.model,
+  }
+}
+
+export function formatImageCaption(baseCaption: string, image: SourcedImage): string {
+  const base = baseCaption.trim()
+  const credit = [image.credit, image.license ? `(${image.license})` : ''].filter(Boolean).join(' ').trim()
+  if (!credit) return base
+  return base ? `${base} Photo: ${credit}.` : `Photo: ${credit}.`
+}
+
+async function logRunSafe(store: AgentStore, run: AgentRunRecord): Promise<void> {
+  try {
+    await store.logRun(run)
+  } catch (error) {
+    console.error('[agent:daily] failed to write agent run log:', errorMessage(error))
+  }
+}
+
+async function uniqueSlug(store: AgentStore, desired: string): Promise<string> {
+  const base = slugifyTitle(desired)
+  let candidate = base
+  for (let n = 2; n <= 50; n++) {
+    if (!(await store.slugExists(candidate))) return candidate
+    const suffix = `-${n}`
+    candidate = `${base.slice(0, Math.max(1, 70 - suffix.length))}${suffix}`
+  }
+  return `${base.slice(0, 55)}-${Date.now().toString(36)}`
+}
+
+/**
+ * Daily content agent pipeline:
+ * research the web → plan a trade-focused topic → write a workshop-grounded article →
+ * source licensed images → build Lexical content with our content blocks →
+ * save an unpublished draft (aiGenerated = true) for admin review + log the run.
+ */
+export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise<DailyAgentResult> {
+  const env = options.env ?? process.env
+  const mock = options.mock ?? isTruthy(env.AGENT_MOCK)
+  const timezone = env.AGENT_TIMEZONE || 'Asia/Kolkata'
+  const now = options.now ? new Date(options.now) : new Date()
+  const startedAt = now
+  const store = options.store ?? createPayloadAgentStore(options.payload)
+  const adminBase = (env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
+  let modelForLog = options.services?.model ?? (mock ? 'mock' : llmModelFromEnv(env))
+
+  try {
+    if (!options.force) {
+      const dayStart = startOfDayInTimeZone(now, timezone)
+      const existing = await store.findAiDraftSince(dayStart)
+      if (existing) {
+        await logRunSafe(store, {
+          status: 'skipped',
+          startedAt,
+          finishedAt: new Date(),
+          topic: 'Skipped: AI draft already created today',
+          model: 'skipped',
+          postId: existing.id,
+          summary: `A draft created today already exists (#${existing.id}${existing.title ? `: ${existing.title}` : ''}).`,
+        })
+        return {
+          status: 'skipped',
+          reason: 'already-created-today',
+          postId: existing.id,
+          title: existing.title ?? undefined,
+        }
+      }
+    }
+
+    const services =
+      options.services ?? (mock ? createMockServices() : await createProductionServices(env, store))
+    modelForLog = services.model
+    const today = formatLocalDate(now, timezone)
+
+    const [existingTitles, categories] = await Promise.all([
+      store.findExistingTitles(40),
+      store.listCategories(),
+    ])
+    const research = await services.research.collect({ existingTitles })
+    if (!research.signals.length) throw new Error('Web research returned no usable trend signals')
+
+    const plan = await generatePlan(services.llm, { research, existingTitles, categories, today })
+
+    const signalUrls = new Set(research.signals.map((signal) => signal.url))
+    let chosenUrls = plan.sourceUrls.filter((url) => isSafeHttpUrl(url) && signalUrls.has(url))
+    if (!chosenUrls.length) chosenUrls = research.signals.slice(0, 3).map((signal) => signal.url)
+    chosenUrls = Array.from(new Set(chosenUrls)).slice(0, 6)
+    const chosenSet = new Set(chosenUrls)
+    const chosenSignals = research.signals.filter((signal) => chosenSet.has(signal.url))
+    const chosenArticles = research.articles.filter((article) => chosenSet.has(article.url))
+
+    const article = await generateArticle(services.llm, {
+      plan,
+      today,
+      research,
+      sources: { signals: chosenSignals, articles: chosenArticles },
+      categories,
+    })
+
+    const title = article.title.trim()
+    const slug = await uniqueSlug(store, article.slug || title)
+
+    const categorySlug = (article.categorySlug || '').trim().toLowerCase()
+    const category =
+      categories.find((item) => item.slug.toLowerCase() === categorySlug) ??
+      categories.find((item) => item.slug.toLowerCase() === plan.keywords[0]?.toLowerCase()) ??
+      categories[0] ??
+      null
+    const authorId = await store.findOrCreateAuthor()
+
+    const sourceMap = new Map<string, AiSource>()
+    for (const signal of chosenSignals) {
+      sourceMap.set(signal.url, { title: signal.title, url: signal.url, publisher: signal.source })
+    }
+    for (const url of article.sourceUrls) {
+      if (isSafeHttpUrl(url) && signalUrls.has(url) && !sourceMap.has(url)) {
+        const signal = research.signals.find((item) => item.url === url)
+        sourceMap.set(url, { title: signal?.title, url, publisher: signal?.source })
+      }
+    }
+    const aiSources = Array.from(sourceMap.values()).slice(0, 8)
+
+    const warnings: string[] = []
+    let heroImageId: number | null = null
+    let heroImage: SourcedImage | null = null
+    let inlineImageId: number | null = null
+    let inlineImage: SourcedImage | null = null
+
+    const heroQuery = article.heroImageQuery?.trim() || plan.imageQueries[0] || `${plan.topic} CNC panel processing`
+    try {
+      heroImage = await services.images.findImage({
+        query: heroQuery,
+        alt: `${plan.topic} CNC job work`,
+        caption: title,
+      })
+      if (heroImage) {
+        const media = await store.createMedia(heroImage)
+        if (media?.id) heroImageId = media.id
+        else warnings.push('hero image could not be saved to Media')
+      }
+    } catch (error) {
+      warnings.push(`hero image failed: ${errorMessage(error)}`)
+    }
+
+    const inlineQuery = article.inlineImageQuery?.trim() || plan.imageQueries[1] || `${plan.topic} panel detail`
+    try {
+      inlineImage = await services.images.findImage({
+        query: inlineQuery,
+        alt: article.inlineImageCaption || `${plan.topic} panel detail`,
+        caption: article.inlineImageCaption || title,
+        excludeUrls: heroImage ? [heroImage.sourceUrl] : [],
+      })
+      if (inlineImage) {
+        const media = await store.createMedia(inlineImage)
+        if (media?.id) inlineImageId = media.id
+        else warnings.push('inline image could not be saved to Media')
+      }
+    } catch (error) {
+      warnings.push(`inline image failed: ${errorMessage(error)}`)
+    }
+
+    const lexicalContent = buildLexicalContent(
+      article.blocks,
+      inlineImageId && inlineImage
+        ? {
+            mediaId: inlineImageId,
+            altText: inlineImage.alt,
+            caption: formatImageCaption(article.inlineImageCaption || 'A closer look at the machined panel.', inlineImage),
+            insertAfter: 2,
+          }
+        : undefined,
+    )
+    const readTimeMinutes = Math.max(1, Math.round(countWordsInBlocks(article.blocks) / 200))
+
+    const draft = await store.createDraft({
+      title,
+      slug,
+      excerpt: article.excerpt,
+      quickAnswer: article.quickAnswer,
+      keyTakeaways: article.keyTakeaways,
+      categoryId: category?.id ?? null,
+      authorId,
+      heroImageId,
+      content: lexicalContent,
+      publishedAt: now,
+      readTimeMinutes,
+      seoTitle: article.seoTitle || title.slice(0, 60),
+      seoDescription: article.seoDescription || article.excerpt.slice(0, 155),
+      aiSources,
+    })
+
+    const imagesCount = Number(Boolean(heroImageId)) + Number(Boolean(inlineImageId))
+    const summary = `Draft "${title}" created with ${imagesCount} image(s) and ${aiSources.length} source(s).${
+      warnings.length ? ` Warnings: ${warnings.join('; ')}` : ''
+    } Review and publish from Blog Posts.`
+    await logRunSafe(store, {
+      status: 'success',
+      startedAt,
+      finishedAt: new Date(),
+      topic: plan.topic,
+      model: services.model,
+      postId: draft.id,
+      summary,
+    })
+
+    return {
+      status: 'created',
+      postId: draft.id,
+      title,
+      slug,
+      adminUrl: `${adminBase}/admin/collections/blog-posts/${draft.id}`,
+      publicUrl: `${adminBase}/blog/${slug}`,
+      topic: plan.topic,
+      sources: aiSources.length,
+      images: imagesCount,
+    }
+  } catch (error) {
+    await logRunSafe(store, {
+      status: 'failed',
+      startedAt,
+      finishedAt: new Date(),
+      topic: 'Daily agent run failed',
+      model: modelForLog,
+      error: errorMessage(error).slice(0, 900),
+    })
+    throw error
+  }
+}

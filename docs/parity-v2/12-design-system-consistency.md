@@ -1,8 +1,8 @@
-# 12 — Global Design System & Cross-Page Consistency Audit (v2)
+# 12 - Global Design System & Cross-Page Consistency Audit (v2)
 
 **Date:** 2026-12-19
-**Sites:** D'LIFE — https://dlifeinteriors.com (live) · Gracewood — http://localhost:3000 (live dev server, current working tree)
-**Type:** Deep independent audit — **analysis only, no source files modified.**
+**Sites:** D'LIFE - https://dlifeinteriors.com (live) · Gracewood - http://localhost:3000 (live dev server, current working tree)
+**Type:** Deep independent audit - **analysis only, no source files modified.**
 **Viewports:** 1440×900 and 390×844 for every Gracewood route; D'LIFE probed at 1440×900 and 390×844 (14 inner pages + 3 product/blog templates + live modals/cards/containers).
 
 **Method / evidence (all under `/tmp/audit2/design/`)**
@@ -16,24 +16,24 @@
 
 ## 0. Executive summary
 
-**Verdict: the D'LIFE design language is present at the base layer (container, linez heading, banner caption, main purple button, body copy), but it is re-implemented page-by-page on top of it. Measured live, the site renders 67 distinct H1–H3 styles at 1440, 59 distinct section-padding pairs (43 of them one-offs), 40 distinct text colours and four incompatible modal implementations. There is no single typography, spacing, button, card or modal contract — only conventions that most pages happen to follow.**
+**Verdict: the D'LIFE design language is present at the base layer (container, linez heading, banner caption, main purple button, body copy), but it is re-implemented page-by-page on top of it. Measured live, the site renders 67 distinct H1–H3 styles at 1440, 59 distinct section-padding pairs (43 of them one-offs), 40 distinct text colours and four incompatible modal implementations. There is no single typography, spacing, button, card or modal contract - only conventions that most pages happen to follow.**
 
 What already matches D'LIFE well (verified live):
-- **Container**: `.container-page` = 60px gutters / 1320 content at 1440, 20px gutters at 390, max 1440 / 1640 — identical to D'LIFE `.container` (measured 60px @1440, 20px @390). All 30 container-based routes use it consistently; no horizontal overflow on any of the 68 loads.
-- **Linez heading** (`.dl-line-heading`): 34/38 w400 centered black on a hairline at 1440; 22/28 w700 at 390 — matches D'LIFE `.HeadingSec.linez`.
-- **Banner caption** (`.dl-banner-title`): 52/56 w500 + block `em` 300 on desktop, 26/32 w500 on mobile, `text-shadow:0 1px 3px rgba(0,0,0,.5)`, 2px white underline on the first line, bottom caption — matches D'LIFE `#InnerBanner .caption`. Desktop banner 503px matches.
-- **Primary button** (`.dl-btn-main`): 45px / radius 8 / 13px 500 / 1px #814882 border / sweep #996c9a 0.6s; 38px / r5 / 12px below 468px — matches D'LIFE `.MainBtn`.
-- **Body copy**: 16px/26px justified #4c4c4c is the dominant editorial paragraph (70 sampled paragraphs) — matches D'LIFE.
+- **Container**: `.container-page` = 60px gutters / 1320 content at 1440, 20px gutters at 390, max 1440 / 1640 - identical to D'LIFE `.container` (measured 60px @1440, 20px @390). All 30 container-based routes use it consistently; no horizontal overflow on any of the 68 loads.
+- **Linez heading** (`.dl-line-heading`): 34/38 w400 centered black on a hairline at 1440; 22/28 w700 at 390 - matches D'LIFE `.HeadingSec.linez`.
+- **Banner caption** (`.dl-banner-title`): 52/56 w500 + block `em` 300 on desktop, 26/32 w500 on mobile, `text-shadow:0 1px 3px rgba(0,0,0,.5)`, 2px white underline on the first line, bottom caption - matches D'LIFE `#InnerBanner .caption`. Desktop banner 503px matches.
+- **Primary button** (`.dl-btn-main`): 45px / radius 8 / 13px 500 / 1px #814882 border / sweep #996c9a 0.6s; 38px / r5 / 12px below 468px - matches D'LIFE `.MainBtn`.
+- **Body copy**: 16px/26px justified #4c4c4c is the dominant editorial paragraph (70 sampled paragraphs) - matches D'LIFE.
 
 What is broken / inconsistent (ranked; full list in §13):
 1. **Modals are four incompatible products** (all live React implementations, none fully matching D'LIFE): panel widths 450 vs 500 at 1440; backdrops `rgba(54,54,54,.8)` vs `bg-black/70`; z-index 1050 vs 120 vs 130; field radius 4px vs 5px and borders `#ced4da` / `#d6d6d6` / `#707070`; submit 45px full-width vs 140px centred vs 38px mobile; one full-bleed mobile sheet vs D'LIFE's 374px inset card; sentence-case vs uppercase titles; purple success icon vs green. Two implementations of the same enquiry modal and two `EnquiryButton`s exist in parallel (`src/components/dl/` and `src/components/services/Enquiry.tsx`).
-2. **Eyebrows — explicitly non-D'LIFE — are still live on 10 route templates** in three different styles (hero 11px/12px uppercase 0.22em white/80; `.eyebrow` 12px 600 1.92px purple; `.eyebrow` brass on purple CtaBand). D'LIFE has zero eyebrows on the 14 inner pages probed.
+2. **Eyebrows - explicitly non-D'LIFE - are still live on 10 route templates** in three different styles (hero 11px/12px uppercase 0.22em white/80; `.eyebrow` 12px 600 1.92px purple; `.eyebrow` brass on purple CtaBand). D'LIFE has zero eyebrows on the 14 inner pages probed.
 3. **Heading system drift**: 67 distinct H1–H3 styles at 1440. `CRAFT / SIGNATURE` is 35px **w900** purple uppercase on `/offers` and `/offers/signature`, 35px w900 **black** on `/`, 24px w500 on `/blog` and `/locations/*`; CtaBand headings are 36.8px w400 uppercase; services/products H2 are 32px vs 34px elsewhere; product-type cards are 30/36 w700. 25% of H1–H3 at 1440 (63/252, 13 routes) are CSS-uppercased; D'LIFE headings are typed-case, 34/38 w400.
 4. **Button system fragmentation**: yellow (`brass` #fcc524) is the Submit button in every `LeadForm` (offers/contact/locations/showrooms/estimate/quiz/search) while D'LIFE submits are purple; 11+ `.dl-btn-main` links have lost the hover sweep; product-model CTAs are 38px/r5 while the CTA directly below is 45px/r8; `Button` `sm/md/lg` ignores the D'LIFE ≥1681 50px/18px step and `lg === md`.
-5. **Section rhythm chaos**: 59 distinct padding pairs at 1440 (43 used once), 50 at 390 — including 22/56, 76/18, 45/30, 30/45, 35/40 one-offs. D'LIFE clusters at 60–90 desktop / 35–55 mobile.
+5. **Section rhythm chaos**: 59 distinct padding pairs at 1440 (43 used once), 50 at 390 - including 22/56, 76/18, 45/30, 30/45, 35/40 one-offs. D'LIFE clusters at 60–90 desktop / 35–55 mobile.
 6. **Mobile banner heights are split**: default `PageHero` is 540px at 390 (620 from 468px) while D'LIFE inner banners are 679px; `/offers`, `/products`, `/products/kitchen`, `/blog`, `/faq`, `/careers/[slug]` are 679px, so the site jumps between 540 and 679 page-to-page.
 7. **Free Estimate rail tab overlaps content**: the 165px tab sits over the last ~105px of the 1320 container (verified covering legal copy on `/privacy-policy`, the heading rule on `/about`, the product price card, and the hero paragraph on `/estimate` at 390). D'LIFE's rail has the same geometry but its content leaves room; ours does not.
-8. **Focus indicator invisible on brand-purple surfaces**: the single global `:focus-visible` ring is 2px `#814882`; on the `#814882` CtaBand the boxed submit button's ring resolves to `rgb(129,72,130) solid 2px` on `rgb(129,72,130)` — no visible focus.
+8. **Focus indicator invisible on brand-purple surfaces**: the single global `:focus-visible` ring is 2px `#814882`; on the `#814882` CtaBand the boxed submit button's ring resolves to `rgb(129,72,130) solid 2px` on `rgb(129,72,130)` - no visible focus.
 9. **Legacy "Warm Modernist" remnants**: cream/beige panels (`#f8f0e7`, `#f4f2ee`, `#dfd4bd`), `#f7eff7`, brass eyebrows/icons/stars/progress bar, `success` green `#198754` on form success states, plus misnamed tokens (`evergreen` = purple, `brass-dark` = purple, `brass-light` = same yellow as `brass`, `dark` = same as `body`) and ~10 dead CSS/legacy components (`Cards.tsx` exports unused, `.dl-heading*`, `.text-display-xl/lg`, `.dl-outline-btn`, `SectionHeading` used once).
 10. **`/referrals` is a separate microsite** (Cormorant Garamond 92px gradient H1, gold `#ffb914` 9999px-radius pill buttons, 45px/600 uppercase H2s, 971/1223px container) mirroring D'LIFE's off-brand Platinum Membership landing, and `/thank-you` is another one-off palette (`#2c2a31`, `#51545a`, uppercase headings). Neither consumes site tokens.
 
@@ -55,7 +55,7 @@ What is broken / inconsistent (ranked; full list in §13):
 | Enquiry modal `#freeestimate` | 1440: dialog **450px**, radius 10, white, **no shadow**; backdrop rgba(54,54,54,.8) z1050; header pt24/pb18 margin 0 40 border-b 1px #ccc; title **20/30 w500** (text typed uppercase); body pad 25/40/40; subtitle 16/26 justified black; inputs **50px / r5 / 1px #707070 / 15px / pl20**; submit **full-width 45px/r8/15px 500**; close 20px icon. 390: dialog **374px (8px margins)**, inputs 13px r5, submit **full-width 38px/r5/12px**, subtitle 15/22, title 19/28.5. | live `dlife-modal.mjs` |
 | Breadcrumb | Below banner on product/category pages only, 16px: purple "D'LIFE" link › grey separator › dark current ("D'LIFE > Kitchen"). None in any hero (14 pages checked). | `dlife-kitchen-1440.png` |
 | Links | `a { text-decoration: none; transition: all .3s }`, purple #814882; hover **#fcc524** (legal, footer, testimonials). | `/tmp/dlife-all.css` |
-| Yellow #fcc524 | Accent only (hero badge, select-option hover, link hover, a few price/label accents) — **not** a submit-button fill. | CSS grep |
+| Yellow #fcc524 | Accent only (hero badge, select-option hover, link hover, a few price/label accents) - **not** a submit-button fill. | CSS grep |
 | Eyebrow | None. | 14-page probe |
 
 ---
@@ -64,11 +64,11 @@ What is broken / inconsistent (ranked; full list in §13):
 
 | Route | Container in `main` | Verdict |
 |---|---|---|
-| 30 routes | `.container-page` — 1320 content @1440 (60px gutters), 20px gutters @390 | ✅ matches D'LIFE |
-| `/faq` | custom `max-w-[1275px] px-5` (`faq/page.tsx:44`) → content starts at x=102.5 | Deliberate D'LIFE FAQ clone (D'LIFE FAQ content also starts ~x=104) — keep, but document as exception |
+| 30 routes | `.container-page` - 1320 content @1440 (60px gutters), 20px gutters @390 | ✅ matches D'LIFE |
+| `/faq` | custom `max-w-[1275px] px-5` (`faq/page.tsx:44`) → content starts at x=102.5 | Deliberate D'LIFE FAQ clone (D'LIFE FAQ content also starts ~x=104) - keep, but document as exception |
 | `/products/*` product/type/model | `.container-page` + `BreadcrumbBar`; model page inner `max-w-[1200px]`-style block | ✅ |
 | `/offers/[slug]` | `.container-page` + inner `max-w-[1080px]` duo block (`offers/[slug]/page.tsx:80,106`) | ✅ intentional editorial width |
-| `/blog/[slug]` | `max-w-[1440px] px-0 lg:px-[60px]` (`blog/[slug]/page.tsx:84`) → at 390 the article card is edge-to-edge (`px-0`) while every other route uses 20px gutters | ⚠️ P2 — read side gutters |
+| `/blog/[slug]` | `max-w-[1440px] px-0 lg:px-[60px]` (`blog/[slug]/page.tsx:84`) → at 390 the article card is edge-to-edge (`px-0`) while every other route uses 20px gutters | ⚠️ P2 - read side gutters |
 | `/referrals` | own `mx-auto max-w-[971px] px-10 min-[1200px]:px-0 min-[1551px]:max-w-[1223px]` (`ReferralLanding.tsx:11`) | ⚠️ separate system (see §11) |
 | `/blog/home…`, `/thank-you` | article card `px-5`, card `max-w-[520px]` (`thank-you/page.tsx:25`) | ✅ |
 
@@ -80,11 +80,11 @@ No horizontal overflow on any audited route at 1440 or 390 (`scrollWidth === inn
 
 - **Measured non-banner sections**: 120 at 1440 with **59 distinct `padding-top/padding-bottom` pairs; 43 pairs occur exactly once**. At 390: 111 sections, **50 distinct pairs, 33 one-offs**.
 - **D'LIFE** inner sections run 48–86px top / 52–115px bottom at 1440, clustered 60–90 / 60–90 (e.g. company 68/64, 70/90, 80/72, 86/86; design-and-build 60/90; offers 60/85; custom-made 70/90; gallery 65/85; faq 75/60; careers 68/95; sitemap 70/90); mobile ≈ 35–55.
-- **Our most common pairs @1440**: `80/80` ×6, `70/90` ×5, `64/64` ×4, `90/100` ×3, `95/90` ×3, `75/90` ×2, `80/72` ×2, `75/60` ×2 — then one-offs: `/` (`55/35`, `35/40`, `45/30`, `30/45`, `105/120`, `90/100`, `75/90`), `/about` (`60/94`, `48/54`, `68/64`, `68/80`, `86/86`), `/locations/nagercoil` (`76/18`, `68/72`, `65/55`, `64/54`, `22/56`, `82/68`, `62/66`), `/showrooms/nagercoil` (`76/26`, `20/58`, `64/66`, `66/68`, `46/46`, `0/56`), `/contact` (`62/46`, `68/74`, `62/70`, `20/85`), `/products/kitchen` (`35/45`), `/products/kitchen/l-shape-kitchen` (`35/80`), `/offers/signature` (all `40/40` desktop, `32/32` mobile), `/careers` (`68/95` desktop, `48/50` mobile), `/blog` (`50/80` + `30/44` + `32/44` + `34/44` + `22/36`), `/terms`/`/privacy-policy` (`0/0` wrapper + inner `pb/pt`).
+- **Our most common pairs @1440**: `80/80` ×6, `70/90` ×5, `64/64` ×4, `90/100` ×3, `95/90` ×3, `75/90` ×2, `80/72` ×2, `75/60` ×2 - then one-offs: `/` (`55/35`, `35/40`, `45/30`, `30/45`, `105/120`, `90/100`, `75/90`), `/about` (`60/94`, `48/54`, `68/64`, `68/80`, `86/86`), `/locations/nagercoil` (`76/18`, `68/72`, `65/55`, `64/54`, `22/56`, `82/68`, `62/66`), `/showrooms/nagercoil` (`76/26`, `20/58`, `64/66`, `66/68`, `46/46`, `0/56`), `/contact` (`62/46`, `68/74`, `62/70`, `20/85`), `/products/kitchen` (`35/45`), `/products/kitchen/l-shape-kitchen` (`35/80`), `/offers/signature` (all `40/40` desktop, `32/32` mobile), `/careers` (`68/95` desktop, `48/50` mobile), `/blog` (`50/80` + `30/44` + `32/44` + `34/44` + `22/36`), `/terms`/`/privacy-policy` (`0/0` wrapper + inner `pb/pt`).
 - **Mobile** one-offs: `/` (`40/14`, `35/40`, `25/20`, `20/25`), `/about` (`0/45`, `38/0`), `/locations/nagercoil` (`42/16`, `14/34`), `/showrooms/nagercoil` (`42/18`, `12/34`), `/contact` (`35/30`).
 - Sources: mostly hand-written `pt-[Npx] pb-[Npx] min-[576px]:… min-[992px]:… min-[1441px]:…` strings per page (e.g. `offers/page.tsx` section class, `products/[room]/page.tsx`, `locations/[city]/page.tsx`, `showrooms/[slug]/page.tsx`), plus two competing abstractions: `Section` (`src/components/ui/Section.tsx:11-27`, `py-12 md:py-20`, used 15×) and raw utility classes.
-- **Backgrounds @1440**: white ×76, `#f8f8f8` ×32, transparent ×6, `#814882` ×4 (CtaBand on `/offers`, `/estimate`, `/style-quiz`, `/search`), `#f6f6f6` / `#fefefe` ×1 each (`/referrals`). `Section` supports `tone="dark"` (`bg-[#4c4c4c]`) and `tone="white"` — both never used. No section uses a dark/deep-purple band (`#2b172c` only appears as banner/overlay/card-image background).
-- **Target**: replace per-page paddings with 3 section-rhythm tokens matching D'LIFE clusters — `section-sm` 48/48 (mobile 32/32), `section-md` 64/64 (mobile 40/40), `section-lg` 80/80 (mobile 48/48), optional `section-band` 60/90 desktop. Keep intentional full-bleed/0 wrappers documented. Add `Section` tones actually needed (`white | sand | purple`) and delete unused tones.
+- **Backgrounds @1440**: white ×76, `#f8f8f8` ×32, transparent ×6, `#814882` ×4 (CtaBand on `/offers`, `/estimate`, `/style-quiz`, `/search`), `#f6f6f6` / `#fefefe` ×1 each (`/referrals`). `Section` supports `tone="dark"` (`bg-[#4c4c4c]`) and `tone="white"` - both never used. No section uses a dark/deep-purple band (`#2b172c` only appears as banner/overlay/card-image background).
+- **Target**: replace per-page paddings with 3 section-rhythm tokens matching D'LIFE clusters - `section-sm` 48/48 (mobile 32/32), `section-md` 64/64 (mobile 40/40), `section-lg` 80/80 (mobile 48/48), optional `section-band` 60/90 desktop. Keep intentional full-bleed/0 wrappers documented. Add `Section` tones actually needed (`white | sand | purple`) and delete unused tones.
 
 ---
 
@@ -103,11 +103,11 @@ Consistent where `PageHero` is used: 52/56 w500 → mobile 26/32 w500; `em` = bl
   - Hero eyebrow (`text-[11px] md:text-[12px] uppercase tracking-[0.22em] text-white/80`): `/estimate`, `/style-quiz`, `/search`, `/careers/interior-design-consultant`, and any non-legal `CmsPage` (`CmsPage.tsx:58-59`).
   - In-banner breadcrumb (`Breadcrumbs tone="dark"` 12/13px): the same 4 templates (`estimate/page.tsx:89`, `style-quiz/page.tsx:41`, `search/page.tsx:48`, `careers/[slug]/page.tsx:72`).
   - Hero description under the title (`text-[14px] md:text-[15.5px] text-white/85`): `/estimate`, `/style-quiz`, `/search`, `CmsPage` non-legal. At 390 the `/estimate` caption block is 318px tall inside a 540px banner and collides with the mobile rail tab (`estimate-390.png`).
-- **Banner heights at 390**: `540px` for every default `PageHero` page (about, design-and-build, gallery, projects, contact, locations, showrooms, factory, services, testimonials, privacy, terms, sitemap, estimate, style-quiz, search) vs **679px** for `/offers`, `/products` (`OffersBanner.tsx:11`, `ProductBanner.tsx:53` `aspect-[428/745]`), `/products/kitchen`, `/blog`, `/faq`, `/careers/[slug]` (className `h-[679px] md:h-[503px]` at `faq/page.tsx:40`, `blog/page.tsx:53`, `blog/page/[page]/page.tsx:46`, `blog/category/[slug]/page.tsx:50`, `careers/[slug]/page.tsx:73`) and `163px` for `/careers` plain. D'LIFE = 679px. At 468–767px `PageHero` is 620px — a third value (`PageHero.tsx:74-76`).
-- `/about` uses `variant="imageOnly"` (no caption at all, `about/page.tsx:149`) — D'LIFE `/company/` has no caption either; parity OK, but note the same `/about` also has no page-title in the banner while its visible H1 is the in-body "WELCOME TO GRACEWOOD INDUSTRY".
-- `/gallery`, `/videos`, `/projects`, `/sitemap`, `/services`, `/design-and-build`, `/services/[slug]` use `titleTag="div"` and put the real `<h1>` on the first in-body `LineHeading` — fine for semantics, but the hero `div` visually reads like an H1 while the body H1 is 34/38; keep one H1 rule documented.
+- **Banner heights at 390**: `540px` for every default `PageHero` page (about, design-and-build, gallery, projects, contact, locations, showrooms, factory, services, testimonials, privacy, terms, sitemap, estimate, style-quiz, search) vs **679px** for `/offers`, `/products` (`OffersBanner.tsx:11`, `ProductBanner.tsx:53` `aspect-[428/745]`), `/products/kitchen`, `/blog`, `/faq`, `/careers/[slug]` (className `h-[679px] md:h-[503px]` at `faq/page.tsx:40`, `blog/page.tsx:53`, `blog/page/[page]/page.tsx:46`, `blog/category/[slug]/page.tsx:50`, `careers/[slug]/page.tsx:73`) and `163px` for `/careers` plain. D'LIFE = 679px. At 468–767px `PageHero` is 620px - a third value (`PageHero.tsx:74-76`).
+- `/about` uses `variant="imageOnly"` (no caption at all, `about/page.tsx:149`) - D'LIFE `/company/` has no caption either; parity OK, but note the same `/about` also has no page-title in the banner while its visible H1 is the in-body "WELCOME TO GRACEWOOD INDUSTRY".
+- `/gallery`, `/videos`, `/projects`, `/sitemap`, `/services`, `/design-and-build`, `/services/[slug]` use `titleTag="div"` and put the real `<h1>` on the first in-body `LineHeading` - fine for semantics, but the hero `div` visually reads like an H1 while the body H1 is 34/38; keep one H1 rule documented.
 
-### 4.3 In-body headings — canonical vs deviants (1440)
+### 4.3 In-body headings - canonical vs deviants (1440)
 
 **Canonical (matches D'LIFE)**
 | Use | Spec @1440 | Spec @390 | Where |
@@ -122,20 +122,20 @@ Consistent where `PageHero` is used: 52/56 w500 → mobile 26/32 w500; `em` = bl
 | Route | Element | Computed @1440 | Issue / target |
 |---|---|---|---|
 | `/offers`, `/offers/signature` | Package title "Craft", "Signature", "Signature Luxe" | **35/52.5 w900 uppercase #814882** (`OfferAnchorCard.tsx:36`, `PackageShowcase.tsx:46`) | Weight 900 + purple uppercase exists nowhere on D'LIFE; other pages show same titles as 24px/500. Make 22/26 w500 (package card) or 34/38 w400 heading; at most one accent style. |
-| `/` | Same package titles | 35/35 **w900 uppercase #000** (`page.tsx:319`) | Black 900 vs purple 900 on `/offers` — same object, two colours. Pick one (22–26px w500 or D'LIFE `PackgBox` text style). |
+| `/` | Same package titles | 35/35 **w900 uppercase #000** (`page.tsx:319`) | Black 900 vs purple 900 on `/offers` - same object, two colours. Pick one (22–26px w500 or D'LIFE `PackgBox` text style). |
 | `/offers`, `/estimate`, `/style-quiz`, `/search` | CtaBand H2 | **36.8/44.16 w400 uppercase white** (`CtaBand.tsx:30`, `.text-display-md` clamp) | 36.8px is not in the D'LIFE scale (34/38 or 40/45). Use 34/38 w400 (mobile 22/28) sentence/title case (drop `uppercase`). |
-| `/projects/palayamkottai…`, `/estimate`, `/search` | SectionHeading H2 | 36.8/44.16 w400 **uppercase** (`.text-display-md uppercase`, `Section.tsx:83`) | Same as above; SectionHeading is used once — remove or align. |
+| `/projects/palayamkottai…`, `/estimate`, `/search` | SectionHeading H2 | 36.8/44.16 w400 **uppercase** (`.text-display-md uppercase`, `Section.tsx:83`) | Same as above; SectionHeading is used once - remove or align. |
 | `/products/[room]` (kitchen) | Type card H3 "L-Shape Kitchen" | **30/36 w700** (was measured on /products/kitchen) | Other card titles are 20–24px w500; unify to 22/26 w500. |
-| `/products`, `/services`, `/services/[slug]`, `/factory` | Section H2 | **32/33.6 or 32/38.4 w400** | Should be 34/38 (D'LIFE `#custom-made` uses 34/38 for page H1 and 32/33.6 as an inner editorial size — acceptable only as an editorial sub-size; the page-level sections should use 34/38). |
+| `/products`, `/services`, `/services/[slug]`, `/factory` | Section H2 | **32/33.6 or 32/38.4 w400** | Should be 34/38 (D'LIFE `#custom-made` uses 34/38 for page H1 and 32/33.6 as an inner editorial size - acceptable only as an editorial sub-size; the page-level sections should use 34/38). |
 | `/videos` | H2 "Reels from the factory floor" | **26/26 w400 uppercase** left | 26px heading style exists nowhere else; H3 cards 14.5px/500 → lift to 18–20px/500 or 22px. |
 | `/blog` | Sidebar H2 "Search", "Categories", "Offer Package" | **22/20 w500** (`#191919`) | 1.0 line-height is below the 1.15–1.2 minimum and clashes with card titles 17/22 w500. |
 | `/locations/nagercoil` | Section H2 "100% Customized Interiors…" | **28/42 w400 uppercase** | 42px line-height on 28px; different from home's 28/36 uppercase. |
 | `/locations/nagercoil` | H3 "Gracewood Factory & Experience Centre" | 18/24 w500 uppercase centred purple | Other eyebrow-like card titles are 11–12px uppercase or 20px sentence. |
 | `/showrooms/nagercoil` | H2 "See the Machines…" 33/33.6 w400; H3 "What You'll Find" 20/24 w500 uppercase purple; H2 "Nearby Service Areas…" 26/30 w500 #292929 | four styles in one page | Consolidate to 34/38 H2 + 20/26 H3. |
-| `/offers` | Room list H3 "Foyer" | 22/26.4 w500 uppercase (matches D'LIFE `#offers h3` 22/33.6 w500) | OK — keep as the documented D'LIFE room label. |
-| `/about` | H2 "Just One Company for…" 34/38 #4c4c4c; H3 "Interior Design & Manufacturing" 28/33.6 #212529; H4s 37/38; huge poster words 57/50, 68/59, 66/59, 44px/66px | Poster words use `Impact` fallback (`POSTER_FONT`, about page) — off-system display face | Explicitly font-family `Impact, Arial Narrow` — not Roboto and not on D'LIFE. Rebuild poster as image/SVG or Roboto 900 caps. |
+| `/offers` | Room list H3 "Foyer" | 22/26.4 w500 uppercase (matches D'LIFE `#offers h3` 22/33.6 w500) | OK - keep as the documented D'LIFE room label. |
+| `/about` | H2 "Just One Company for…" 34/38 #4c4c4c; H3 "Interior Design & Manufacturing" 28/33.6 #212529; H4s 37/38; huge poster words 57/50, 68/59, 66/59, 44px/66px | Poster words use `Impact` fallback (`POSTER_FONT`, about page) - off-system display face | Explicitly font-family `Impact, Arial Narrow` - not Roboto and not on D'LIFE. Rebuild poster as image/SVG or Roboto 900 caps. |
 | `/testimonials/[slug]` | H1 "CUSTOMER TESTIMONIALS" | 34/38 **w300** uppercase | Mirrors D'LIFE's testimonial page H3 34/38 w300 (acceptable if intentional, but it's the only w300 34px heading in our site). |
-| `/careers/[slug]` | H2 "About the role" 22/33.6 w400; H3 "Apply for this role" 20/30 w500 uppercase | — | Use canonical 34/38 + 22/26, no forced uppercase. |
+| `/careers/[slug]` | H2 "About the role" 22/33.6 w400; H3 "Apply for this role" 20/30 w500 uppercase | - | Use canonical 34/38 + 22/26, no forced uppercase. |
 | `/referrals` | H1 92/96.6 w400 uppercase gradient-text Cormorant; H2 45/67.5 & 45/51.75 w600 uppercase; H3 24/28.8 w600 uppercase | separate microsite | See §11. |
 | `/thank-you` | H3 "Thank you" 28/33.6 **w700 uppercase #2c2a31**; H5 18/25 `#51545a`; H3 22/27.5 w500 uppercase purple | Off-palette uppercase stack | Bring to canonical H1 (34/38) + body scale, tokens only. |
 
@@ -144,7 +144,7 @@ Consistent where `PageHero` is used: 52/56 w500 → mobile 26/32 w500; `em` = bl
 ## 5. Body copy
 
 - Dominant editorial style matches D'LIFE: **16px/26px justified #4c4c4c** (70 of the sampled paragraphs at 1440).
-- Fragmentation around it (sample of 22 paragraphs per route at 1440): **~35 distinct size/line-height/alignment combinations** — `15/22 center` ×20, `14/20 start` ×18, `12/19.2 start` ×16, `12/16 start` ×14, `15/24.375` ×12, `15/24` ×8, `16/26 start` ×7, `16/24 justify` ×5, `14/22`, `20/24`, `17/21.08`, `17/27.625`, `15.5/25.19`, `17/29.75`, `18/28 justify`, `11/24`, `15/25` etc. Fractional line-heights (24.375, 25.1875, 27.625) come from Tailwind `leading-relaxed`/`text-sm` defaults applied instead of the token.
+- Fragmentation around it (sample of 22 paragraphs per route at 1440): **~35 distinct size/line-height/alignment combinations** - `15/22 center` ×20, `14/20 start` ×18, `12/19.2 start` ×16, `12/16 start` ×14, `15/24.375` ×12, `15/24` ×8, `16/26 start` ×7, `16/24 justify` ×5, `14/22`, `20/24`, `17/21.08`, `17/27.625`, `15.5/25.19`, `17/29.75`, `18/28 justify`, `11/24`, `15/25` etc. Fractional line-heights (24.375, 25.1875, 27.625) come from Tailwind `leading-relaxed`/`text-sm` defaults applied instead of the token.
 - Non-justified intro copy: `/offers/signature` hero column is `start`, `/products/[room]/[model]` intro is justified but the product card copy is `start` (fine, card copy), `/contact` intro justified.
 - D'LIFE-faithful exceptions: legal pages `15/22 → 16/26` justified black (`CmsPage.tsx:17-31` `LEGAL_PROSE`), blog post body `15/25 → 16/26` justified (`post-body.module.css`).
 - **Target tokens**: `--text-body: 16px/26px` (mobile `15px/24px`), `--text-body-sm: 14px/20px` (cards/meta), `--text-lead: 18px/28px`; justified only for editorial/legal prose, left for UI/cards/hero copy. Replace `leading-relaxed`/`text-sm` in content blocks with these tokens.
@@ -162,7 +162,7 @@ D'LIFE uses **no eyebrows** anywhere on the 14 pages probed. Gracewood still use
 | C. `.eyebrow` brass on purple | same class + `text-brass` (#fcc524) | `CtaBand.tsx:29` on `/offers` ("Still comparing?"), `/estimate` ("Prefer to talk it through?"), `/style-quiz` ("Found your style?"), `/search` ("Didn't find it?"), CmsPage ("Let's talk") |
 
 - 12 `.eyebrow` elements were visible across 6 routes at 1440 in the live crawl, plus hero eyebrows on 5 templates.
-- Adjacent small-caps labels that are *not* `.eyebrow` but compete with it: `Indicative starting price` (12px/400 #818285 uppercase, product model), `Key takeaways` (12px/600 uppercase, blog post), `Your indicative estimate` (11px/600 brass, estimate summary), gallery filter labels (11px/600 #818285), contact "Call/WhatsApp" micro-labels (11px/500), project/package overlines (D'LIFE-style, 13–26px light inside package photo cards — these are legitimate D'LIFE "EVERYTHING YOU NEED / MOST POPULAR" overlines and should stay).
+- Adjacent small-caps labels that are *not* `.eyebrow` but compete with it: `Indicative starting price` (12px/400 #818285 uppercase, product model), `Key takeaways` (12px/600 uppercase, blog post), `Your indicative estimate` (11px/600 brass, estimate summary), gallery filter labels (11px/600 #818285), contact "Call/WhatsApp" micro-labels (11px/500), project/package overlines (D'LIFE-style, 13–26px light inside package photo cards - these are legitimate D'LIFE "EVERYTHING YOU NEED / MOST POPULAR" overlines and should stay).
 - **Target**: delete style A and B/C from D'LIFE-style pages. Replace the informational role with an existing heading (34/38 w400) or plain sentence-case lead; keep uppercase only for the D'LIFE package-card overline, badges, and form micro-labels. If the SEO "Quick answer" box stays, style it as a plain bordered callout without an eyebrow.
 
 ---
@@ -177,9 +177,9 @@ D'LIFE uses **no eyebrows** anywhere on the 14 pages probed. Gracewood still use
 | h46 / r8 / purple / **15px 700** "Free Estimate" | 34 (header/rail on every page incl. D'LIFE-matched rail) | all | ✅ matches D'LIFE's dedicated Free Estimate button |
 | **h45 / r8 / yellow #fcc524 / 13px 500 `brass`** | 6 + every LeadForm submit | `/offers` ("Request callback"), `/projects/[slug]`, `/showrooms/nagercoil`, `/estimate`, `/style-quiz`, `/search`; `LeadForm.tsx:546` | ❌ D'LIFE submits are purple `.MainBtn`; yellow is an accent only |
 | **h48 / r8 / yellow / 14px 600** | 2 | `/estimate` ("Get my exact quote"), `/search` ("Search") | ❌ off-scale height + yellow |
-| **h38 / r5 / purple / 13px 500** + outline twin | 2 | `/products/kitchen/l-shape-kitchen/ivory-arch` ("Get exact price", "WhatsApp") — directly above a 45/r8 CTA | ❌ two button sizes in one card; at 1440 use 45/r8/13 (r5/38 is the <468 mobile spec) |
-| **h38 / r8 / purple / 17px 400** "Apply Now" | 2 (+ per job) | `/careers` (`CareersList.tsx:43`) | ❌ D'LIFE careers buttons are 38px **r5 17px 400** (`/careers/` probe) — ours switches radius at 576 (r5→`rounded-lg` r8); D'LIFE stays r5 |
-| **h38 / r0 / purple / 17px 400** "View More" | 5 | `/products/kitchen` | ❌ D'LIFE uses 45/r8/13 for MainBtn; 38/r0/17 matches D'LIFE gallery's MainBtn size variant — pick one |
+| **h38 / r5 / purple / 13px 500** + outline twin | 2 | `/products/kitchen/l-shape-kitchen/ivory-arch` ("Get exact price", "WhatsApp") - directly above a 45/r8 CTA | ❌ two button sizes in one card; at 1440 use 45/r8/13 (r5/38 is the <468 mobile spec) |
+| **h38 / r8 / purple / 17px 400** "Apply Now" | 2 (+ per job) | `/careers` (`CareersList.tsx:43`) | ❌ D'LIFE careers buttons are 38px **r5 17px 400** (`/careers/` probe) - ours switches radius at 576 (r5→`rounded-lg` r8); D'LIFE stays r5 |
+| **h38 / r0 / purple / 17px 400** "View More" | 5 | `/products/kitchen` | ❌ D'LIFE uses 45/r8/13 for MainBtn; 38/r0/17 matches D'LIFE gallery's MainBtn size variant - pick one |
 | **h40 / pill / white or purple / 14px 500** filter chips | 27 | gallery, projects, signature, contact, location | D'LIFE-style toggle chips; keep as one chip component |
 | **h43 / r0 / #f5eaf5 / 18px 400** "Load More" | 1 | `/gallery` | ✅ matches D'LIFE `.loadBtn` |
 | **h44 / r8 / outline-white / whatsapp-green / 14px 500–600** | 5 | CtaBand tel + WhatsApp (`CtaBand.tsx:44,52`) | ❌ 44px is off-scale (45); WhatsApp green + 600 weight is a 5th button style |
@@ -189,7 +189,7 @@ D'LIFE uses **no eyebrows** anywhere on the 14 pages probed. Gracewood still use
 | **h42 / r8 yellow / 24px 500 shadow** hero price badge | 1 | `/` | ✅ D'LIFE hero badge (flat yellow in D'LIFE, ~38px; home audit tracks) |
 
 ### 7.2 Issues
-1. **Two primary systems** — CSS classes in `globals.css:653-755` (`.dl-btn-main`, `.dl-load-btn`) vs `src/components/ui/Button.tsx` (`buttonClasses`, `VARIANTS`, `SIZES`). `Button` `sm` = 38/r5/12 → 45/r8/13 at ≥468; `md` and `lg` are identical (both `h-[45px] rounded-[8px] px-5 text-[13px]`) so `size="lg"` is meaningless; neither implements the D'LIFE ≥1681 `50px/18px` step; `Button` primary lacks the 1px border; `Button` has no `btn-sweep` on outline/ghost (fine) but adds a **brass** variant (`Button.tsx:11`) and a `dark` variant nobody needs.
+1. **Two primary systems** - CSS classes in `globals.css:653-755` (`.dl-btn-main`, `.dl-load-btn`) vs `src/components/ui/Button.tsx` (`buttonClasses`, `VARIANTS`, `SIZES`). `Button` `sm` = 38/r5/12 → 45/r8/13 at ≥468; `md` and `lg` are identical (both `h-[45px] rounded-[8px] px-5 text-[13px]`) so `size="lg"` is meaningless; neither implements the D'LIFE ≥1681 `50px/18px` step; `Button` primary lacks the 1px border; `Button` has no `btn-sweep` on outline/ghost (fine) but adds a **brass** variant (`Button.tsx:11`) and a `dark` variant nobody needs.
 2. **Missing hover sweep on `.dl-btn-main`** (D'LIFE `hoveranim` sweeps on every MainBtn): 11+ instances without `btn-sweep`:
    - `src/app/(frontend)/locations/[city]/services/[service]/page.tsx:167`
    - `src/app/(frontend)/showrooms/[slug]/page.tsx:259, 264, 311`
@@ -201,8 +201,8 @@ D'LIFE uses **no eyebrows** anywhere on the 14 pages probed. Gracewood still use
    - `src/components/locations/ExperienceCentreCards.tsx:109, 135`
    Sweep colour values also drift: `#996c9a` ×23, `#f3e7f3`, `#ffffff`, `#ffd449`, `#814882` (`Button.tsx:12-16`, `CtaBand`, `OfferCtaRow`).
 3. **CtaBand buttons** are h11 (44px) `rounded-control` with `text-sm font-medium` vs the 45px `.dl-btn-main` everywhere else (`CtaBand.tsx:44-56`); its submit is the yellow `brass` variant.
-4. **`.dl-btn-main` inside `.dl-btn-main`-sized overrides**: modals hard-code `h-[45px] w-full text-[15px]` on top of `.dl-btn-main` (15px size never exists in the D'LIFE MainBtn scale; modal buttons in D'LIFE *are* 15px/500 at 45px — so this is correct for modals but should be a documented modal-button token, not ad-hoc overrides).
-5. **CTA text casing**: button labels are sentence case everywhere (good, D'LIFE same) except `/referrals` uppercase and some "Get Factory-Direct Pricing" Title Case in buttons — unify sentence case.
+4. **`.dl-btn-main` inside `.dl-btn-main`-sized overrides**: modals hard-code `h-[45px] w-full text-[15px]` on top of `.dl-btn-main` (15px size never exists in the D'LIFE MainBtn scale; modal buttons in D'LIFE *are* 15px/500 at 45px - so this is correct for modals but should be a documented modal-button token, not ad-hoc overrides).
+5. **CTA text casing**: button labels are sentence case everywhere (good, D'LIFE same) except `/referrals` uppercase and some "Get Factory-Direct Pricing" Title Case in buttons - unify sentence case.
 6. **Duplicate `EnquiryButton` implementations** with different prop names and modal behaviour (`src/components/dl/EnquiryButton.tsx` used by `/about` + `DesignRows`; `src/components/services/Enquiry.tsx:439` used by `/factory`, `EditorialRow`, `ValueRow`).
 
 **Target**: one `Button` component + one CSS class set: `primary` (45/r8/13/500, 1px #814882, sweep #996c9a 0.6s; 38/r5/12 <468; 50/18 ≥1681), `outline` (white bg, 1px #814882, purple text, hover fill), `load-more` (43/r0/#f5eaf5/18), `free-estimate` (46/r8/15/700), `whatsapp` (same height/radius as primary, green fill, 500 weight). Remove `brass` and `dark` variants from buttons; migrate all raw `<Link className="dl-btn-main…">` to the component.
@@ -223,8 +223,8 @@ D'LIFE uses **no eyebrows** anywhere on the 14 pages probed. Gracewood still use
 | Soft card | r2 / 1px #e2e2e2 / `shadow-soft` (0 3px 20px .08) | LeadForm wrapper, `showrooms`, `locations` forms, style quiz cards | D'LIFE has no shadowed form card on inner pages; pick flat border or shadow, not both |
 | Offer anchor card | r2 / none / `shadow-[0_3px_25px_rgba(0,0,0,0.1)]` (`OfferAnchorCard.tsx`) | `/offers` | duplicates legacy `PackageCard` shadow; D'LIFE package = no shadow |
 | Testimonial cards | `shadow-[0_2px_6px_rgba(0,0,0,0.14/0.16)]`, `shadow-[0_8px_24px_rgba(0,0,0,0.14)]` (`testimonials/TestimonialCard.tsx`) | testimonials, home | 2 shadow values for same card; align to D'LIFE's 0 2px 6px .16 |
-| Estimate option cards | r2 / 2px purple or line border; selected = 2px border | `/estimate` | custom selection pattern — fine but should consume `--radius-card` |
-| Careers job cards | r5 / `shadow-[0_2px_6px_rgba(0,0,0,0.16)]` (`CareersList.tsx:26`) | `/careers` | r5 inconsistent with r2 cards; keep D'LIFE r5? D'LIFE job cards are white shadow cards — document |
+| Estimate option cards | r2 / 2px purple or line border; selected = 2px border | `/estimate` | custom selection pattern - fine but should consume `--radius-card` |
+| Careers job cards | r5 / `shadow-[0_2px_6px_rgba(0,0,0,0.16)]` (`CareersList.tsx:26`) | `/careers` | r5 inconsistent with r2 cards; keep D'LIFE r5? D'LIFE job cards are white shadow cards - document |
 | Project detail callout | `rounded-card border-l-4 border-brass bg-sand/70` (`projects/[slug]`) and blog quick answer `border-l-4 border-brass bg-sand/70` | projects/[slug], blog/[slug] | **brass accent bar** = old warm-modernist remnant |
 | Referrals cards | gradient `#353537→#1f1f21`, 28px radius | `/referrals` | separate system |
 
@@ -236,7 +236,7 @@ D'LIFE uses **no eyebrows** anywhere on the 14 pages probed. Gracewood still use
 ## 9. Colour system & tokens
 
 ### 9.1 Token layer (`globals.css:3-53`)
-- Working palette: `--color-evergreen` = **#814882 (purple)**, `--color-evergreen-soft` = #965b97 (used 1×), `--color-evergreen-deep` = #2b172c (6×), `--color-brass` = #fcc524, `--color-brass-dark` = **#814882** (11× — a purple named brass-dark), `--color-brass-light` = #fcc524 (24× — identical to brass), `--color-ink` #212529, `--color-body` #4c4c4c, `--color-dark` **#4c4c4c** (duplicate of body, 0 utilities use it), `--color-muted` #818285, `--color-line` #e2e2e2, `--color-sand` #f8f8f8, `--color-canvas/card` #fff, `--color-success` #198754 (Bootstrap green), `--color-warning` #b45309, `--color-error` #dc3545, `--color-whatsapp` #25d366, plus `:root` aliases `--dl-purple` #814882, `--dl-purple-dark` #2b172c, `--dl-yellow` #fcc524.
+- Working palette: `--color-evergreen` = **#814882 (purple)**, `--color-evergreen-soft` = #965b97 (used 1×), `--color-evergreen-deep` = #2b172c (6×), `--color-brass` = #fcc524, `--color-brass-dark` = **#814882** (11× - a purple named brass-dark), `--color-brass-light` = #fcc524 (24× - identical to brass), `--color-ink` #212529, `--color-body` #4c4c4c, `--color-dark` **#4c4c4c** (duplicate of body, 0 utilities use it), `--color-muted` #818285, `--color-line` #e2e2e2, `--color-sand` #f8f8f8, `--color-canvas/card` #fff, `--color-success` #198754 (Bootstrap green), `--color-warning` #b45309, `--color-error` #dc3545, `--color-whatsapp` #25d366, plus `:root` aliases `--dl-purple` #814882, `--dl-purple-dark` #2b172c, `--dl-yellow` #fcc524.
 - **Literal-heavy reality**: ~50 distinct hex literals in `src/app/(frontend)` + `src/components`. Top: `#814882` 362, `#4c4c4c` 213, `#f8f8f8` 44, `#e2e2e2` 41, `#fcc524` 27, `#2b172c` 27, `#996c9a` 26, `#818285` 20, `#212529` 18, `#292929` 17, `#707070` 13, `#f5eaf5` 12, `#ececec` 9, `#f2f2f2` 8, `#525252` 7, `#e9e4ea` 6, `#e8d9eb` 6, `#bdbdbd` 6, `#6c757d` 6, `#6b3a6c` 6, `#ffb914` 5, `#f5f4f5` 5, `#d9d9d9` 5, `#d6d6d6` 5, `#afafaf` 5, `#263948` 5, `#191919` 5, `#f8f0e7` 4, `#f4f2ee` 4, `#ffc107` 3, `#f7eff7` 3, `#dfd4bd` 1, `#ffb914` 5 (referrals), `#2c2a31`/`#51545a` (thank-you).
 - Live text colour census @1440: **40 distinct colours** across sampled text nodes; top: #4c4c4c (2090), #000 (435), #fff (386), #814882 (246), #212529 (72), #818285 (59), plus off-palette greys #292929/#282828/#191919/#505050/#525252/#d1d1d1/#afafaf/#bdbdbd, #2c2a31/#51545a (thank-you), #17365d/#1c355e (referrals).
 
@@ -250,7 +250,7 @@ D'LIFE uses **no eyebrows** anywhere on the 14 pages probed. Gracewood still use
 | Green `#198754` (`success`) | `LeadForm.tsx` (success circle `bg-success/10 text-success`; trust badge `text-success`), `ApplyForm.tsx`, `ProductEnquiryForm` success, `blog/[slug]` check icons `text-success`, `TestimonialCard` "Verified client" text-success (`Cards.tsx:230`), `estimator` savings text | Use purple `#814882` (D'LIFE forms use purple confirmation icons; or a single neutral `#2b172c`); keep `error` red for validation only |
 | `#e9e4ea`, `#e8d9eb`, `#6b3a6c`, `#9a6c9a`, `#bdbdbd`, `#ececec` misc lilac/grey one-offs | various (checkout-style blocks, Estimate, Testimonials) | Map to `#f5eaf5`, `#996c9a`, `#814882`, `#e2e2e2`, `#f8f8f8` |
 | Bootstrap greys `#6c757d`, `#263948`, `#707070`, `#d6d6d6`, `#ced4da`, `#ccc`, `#222` | JobApplyModal, ApplyForm, ProductEnquiryForm, modals | One form palette: border `#707070` (D'LIFE), text `#212529`, placeholder `#818285`, focus `#814882` |
-| `#ffb914` gold + `#ffc107` + `#171717` + `#525252` | `referrals.module.css`, `ReferralLanding.tsx` | separate microsite — see §11 |
+| `#ffb914` gold + `#ffc107` + `#171717` + `#525252` | `referrals.module.css`, `ReferralLanding.tsx` | separate microsite - see §11 |
 
 **Target token set (purple + neutrals only, D'LIFE-accurate)**
 `--color-primary: #814882`, `--color-primary-hover/sweep: #996c9a`, `--color-primary-soft: #f5eaf5`, `--color-primary-ink: #2b172c`, `--color-ink: #212529` (headings `#000`/`#4c4c4c`), `--color-body: #4c4c4c`, `--color-muted: #818285`, `--color-line: #e2e2e2`, `--color-border-strong: #707070` (D'LIFE inputs/modals), `--color-surface: #ffffff`, `--color-surface-alt: #f8f8f8`, `--color-footer: #ececec`, `--color-footer-bar: #4c4c4c`, `--color-accent: #fcc524` (accent only: badge/price/select hover/link hover), `--color-whatsapp: #25d366`, `--color-error: #dc3545`. Rename `evergreen*` and `brass-dark/light` to semantic names in one pass (they are the single biggest source of mis-use: `text-brass-dark` currently renders purple).
@@ -264,16 +264,16 @@ Three live implementations, none matching each other:
 | System | Styling | Where |
 |---|---|---|
 | 1. `Breadcrumbs` inside `PageHero` (`Breadcrumbs.tsx:9-37`, tone dark) | 12px→13px, `text-white/65`, link hover white, ChevronRight 14px, sits above eyebrow/title in banner | `/estimate`, `/style-quiz`, `/search`, `/careers/[slug]`, `CmsPage` non-legal. D'LIFE has **no in-banner breadcrumbs** on any probed page |
-| 2. `BreadcrumbBar` below banner (`Breadcrumbs.tsx:40-80`) | 14→17px responsive, links `#814882`, hover `#996c9a`, current `#4c4c4c`, Chevron 12px; `hidden sm:block` (hidden at 390); white bg except `tone="sand"` on product model | `/products/[room]`, `/products/[room]/[type]`, `/products/[room]/[type]/[model]` (`BreadcrumbBar` at room:75, type:92, model:77). Closest to D'LIFE ("D'LIFE › Kitchen", 16px, purple link) — **but starts with "Home"** where D'LIFE starts with "D'LIFE", and adds a "Products" level D'LIFE often omits |
+| 2. `BreadcrumbBar` below banner (`Breadcrumbs.tsx:40-80`) | 14→17px responsive, links `#814882`, hover `#996c9a`, current `#4c4c4c`, Chevron 12px; `hidden sm:block` (hidden at 390); white bg except `tone="sand"` on product model | `/products/[room]`, `/products/[room]/[type]`, `/products/[room]/[type]/[model]` (`BreadcrumbBar` at room:75, type:92, model:77). Closest to D'LIFE ("D'LIFE › Kitchen", 16px, purple link) - **but starts with "Home"** where D'LIFE starts with "D'LIFE", and adds a "Products" level D'LIFE often omits |
 | 3. Blog post inline nav (`blog/[slug]/page.tsx:87`) | `text-[12px] text-muted` (#818285) for **both** parent and current, no purple link, no separator styling, visible on mobile | `/blog/[slug]` |
 
 - 29 of 34 routes have no breadcrumb at all.
-- Structured data (`breadcrumbSchema`) is emitted separately on most pages — keep JSON-LD even if visible crumbs are removed.
-- **Target**: one policy — keep a single `BreadcrumbBar` below the banner on product/category (and optionally blog post) pages only, starting with "Home" (or "Gracewood" if brand parity to D'LIFE's "D'LIFE ›" is wanted), purple links / `#4c4c4c` current, 16px desktop, and align the blog-post crumbs to it (use purple link + separator). Remove hero breadcrumbs from the 4 templates (and delete `tone="dark"` usage) so banners match D'LIFE's caption-only composition.
+- Structured data (`breadcrumbSchema`) is emitted separately on most pages - keep JSON-LD even if visible crumbs are removed.
+- **Target**: one policy - keep a single `BreadcrumbBar` below the banner on product/category (and optionally blog post) pages only, starting with "Home" (or "Gracewood" if brand parity to D'LIFE's "D'LIFE ›" is wanted), purple links / `#4c4c4c` current, 16px desktop, and align the blog-post crumbs to it (use purple link + separator). Remove hero breadcrumbs from the 4 templates (and delete `tone="dark"` usage) so banners match D'LIFE's caption-only composition.
 
 ---
 
-## 11. Modal components — 4 implementations vs D'LIFE
+## 11. Modal components - 4 implementations vs D'LIFE
 
 | Property | **D'LIFE `#freeestimate`** (live) | **`dl/EnquiryModal.tsx`** (about, DesignRows) | **`services/Enquiry.tsx`** (factory, EditorialRow, ValueRow) | **`products/ProductEnquiryModal.tsx`** (product CTAs) | **`forms/JobApplyModal.tsx`** (careers) |
 |---|---|---|---|---|---|
@@ -282,7 +282,7 @@ Three live implementations, none matching each other:
 | Width @390 | **374px** (8px side margins) | **100vw full-bleed** (`w-full max-w-full`, no gutter <576) | **100vw full-bleed** | **360px** (`calc(100vw-30px)`) | `max-w-[450px]` in `p-4` ≈ 358px |
 | Width other breakpoints | 450 / 600 @≥1551 | 450 @576, 500 @768, 600 @1551 | 450 @576, 500 @1200, 600 @1551 | 450 @sm, `md:min-w-[500px]` + `xl:w-[450px]` (500→450 at 1280!) | 450, 500 @768, 450 @1200, 600 @1551 |
 | Border radius / shadow | 10px / **none** | 10px / `0 10px 40px rgba(0,0,0,.35)` | 10px / same | 10px / `shadow-overlay` (0 12px 36px .16) | 10px / none |
-| Backdrop / z-index | `rgba(54,54,54,.8)` / 1050 | `bg-black/70` / **z-[120]** (line 251) | `bg-black/70` / **z-[120]** (line 245) | `bg-black/70` / **z-[130]** (line 98) | `rgba(54,54,54,.8)` / **z-[1050]** (line 166) — only one matching D'LIFE |
+| Backdrop / z-index | `rgba(54,54,54,.8)` / 1050 | `bg-black/70` / **z-[120]** (line 251) | `bg-black/70` / **z-[120]** (line 245) | `bg-black/70` / **z-[130]** (line 98) | `rgba(54,54,54,.8)` / **z-[1050]** (line 166) - only one matching D'LIFE |
 | Outer padding @390 | 8px each side | 0 | 0 | 15px (`p-[15px] sm:p-6`, line 104) | 16px (`p-4`) |
 | Header (desktop) | pt24 / pb18 / mx40 / border-b 1px #ccc | pt24 / pb18 / mx40 / #ccc (line 273) ✅ | same ✅ | pt24 / pb18 / mx40 / #ccc (line 117) ✅ | pt24 / pb18 / mx40 / #ccc (line 179) ✅ |
 | Header @390 | pt25 / pb20 / mx25 | pb20 / pt25 / mx25 ✅ | pb20 / pt25 / mx25 ✅ | **pt22 / pb18** / mx25 (line 117) ❌ | pb20 / pt25 / mx25 ✅ |
@@ -299,7 +299,7 @@ Three live implementations, none matching each other:
 
 **Additional modal-level defects**
 - **Duplicate enquiry modal**: `services/Enquiry.tsx` re-implements `dl/EnquiryModal.tsx` almost line-for-line; the copies have already drifted (width at 768–1199 = 450 vs 500; at ≥1200 both 500 but dl is 450 at 576–767; consent city required vs optional; success copy). Pick `dl/EnquiryModal.tsx` as the single implementation, add the `contact` prop and delete the duplicate + the second `EnquiryButton`.
-- **Hidden header drawer is permanently in the DOM as `role="dialog" aria-modal="true"`** (`HeaderClient.tsx` drawer wrapper `fixed inset-0 z-[80] invisible`, `translate-x-full` panel) — screen readers/focus order see two "modal" dialogs on every page; it also makes any generic `[role="dialog"]` query ambiguous. Add `aria-hidden`/`inert` when closed or only mount when open, and remove `aria-modal` while closed.
+- **Hidden header drawer is permanently in the DOM as `role="dialog" aria-modal="true"`** (`HeaderClient.tsx` drawer wrapper `fixed inset-0 z-[80] invisible`, `translate-x-full` panel) - screen readers/focus order see two "modal" dialogs on every page; it also makes any generic `[role="dialog"]` query ambiguous. Add `aria-hidden`/`inert` when closed or only mount when open, and remove `aria-modal` while closed.
 - **Z-index ladder** is improvised: header 60 (header audit), rail 40, drawer 80, dl/services modal 120, product 130, job 1050. D'LIFE modal = 1050, rail 99. Define `--z-rail: 90`, `--z-header: 100` (per header audit), `--z-modal: 1050`.
 - **Form field focus styles** differ 5 ways across the codebase (`focus:ring-1 ring-[#814882]`, `focus:ring-2 ring-[#814882]/15`, `focus-within:ring-2`, `focus:border-evergreen focus-visible:ring-2`, plain `focus:border`): standardise on D'LIFE-style 1px `#707070` border → `#814882` border + `0 0 0 2px rgba(129,72,136,.15)` ring.
 - **D'LIFE modal target to converge on**: 450px panel @≥992 (374px = 100vw−16px at mobile), radius 10, no shadow, backdrop `rgba(54,54,54,.8)` z1050, header pt24/pb18 mx40 border-b #ccc, title 20/30 w500 (sentence case per site convention), subtitle 15–16px/22–26, inputs 50px r5 #707070 15px (13px @390), submit full-width 45/r8/15 (38/r5/12 @390), close 32px hit target, single success pattern (purple icon, 45px buttons). Keep the consent checkbox (GDPR/DPDP need) and Turnstile, but place them identically in the shared modal.
@@ -311,19 +311,19 @@ Three live implementations, none matching each other:
 ### 12.1 Links
 Live link styles in `main` at 1440 (excluding card/button links): 74 plain `#4c4c4c` no-underline, 47 plain `#814882` no-underline, 14 white no-underline (on purple CtaBand), 12 **underlined purple** (`link-underline`), 6 plain `#292929` (contact cards), 6 `#afafaf` ("more…" testimonials), breadcrumb 5× white/65 + 2× muted `#818285`. Source definitions:
 1. `.link-underline` (`globals.css:528-541`): underline, 1px, colour = 50% purple mix, offset 4px; **hover = full purple** (no colour change). 16 usages.
-2. `.prose-gracewood a` (`globals.css:784-788`): `color: var(--color-evergreen); text-decoration: underline; underline-offset: 3px` — **hover stays purple**.
-3. `CmsPage.tsx:26` legal prose: `text-[#814882] no-underline hover:text-[#fcc524]` — matches D'LIFE's legal links (D'LIFE: no underline, purple, hover yellow).
+2. `.prose-gracewood a` (`globals.css:784-788`): `color: var(--color-evergreen); text-decoration: underline; underline-offset: 3px` - **hover stays purple**.
+3. `CmsPage.tsx:26` legal prose: `text-[#814882] no-underline hover:text-[#fcc524]` - matches D'LIFE's legal links (D'LIFE: no underline, purple, hover yellow).
 4. `post-body.module.css`: blog body links `#814882`, underlined, no hover change.
 5. Footer links: plain `#4c4c4c`/no underline with purple hover (footer audit).
 6. `/thank-you` links: purple, no underline, hover `#fcc524` (`thank-you/page.tsx:58,67`).
 - **Target (D'LIFE)**: inline/editorial links = `#814882`, **no underline**, hover `#fcc524`; nav/footer/card links = no underline, purple hover; remove `.link-underline`'s 50% underline treatment or restrict to prose where D'LIFE has none. Use one rule for all rich-text renderers (`prose-gracewood`, legal, blog).
-- Text casing in links follows each block (sentence case mostly; "Read More"/"View All Blog" title case on some components vs "Read all FAQs" on others) — unify sentence case.
+- Text casing in links follows each block (sentence case mostly; "Read More"/"View All Blog" title case on some components vs "Read all FAQs" on others) - unify sentence case.
 
 ### 12.2 Focus states
 - Only one global focus rule exists: `:focus-visible { outline: 2px solid var(--color-evergreen); outline-offset: 2px; border-radius: 4px }` (`globals.css:143-147`) plus `.btn-sweep:focus-visible::before` (runs the hover sweep, fine) and `.dl-btn-main:focus-visible { color:#fff }`.
 - **Verified defect**: on `/offers`, tabbing to the CtaBand submit button (brass `Button`) yields computed `outline: rgb(129, 72, 130) solid 2px; offset 2px` on a `rgb(129, 72, 130)` section background → **invisible focus**. Same for any purple button/link placed on the purple CtaBand or on purple overlays. The `HeaderClient` drawer & `JobApplyModal` use `focus-visible` overrides; 14 `focus:outline-none` utilities exist on inputs that rely on `focus:ring-*` instead (acceptable but inconsistent: ring-1 vs ring-2 vs ring-15%).
 - No focus ring defined for dark surfaces (`bg-[#2b172c]`, image overlays, footer `#4c4c4c` bar). Add `--focus-ring: #814882` on light surfaces and `#ffffff` or `#fcc524` on dark/purple surfaces (`:focus-visible` on `.bg-evergreen *`, `[data-tone=dark] *`, footer bar), and remove `border-radius:4px` from the global focus rule (it can conflict with component radii).
-- `/referrals` defines its own `.goldBtn:focus-visible` (outline none, uses box-shadow) — a sixth focus treatment.
+- `/referrals` defines its own `.goldBtn:focus-visible` (outline none, uses box-shadow) - a sixth focus treatment.
 
 ---
 
@@ -331,15 +331,15 @@ Live link styles in `main` at 1440 (excluding card/button links): 74 plain `#4c4
 
 | Route | Findings |
 |---|---|
-| `/` | Home headings are uppercase at 28/40/34/32/30/33px (D'LIFE home: 28px default, 40px blogs/customers — audit 01 covers sizes). Package "Craft" title 35px **w900**. Hero h1 60/75 w500 ✅. Stats heading 28px uppercase. |
+| `/` | Home headings are uppercase at 28/40/34/32/30/33px (D'LIFE home: 28px default, 40px blogs/customers - audit 01 covers sizes). Package "Craft" title 35px **w900**. Hero h1 60/75 w500 ✅. Stats heading 28px uppercase. |
 | `/about` | No banner caption (`variant="imageOnly"`); body H1 34/38 **w300 #4c4c4c** (D'LIFE company H1 34/38 w300 #4c4c4c ✅). Poster wall uses **Impact** fallback font (`POSTER_FONT`), 57–68px words. Mixed 16/24 & 16/26 paragraphs. CtaBand-less. |
 | `/offers` | Linez H1 ✅. Package titles **35/52.5 w900 purple uppercase** (anchor cards + showpieces). Room list H3 22px/500 uppercase ✅ (D'LIFE). CtaBand 36.8px uppercase + brass eyebrow + brass submit. InclusionsDisclosure cream/beige panels `#f4f2ee`/`#f8f0e7` + beige `#dfd4bd` 39px/r5 button. FAQ/accordion 58px? (FAQ items 16px). |
-| `/offers/signature` | Linez absent (package hero starts directly); "Make it yours" H2 34/38 #4c4c4c ✅; section paddings all 40/40 desktop & 32/32 mobile — different rhythm from `/offers` (60/85 hero band, 80/80). |
+| `/offers/signature` | Linez absent (package hero starts directly); "Make it yours" H2 34/38 #4c4c4c ✅; section paddings all 40/40 desktop & 32/32 mobile - different rhythm from `/offers` (60/85 hero band, 80/80). |
 | `/products`, `/products/kitchen` | Linez H1 ✅; section H2 **32/33.6**; product type H3 **30/36 w700**; "View More" buttons 38/r0/17/400; breadcrumbs via `BreadcrumbBar` ✅. |
-| product type / model | `BreadcrumbBar tone="sand"` on model page, white on room/type. Model page body H1 34/38 ✅; price card `rounded-card`, buttons 38/r5/13 (primary + outline) plus a separate 45/r8 "Talk to an Interior Design Consultant" band below — two button sizes in one viewport; metadata 12px #818285 uppercase `Indicative starting price`; page bg mixes white card on `#f8f8f8`. |
+| product type / model | `BreadcrumbBar tone="sand"` on model page, white on room/type. Model page body H1 34/38 ✅; price card `rounded-card`, buttons 38/r5/13 (primary + outline) plus a separate 45/r8 "Talk to an Interior Design Consultant" band below - two button sizes in one viewport; metadata 12px #818285 uppercase `Indicative starting price`; page bg mixes white card on `#f8f8f8`. |
 | `/gallery` | Linez H1 ✅; linez H2 "Interior Gallery"/"Video Gallery" 32/38 (not 34/38); Load More 43/r0 ✅; filter chips r-full h36; white card grid on `#f8f8f8`; custom pills `rounded-[3px]`; `GalleryGrid.tsx:205,220` hover `border-[#814882]/40 hover:bg-[#f5eaf5]` (D'LIFE-like). |
 | `/projects`, `/projects/[slug]` | Projects list: Linez H1 ✅, sections 70/46, 46/50. Detail: H1 52/56 ✅ but H2s 24/32 & 20/28 w500, "Explore other homes" 36.8 uppercase, 6 purple `.eyebrow`s, `border-l-4 border-brass bg-sand/70` callout (`projects/[slug]/page.tsx:134` area) with brass accents; project cards 2px border + `hover:-translate-y-1 hover:shadow-overlay`. |
-| `/videos` | Linez H1 ✅; H2 "Reels from the factory floor" **26/26 uppercase**; video card titles 14.5/19.9 w500; buttons primary h45 + outline h45 white (`View More Videos on Our YouTube Channel` border white — outline primitive not in Button). |
+| `/videos` | Linez H1 ✅; H2 "Reels from the factory floor" **26/26 uppercase**; video card titles 14.5/19.9 w500; buttons primary h45 + outline h45 white (`View More Videos on Our YouTube Channel` border white - outline primitive not in Button). |
 | `/contact` | Banner ✅ (52/56 + hand underline). Intro H2 34/38 center ✅. H3 24/32 w500 ("Tell us about your project"), H3 22/24.2 & 20/24 (#292929) contact cards; body 16/26 justified; "FAQ" H2 34/38 **w700** left ✅ D'LIFE; branch tabs purple; form `LeadForm` r2 shadow-soft (vs D'LIFE flat) with brass submit. `Free Estimate` tab overlays right side of branch cards. |
 | `/locations/nagercoil` | Enormous page (9030px @1440); 11 sections with 11 different padding pairs; mixes H2 34/38 ✅ with H2 28/42 uppercase, H3 33/33.6, H3 34/38, H3 18/24 uppercase purple centred, H4 18/24; PackageBand titles 35px **w900** + brass-coloured heading?; buttons mostly `.dl-btn-main` without sweep (`PackageBand.tsx:81`, `RoomMosaic.tsx:95`, `MosaicGallery.tsx:62`, `PlanningCta.tsx:75`, `EditorialRows.tsx:55`, `ExperienceCentreCards.tsx:109,135`). |
 | `/showrooms/nagercoil` | H2 mix 34/38, 33/33.6, 26/30 (#292929); H3 20/24 uppercase purple; `dl-btn-main` without sweep (`showrooms/[slug]/page.tsx:259,264,311`); `Call +91…` white 45/r8; "Request visit slot" form shadow card; FAQ H2 34/38 w700 ✅. |
@@ -359,23 +359,23 @@ Live link styles in `main` at 1440 (excluding card/button links): 74 plain `#4c4
 | `/design-and-build` | Caption ✅; H2 34/38 centre ✅; H3 step titles 34/40.8 w400; sections 60/90. Clean. |
 | `/factory` | Caption ✅; H2s 33/38 & 32/33.6 & 34/38; stats 34px purple; H3 34/40.8; 70/90 + 95/90 + 80/72; `EnquiryButton` from duplicate `services/Enquiry` (500px modal). |
 | `/services`, `/services/[slug]` | Banners ✅ (titleTag div); Linez H1 ✅; section H2 32/33.6; mosaic giant words **58px w900 uppercase** (`MosaicTiles.tsx:18`, `RoomsMosaic.tsx:46`) with hover scale-1.10 + opacity dim (D'LIFE-like); section paddings 70/90, 95/90, 70/70, 75/70, 35/90; service rows use duplicate `EnquiryButton`; `ProcessStrip.tsx:48` uses max-w-[1320px] own wrapper. |
-| `/referrals` | Separate microsite — see §14. |
+| `/referrals` | Separate microsite - see §14. |
 | `not-found.tsx` | `.eyebrow` "404: Page not found", H1 36→48px `text-4xl md:text-5xl` (not on scale), `ButtonLink variant="brass"` yellow + `primary`. |
 
 ---
 
-## 14. `/referrals` — isolated sub-brand
+## 14. `/referrals` - isolated sub-brand
 
 - `src/app/(frontend)/referrals/page.tsx:1-12` loads **Cormorant Garamond** as `--font-referral-display`; `referrals.module.css:1-100+` defines gradient hero text (92px/96.6 w400 uppercase, transparent fill, `#fff→#999`), dark gradient cards (`#353537→#1f1f21`, radius 28px), gold pill buttons (`#ffb914`, color `#171717`, radius 9999px, 15–20px/600 uppercase, 47–56px tall, hover `#e5a40f`), own `.goldBtn:focus-visible`.
-- Page body: H2 45/67.5 & 45/51.75 w600 uppercase, H3 24/28.8 w600 uppercase, paragraphs 22/28.6 #525252 & 20/24 #666, sections 86/60, 78/78, 71/71 on `#f6f6f6`/`#fefefe` — **none** of the site tokens (no Roboto display, no #814882, no 34/38, no 1320 container: uses 971px / 1223px ≥1551).
-- It mirrors D'LIFE's **Platinum Membership** landing (`/platinum-membership/` measured: 92px hero, 45px/600 uppercase H2s, `rgb(255,185,20)` pill buttons, 22px body) — i.e., it is parity with an off-brand D'LIFE microsite, not with D'LIFE's core system. Note: `/referrals` also carries the site header/footer/FixedRail, so the visual jump happens inside one page.
+- Page body: H2 45/67.5 & 45/51.75 w600 uppercase, H3 24/28.8 w600 uppercase, paragraphs 22/28.6 #525252 & 20/24 #666, sections 86/60, 78/78, 71/71 on `#f6f6f6`/`#fefefe` - **none** of the site tokens (no Roboto display, no #814882, no 34/38, no 1320 container: uses 971px / 1223px ≥1551).
+- It mirrors D'LIFE's **Platinum Membership** landing (`/platinum-membership/` measured: 92px hero, 45px/600 uppercase H2s, `rgb(255,185,20)` pill buttons, 22px body) - i.e., it is parity with an off-brand D'LIFE microsite, not with D'LIFE's core system. Note: `/referrals` also carries the site header/footer/FixedRail, so the visual jump happens inside one page.
 - **Recommendation**: treat as an intentional campaign landing and isolate it explicitly (document as "campaign theme", scope under `.referralTheme`), or normalise to the core system (34/38 headings, purple buttons). At minimum map its chrome to the same tokens and add the missing `scroll`/spacing alignment; ensure its gold isn't reused elsewhere.
 
 ---
 
 ## 15. Prioritised fix list
 
-### P0 — system blockers (visible on every template / revenue or a11y critical)
+### P0 - system blockers (visible on every template / revenue or a11y critical)
 1. **Unify modals into one component** (target §11): fix `dl/EnquiryModal.tsx` as base (450px at ≥768/992, 374px mobile with inset, backdrop `rgba(54,54,54,.8)`, z 1050, radius 10 no shadow, fields 50/r5 `#707070`, submit full-width 45/r8/15 → 38/r5/12 mobile, sentence-case title in `<h2>`), delete the `services/Enquiry.tsx` duplicate modal + duplicate `EnquiryButton`, migrate `ProductEnquiryModal` and `JobApplyModal` onto the same shell/tokens, and make the Product modal's submit full-width. Fix `aria-labelledby` on product modal (use a heading). Unify success states (purple icon, same button pair).
 2. **Remove eyebrow layer from D'LIFE-style pages**: drop `eyebrow` rendering in `PageHero.tsx:117-120` (and stop passing it in `estimate`, `style-quiz`, `search`, `careers/[slug]`, `CmsPage`), remove `.eyebrow` from `CtaBand.tsx:29`, `estimate/page.tsx:148`, `projects/[slug]/page.tsx:113-164`, `blog/[slug]/page.tsx:137`, `testimonials/[slug]/page.tsx:110`, `CmsPage.tsx:80`, `not-found.tsx:10`, `SectionHeading` (`Section.tsx:82`), and the `StyleQuiz` result eyebrow. (Keep D'LIFE package overlines.)
 3. **Kill the 35px/900 "Craft/Signature" style and other H1–H3 rogue styles**: normalise package titles (`OfferAnchorCard.tsx:36`, `PackageShowcase.tsx:46`, `page.tsx:319`, `PackageBand.tsx:57`) to 22–24px w500 (or a single 34/38 w400 if used as section title), CtaBand/SectionHeading H2 to 34/38 w400 title-case (mobile 22/28), services/products H2 to 34/38, product-type H3 to 22/26 w500, videos H2 to 34/38. Set explicit tokens `.text-h1-page`, `.text-h2-section`, `.text-h3-card`, `.text-h3-editorial` and replace per-page `text-[Npx]` heading strings.
@@ -383,17 +383,17 @@ Live link styles in `main` at 1440 (excluding card/button links): 74 plain `#4c4
 5. **One button system**: fold `Button.tsx` into `.dl-btn-main` contract (45/r8/13/500 + ≥1681 50/18; 38/r5/12 <468; `lg` removed), delete `brass`/`dark` variants, replace yellow LeadForm/estimate/search/quiz submits with purple primary; add `btn-sweep` to every `.dl-btn-main` usage listed in §7.2; bring CtaBand links to 45/r8 and one secondary (outline) style; replace product-model CTAs 38/r5 with 45/r8; align careers "Apply Now" to canonical 45/r8/13 or D'LIFE careers 38/r5/17 (not r8).
 6. **Fix focus visibility on purple/dark surfaces**: add a light focus ring (`#fff` or `#fcc524`) for elements on `bg-evergreen`, `bg-[#2b172c]`, image overlays and `#4c4c4c`; remove `border-radius:4px` from the global rule (`globals.css:143-147`); unify field focus to border `#814882` + 2px 15% ring; ensure the hidden header drawer is not exposed as `role="dialog" aria-modal="true"` while closed.
 
-### P1 — high-impact consistency & parity
+### P1 - high-impact consistency & parity
 7. **Section rhythm tokens**: replace one-off paddings with `section-sm/md/lg` (48/64/80 desktop; 32/40/48 mobile per D'LIFE 60–90 desktop / 35–55 mobile clusters); convert `Section` and at least `/about`, `/contact`, `/locations/*`, `/showrooms/*`, `/factory`, `/services/*`, `/offers/signature`, `/careers`.
-8. **Fixed-rail clearance**: keep D'LIFE geometry but reserve 105px right clearance for full-container content at ≥1024 (legal pages, product price card), reposition the desktop button to D'LIFE y=590 (ours ≈553), and at 390 keep the vertical tab clear of hero copy / description (hide or lower it on hero pages, or add right padding to hero content — `PageHero` already uses `max-md:pr-[64px]`; the estimate description still collides).
+8. **Fixed-rail clearance**: keep D'LIFE geometry but reserve 105px right clearance for full-container content at ≥1024 (legal pages, product price card), reposition the desktop button to D'LIFE y=590 (ours ≈553), and at 390 keep the vertical tab clear of hero copy / description (hide or lower it on hero pages, or add right padding to hero content - `PageHero` already uses `max-md:pr-[64px]`; the estimate description still collides).
 9. **Body-text token**: replace `leading-relaxed`/`text-sm`/fractional line-heights in content paragraphs with `16/26` desktop / `15/24` mobile, justified only for editorial/legal; unify `.body` (blog) and `.prose-gracewood` to one rich-text contract with D'LIFE link style (purple, no underline, hover `#fcc524`).
 10. **Colour cleanup**: rename tokens (`evergreen*` → `primary*`, delete `brass-dark/light/evergreen-soft`, merge `dark`/`body`); remove cream/beige remnants (`#f8f0e7`, `#f4f2ee`, `#dfd4bd`), `#f7eff7`, brass UI fills/icons/stars/progress/checkouts, `success` green from success states and trust badges; define `--color-border-strong: #707070` and `--color-primary-soft: #f5eaf5`; delete legacy unused `Cards.tsx` exports or rewrite against tokens.
 11. **Breadcrumb single policy**: remove hero breadcrumbs (`PageHero.tsx:115`, 4 templates), delete `tone="dark"` branch; align blog-post crumbs (`blog/[slug]/page.tsx:87`) to `BreadcrumbBar` (16px, purple link, `#4c4c4c` current); keep `BreadcrumbBar` product pages (consider "D'LIFE→Gracewood" label parity) and make it visible/compact at 390.
-12. **Cards & image hover**: adopt D'LIFE flat square cards (radius 0, no shadow) for package/offer tiles and pick **one** shadow token for functional cards (`0 2px 6px rgba(0,0,0,.16)` as in D'LIFE job/testimonial cards) — remove `0 3px 25px`, `shadow-soft`+border combos; set image zoom to 1.08/600ms (gallery 1.06; mosaic 1.10+opacity .5s) and delete 1.03–1.05 / 700ms variants; replace `rounded-lg`/`rounded-[10px]` on buttons/cards with the tokens.
-13. **Link styling**: make all inline/editorial links D'LIFE-style (purple, no underline, hover `#fcc524`) — update `.prose-gracewood a` (`globals.css:784-788`), `.link-underline` (`globals.css:528-541`), `post-body.module.css`; keep card/nav links underline-less.
+12. **Cards & image hover**: adopt D'LIFE flat square cards (radius 0, no shadow) for package/offer tiles and pick **one** shadow token for functional cards (`0 2px 6px rgba(0,0,0,.16)` as in D'LIFE job/testimonial cards) - remove `0 3px 25px`, `shadow-soft`+border combos; set image zoom to 1.08/600ms (gallery 1.06; mosaic 1.10+opacity .5s) and delete 1.03–1.05 / 700ms variants; replace `rounded-lg`/`rounded-[10px]` on buttons/cards with the tokens.
+13. **Link styling**: make all inline/editorial links D'LIFE-style (purple, no underline, hover `#fcc524`) - update `.prose-gracewood a` (`globals.css:784-788`), `.link-underline` (`globals.css:528-541`), `post-body.module.css`; keep card/nav links underline-less.
 14. **Remove CSS-forced uppercase from headings** (CtaBand, SectionHeading, careers/[slug], referrals, thank-you; home section headings if home audit allows) so only D'LIFE-style overlines/badges are uppercase; typed-case headings.
 
-### P2 — cleanup & polish
+### P2 - cleanup & polish
 15. **Modal micro-polish** after unification: product-modal header pt22/pb18 → 24/18; consistent subtitle punctuation; consistent close-button 32px hit area; same mobile body padding; title as `<h2>`.
 16. **`/referrals` & `/thank-you`**: document referrals as scoped campaign theme with its own tokens (or normalise); rebuild `/thank-you` on canonical tokens/headings; remove `#2c2a31/#51545a/#d1d1d1` literals.
 17. **Dead code**: delete `.dl-heading*`, `.text-display-xl/lg`, `.dl-outline-btn` from `globals.css`; remove unused `Section` tones (`dark`, `white` duplicates) or map them; remove unused `Cards.tsx` exports and duplicate `TestimonialCard`/`EnquiryButton`; drop `rounded-panel` or use it.
@@ -418,6 +418,6 @@ Live link styles in `main` at 1440 (excluding card/button links): 74 plain `#4c4
 | Non-canonical buttons (yellow/38px/gold/etc.) | offers, estimate, search, style-quiz, projects, showrooms/nagercoil, products/kitchen, product type/model, careers, careers/[slug], offers/signature, referrals, `/` (hero badge ok), blog/[slug] |
 | Modal | about/factory/services (dl + duplicate), product pages (modals 450/360), careers (job modal 450/358) |
 | Breadcrumbs extra system | estimate, style-quiz, search, careers/[slug], blog/[slug], CmsPage |
-| Container exception | faq (1275/20 — D'LIFE parity), blog/[slug] (px-0 mobile), referrals (971/1223) |
+| Container exception | faq (1275/20 - D'LIFE parity), blog/[slug] (px-0 mobile), referrals (971/1223) |
 
 *End of report. No source files were modified; all measurements are reproducible from the scripts in `/tmp/audit2/design/` against the running dev server and live D'LIFE.*

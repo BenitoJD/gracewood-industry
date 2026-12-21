@@ -1,107 +1,53 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { getLocations, getRooms, getServices, getShowrooms, getSiteSettings, one } from '@/lib/data'
+import { getRooms, getServices, getShowrooms, getSiteSettings } from '@/lib/data'
 import { cn, waLink } from '@/lib/format'
 import { FooterAccordion, FooterAccordionGroup } from './FooterAccordion'
 import { FooterSocialIcon, type FooterSocialName } from './footer/SocialIcon'
 
-function prettyPhone(raw: string | null | undefined, fallback: string) {
-  if (!raw) return fallback
-  const d = raw.replace(/\D/g, '')
-  if (d.length === 12 && d.startsWith('91')) return `+91 ${d.slice(2, 7)} ${d.slice(7)}`
-  if (d.length === 10) return `+91 ${d.slice(0, 5)} ${d.slice(5)}`
-  return raw
-}
-
-function telHref(raw: string | null | undefined, fallback: string) {
-  if (!raw) return fallback
-  const d = raw.replace(/\D/g, '')
-  if (d.length === 10) return `+91${d}`
-  if (d.length >= 11) return `+${d}`
-  return fallback
-}
-
-type ShowroomEntry = {
-  city: string
-  area: string
-  phone: string
-  href: string
-  pageHref: string
-}
-
 const listLinkCls =
-  'flex w-full text-[13px] leading-[normal] text-[#4c4c4c] transition-all duration-300 hover:text-[#814882] min-[768px]:text-[14px] min-[1200px]:text-[15px] min-[1441px]:text-[16px]'
+  'flex w-full text-[13px] leading-[normal] text-[#4a4038] transition-all duration-300 hover:text-[#1f3d30] min-[768px]:text-[14px] min-[1200px]:text-[15px] min-[1441px]:text-[16px]'
 
 const listItemSpacingCls = 'mb-[5px] min-[768px]:mb-[8px] min-[1200px]:mb-[10px] min-[1441px]:mb-[12px]'
 
 export async function Footer() {
-  const [site, rooms, locations, showrooms, services] = await Promise.all([
+  const [site, rooms, services, showrooms] = await Promise.all([
     getSiteSettings(),
     getRooms(),
-    getLocations(),
-    getShowrooms(),
     getServices(),
+    getShowrooms(),
   ])
 
-  const entries: ShowroomEntry[] = []
-  showrooms.forEach((s) => {
-    const loc = one(s.location)
-    entries.push({
-      city: loc?.city || s.name,
-      area: s.landmark?.trim() || 'Factory & Experience Centre',
-      phone: prettyPhone(s.phones?.[0], site.phone),
-      href: `tel:${telHref(s.phones?.[0], site.phoneE164)}`,
-      pageHref: loc ? `/locations/${loc.slug}` : `/showrooms/${s.slug}`,
-    })
-  })
-  locations.forEach((l) => {
-    if (!showrooms.some((s) => one(s.location)?.slug === l.slug)) {
-      entries.push({
-        city: l.city,
-        area: l.isServiceArea ? 'Service area' : l.state || 'Service area',
-        phone: prettyPhone(l.phone, site.phone),
-        href: `tel:${telHref(l.phone, site.phoneE164)}`,
-        pageHref: `/locations/${l.slug}`,
-      })
-    }
-  })
-
-  const displayEntries: ShowroomEntry[] = entries.length
-    ? entries
-    : [
-        {
-          city: 'Nagercoil',
-          area: 'Factory & Experience Centre',
-          phone: prettyPhone(null, site.phone),
-          href: `tel:${telHref(null, site.phoneE164)}`,
-          pageHref: '/locations/nagercoil',
-        },
-      ]
-
-  const half = Math.ceil(displayEntries.length / 2)
-  const showroomColumns = [displayEntries.slice(0, half), displayEntries.slice(half)]
+  const showroom = showrooms[0] || null
+  const factoryHref = showroom ? `/showrooms/${showroom.slug}` : '/locations'
+  const factoryAddress = showroom?.address || site.addressLines.join(', ')
+  const factoryHours = showroom?.hours || site.hours
+  const factoryPhone = showroom?.phones?.[0] || site.phone
+  const factoryMaps = showroom?.mapsUrl || site.mapsUrl
+  const [emailUser, emailDomain] = site.email.includes('@') ? site.email.split('@') : [site.email, '']
 
   const usefulLinks = [
-    ...locations.map((l) => ({ label: `Interior Designers in ${l.city}`, href: `/locations/${l.slug}` })),
-    ...rooms.slice(0, 4).map((r) => ({ label: `${r.name} Interiors`, href: `/products/${r.slug}` })),
-    ...services.slice(0, 2).map((s) => ({ label: `${s.name} Services`, href: `/services/${s.slug}` })),
+    { label: 'Factory & Pickup Point', href: factoryHref },
+    { label: 'Pickup & Service Areas', href: '/locations#service-areas' },
+    ...rooms.slice(0, 4).map((r) => ({ label: `${r.name}`, href: `/products/${r.slug}` })),
+    ...services.slice(0, 6).map((s) => ({ label: `${s.name}`, href: `/services/${s.slug}` })),
   ]
 
   const quickLinks = [
     { label: 'Home', href: '/' },
     { label: 'Company', href: '/about' },
-    { label: 'Design ’N’ Build', href: '/design-and-build' },
-    { label: 'Products', href: '/products' },
-    { label: 'Offers', href: '/offers' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'Gallery', href: '/gallery' },
+    { label: 'How Job Work Works', href: '/design-and-build' },
+    { label: 'Components', href: '/products' },
+    { label: 'Job-Work Packages', href: '/offers' },
+    { label: 'Job-Work Case Studies', href: '/projects' },
+    { label: 'Machined Components', href: '/gallery' },
     { label: 'Testimonials', href: '/testimonials' },
-    { label: 'Video Gallery', href: '/videos' },
-    { label: 'Blogs', href: '/blog' },
+    { label: 'Factory Videos', href: '/videos' },
+    { label: 'Trade Guides', href: '/blog' },
     { label: 'Contact Us', href: '/contact' },
-    { label: 'FAQ’s', href: '/faq' },
+    { label: 'FAQs', href: '/faq' },
     { label: 'Careers', href: '/careers' },
-    { label: 'Refer a Friend', href: '/referrals' },
+    { label: 'Trade Partner Programme', href: '/referrals' },
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Terms of Service', href: '/terms' },
     { label: 'Sitemap', href: '/sitemap' },
@@ -120,73 +66,93 @@ export async function Footer() {
     name: 'whatsapp',
   })
 
-  const showroomColumnPadding =
-    'min-w-0 pr-[10px] min-[390px]:pr-[15px] min-[469px]:pr-[20px] min-[576px]:pr-[40px] min-[768px]:pr-[20px] min-[1200px]:pr-[15px] min-[1441px]:pr-[60px]'
-
   return (
-    <footer className="bg-[#ececec] text-[#4c4c4c]">
+    <footer className="bg-[#f0e9de] text-[#4a4038]">
       <div className="container-page pb-0 pt-[10px] min-[468px]:pt-[25px] min-[576px]:pb-[50px] min-[576px]:pt-[65px]">
         <FooterAccordionGroup defaultOpen="showrooms">
           <div className="grid grid-cols-12 gap-0">
-            {/* Direct showrooms: 100% <768, 75% 768–991, 50% ≥992 */}
+            {/* Single factory & pickup point */}
             <FooterAccordion
               id="showrooms"
-              title="Company Direct Showrooms"
-              subtitle="(*We Don't Have any Franchise in INDIA)"
+              title="Our Factory & Pickup Point"
+              subtitle="Trade-only CNC job work · Nagercoil"
               defaultOpen
               className={cn(
-                'col-span-12 border-b border-[#d3d3d3] min-[576px]:border-b-0',
+                'col-span-12 border-b border-[#d9cdbc] min-[576px]:border-b-0',
                 'mb-0 min-[577px]:mb-[25px] min-[769px]:mb-0',
                 'min-[768px]:col-span-9 min-[992px]:col-span-6',
                 'min-[768px]:pr-[45px] min-[1200px]:pr-[25px] min-[1441px]:pr-[54px]',
               )}
             >
-              <div className="grid grid-cols-2">
-                {showroomColumns.map((column, colIndex) => (
-                  <div key={colIndex} className={showroomColumnPadding}>
-                    {column.map((e) => (
-                      <div key={`${e.city}-${e.area}`} className="mb-[15px] min-w-0 min-[576px]:mb-[20px]">
-                        <Link
-                          href={e.pageHref}
-                          className="mb-[5px] block text-[13px] font-medium uppercase leading-[normal] text-[#4c4c4c] min-[390px]:text-[14px] min-[576px]:mb-[8px] min-[576px]:text-[15px] min-[1200px]:mb-[10px] min-[1200px]:text-[16px]"
-                        >
-                          {e.city}
-                        </Link>
-                        <div className="flex flex-col text-[11px] leading-[normal] text-[#4c4c4c] min-[416px]:text-[12px] min-[469px]:text-[13px] min-[768px]:text-[14px] min-[1200px]:flex-row min-[1200px]:justify-between min-[1200px]:gap-3 min-[1200px]:text-[15px] min-[1441px]:text-[16px]">
-                          <span className="min-w-0 break-words pr-[3px] min-[1200px]:flex-1">{e.area}</span>
-                          <a
-                            href={e.href}
-                            className="shrink-0 whitespace-nowrap text-[#4c4c4c] transition-all duration-300 hover:text-[#814882] min-[1200px]:text-right"
-                          >
-                            {e.phone}
-                          </a>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-
-              {/* Mobile-only (<468px) email + franchise note, mirroring D'LIFE .mailSec */}
-              <div className="pb-4 pt-2 text-center min-[468px]:hidden">
-                <a
-                  href={`mailto:${site.email}`}
-                  className="mb-[5px] block text-[14px] leading-[normal] text-[#4c4c4c] transition-all duration-300 hover:text-[#814882]"
-                >
-                  {site.email}
-                </a>
-                <span className="block text-[13px] font-light italic leading-[normal] text-[#4c4c4c]/50">
-                  (*We Don&apos;t Have any Franchise in INDIA)
-                </span>
+              <div className="grid gap-x-4 gap-y-6 min-[576px]:grid-cols-2 min-[1200px]:gap-x-6">
+                <div className="min-w-0">
+                  <Link
+                    href={factoryHref}
+                    className="block text-[13px] font-medium uppercase leading-[normal] text-[#4a4038] transition-colors hover:text-[#1f3d30] min-[390px]:text-[14px] min-[576px]:text-[15px] min-[1200px]:text-[16px]"
+                  >
+                    {showroom?.name || 'Gracewood Factory & Pickup Point'}
+                  </Link>
+                  <p className="mt-2 text-[11px] leading-[18px] text-[#4a4038] min-[469px]:text-[12px] min-[768px]:text-[13px] min-[1200px]:text-[14px]">
+                    {factoryAddress}
+                  </p>
+                  <p className="mt-2 text-[11px] leading-[18px] text-[#4a4038] min-[469px]:text-[12px] min-[768px]:text-[13px] min-[1200px]:text-[14px]">
+                    Call:{' '}
+                    <a href={`tel:${site.phoneE164}`} className="whitespace-nowrap transition-colors hover:text-[#1f3d30]">
+                      {factoryPhone}
+                    </a>
+                  </p>
+                  <p className="mt-1 whitespace-pre-line text-[11px] leading-[18px] text-[#4a4038]/80 min-[469px]:text-[12px] min-[768px]:text-[13px] min-[1200px]:text-[14px]">
+                    {factoryHours}
+                  </p>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1f3d30]">Visit &amp; pickup</p>
+                  <ul className="m-0 mt-2 list-none space-y-[6px] p-0 min-[768px]:space-y-[8px]">
+                    <li>
+                      <a href={factoryMaps} target="_blank" rel="noopener noreferrer" className={listLinkCls}>
+                        Get directions →
+                      </a>
+                    </li>
+                    <li>
+                      <Link href={`${factoryHref}#visit`} className={listLinkCls}>
+                        Plan a factory visit
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/locations#service-areas" className={listLinkCls}>
+                        Pickup &amp; service areas
+                      </Link>
+                    </li>
+                    <li>
+                      <a
+                        href={`mailto:${site.email}`}
+                        className="block w-full break-words text-[13px] leading-[normal] text-[#4a4038] transition-all duration-300 hover:text-[#1f3d30] min-[768px]:text-[14px] min-[992px]:text-[12px] min-[1200px]:text-[14px] min-[1441px]:text-[15px]"
+                      >
+                        {emailDomain ? (
+                          <>
+                            {emailUser}
+                            <wbr />@{emailDomain}
+                          </>
+                        ) : (
+                          site.email
+                        )}
+                      </a>
+                    </li>
+                  </ul>
+                  <p className="mt-3 text-[10px] leading-[16px] text-[#4a4038]/75 min-[768px]:text-[11px] min-[768px]:leading-[18px]">
+                    Pickup at Chettikulam or delivery/Porter at actuals across Nagercoil &amp; Kanyakumari district, Tirunelveli
+                    and Thiruvananthapuram (Kerala). These are service areas, not branches.
+                  </p>
+                </div>
               </div>
             </FooterAccordion>
 
-            {/* Useful links: 50% 576–767, full-width row 2 at 768–991, 25% ≥992 */}
+            {/* Useful links */}
             <FooterAccordion
               id="useful"
               title="Useful Links"
               className={cn(
-                'col-span-12 border-b border-[#d3d3d3] min-[576px]:border-b-0',
+                'col-span-12 border-b border-[#d9cdbc] min-[576px]:border-b-0',
                 'min-[576px]:col-span-6 min-[768px]:order-3 min-[768px]:col-span-12 min-[992px]:order-none min-[992px]:col-span-3',
                 'min-[992px]:pl-[15px] min-[1200px]:pl-[30px] min-[1441px]:pl-[78px]',
               )}
@@ -205,12 +171,12 @@ export async function Footer() {
               </ul>
             </FooterAccordion>
 
-            {/* Quick links: 50% 576–767, 25% top row at 768–991, 25% ≥992 */}
+            {/* Quick links */}
             <FooterAccordion
               id="quick"
               title="Quick Links"
               className={cn(
-                'col-span-12 border-b border-[#d3d3d3] min-[576px]:border-b-0',
+                'col-span-12 border-b border-[#d9cdbc] min-[576px]:border-b-0',
                 'min-[575px]:pl-[20px] min-[576px]:col-span-6 min-[768px]:order-2 min-[768px]:col-span-3',
                 'min-[992px]:order-none min-[992px]:col-span-3 min-[992px]:pl-[40px] min-[1200px]:pl-[70px] min-[1441px]:pl-[122px]',
               )}
@@ -232,27 +198,27 @@ export async function Footer() {
         </FooterAccordionGroup>
       </div>
 
-      {/* Dark bottom bar — extends behind the <468px fixed bottom nav */}
-      <div className="bg-[#4c4c4c] text-white">
+      {/* Dark bottom bar - extends behind the <468px fixed bottom nav */}
+      <div className="bg-[#4a4038] text-white">
         <div className="container-page flex flex-col items-center justify-between gap-1 pb-[110px] pt-[15px] min-[390px]:pb-[125px] min-[468px]:pb-5 min-[468px]:pt-5 md:flex-row md:gap-0">
           <div className="flex w-full items-center justify-center md:w-7/12 min-[992px]:justify-start">
             <Link
               href="/"
               aria-label="Gracewood Industry: Home"
-              className="hidden w-[95px] shrink-0 min-[992px]:block min-[1200px]:w-[115px] min-[1441px]:w-[131px]"
+              className="hidden w-auto shrink-0 min-[992px]:block"
             >
               <Image
-                src="/logo/gracewood-wordmark-white.svg"
+                src="/logo/gracewood-logo-white.png"
                 alt=""
-                width={156}
-                height={51}
+                width={512}
+                height={512}
                 loading="eager"
                 unoptimized
-                className="h-auto w-full"
+                className="h-[42px] w-auto object-contain min-[1200px]:h-[46px]"
               />
             </Link>
             <p className="text-center text-[13px] leading-[22px] text-white min-[768px]:leading-[26px] min-[992px]:flex-1 min-[992px]:pl-3 min-[992px]:text-left min-[992px]:text-[14px] min-[1200px]:text-[15px] min-[1441px]:text-[16px]">
-              © {new Date().getFullYear()} Gracewood Industry. All Rights Reserved.
+              © {new Date().getFullYear()} Gracewood Industry. Trade-only CNC job work &amp; panel processing in Nagercoil. All Rights Reserved.
             </p>
           </div>
           <div className="flex w-full items-center justify-center md:w-5/12 md:justify-end">

@@ -52,14 +52,14 @@ function renderToken(token: string, key: string): ReactNode {
   }
   if (EMAIL_RE.test(token)) {
     return (
-      <a key={key} href={`mailto:${token}`} className="whitespace-nowrap">
+      <a key={key} href={`mailto:${token}`} className="break-all">
         {token}
       </a>
     )
   }
   if (URL_RE.test(token)) {
     return (
-      <a key={key} href={token} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap">
+      <a key={key} href={token} target="_blank" rel="noopener noreferrer" className="break-all">
         {token}
       </a>
     )

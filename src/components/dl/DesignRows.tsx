@@ -32,7 +32,7 @@ export function DesignRow({
   priority?: boolean
 }) {
   return (
-    <section className={cn('w-full', background === 'sand' ? 'bg-[#f8f8f8]' : 'bg-white')}>
+    <section className={cn('w-full', background === 'sand' ? 'bg-[#f7f2e9]' : 'bg-white')}>
       <div className="mx-auto w-full min-[992px]:max-w-[1440px] min-[992px]:px-[60px] min-[1441px]:max-w-[1640px] min-[1441px]:px-[100px]">
         <div className={cn('flex flex-col min-[992px]:flex-row', reverse && 'min-[992px]:flex-row-reverse')}>
           <Reveal className="relative w-full shrink-0 min-[992px]:min-h-[374px] min-[992px]:w-1/2">
@@ -63,7 +63,7 @@ export function DesignRow({
               {bullets.map((bullet) => (
                 <li
                   key={bullet}
-                  className="relative pl-5 text-[15px] leading-[26px] text-[#4c4c4c] before:absolute before:left-0 before:top-[10px] before:size-1.5 before:rounded-full before:bg-[#814882] before:content-[''] min-[768px]:text-[17px] min-[768px]:leading-[28px] min-[768px]:before:top-[11px] min-[992px]:text-lg min-[992px]:leading-[30px] min-[992px]:before:top-[12px] min-[1200px]:text-[19px] min-[1200px]:leading-[32px] min-[1200px]:before:top-[14px]"
+                  className="relative pl-5 text-[15px] leading-[26px] text-[#4a4038] before:absolute before:left-0 before:top-[10px] before:size-1.5 before:rounded-full before:bg-[#1f3d30] before:content-[''] min-[768px]:text-[17px] min-[768px]:leading-[28px] min-[768px]:before:top-[11px] min-[992px]:text-lg min-[992px]:leading-[30px] min-[992px]:before:top-[12px] min-[1200px]:text-[19px] min-[1200px]:leading-[32px] min-[1200px]:before:top-[14px]"
                 >
                   {bullet}
                 </li>
@@ -72,7 +72,7 @@ export function DesignRow({
             <div className="flex justify-center min-[576px]:justify-start">
               <EnquiryButton
                 title={ctaLabel}
-                interestLabel={interestLabel ?? `Design ’N’ Build: ${title}`}
+                interestLabel={interestLabel ?? `Job Work: ${title}`}
                 source="other"
                 contact={contact}
                 className="min-[576px]:mx-0"

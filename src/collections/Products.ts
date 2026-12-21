@@ -26,13 +26,13 @@ export const Products: CollectionConfig = {
       type: 'relationship',
       relationTo: 'product-categories',
       required: true,
-      admin: { position: 'sidebar', description: 'Pick the type inside a room (e.g. L-Shape Kitchen).' },
+      admin: { position: 'sidebar', description: 'Pick the component type inside a category (e.g. Kitchen Shutters).' },
     },
     { name: 'shortDescription', type: 'textarea', admin: { description: 'One or two sentences shown on cards and listings.' } },
     {
       name: 'description',
       type: 'textarea',
-      admin: { description: 'Full paragraph shown on the model page (materials, construction, use).' },
+      admin: { description: 'Full paragraph shown on the component page (what we machine, materials, tolerances, inclusions).' },
     },
     {
       name: 'gallery',
@@ -45,13 +45,13 @@ export const Products: CollectionConfig = {
       name: 'materials',
       type: 'text',
       hasMany: true,
-      admin: { description: 'e.g. Gurjan plywood, HDHMR, Corian top' },
+      admin: { description: 'e.g. 18mm MR plywood, HDHMR, particle board' },
     },
     {
       name: 'finishes',
       type: 'text',
       hasMany: true,
-      admin: { description: 'e.g. Matte laminate, PU paint, Veneer' },
+      admin: { description: 'e.g. Cold press laminate, 2mm PVC edge band' },
     },
     {
       name: 'specs',
@@ -65,10 +65,10 @@ export const Products: CollectionConfig = {
     {
       name: 'startingPrice',
       type: 'number',
-      admin: { description: 'Indicative starting price in ₹. Leave blank to show "Price on request".' },
+      admin: { description: 'Indicative starting price in ₹. Leave blank to show "Price on request"; component kits are quoted after cut-list review.' },
     },
-    { name: 'leadTimeDays', type: 'number', admin: { description: 'Indicative production + installation lead time in days.' } },
-    { name: 'warranty', type: 'text', admin: { description: 'e.g. 10-year warranty on woodwork' } },
+    { name: 'leadTimeDays', type: 'number', admin: { description: 'Indicative machining lead time in days after cut-list approval.' } },
+    { name: 'warranty', type: 'text', admin: { description: 'e.g. QC checked against approved cut list' } },
     {
       name: 'relatedProducts',
       type: 'relationship',

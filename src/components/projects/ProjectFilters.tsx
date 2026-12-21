@@ -14,14 +14,14 @@ export type ProjectFilterGroup = {
 
 const pill = (selected: boolean) =>
   cn(
-    'inline-flex h-8 items-center rounded-[3px] border px-3 text-[12px] font-medium transition-colors duration-300 min-[992px]:h-9 min-[992px]:px-4 min-[992px]:text-[13px]',
+    'inline-flex h-11 items-center rounded-[3px] border px-3 text-[12px] font-medium transition-colors duration-300 min-[992px]:px-4 min-[992px]:text-[13px]',
     selected
-      ? 'border-[#814882] bg-[#814882] text-white'
-      : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
+      ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
+      : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
   )
 
 /**
- * Compact project filters: single-row/wrapping chips from 992px, collapsed behind
+ * Compact job-work case study filters: single-row/wrapping chips from 992px, collapsed behind
  * a Filters toggle on smaller screens so they do not push the showcase down.
  */
 export function ProjectFilters({
@@ -41,7 +41,7 @@ export function ProjectFilters({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="project-filters"
-        className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-[#814882] bg-white px-3 text-[13px] font-medium text-[#814882] transition-colors hover:bg-[#f5eaf5] min-[992px]:hidden"
+        className="inline-flex h-11 items-center gap-1.5 rounded-[3px] border border-[#1f3d30] bg-white px-3 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#efe6d8] min-[992px]:hidden"
       >
         Filters{activeCount ? ` (${activeCount})` : ''}
         <ChevronDown

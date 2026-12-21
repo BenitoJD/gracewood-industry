@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUpRight, Play, X } from 'lucide-react'
+import { ArrowUpRight, Play, Volume2, X } from 'lucide-react'
 import { InstagramIcon } from '@/components/ui/InstagramIcon'
 import { PlanningModal } from '@/components/videos/PlanningModal'
 import Link from 'next/link'
@@ -20,6 +20,8 @@ export type VideoItem = {
   instagramUrl?: string | null
   orientation: 'landscape' | 'portrait'
   duration?: string | null
+  credit?: string | null
+  sourceUrl?: string | null
   projectSlug?: string | null
   packageSlug?: string | null
 }
@@ -68,6 +70,20 @@ export function VideoGallery({
   // the same wall so the row stays full, then repeated as cards in the reels section.
   const wallVideos = filtered.slice(0, 9)
   const portrait = filtered.filter((v) => v.orientation === 'portrait')
+  const wallOdd = wallVideos.length % 2 === 1
+  // Item-count aware reel grid so a 1–4 reel set never leaves empty columns in a 6-col wall.
+  const reelGridClass =
+    portrait.length === 1
+      ? 'mx-auto grid w-full max-w-[280px] grid-cols-1 gap-x-4 gap-y-7'
+      : portrait.length === 2
+        ? 'mx-auto grid w-full max-w-[560px] grid-cols-2 gap-x-4 gap-y-7'
+        : portrait.length === 3
+          ? 'mx-auto grid w-full max-w-[840px] grid-cols-2 gap-x-4 gap-y-7 min-[576px]:grid-cols-3'
+          : portrait.length === 4
+            ? 'grid w-full grid-cols-2 gap-x-4 gap-y-7 min-[576px]:grid-cols-4'
+            : portrait.length === 5
+              ? 'grid w-full grid-cols-2 gap-x-4 gap-y-7 min-[576px]:grid-cols-3 min-[1200px]:grid-cols-5'
+              : 'grid w-full grid-cols-2 gap-x-4 gap-y-7 min-[576px]:grid-cols-3 min-[992px]:grid-cols-4 min-[1200px]:grid-cols-6'
 
   const openVideo = (video: VideoItem) => {
     restoreRef.current = document.activeElement as HTMLElement | null
@@ -127,10 +143,10 @@ export function VideoGallery({
             onClick={() => setFilter('')}
             aria-pressed={!filter}
             className={cn(
-              'inline-flex h-9 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
+              'inline-flex h-11 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
               !filter
-                ? 'border-[#814882] bg-[#814882] text-white'
-                : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
+                ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
+                : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
             )}
           >
             All videos
@@ -142,10 +158,10 @@ export function VideoGallery({
               onClick={() => setFilter(filter === c ? '' : c)}
               aria-pressed={filter === c}
               className={cn(
-                'inline-flex h-9 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
+                'inline-flex h-11 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
                 filter === c
-                  ? 'border-[#814882] bg-[#814882] text-white'
-                  : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
+                  ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
+                  : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
               )}
             >
               {categoryLabels[c] || c}
@@ -154,29 +170,82 @@ export function VideoGallery({
         </div>
       ) : null}
 
-      {/* D'LIFE video wall: flat 16:9 thumbnails, 1 col <468 / 2 cols ≥468 / 3 cols ≥768 */}
+      {/* Job-work video wall: 16:9 posters with title, category, duration and short copy; 1 col <468 / 2 cols ≥468 / 3 cols ≥768 */}
       {wallVideos.length ? (
         <div className="-m-[6px] flex flex-wrap justify-center min-[1200px]:-m-2">
-          {wallVideos.map((v) => (
-            <div key={v.id} className="w-full p-[6px] min-[468px]:w-1/2 min-[768px]:w-1/3 min-[1200px]:p-2">
-              <button
-                type="button"
-                onClick={() => openVideo(v)}
-                className="group relative block aspect-video w-full overflow-hidden bg-[#2b172c] text-left"
-                aria-label={`Play video: ${v.title}`}
+          {wallVideos.map((v, index) => {
+            const label = v.category ? categoryLabels[v.category] || v.category : null
+            // The 2-col band (468–767) leaves a lone 9th card: portrait reels repeat in the
+            // reels section below, so hide the last odd portrait card there; landscape last
+            // cards span both columns so the row is deliberately full instead of orphaned.
+            const isOddLastInTwoCol = wallOdd && wallVideos.length > 1 && index === wallVideos.length - 1
+            const oddBandClass = !isOddLastInTwoCol
+              ? ''
+              : v.orientation === 'portrait'
+                ? 'min-[468px]:max-[767px]:hidden'
+                : 'min-[468px]:max-[767px]:w-full'
+            return (
+              <article
+                key={v.id}
+                className={cn(
+                  'group flex w-full flex-col p-[6px] min-[468px]:w-1/2 min-[768px]:w-1/3 min-[1200px]:p-2',
+                  oddBandClass,
+                )}
               >
-                {v.posterUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={v.posterUrl}
-                    alt={v.title}
-                    loading="lazy"
-                    className="absolute inset-0 size-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
-                  />
-                ) : null}
-              </button>
-            </div>
-          ))}
+                <div className="flex flex-1 flex-col overflow-hidden rounded-panel border border-line bg-card shadow-[0_3px_20px_rgba(0,0,0,0.07)] transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(0,0,0,0.12)]">
+                  <button
+                    type="button"
+                    onClick={() => openVideo(v)}
+                    className="relative block aspect-video w-full overflow-hidden bg-[#2a1e16] text-left"
+                    aria-label={`Play video: ${v.title}`}
+                  >
+                    {v.posterUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={v.posterUrl}
+                        alt={v.title}
+                        loading="lazy"
+                        className="absolute inset-0 size-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
+                      />
+                    ) : null}
+                    <span
+                      className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/5 transition-colors duration-500 group-hover:bg-black/15"
+                      aria-hidden="true"
+                    />
+                    {v.credit ? (
+                      <span className="absolute left-3 top-3 z-10 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                        Licensed film
+                      </span>
+                    ) : null}
+                    <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-sm">
+                      <Volume2 className="size-3" aria-hidden="true" />
+                      Sound
+                    </span>
+                    <span className="absolute left-1/2 top-1/2 z-10 grid size-12 place-items-center rounded-full bg-white/95 text-[#1f3d30] shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#1f3d30] group-hover:text-white min-[992px]:size-14">
+                      <Play className="ml-0.5 size-5 fill-current" aria-hidden="true" />
+                    </span>
+                  </button>
+                  <div className="flex flex-1 flex-col px-4 pb-5 pt-4 min-[992px]:px-5 min-[992px]:pb-6 min-[992px]:pt-5">
+                    <h3 className="text-[18px] font-medium leading-snug text-ink transition-colors duration-300 group-hover:text-evergreen min-[992px]:text-[19px]">
+                      <button type="button" onClick={() => openVideo(v)} className="text-left">
+                        {v.title}
+                      </button>
+                    </h3>
+                    {label || v.duration ? (
+                      <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] leading-none text-muted">
+                        {label ? <span className="font-semibold uppercase tracking-[0.14em] text-evergreen">{label}</span> : null}
+                        {label && v.duration ? <span className="h-3 w-px bg-line" aria-hidden="true" /> : null}
+                        {v.duration ? <span className="font-medium tabular-nums">{v.duration}</span> : null}
+                      </p>
+                    ) : null}
+                    {v.description ? (
+                      <p className="mt-2 line-clamp-2 text-[14px] leading-[22px] text-body">{v.description}</p>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </div>
       ) : null}
 
@@ -188,7 +257,7 @@ export function VideoGallery({
               href={youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-sweep flex h-[38px] items-center justify-center rounded-[5px] border border-[#4c4c4c] bg-transparent px-[15px] text-[12px] font-medium text-black [--sweep-color:#ffffff] hover:border-[#814882] hover:text-[#814882] min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[15px] min-[992px]:px-5 min-[992px]:text-[13px]"
+              className="btn-sweep flex h-[44px] items-center justify-center rounded-[5px] border border-[#4a4038] bg-transparent px-[15px] text-[12px] font-medium text-black [--sweep-color:#ffffff] hover:border-[#1f3d30] hover:text-[#1f3d30] min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[15px] min-[992px]:px-5 min-[992px]:text-[13px]"
             >
               <span className="pr-[12px] min-[992px]:pr-[18px]">View More Videos on Our YouTube Channel</span>
               <YoutubeGlyph className="w-[26px] shrink-0 text-[#ff0000] min-[468px]:w-9" />
@@ -199,22 +268,22 @@ export function VideoGallery({
           <button
             type="button"
             onClick={() => setPlanningOpen(true)}
-            className="dl-btn-main btn-sweep [--sweep-color:#996c9a]"
+            className="dl-btn-main btn-sweep [--sweep-color:#3b6350]"
           >
-            Start Planning Your Home Interiors
+            Send Your Cut List for a Quote
           </button>
         </div>
       </div>
 
       {portrait.length ? (
         <div className="mt-14 min-[768px]:mt-20">
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#e2e2e2] pb-4">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#e4d9cb] pb-4">
             <div className="flex items-center gap-3">
-              <span className="grid size-8 place-items-center rounded-full bg-[#814882] text-white">
+              <span className="grid size-8 place-items-center rounded-full bg-[#1f3d30] text-white">
                 <InstagramIcon className="size-4" aria-hidden="true" />
               </span>
               <h2 className="font-display text-[22px] font-normal uppercase leading-none text-black min-[768px]:text-[26px]">
-                Reels from the factory floor
+                Vertical reels: CNC in close-up
               </h2>
             </div>
             {instagramUrl ? (
@@ -222,38 +291,47 @@ export function VideoGallery({
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#814882] transition-colors hover:text-[#fcc524]"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] transition-colors hover:text-[#d9a441]"
               >
                 Follow on Instagram <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             ) : null}
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-7 min-[576px]:grid-cols-3 min-[992px]:grid-cols-4 min-[992px]:gap-x-4 min-[1200px]:grid-cols-6">
+          <div className={cn(reelGridClass)}>
             {portrait.map((v) => (
               <article key={v.id} className="group flex flex-col">
                 <button
                   type="button"
                   onClick={() => openVideo(v)}
-                  className="relative block aspect-[9/16] w-full overflow-hidden bg-[#2b172c] shadow-[0_3px_20px_rgba(0,0,0,0.14)]"
+                  className="relative block aspect-[9/16] w-full overflow-hidden bg-[#2a1e16] shadow-[0_3px_20px_rgba(0,0,0,0.14)]"
                   aria-label={`Play reel: ${v.title}`}
                 >
                   {v.posterUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={v.posterUrl}
-                      alt=""
+                      alt={`${v.title} poster`}
                       loading="lazy"
                       className="absolute inset-0 size-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
                     />
                   ) : null}
                   <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10 transition-colors duration-500 group-hover:bg-black/20" aria-hidden="true" />
+                  {v.credit ? (
+                    <span className="absolute left-2 top-2 z-10 rounded-full bg-black/65 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-sm">
+                      Licensed film
+                    </span>
+                  ) : null}
                   <DurationBadge duration={v.duration} />
-                  <span className="absolute left-1/2 top-1/2 z-10 grid size-12 place-items-center rounded-full bg-white/95 text-[#814882] shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#814882] group-hover:text-white min-[576px]:size-14">
+                  <span className="absolute left-1/2 top-1/2 z-10 grid size-12 place-items-center rounded-full bg-white/95 text-[#1f3d30] shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#1f3d30] group-hover:text-white min-[576px]:size-14">
                     <Play className="ml-0.5 size-5 fill-current min-[576px]:size-[22px]" aria-hidden="true" />
                   </span>
                 </button>
-                <h3 className="mt-3 text-center font-display text-[13.5px] font-medium leading-snug text-black transition-colors duration-300 group-hover:text-[#814882] min-[992px]:text-[14.5px]">
-                  <button type="button" onClick={() => openVideo(v)}>
+                <h3 className="mt-1.5 text-center font-display text-[13.5px] font-medium leading-snug text-black transition-colors duration-300 group-hover:text-[#1f3d30] min-[992px]:text-[14.5px]">
+                  <button
+                    type="button"
+                    onClick={() => openVideo(v)}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center px-1"
+                  >
                     {v.title}
                   </button>
                 </h3>
@@ -266,7 +344,7 @@ export function VideoGallery({
       {active ? (
         <div
           ref={modalRef}
-          className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#170d18]/95 p-4 backdrop-blur-sm md:p-8"
+          className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#1b1611]/95 p-4 backdrop-blur-sm md:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={active.title}
@@ -322,24 +400,41 @@ export function VideoGallery({
             <div className="mt-5 max-w-2xl text-center">
               <p className="font-display text-[20px] font-medium leading-snug text-white md:text-[24px]">{active.title}</p>
               {active.description ? <p className="mt-2 text-[14px] leading-relaxed text-white/70">{active.description}</p> : null}
+              {active.credit ? (
+                <p className="mt-2 text-[11.5px] leading-relaxed text-white/50">
+                  {active.sourceUrl ? (
+                    <a
+                      href={active.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 underline-offset-2 hover:text-[#d9a441] hover:underline"
+                    >
+                      {active.credit}
+                      <ArrowUpRight className="size-3" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    active.credit
+                  )}
+                </p>
+              ) : null}
               <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13.5px]">
                 {active.instagramUrl ? (
                   <a
                     href={active.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#fcc524] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-[#d9a441] hover:underline"
                   >
                     <InstagramIcon className="size-4" aria-hidden="true" /> View on Instagram <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </a>
                 ) : null}
                 {active.projectSlug ? (
-                  <Link href={`/projects/${active.projectSlug}`} className="text-white transition-colors hover:text-[#fcc524]">
-                    View project
+                  <Link href={`/projects/${active.projectSlug}`} className="text-white transition-colors hover:text-[#d9a441]">
+                    View case study
                   </Link>
                 ) : null}
                 {active.packageSlug ? (
-                  <Link href={`/offers/${active.packageSlug}`} className="text-white transition-colors hover:text-[#fcc524]">
+                  <Link href={`/offers/${active.packageSlug}`} className="text-white transition-colors hover:text-[#d9a441]">
                     View package
                   </Link>
                 ) : null}

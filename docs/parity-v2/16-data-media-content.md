@@ -1,4 +1,4 @@
-# 16 · Data, Media & Content Quality Audit v2 — Gracewood Industry vs D'LIFE
+# 16 · Data, Media & Content Quality Audit v2 - Gracewood Industry vs D'LIFE
 
 **Date:** 2026-12-19
 **Scope:** Gracewood `http://localhost:3000` (repo `/Users/benito/Desktop/Gracewoodindustry`, DB `gracewood_app`, uploads in `media/`) vs D'LIFE `https://dlifeinteriors.com` presentation standards. Read-only audit; no source files modified.
@@ -21,7 +21,7 @@
 - ❌ **Media DB pointers are stale:** 79/79 media rows store `.png` in `url` and in every `sizes_*_url/filename` column, while disk files are `.jpg` and **zero size variants exist**. `/_next/image` pages work (Payload derives `.jpg` from `filename` at read time), but `/api/media/file/x.png`, `/api/media/file/x-400x400.png`, `x-1200x630.png` all return **500** → Payload admin thumbnails and public API `sizes` are broken.
 - ❌ **Heavy image duplication/mismatch:** exact duplicate files reused as blog/location/service/package heroes; 5 blog posts use only 3 hero images (posts 2+4 share `blog-modular-kitchen-layouts-explained.jpg`, posts 3+5 share `blog-inside-gracewood-cnc-factory.jpg`); repeated fallback heroes across unrelated routes (6 routes share `gallery-interiors-recent-work-6.jpg`, 4 share `service-cnc-cutting.jpg`); home repeats 5 content images on one page because CMS image fields are NULL; all 3 projects reuse the same gallery captions and `hero_image_id = after_image_id`.
 - ❌ **19 of 50 key routes have no `og:image`** (including `/`, `/contact`, `/faq`, `/testimonials`, `/careers`, `/videos`, `/referrals`, `/sitemap`, `/terms`, `/privacy-policy`) and `site_settings.seo_default_og_image_id` is NULL. All 83 records across 12 SEO-enabled collections have **0/83** populated SEO fields.
-- ❌ **38 of 50 routes emit the Next Image warning** (`fill` + `sizes="100vw"` but image narrower than viewport) — mostly `PageHero.tsx` / `ProductBanner.tsx`.
+- ❌ **38 of 50 routes emit the Next Image warning** (`fill` + `sizes="100vw"` but image narrower than viewport) - mostly `PageHero.tsx` / `ProductBanner.tsx`.
 - ❌ **6/6 testimonials have no photo** (rendered as initials; couple names render as **`S&`, `V&`, `P&`** due to `initials()` in `src/lib/format.ts:93`), and 3/6 are `verified=false`; the 2 "Google"/"Facebook" sourced reviews have `source_url = NULL`.
 - ❌ **`/videos` content doesn't match its metadata:** title/description promise home tours, package walkthroughs and client stories, but all 7 videos are factory reels. `/testimonials` heading "REAL HOMES, REAL VOICES | Gracewood Customer Videos" shows **1 factory reel** ("(1 video · factory tours & delivered homes)"). The "View More Videos on Our YouTube Channel" button links to **Instagram** because `site_settings.socials_youtube` is NULL.
 - ❌ **Thin pages:** 13 type pages (1.7–1.8k chars incl. chrome), `/videos` 1,456, `/faq` 1,820 (10 FAQs), `/gallery` 1,945 (12 album images), `/testimonials/[slug]` 2,358, `/careers` 1,274, `/products` 3,234 with 12 products, `/projects` 1,663 with 3 projects.
@@ -57,18 +57,18 @@
 | Orphan files in `media/` | 8: `page-referrals.jpg` (unused; `pages.id=4 hero_image_id` NULL) + 7 `reel-*.jpg` posters (referenced as strings via `videos.poster_url`, not Media rows) |
 | Media captions | 0/79 populated; all 12 gallery album image captions populated |
 | Duplicate content checks | 3 exact duplicate file pairs (below); no duplicate media rows inside albums/projects |
-| `media` ID gap | ID 79 missing (1–78, 80) — harmless |
+| `media` ID gap | ID 79 missing (1–78, 80) - harmless |
 | Active/visible content counts | products 12, categories 30 (6 rooms + 24 types), services 6, packages 3, projects 3, gallery albums 2 (12 images), blog posts 5, FAQs 10, testimonials 6, showrooms 1, locations 4, videos 7 (all factory), jobs 2, pages 4 |
 
 ### 2.1 Stale media URL / sizes bug (exact)
 - `SELECT url FROM media WHERE id=1` → `/api/media/file/package-craft.png`; disk file is `package-craft.jpg`. Same for all 79 rows.
 - `GET /api/media/file/package-craft.png` → **500**; `GET /api/media/file/package-craft-400x400.png` → **500**; `GET /api/media/file/package-craft-1200x630.png` → **500**.
-- `GET /api/media?limit=1` returns `url: ...hero-home-2.jpg` (Payload computes from filename) but `sizes.thumbnail.url: .../hero-home-2-400x400.png` etc. — every `sizes` URL is dead. Payload Media admin uses `adminThumbnail: 'thumbnail'` (`src/collections/Media.ts:25`), so admin list thumbnails are broken; any API/export consumer using `url`/`sizes` gets dead links.
+- `GET /api/media?limit=1` returns `url: ...hero-home-2.jpg` (Payload computes from filename) but `sizes.thumbnail.url: .../hero-home-2-400x400.png` etc. - every `sizes` URL is dead. Payload Media admin uses `adminThumbnail: 'thumbnail'` (`src/collections/Media.ts:25`), so admin list thumbnails are broken; any API/export consumer using `url`/`sizes` gets dead links.
 - Public site pages silently survive because Payload's local API returns computed `.jpg` URLs. Any raw SQL/export/import of `media.url` breaks images.
 
 ### 2.2 Seeded synthetic art vs real-photo claims (critical)
 - **All media is seeded synthetic artwork, not real project photography.** `media/` is gitignored and holds locally seeded files (Dec 18); the repo's seed-art pipeline is `src/scripts/scene-art.ts` ("Generates cohesive… interior scenes (SVG → PNG via sharp) used as seeded media art") with `src/scripts/refresh-seed-media.ts`; the shipped JPGs are photorealistic AI-style renders with visible artifacts (garbled appliance labels/faucet geometry in `gallery-interiors-recent-work-1.jpg`, `hero-home-2.jpg`, `gallery-inside-the-factory-1.jpg`).
-- `media.id=80` (`hero-home-2.jpg`, a kitchen image) alt is `"Gracewood Industry living room interior: editorial illustration"` — wrong room and self-identifies as illustration.
+- `media.id=80` (`hero-home-2.jpg`, a kitchen image) alt is `"Gracewood Industry living room interior: editorial illustration"` - wrong room and self-identifies as illustration.
 - Public claims contradict this: `/gallery` H1 **"ACTUAL PROJECT PHOTOGRAPHS"**, copy "Browse real rooms we have designed and built", meta description "Browse photos…"; 3 projects with named clients (`The Arun family`, `Mr. & Mrs. Fernandez`, `Dr. Lakshmi S.`) and dates; 6 testimonials with "Every review comes from a delivered Gracewood home", `verified=true` on 3, `source=google/facebook` labels; trust stats "500+ Projects delivered", "500+ Satisfied Customers".
 - **D'LIFE standard:** gallery title "Gallery of Home Interior Designs | Original Photographs by DLIFE" with ~275 unique photos; home customer carousel uses real customer photos + named client testimonial pages; "16000+ Satisfied Customers".
 - **Action:** either replace with real project/factory/customer photos or clearly label as renders/illustrations and remove "actual/photos/real/verified" claims; do not display synthetic reviews as verified/Google/Facebook-sourced. This is the single biggest trust/legal risk.
@@ -77,14 +77,14 @@
 
 ## 3. Prioritized findings
 
-### P0 — fix before launch (trust/compliance blockers)
+### P0 - fix before launch (trust/compliance blockers)
 
 **P0-1 · Synthetic imagery + invented social proof presented as real (see §2.2)**
 - Files: `media/*` (all 79 media rows), `src/scripts/scene-art.ts`, `src/scripts/refresh-seed-media.ts`, `src/app/(frontend)/gallery/page.tsx`, `projects`, `testimonials` rows.
 - Records: `projects` ids 1–3; `testimonials` ids 1–6; `site_settings.trust_stats` (500+ projects / 5+ years); `media.id=80` alt.
 - Fix: swap in real photos or relabel as concept renders; remove "ACTUAL PROJECT PHOTOGRAPHS", "real rooms", "verified", "Google/Facebook" labels unless backed by real data (`source_url` is NULL for all 6 testimonials).
 
-### P1 — prominent content/media failures
+### P1 - prominent content/media failures
 
 **P1-1 · Media DB URL/size mismatch + missing referral hero**
 - 79/79 media rows `.png` URLs + size filenames while disk = `.jpg`; 0 resized files exist; `/api/media/file/*.png` & `*-400x400.png` / `*-1200x630.png` = **500**; admin thumbnails + REST `sizes` broken.
@@ -92,9 +92,9 @@
 - Fix: re-upload/normalise media so filename/url/sizes match actual `.jpg` files (and generate real size variants), link `page-referrals.jpg` or stop shipping it.
 
 **P1-2 · Empty catalog: 13 of 24 type pages show "Designs coming soon"; all child categories lack descriptions/hero images**
-- Zero-product categories (live pages + in `sitemap.xml`): ids/slugs — 9 `parallel-kitchen`, 10 `straight-kitchen`, 11 `island-kitchen`, 14 `dressing-unit`, 19 `centre-table`, 20 `sofa`, 22 `crockery-unit`, 23 `bar-counter`, 24 `dining-chair`, 25 `kids-wardrobe`, 27 `kids-bed`, 29 `wall-panelling`, 30 `bookshelf`.
+- Zero-product categories (live pages + in `sitemap.xml`): ids/slugs - 9 `parallel-kitchen`, 10 `straight-kitchen`, 11 `island-kitchen`, 14 `dressing-unit`, 19 `centre-table`, 20 `sofa`, 22 `crockery-unit`, 23 `bar-counter`, 24 `dining-chair`, 25 `kids-wardrobe`, 27 `kids-bed`, 29 `wall-panelling`, 30 `bookshelf`.
 - 24/24 child `product_categories` have `description` NULL/empty and `hero_image_id` NULL; only 12 active products total (2 in Wardrobe, 1 in each of 10 other types).
-- Product copy is thin: `short_description` 68–86 chars; `description` 125–221 chars; 3–4 specs; 2 gallery images each (second never shown — see P1-4).
+- Product copy is thin: `short_description` 68–86 chars; `description` 125–221 chars; 3–4 specs; 2 gallery images each (second never shown - see P1-4).
 - Visible effect: type pages ~1.5k chars with placeholder copy ("Designs coming soon", `TypeShowcase.tsx:59`, `[type]/page.tsx:109`); room pages like `/products/kitchen` show 3 of 5 type rows with an empty right column on desktop.
 - Fix: seed multiple products per type or unpublish + remove from sitemap/nav until ready; write unique category descriptions/hero images; expand product copy/specs.
 
@@ -147,7 +147,7 @@
 
 **P1-9 · Videos section misrepresents content**
 - `videos` 7/7 are `source=mp4`, `category=factory`, `orientation=portrait` on 6, `project_id=NULL`, `package_ref_id=NULL`, `youtube_url=NULL`, `seo_*` NULL; all have `instagram_url` pointing to same profile reels.
-- `/videos` meta title/description: "Video Gallery: Home Tours, Package Walkthroughs & Factory Clips" / "home interior walkthroughs, package previews, factory & CNC clips and client stories" — none exist; main text is just 7 factory reels. `VideoGallery.tsx:148` CTA "View More Videos on Our YouTube Channel" → href `youtubeUrl || instagramUrl` → **opens Instagram** (site `socials_youtube` is NULL). `videos/page.tsx:94` sets every VideoObject `uploadDate` to `new Date()` (today) instead of real date.
+- `/videos` meta title/description: "Video Gallery: Home Tours, Package Walkthroughs & Factory Clips" / "home interior walkthroughs, package previews, factory & CNC clips and client stories" - none exist; main text is just 7 factory reels. `VideoGallery.tsx:148` CTA "View More Videos on Our YouTube Channel" → href `youtubeUrl || instagramUrl` → **opens Instagram** (site `socials_youtube` is NULL). `videos/page.tsx:94` sets every VideoObject `uploadDate` to `new Date()` (today) instead of real date.
 - `/testimonials` renders "REAL HOMES, REAL VOICES | Gracewood Customer Videos (1 video · factory tours & delivered homes)" using the same factory reel (`VideoTestimonials` filters landscape → only video 1). `/testimonials` hero also reuses `package-signature-luxe.jpg` and shows no testimonial photos.
 - Fix: rename metadata to factory reels or add real walkthrough/project/testimonial videos; separate "Customer Videos" from factory reels; fix YouTube CTA or hide it; use real upload dates.
 
@@ -160,10 +160,10 @@
 
 **P1-11 · Thin / empty-state pages (content depth vs D'LIFE)**
 - Measured `main`/body text lengths (incl. chrome): `/careers` 1,274; `/videos` 1,456; `/products/kitchen/l-shape-kitchen/ivory-arch` 1,486; `/projects` 1,663; `/products/kitchen/u-shape-kitchen` 1,670; `/products/kitchen/l-shape-kitchen` 1,678; `/faq` 1,820; `/products/kitchen/parallel-kitchen` 1,823; `/gallery` 1,945; `/blog/category/room-ideas` 2,149; `/blog/category/cost-guides` 2,179; `/sitemap` 2,313; `/testimonials/priya-karthik` 2,358; `/careers/interior-design-consultant` 2,380; `/terms` 2,463.
-- Empty-state strings shipped in code: "Designs coming soon" (`[type]/page.tsx:109`, `TypeShowcase.tsx:59`), "Photos coming soon" (`gallery/page.tsx:169`), "Reviews coming soon" (`TestimonialsListing.tsx:40`) — last two not triggered with current data but ready to appear.
+- Empty-state strings shipped in code: "Designs coming soon" (`[type]/page.tsx:109`, `TypeShowcase.tsx:59`), "Photos coming soon" (`gallery/page.tsx:169`), "Reviews coming soon" (`TestimonialsListing.tsx:40`) - last two not triggered with current data but ready to appear.
 - `/gallery` 12 album media + 3 project sets vs D'LIFE gallery ~275 unique images; `/projects` 3 projects vs D'LIFE project-wise gallery; `/testimonials` 6 text-only reviews vs D'LIFE 6 photo cards + named client pages; `/blogs` 5 posts using 3 images.
 
-### P2 — polish / consistency / performance
+### P2 - polish / consistency / performance
 
 **P2-1 · Next Image console warnings on 38/50 routes (76%)**
 - Exact warning: `Image with src "/api/media/file/<x>.jpg" has "fill" prop and "sizes" prop of "100vw", but image is not rendered at full viewport width. Please adjust "sizes" to improve page performance.`
@@ -173,12 +173,12 @@
 
 **P2-2 · Alt text and captions quality**
 - 60/403 visible images (15%) have empty `alt` across 39 routes: PageHero banners (1 per inner page), home hero slides (3) + video poster, `/products` 9 (hero + 6 mosaic tiles + 2 editorial images), `/videos` 6 of 7 portrait posters (buttons have `aria-label` "Play reel: title", partially mitigated), `/locations/[city]` video blurred poster (2 incl. hero), `/testimonials` hero. Some are decorative (mosaics with visible titles, hero text overlay), but content hero banners should describe the scene/page.
-- DB alt text quality: many alts are page/article titles, not image descriptions — media 73 "Home Interior Cost in Nagercoil (2026)…", 74 "Modular Kitchen Layouts Explained…", 75 "Inside Gracewood's CNC Factory…", 76 "About Gracewood Industry", 77 "Privacy Policy", 78 "Terms of Service"; media 80 says "living room interior: editorial illustration" for a kitchen image. 0/79 media captions populated.
+- DB alt text quality: many alts are page/article titles, not image descriptions - media 73 "Home Interior Cost in Nagercoil (2026)…", 74 "Modular Kitchen Layouts Explained…", 75 "Inside Gracewood's CNC Factory…", 76 "About Gracewood Industry", 77 "Privacy Policy", 78 "Terms of Service"; media 80 says "living room interior: editorial illustration" for a kitchen image. 0/79 media captions populated.
 - Fix: write descriptive alts per image use; set captions for gallery/project images; give PageHero content alt derived from page context (or mark purely decorative consistently and document).
 
 **P2-3 · Logo / icons / favicon (renders OK, minor asset notes)**
 - Header logo renders correctly: desktop white mark on `#814882` block (`public/logo/gracewood-logo-white.png`, 37% pure white / 63% transparent), mobile colour mark on white block (`gracewood-logo.png` v=2), mobile bottom-nav circle uses same. Footer/mobile socials only Instagram + WhatsApp (other socials NULL).
-- Favicon `src/app/(frontend)/icon.png` is 64×64 RGB no alpha; `apple-icon.png` 180×180 RGB no alpha (white background) — renders fine (`/icon-4usi79.png`, `/apple-icon-4usi79.png` 200), but square white edges may look inconsistent in dark browser tabs; use transparent RGBA icons. `manifest.ts` icons 200.
+- Favicon `src/app/(frontend)/icon.png` is 64×64 RGB no alpha; `apple-icon.png` 180×180 RGB no alpha (white background) - renders fine (`/icon-4usi79.png`, `/apple-icon-4usi79.png` 200), but square white edges may look inconsistent in dark browser tabs; use transparent RGBA icons. `manifest.ts` icons 200.
 - `site_settings.brand_logo_id = NULL` (header hardcodes `/logo/gracewood-logo.png` in `Logo.tsx`); organization schema logo falls back to `/logo/gracewood-logo.png` (OK).
 
 **P2-4 · Titles, meta descriptions, spelling/copy**
@@ -197,8 +197,8 @@
 
 **P2-6 · Performance / image delivery basics**
 - `/videos`: 7 raw `<img>` posters (`VideoGallery.tsx:124,196`) served un-resized 540–720px JPGs with no `width`/`height`; page transfers **637 KB images / 686 KB total** (`cls.json`) despite `loading="lazy"`; no `/_next/image` optimization. Contrast other pages 24–455 KB image weight. Switch to `next/image`/SmartImage with sizes (and alt text) or pre-generated small thumbs.
-- `/locations/[city]`: video element uses `preload="metadata"` and `/media/[...path]` Range works (verified 206 partial responses; browser transfers a few hundred bytes for metadata, not the 6 MB file — no eager full-video download). Reel files are 5.7 MB (landscape) + 4.6/3.4/2.8/2.6/2.4/0.77 MB portrait (22 MB total); consider compressing for production.
-- Home/offers hero images use `next/image` sizes `100vw`; home image transfer 455 KB desktop (largest single: `hero-home-2.jpg` w=1920 → 58 KB, `reel-inside-gracewood.jpg` 53 KB) — acceptable; no 3840w requests at 1440 viewport.
+- `/locations/[city]`: video element uses `preload="metadata"` and `/media/[...path]` Range works (verified 206 partial responses; browser transfers a few hundred bytes for metadata, not the 6 MB file - no eager full-video download). Reel files are 5.7 MB (landscape) + 4.6/3.4/2.8/2.6/2.4/0.77 MB portrait (22 MB total); consider compressing for production.
+- Home/offers hero images use `next/image` sizes `100vw`; home image transfer 455 KB desktop (largest single: `hero-home-2.jpg` w=1920 → 58 KB, `reel-inside-gracewood.jpg` 53 KB) - acceptable; no 3840w requests at 1440 viewport.
 - No width/height-less images except `/videos` 7 raw posters + `/locations/[city]` 1 blurred `<video>` poster `<img>` + `/testimonials` 1; CLS still measured 0–0.003 but fix dimensions to avoid risk.
 
 **P2-7 · Misc data hygiene**
@@ -207,7 +207,7 @@
 - `jobs` 2 rows with `seo_*` NULL; `pages` 4 rows all `seo_*` NULL and no Referrals hero; `gallery_albums` have no SEO fields.
 - `packages` 3 rows all `seo_*` NULL; hero `package-signature-luxe.jpg` reused on `/testimonials`, `/referrals`, `/offers/signature-luxe`; package detail `hero`/gallery okay (Craft 5 rooms / 14 items; Signature 7 rooms / 26; Signature Luxe 7 rooms / 46; 5 non-removable included hardware/chimney items have no removal credit as intended).
 - `sitemap.xml` includes all 13 zero-product type pages (43 product URLs = 1 hub + 6 rooms + 24 types + 12 models); fix after P1-2.
-- `feed.xml` has 5 items; all blog posts have no hero images in RSS (only text) — optional.
+- `feed.xml` has 5 items; all blog posts have no hero images in RSS (only text) - optional.
 
 ---
 
@@ -221,7 +221,7 @@
 | FAQs | Dedicated deep FAQ page (~310 KB HTML) | 10 DB FAQs; city pages 7 = 1 shared + 6 templated identical questions |
 | Videos | Home tours/package/testimonial video content | 7 factory reels; meta promises home tours/package walkthroughs/client stories |
 | Visual assets | Brand-original photography, curated page banners | Seeded art, 8 interior photos hashed across many page heroes; 3 exact duplicate files across blog/location/service/package; project/hero duplicates |
-| SEO/OG | (D'LIFE home also lacks og:image — not a differentiator) | Home + 18 other routes lack og:image; 0/83 SEO fields populated; 38/50 routes Next Image warning |
+| SEO/OG | (D'LIFE home also lacks og:image - not a differentiator) | Home + 18 other routes lack og:image; 0/83 SEO fields populated; 38/50 routes Next Image warning |
 
 ---
 

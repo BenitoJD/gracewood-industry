@@ -2,7 +2,7 @@
   "name": "gracewood-industry",
   "version": "0.1.0",
   "private": true,
-  "description": "Gracewood Industry \u2014 premium home interior design & custom wood fabrication platform",
+  "description": "Gracewood Industry CNC job work and panel processing platform for trade partners in Nagercoil",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
@@ -14,7 +14,6 @@
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed.ts",
-    "seed:art": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/refresh-seed-media.ts",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
@@ -22,7 +21,8 @@
     "test:unit": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts tests/unit",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
-    "seed:home": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed-home-page.ts"
+    "seed:home": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed-home-page.ts",
+    "agent:daily": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/run-agent-daily.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1193.0",

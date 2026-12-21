@@ -1,6 +1,6 @@
 import type { FaqItem } from '@/components/locations/NumberedFaq'
 import { DEFAULT_PROCESS_STEPS, type ProcessStep } from '@/components/locations/ProcessStrip'
-import { formatLakh } from '@/lib/format'
+import { formatINR } from '@/lib/format'
 import type { Faq, Location, PackageDoc, Service, Showroom } from '@/lib/types'
 
 export function listJoin(items: string[]): string {
@@ -18,28 +18,27 @@ export function cityIntro(l: Location): string {
     .join(' ')
   const areas = (l.areasServed || []).filter(Boolean)
   const areasSentence = areas.length
-    ? `Our ${city} team regularly takes up projects across ${listJoin(areas.slice(0, 6))}${
+    ? `Our Nagercoil job-work unit regularly machines batches for trade partners across ${listJoin(areas.slice(0, 6))}${
         areas.length > 6 ? ' and nearby towns' : ''
       }.`
     : ''
   const closing =
     l.isServiceArea === false
-      ? `Every project is planned around your rooms and daily routine, with clear drawings, 3D views and a written quote before production starts, and a dedicated team for installation and after-sales support. Book a free consultation and site measurement at your home to get started.`
-      : `From the first measurement visit to final handover, one team manages your ${city} project: custom modular kitchens, wardrobes, TV units, pooja units and complete home interiors designed for your space, manufactured at our own factory in Nagercoil and installed by our own crew. Book a free consultation and site measurement at your home, and receive 3D layouts and an itemised quote before you commit.`
+      ? `This is our Nagercoil factory and pickup point: bring your cut list or DXF to Chettikulam, or send it on WhatsApp for a free cut-list and nesting review with a written quote. Customer-supplied boards and Gracewood-supplied material are both options; pickup is at Nagercoil and delivery or Porter is quoted at actuals. We machine panels only, and never design, assemble or install finished interiors.`
+      : `Send your cut list, DXF or cutting list from ${city} and we will review nesting, confirm the processes and share an indicative quote before your batch enters the queue. Pickup is at our Nagercoil unit, or we arrange delivery or Porter at actuals. We are a trade-only job-work partner: we do not design, assemble or install finished interiors.`
   return [base, areasSentence, closing].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
 }
 
 export function showroomIntro(showroom: Showroom, location?: Location | null): string {
-  const city = location?.city || 'Nagercoil'
   const base = [location?.intro, location?.description]
     .map((s) => (s || '').trim())
     .filter(Boolean)
     .join(' ')
   const areas = (location?.areasServed || []).filter(Boolean)
   const areasSentence = areas.length
-    ? `Homes from across ${listJoin(areas.slice(0, 6))}${areas.length > 6 ? ' and nearby towns' : ''} are designed, manufactured and installed by the same team.`
+    ? `Trade partners across ${listJoin(areas.slice(0, 6))}${areas.length > 6 ? ' and nearby towns' : ''} send cut lists here and collect machined panels from our Chettikulam unit.`
     : ''
-  const visit = `Our factory and experience centre is at ${showroom.address}. Walk in during business hours to touch materials, compare hardware and finishes, see full-scale samples and watch furniture being cut on our own CNC machines before you approve your design.`
+  const visit = `Our factory and pickup point is at ${showroom.address}. Drop in during business hours to hand over boards and a cut list, discuss nesting and a written quote, check a first-article piece, or collect a finished batch. Watching cold press lamination, CNC nesting, edge banding and side boring run is the best way to see how your panels are machined.`
   return [base, areasSentence, visit].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
 }
 
@@ -58,13 +57,13 @@ function softLower(name: string) {
 export function awardHeading(l: Location): string {
   const city = l.city
   return l.isServiceArea === false
-    ? `A Factory-Direct Interior Design Company in ${city}`
-    : `A Trusted Factory-Direct Interior Team for ${city} Homes`
+    ? 'A Trade-Only CNC Job-Work Unit in Nagercoil'
+    : `A Trade-Only CNC Job-Work Partner for ${city}`
 }
 
 export function awardCopy(l: Location): string {
   const city = l.city
-  return `Gracewood Industry designs, manufactures and installs home interiors for ${city} families from our own factory in Chettikulam, Nagercoil. Instead of outsourcing carpentry to scattered workshops, our designers, CNC routers, edge-banding line and installation crew work under one roof. We specify 710-grade Gurjan plywood for interior woodwork and BWP-grade plywood in moisture-prone areas such as kitchens and wash units, pair it with branded soft-close hardware, and back the woodwork with a 10-year warranty against manufacturing defects. Every project begins with a free consultation, site measurement, 3D layouts and an itemised written quote, so you know exactly what you are paying for before production starts.`
+  return `Gracewood Industry runs a trade-only CNC panel-processing unit in Chettikulam, Nagercoil, machining components for trade partners across ${city}. Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors send their blueprints, cut lists, DXF/DWG files or Excel sheets; we run them through cold press lamination, CNC cutting and nesting, edge banding and side boring, then check and label every panel. We do not design, assemble, polish or install finished interiors, so you keep your client and your margins. Bring your own boards, laminate and edge tape, or ask us to quote material separately. Rates are indicative, GST extra and confirmed after cut-list review; pickup is at Nagercoil, with delivery or Porter arranged at actuals.`
 }
 
 export function editorialRowsFor(l: Location): {
@@ -76,13 +75,13 @@ export function editorialRowsFor(l: Location): {
   const city = l.city
   return [
     {
-      title: 'Complete Interior Design Solutions by Just One Company',
-      body: `At Gracewood, we believe good interiors should be beautiful, practical and honest. From modular kitchens and fitted wardrobes to TV units, pooja units and dining furniture, every piece is designed for your home in ${city}, cut and finished at our own factory, and installed by our own team. You get one point of contact from the first measurement visit to the final handover, with clear drawings, itemised quotes and no dealer margins.`,
+      title: `CNC Job Work for ${city} Carpenters, Studios & Furniture Makers`,
+      body: `Gracewood is a trade-only job-work partner for carpenters, modular kitchen and wardrobe studios, interior makers and fit-out contractors in ${city}. Send your cut list, blueprint or DXF/DWG file and we return machined, labelled panels: nested and cut to 0.1 mm CNC positioning accuracy, cold press laminated, edge banded and side bored. You keep your design, your client and your fit-out work; we never approach your customer. Bring your own boards, laminate and edge tape, or ask us to quote material separately.`,
     },
     {
-      title: 'Courteous and Reliable, From First Visit to Handover',
-      body: `We know interiors are a big decision for any ${city} family. That is why we start with a free consultation and site measurement, share 3D layouts and an itemised quote before you commit, and keep you updated while your furniture is produced at our Nagercoil factory. Our installation crew works cleanly and on schedule, and our team stays available after handover for adjustments, hardware support and warranty service.`,
-      ctaLabel: 'Talk to Our Designer',
+      title: 'From Cut List to Labelled Panels, Checked at Every Stage',
+      body: `Every ${city} batch starts with a free cut-list and nesting review and a written quote, so sheet count, edge-tape allowances and boring patterns are agreed before cutting. Cold press lamination, CNC nesting, edge banding and side boring run in-house at Chettikulam, Nagercoil. We check the first piece against your approved cut list, label parts, pack by batch and hand over for pickup at Nagercoil; delivery and Porter are arranged at actuals. We do not offer design, assembly or installation.`,
+      ctaLabel: 'Send Your Cut List',
       ctaHref: '/contact#enquiry',
     },
   ]
@@ -91,9 +90,9 @@ export function editorialRowsFor(l: Location): {
 export function processParagraphFor(l: Location): string {
   const areas = (l.areasServed || []).slice(0, 4).filter(Boolean)
   const city = l.city
-  return `From our factory in Chettikulam, Nagercoil, we plan, manufacture and install interiors for homes across ${city}${
+  return `From our job-work unit in Chettikulam, Nagercoil, we machine panel batches for trade partners across ${city}${
     areas.length ? ` and nearby areas such as ${listJoin(areas)}` : ''
-  }. Because design, CNC cutting, edge banding, finishing and installation all happen in-house, your project stays on schedule and every module is made to fit your rooms the first time.`
+  }. Cold press lamination, CNC cutting, edge banding and side boring happen in-house under one roof, so nesting, tolerances and labelling stay consistent across every sheet in the batch. Send your cut list or DXF for a free nesting review and written quote.`
 }
 
 export function cityFaqs({
@@ -116,57 +115,61 @@ export function cityFaqs({
 
   const priceList = packages
     .slice(0, 3)
-    .map((p) => `${p.title} from ${formatLakh(p.offerPrice)}${p.bhk ? ` (${p.bhk})` : ''}`)
+    .map((p) => `${p.title} from ${formatINR(p.offerPrice)} per 8×4 sheet${p.bhk ? ` (${p.bhk})` : ''}`)
     .join(', ')
 
   const generated: FaqItem[] = [
     {
       id: 'gen-city-services',
-      question: `What interior design services does Gracewood offer in ${city}?`,
-      answer: `We handle modular kitchens, fitted wardrobes, TV display units, pooja units, beds, dressing units, dining furniture, wall panelling and complete home interior packages in ${city}. Every piece is designed for your layout and manufactured at our own factory in Chettikulam, Nagercoil.`,
+      question: `What CNC job-work services does Gracewood offer in ${city}?`,
+      answer: `We machine panels for trade partners in ${city}: CNC cutting and nesting, cold press lamination, edge banding, side boring, complete panel processing and quality control with packing. We are trade-only and do not design, assemble, polish or install finished interiors.`,
     },
     {
       id: 'gen-city-visit',
-      question: `Do you provide free site measurement and 3D designs in ${city}?`,
-      answer: `Yes. Book a free consultation and we will visit your home in ${city} to measure the space and understand how your family uses it. We cover ${areaText}, and share 3D layouts and an itemised quote before you commit, with no obligation.`,
+      question: `Do you offer site visits, measurements or design consultation in ${city}?`,
+      answer: `No. We do not visit sites, take measurements, prepare designs or install anything. Send your cut list, DXF/DWG, PDF or Excel file on WhatsApp or email, and we reply with a nesting review and written quote. Pickup is at Nagercoil, or we arrange delivery or Porter across ${areaText} at actuals.`,
     },
     {
       id: 'gen-city-cost',
-      question: `How much do home interiors cost in ${city}?`,
+      question: `How much does CNC job work cost in ${city}?`,
       answer: `${
         priceList
-          ? `Our factory-direct packages start at ${priceList}. `
-          : 'Our factory-direct packages give you a clear starting price for 2BHK and 3BHK homes. '
-      }Your final quote follows a free site measurement and scope confirmation. Listed prices exclude GST, electrical points and site-specific civil work.`,
+          ? `Our indicative starting rates per 8×4 sheet for customer-supplied boards are ${priceList}. `
+          : 'Our indicative starting rates are quoted per 8×4 sheet for customer-supplied boards, with edge banding per running metre and side boring per panel. '
+      }GST is extra and the final quote is confirmed after cut-list review. Material supply is available on request and quoted separately.`,
     },
     {
       id: 'gen-city-timeline',
-      question: `How long does a ${city} interior project take?`,
-      answer: `Typical 2BHK projects are produced in about 7–10 days at our factory and installed in 3–5 days. A full 3BHK package usually completes in around 40–45 working days from design approval, depending on scope and site readiness. Your consultant confirms an exact schedule before production begins.`,
+      question: `How long does a ${city} job-work batch take?`,
+      answer: `A trial or first article usually takes 2–3 working days, and a standard batch takes 3–6 working days after cut-list approval, subject to queue and scope. We do not promise same-day turnaround. Your written quote confirms the batch schedule before machining starts.`,
     },
     {
       id: 'gen-city-factory',
-      question: 'Where are Gracewood interiors manufactured?',
-      answer: `Every Gracewood order is made at our own factory in Chettikulam, Nagercoil, using CNC cutting, calibrated panel processing, edge banding and multi-boring machines, then fitted by our own installation crew. ${location.isServiceArea === false ? 'Visit our experience centre to see materials, hardware and live production.' : `You can visit our Nagercoil experience centre to see materials, finishes and live production; site visits in ${city} are by appointment.`}`,
+      question: 'Where are Gracewood panels machined?',
+      answer: `Every batch is machined at our own factory and pickup point in Chettikulam, Nagercoil, on cold press, CNC nesting, edge banding and side boring machines. ${
+        location.isServiceArea === false
+          ? 'Visit our Nagercoil factory and pickup point during business hours to see the machines and collect a batch.'
+          : `Trade partners from ${city} can visit the Nagercoil factory and pickup point during business hours, or arrange pickup and delivery or Porter at actuals.`
+      }`,
     },
     {
       id: 'gen-city-warranty',
-      question: `What materials and warranty do you offer for ${city} homes?`,
-      answer: `We use 710-grade Gurjan plywood for interior woodwork and BWP-grade plywood in moisture-prone areas such as kitchens and wash units, finished with quality laminates and branded soft-close hardware. ${
+      question: `How are panels checked against the cut list for ${city} jobs?`,
+      answer: `We run a first-piece check against your approved cut list, check dimensions and edge quality, and label every part before packing. Customer-supplied boards are machined at customer risk after our inspection on arrival. ${
         isCoastal
-          ? 'For coastal and Kerala homes, moisture-resistant materials are especially useful through humid and monsoon months. '
+          ? 'For coastal and Kerala deliveries, moisture-resistant board grades are worth discussing with us before you send material. '
           : ''
-      }Woodwork carries a 10-year warranty against manufacturing defects, branded hardware carries the manufacturer’s warranty, and our team offers lifetime service support. Call or WhatsApp ${phone} for details.`,
+      }Call or WhatsApp ${phone} for our rework policy and batch details.`,
     },
     {
       id: 'gen-city-areas',
       question: `Which areas near ${city} do you serve?`,
-      answer: `${location.isServiceArea === false ? `Our factory and experience centre are in Chettikulam, Nagercoil, and we welcome homeowners from ${city} and across ${areaText}.` : `We serve homes across ${areaText} with site visits by appointment, backed by our own factory and installation team in Nagercoil.`} Call or WhatsApp ${phone} to confirm coverage for your street or apartment.`,
+      answer: `${location.isServiceArea === false ? `Our factory and pickup point are in Chettikulam, Nagercoil, and we machine batches for trade partners across ${areaText}.` : `We machine job-work batches for trade partners across ${areaText}, with pickup at our Nagercoil factory. Delivery and Porter are quoted at actuals.`} Call or WhatsApp ${phone} to confirm coverage for your town.`,
     },
     {
       id: 'gen-city-install',
-      question: `Do you handle installation and after-sales support in ${city}?`,
-      answer: `Yes. Delivery, assembly and installation are handled by our own in-house crew, not third-party contractors. After handover, our team stays available for adjustments, hardware support and warranty service for ${city} homes; call or WhatsApp ${phone}.`,
+      question: `Do you design, assemble or install in ${city}?`,
+      answer: `No. Gracewood is a panels-only job-work partner. We do not offer design services, assembly, finishing or installation, and we never approach your client. You design it and we machine it; your team handles fit-out and finishing. Call or WhatsApp ${phone} to discuss your cut list.`,
     },
   ]
 
@@ -192,9 +195,9 @@ export function serviceIntro(service: Service, location: Location): string {
     .map((s) => (s || '').trim())
     .filter(Boolean)
     .join(' ')
-  const local = `Our ${city} team handles ${softLower(service.name)} from the first measurement visit to final handover${
-    areas.length ? `, covering ${listJoin(areas.slice(0, 5))}` : ''
-  }. Because design, production and installation are handled in-house at our own factory in Chettikulam, Nagercoil, you get factory-direct pricing, tight tolerances and one accountable team. Book a free consultation and site measurement at your home, and receive a clear written scope and itemised quote before you commit.`
+  const local = `For trade partners in ${city}, we run ${softLower(service.name)} batches from our Chettikulam, Nagercoil job-work unit${
+    areas.length ? `, serving ${listJoin(areas.slice(0, 5))} and nearby areas` : ''
+  }. Send your cut list, DXF/DWG, PDF or Excel file; we check the drawings, confirm scope and quote, then machine, first-piece check, label and pack. Pickup is at Nagercoil; delivery and Porter are arranged at actuals. We do not design, assemble or install finished interiors.`
   return [desc, local].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
 }
 
@@ -202,7 +205,7 @@ export function serviceSplitCopy(service: Service, location: Location): string {
   const city = location.city
   return `${
     service.description || service.tagline
-  } Every ${softLower(service.name)} job for a ${city} home is planned around your rooms, your storage needs and your budget. We confirm materials, finishes and timelines in writing, manufacture the components at our Nagercoil factory and install them with our own trained crew.`
+  } Send your cut list or drawings for a ${city} batch and we confirm processes, sheet count and finish or workflow in writing before machining at our Nagercoil unit. Customer-supplied boards or Gracewood-supplied material are both options; pickup is at Nagercoil, and delivery and Porter are arranged at actuals.`
 }
 
 export function serviceFaqs({
@@ -230,29 +233,29 @@ export function serviceFaqs({
     {
       id: 'gen-service-city',
       question: `Do you offer ${service.name} in ${city}?`,
-      answer: `Yes. Gracewood Industry provides ${lower} for homes and projects across ${city} and nearby areas such as ${areaText}. Because the work is handled from our own factory in Chettikulam, Nagercoil, you work directly with the team that designs, manufactures and installs it.`,
+      answer: `Yes. Gracewood Industry provides ${lower} for trade partners across ${city} and nearby areas such as ${areaText}. The work runs from our own job-work unit in Chettikulam, Nagercoil, so you deal directly with the team that machines your panels.`,
     },
     {
       id: 'gen-service-included',
       question: `What is included in your ${service.name} service?`,
       answer: features.length
         ? `Our ${service.name} service covers ${listJoin(features)}. The exact scope is confirmed in writing before work begins.`
-        : `Our ${service.name} service covers design coordination, factory production, quality checks, delivery and installation by our own trained team. The exact scope is confirmed in writing before work begins.`,
+        : `Our ${service.name} service covers cut-list and drawing check, nesting review, in-house machining, first-piece check against the approved cut list, part labelling and packing. Pickup is at Nagercoil; delivery and Porter are arranged at actuals; the exact scope is confirmed in writing before work begins.`,
     },
     {
       id: 'gen-service-cost',
       question: `How much does ${service.name} cost in ${city}?`,
-      answer: `Every ${service.name} job is quoted after a free site measurement and scope review, so pricing reflects your exact layout, materials and finish. You receive an itemised written quote with no hidden charges and factory-direct rates from our Nagercoil factory.`,
+      answer: `Rates are indicative, GST extra and confirmed after cut-list review. ${service.name} is quoted per 8×4 sheet, running metre or panel as applicable, with machine work only for customer-supplied boards or material supply quoted separately. Send your cut list for a written quote.`,
     },
     {
       id: 'gen-service-time',
       question: `How long does ${service.name} take?`,
-      answer: `Timelines depend on scope and site readiness. As a guide, typical 2BHK factory production takes about 7–10 days with 3–5 days for installation, and a full 3BHK package usually completes in around 40–45 working days from design approval. Your ${city} consultant confirms a schedule before production begins.`,
+      answer: `A trial or first article usually takes 2–3 working days, and a standard batch takes 3–6 working days after cut-list approval, subject to queue and scope. We do not promise same-day turnaround. Your written quote confirms the schedule before machining starts.`,
     },
     {
       id: 'gen-service-warranty',
-      question: `Do you provide warranty and support for ${service.name}?`,
-      answer: `Yes. Woodwork carries a 10-year warranty against manufacturing defects, and branded hardware carries the manufacturer’s warranty. We also offer lifetime service support: call or WhatsApp ${phone} for adjustments, servicing or spare fittings.`,
+      question: `How do you check quality for ${service.name}?`,
+      answer: `We run a first-piece check against your approved cut list, check dimensions and edge quality, and label parts before packing. Customer-supplied boards are machined at customer risk after inspection on arrival. Call or WhatsApp ${phone} for our rework policy and batch details.`,
     },
   ]
   const dbItems: FaqItem[] = dbFaqs.map((f) => ({ id: `db-faq-${f.id}`, question: f.question, answer: f.answer }))
@@ -268,62 +271,158 @@ export function serviceFaqs({
 export function serviceProcessSteps(serviceSlug: string): ProcessStep[] {
   if (serviceSlug === 'cnc-cutting') {
     return [
-      { title: 'Design & CAD File Review', icon: 'draw' },
-      { title: 'Panel Nesting & Optimisation', icon: 'factory' },
-      { title: 'CNC Cutting at 0.1 mm Accuracy', icon: 'factory' },
-      { title: 'Edge Banding & Quality Check', icon: 'factory' },
-      { title: 'Delivery & On-Site Fitting', icon: 'delivery' },
+      { title: 'Send Cut List & DXF File Check', icon: 'draw' },
+      { title: 'Nesting Layout & Written Quote', icon: 'draw' },
+      { title: 'CNC Cutting & Nesting', icon: 'factory' },
+      { title: 'First-Piece Check & Labelling', icon: 'handover' },
+      { title: 'Pickup or Delivery / Porter', icon: 'delivery' },
+    ]
+  }
+  if (serviceSlug === 'cold-press-lamination') {
+    return [
+      { title: 'Cut List & Face Details Review', icon: 'draw' },
+      { title: 'Laminate, Glue & Quote Check', icon: 'draw' },
+      { title: 'Cold Press Lamination', icon: 'factory' },
+      { title: 'First-Piece Check & Stacking', icon: 'handover' },
+      { title: 'Pickup or Delivery / Porter', icon: 'delivery' },
+    ]
+  }
+  if (serviceSlug === 'edge-banding') {
+    return [
+      { title: 'Cut List & Edge Tape Review', icon: 'draw' },
+      { title: 'Banding Allowance & Quote', icon: 'draw' },
+      { title: 'Edge Banding 0.8 / 1 / 2 mm', icon: 'factory' },
+      { title: 'Trim, Check & Stack', icon: 'handover' },
+      { title: 'Pickup or Delivery / Porter', icon: 'delivery' },
+    ]
+  }
+  if (serviceSlug === 'side-boring') {
+    return [
+      { title: 'Drilling Drawing & File Check', icon: 'draw' },
+      { title: 'Boring Pattern Confirmation', icon: 'draw' },
+      { title: 'Side Boring to 32 mm / Hinge Pattern', icon: 'factory' },
+      { title: 'First-Piece Check & Labelling', icon: 'handover' },
+      { title: 'Pickup or Delivery / Porter', icon: 'delivery' },
     ]
   }
   if (serviceSlug === 'panel-processing') {
     return [
-      { title: 'Design & Cutting List', icon: 'draw' },
-      { title: 'Cold Press Lamination', icon: 'factory' },
-      { title: 'Nesting & Sizing', icon: 'factory' },
-      { title: 'Edge Banding & Boring', icon: 'factory' },
-      { title: 'Dispatch & Assembly', icon: 'delivery' },
+      { title: 'Send Cut List & Job Details', icon: 'draw' },
+      { title: 'File Check, Nesting & Written Quote', icon: 'draw' },
+      { title: 'Press, Nest, Band & Bore', icon: 'factory' },
+      { title: 'First-Piece Check & Labelled Pack', icon: 'handover' },
+      { title: 'Pickup at Nagercoil or Delivery', icon: 'delivery' },
     ]
   }
-  if (serviceSlug === 'kitchen-wardrobes') {
+  if (serviceSlug === 'quality-control') {
     return [
-      { title: 'Consultation & Site Measurement', icon: 'consult' },
-      { title: '3D Design & Approval', icon: 'draw' },
-      { title: 'Factory Production', icon: 'factory' },
-      { title: 'Delivery & Installation', icon: 'delivery' },
-      { title: 'Handover & Service', icon: 'handover' },
+      { title: 'Approved Cut List Handover', icon: 'draw' },
+      { title: 'Dimension & Edge Quality Check', icon: 'draw' },
+      { title: 'Part Labelling & Bundle Sorting', icon: 'factory' },
+      { title: 'Pack with Batch Sheet', icon: 'handover' },
+      { title: 'Pickup or Delivery / Porter', icon: 'delivery' },
     ]
   }
   return DEFAULT_PROCESS_STEPS
 }
 
-export function showroomFaqs(showroom: Showroom, location?: Location | null): FaqItem[] {
-  const city = location?.city || 'Nagercoil'
+export function showroomFaqs(showroom: Showroom, _location?: Location | null): FaqItem[] {
   const landmarkText = extraLandmark(showroom)
   return [
     {
       id: 'showroom-faq-1',
-      question: 'Where is the Gracewood factory and experience centre?',
+      question: 'Where is the Gracewood factory and pickup point?',
       answer: `We are at ${showroom.address}${landmarkText ? ` (${landmarkText})` : ''}. Open the map on this page or search “${showroom.name}” in Google Maps for turn-by-turn directions.`,
     },
     {
       id: 'showroom-faq-2',
-      question: 'What can I see when I visit?',
-      answer: `You can touch materials, compare hardware and finishes, see full-scale samples and watch furniture being cut on our own CNC machines. Our designers are available to walk you through layouts, package options and itemised pricing for your home.`,
+      question: 'What can I do at the Nagercoil unit?',
+      answer: `You can hand over boards and a cut list, review nesting and a written quote with our team, watch cold press lamination, CNC nesting, edge banding and side boring run, check a first-article piece and collect a finished batch. We do not offer design services or finished furniture: we machine panels only.`,
     },
     {
       id: 'showroom-faq-3',
       question: 'Do I need an appointment to visit?',
-      answer: `Walk-ins are welcome during business hours${showroom.hours ? ` (${showroom.hours.replace(/\n/g, ' · ')})` : ''}. If you would like a dedicated guided walkthrough with samples ready for your rooms, request a slot using the form on this page, call us or message us on WhatsApp and we will confirm a time.`,
+      answer: `Walk-ins are welcome during business hours${showroom.hours ? ` (${showroom.hours.replace(/\n/g, ' · ')})` : ''}. If you would like a guided look at the machines or a first-article check ready for your batch, request a slot using the form on this page, call us or message us on WhatsApp and we will confirm a time.`,
     },
     {
       id: 'showroom-faq-4',
-      question: 'Can I visit before finalising my interiors?',
-      answer: `Absolutely. A visit is a good way to see how your furniture will actually be made before you commit. Bring your floor plan or measurements if you have them; we can discuss layouts, package inclusions, materials and an indicative budget, with no obligation. Visit our ${city} location page for local coverage details.`,
+      question: 'Can I drop off boards or collect panels here?',
+      answer: `Yes. Pickup is at our Nagercoil factory and pickup point, and you can bring boards or collect a finished batch during business hours. Bring your cut list or batch reference and a vehicle sized for your sheets; we can also arrange delivery or Porter at actuals.`,
     },
     {
       id: 'showroom-faq-5',
-      question: 'Which areas do you serve from the Nagercoil showroom?',
-      answer: `Our factory and experience centre serves Nagercoil and nearby towns, and our team takes up complete home interior projects across Kanyakumari district, Tirunelveli and Thiruvananthapuram. Site visits in service areas are by appointment, so your home gets the same factory-direct pricing and installation team.`,
+      question: 'Which areas do you serve from Nagercoil?',
+      answer: `Our Nagercoil factory machines batches for trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala). Pickup is at Chettikulam, Nagercoil, or delivery and Porter are arranged at actuals; these are service areas, not branch offices, and the same trade rates apply everywhere.`,
     },
   ]
+}
+
+/** Hub FAQ for the single Nagercoil factory, pickup point and service areas. */
+export function branchFaqs({
+  showroom,
+  phone,
+  dbFaqs = [],
+}: {
+  showroom: Showroom
+  phone: string
+  dbFaqs?: Faq[]
+}): FaqItem[] {
+  const landmarkText = extraLandmark(showroom)
+  const hours = (showroom.hours || '').replace(/\n/g, ' · ')
+  const curated: FaqItem[] = [
+    {
+      id: 'branch-faq-1',
+      question: 'Is Gracewood a furniture showroom or a factory?',
+      answer: `Neither a retail showroom nor a design studio: Gracewood is a trade-only CNC job-work factory and pickup point at ${showroom.address}${landmarkText ? ` (${landmarkText})` : ''}. We machine panels from your cut list or DXF and do not design, assemble, finish or install finished interiors.`,
+    },
+    {
+      id: 'branch-faq-2',
+      question: 'Do you have branches elsewhere?',
+      answer: `No. Chettikulam, Nagercoil is our only factory and pickup point. Kanyakumari district, Tirunelveli and Thiruvananthapuram are pickup and delivery service areas. Every batch is machined at Chettikulam, collected there, or sent by delivery/Porter at actuals.`,
+    },
+    {
+      id: 'branch-faq-3',
+      question: 'Where do I collect finished panels?',
+      answer: `Collect machined, labelled and bundle-packed panels from our pickup counter at ${showroom.address}${hours ? ` during ${hours}` : ''}. Bring your cut list or batch reference and a vehicle sized for 8×4 sheets; call ahead for large batches so we have them packed and ready.`,
+    },
+    {
+      id: 'branch-faq-4',
+      question: 'Do you deliver to my town, and how is it charged?',
+      answer: `Pickup is always at Chettikulam, Nagercoil. If you are in Nagercoil or Kanyakumari district, Tirunelveli or Thiruvananthapuram (Kerala), we can arrange delivery or a Porter at actuals. The delivery charge is separate from machine-work rates and confirmed with your written quote; GST is extra.`,
+    },
+    {
+      id: 'branch-faq-5',
+      question: 'Can I bring my own boards, laminate and edge tape?',
+      answer: `Yes. Bring your own boards, laminate and edge tape and we charge for machine work only; material supply can also be quoted separately. Board grade, thickness and condition are checked at intake, and customer-supplied boards are machined at customer risk after inspection.`,
+    },
+    {
+      id: 'branch-faq-6',
+      question: 'Can I visit the factory or watch the machines?',
+      answer: `Yes. Walk-ins are welcome for board drop-off and pickup during business hours${hours ? ` (${hours})` : ''}. For a guided floor walk or a first-article check, request a visit slot on our factory page, call ${phone} or message us on WhatsApp and we will confirm a time.`,
+    },
+    {
+      id: 'branch-faq-7',
+      question: 'What is the turnaround for a batch?',
+      answer:
+        'A trial or first article usually takes 2–3 working days, and a standard batch takes 3–6 working days after cut-list approval, subject to queue and scope. We do not promise same-day turnaround; your written quote confirms the schedule before machining starts.',
+    },
+    {
+      id: 'branch-faq-8',
+      question: 'Do you design, assemble or install furniture?',
+      answer:
+        'No. We are a panels-only job-work partner. We never approach your client, and we do not offer design, assembly, finishing or installation. You keep the design, the client relationship and the fit-out; we machine and label the parts for your team.',
+    },
+  ]
+  const dbItems: FaqItem[] = dbFaqs.map((f) => ({
+    id: `db-branch-faq-${f.id}`,
+    question: f.question,
+    answer: f.answer,
+  }))
+  const seen = new Set<string>()
+  return [...dbItems, ...curated].filter((item) => {
+    const key = item.question.toLowerCase().replace(/[^a-z0-9]/g, '')
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
 }

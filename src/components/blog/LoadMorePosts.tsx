@@ -63,9 +63,9 @@ export function LoadMorePosts({
             type="button"
             onClick={() => setExtra((n) => n + step)}
             aria-controls={streamId}
-            className="btn-sweep mx-auto mt-7 flex w-fit items-center justify-center gap-2 text-[15px] text-[#814882] min-[576px]:mt-10 min-[992px]:mt-[55px] min-[992px]:h-[42px] min-[992px]:min-w-[144px] min-[992px]:rounded-none min-[992px]:bg-[#f5eaf5] min-[992px]:text-[16px] min-[1200px]:mt-[75px] min-[1200px]:h-[43px] min-[1200px]:min-w-[165px] min-[1200px]:text-[18px] min-[1441px]:mt-[90px] min-[1441px]:h-[45px] min-[1441px]:min-w-[185px] min-[1441px]:text-[20px] [--sweep-color:#996c9a] min-[992px]:hover:text-white"
+            className="btn-sweep mx-auto mt-7 flex w-fit items-center justify-center gap-2 text-[15px] text-[#1f3d30] min-[576px]:mt-10 min-[992px]:mt-[55px] min-[992px]:h-[42px] min-[992px]:min-w-[144px] min-[992px]:rounded-none min-[992px]:bg-[#efe6d8] min-[992px]:text-[16px] min-[1200px]:mt-[75px] min-[1200px]:h-[43px] min-[1200px]:min-w-[165px] min-[1200px]:text-[18px] min-[1441px]:mt-[90px] min-[1441px]:h-[45px] min-[1441px]:min-w-[185px] min-[1441px]:text-[20px] [--sweep-color:#3b6350] min-[992px]:hover:text-white"
           >
-            <span className="min-[576px]:pr-4 min-[992px]:pr-5 min-[1200px]:pr-[25px]">Load More</span>
+            <span className="min-[576px]:pr-4 min-[992px]:pr-5 min-[1200px]:pr-[25px]">Load More Guides</span>
             <svg
               width="9"
               height="5"
@@ -91,7 +91,7 @@ export function LoadMorePosts({
       ) : null}
 
       <p className="sr-only" aria-live="polite">
-        Showing {visible} of {posts.length} articles
+        Showing {visible} of {posts.length} guides
       </p>
     </div>
   )

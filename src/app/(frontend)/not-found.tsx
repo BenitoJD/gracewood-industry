@@ -6,7 +6,7 @@ import { Container } from '@/components/ui/Section'
 
 export const metadata: Metadata = {
   title: 'Page not found',
-  description: 'This page seems to have moved, or was never cut. Return home or explore Gracewood Industry.',
+  description: 'This page seems to have moved, or was never cut. Return home or explore Gracewood Industry CNC job work.',
   openGraph: {
     title: 'Page not found | Gracewood Industry',
     description: 'This page seems to have moved, or was never cut. Return home or explore Gracewood Industry.',
@@ -25,7 +25,7 @@ export default function NotFound() {
   return (
     <section className="bg-canvas py-20 md:py-28">
       <Container className="max-w-2xl text-center">
-        <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#814882]">404 · Page not found</p>
+        <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#1f3d30]">404 · Page not found</p>
         <h1 className="mt-4 font-display text-4xl text-ink md:text-5xl">This page seems to have moved, or was never cut.</h1>
         <p className="mx-auto mt-4 max-w-lg text-lg text-body">
           The link may be old or mistyped. Let’s get you back to something useful.
@@ -35,14 +35,15 @@ export default function NotFound() {
             Back to home
           </ButtonLink>
           <ButtonLink href="/estimate" variant="outline" size="lg">
-            <Calculator className="size-4" aria-hidden="true" /> Get a free estimate
+            <Calculator className="size-4" aria-hidden="true" /> Get a job-work estimate
           </ButtonLink>
         </div>
         <nav aria-label="Helpful links" className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
           {[
-            { label: 'Package offers', href: '/offers' },
-            { label: 'Products', href: '/products' },
-            { label: 'Projects', href: '/projects' },
+            { label: 'Job-work packages', href: '/offers' },
+            { label: 'What we machine', href: '/products' },
+            { label: 'Job-work case studies', href: '/projects' },
+            { label: 'Services', href: '/services' },
             { label: 'Gallery', href: '/gallery' },
             { label: 'Contact', href: '/contact' },
             { label: 'Sitemap', href: '/sitemap' },

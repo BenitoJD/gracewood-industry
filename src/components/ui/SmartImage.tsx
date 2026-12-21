@@ -4,12 +4,12 @@ import { one } from '@/lib/relations'
 import type { Media } from '@/lib/types'
 
 const PALETTES: [string, string, string][] = [
-  ['#3a203b', '#814882', '#fcc524'],
-  ['#2b172c', '#6f3b70', '#f6dd8a'],
-  ['#4c2d4d', '#965b97', '#ffe08a'],
-  ['#3d2340', '#a56ba6', '#fcc524'],
-  ['#51334f', '#7a467b', '#ffe9a8'],
-  ['#2f1d30', '#8f5a90', '#fcc524'],
+  ['#2a1e16', '#5a3b22', '#d9a441'],
+  ['#1f3d30', '#3b6350', '#e8c892'],
+  ['#3f2c1c', '#7a5734', '#e2b877'],
+  ['#36261b', '#6b4d31', '#d9a441'],
+  ['#4a3523', '#8a6338', '#f0d19b'],
+  ['#1a2c24', '#355745', '#d9a441'],
 ]
 
 function hashString(value: string) {
@@ -59,26 +59,66 @@ export function Placeholder({
   )
 }
 
-type SmartImageProps = {
+export type SmartImageProps = {
   media: Media | number | null | undefined
   alt?: string
   label?: string
   seed?: string
+  /** Applied to the foreground image. For `contain`, use layout/transform utilities, not `object-cover`. */
   className?: string
   sizes?: string
   priority?: boolean
   fill?: boolean
+  /**
+   * `cover` (default) fills the frame and crops overflow.
+   * `contain` shows the full image on a blurred, darkened copy of itself. The positioned parent should be
+   * `relative` (and ideally `overflow-hidden`); the blurred backdrop clips itself internally.
+   */
+  fit?: 'cover' | 'contain'
 }
 
 /**
  * Renders an optimised next/image when a Media upload exists, otherwise a styled placeholder.
  * Fill-mode by default so it can sit inside any aspect-ratio container.
  */
-export function SmartImage({ media, alt, label, seed, className, sizes = '(min-width: 1024px) 50vw, 100vw', priority }: SmartImageProps) {
+export function SmartImage({
+  media,
+  alt,
+  label,
+  seed,
+  className,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+  priority,
+  fit = 'cover',
+}: SmartImageProps) {
   const m = one(media)
   const url = normalizeMediaUrl(m?.url)
   const resolvedAlt = alt ?? m?.alt ?? label ?? ''
   if (url) {
+    if (fit === 'contain') {
+      return (
+        <>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[#14110d]">
+            <Image
+              src={url}
+              alt=""
+              fill
+              sizes={sizes}
+              className="scale-110 object-cover opacity-75 blur-2xl"
+            />
+            <span className="absolute inset-0 bg-gradient-to-br from-[#14110d]/75 via-[#14110d]/60 to-[#14110d]/80" />
+          </div>
+          <Image
+            src={url}
+            alt={resolvedAlt}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className={cn('object-contain', className)}
+          />
+        </>
+      )
+    }
     return (
       <Image
         src={url}

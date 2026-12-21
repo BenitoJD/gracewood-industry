@@ -6,7 +6,7 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { getRooms, one, searchSite } from '@/lib/data'
-import { formatINR, formatLakh } from '@/lib/format'
+import { formatINR } from '@/lib/format'
 import { buildMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -14,13 +14,13 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: 'Search',
-    description: 'Search Gracewood Industry: packages, products, projects, guides, services and locations.',
+    description: 'Search Gracewood Industry: CNC job-work packages, machined components, projects, trade guides, services, factory and pickup details.',
     path: '/search',
     noIndex: true,
   })
 }
 
-const SUGGESTIONS = ['Modular kitchen', '2BHK package', 'Wardrobe', 'Nagercoil', 'CNC cutting', 'Interior cost', 'TV unit', 'Tirunelveli']
+const SUGGESTIONS = ['Cut list', 'CNC nesting', 'Edge banding', 'Side boring', 'Cold press', 'Cut & Nest', 'Nagercoil', 'Complete Panel Kit']
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> }
 
@@ -41,13 +41,13 @@ export default async function SearchPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHero title={q ? `Results for “${q}”` : 'What are you looking for?'} />
+      <PageHero title={q ? `Results for “${q}”` : 'What do you need machined?'} />
 
       <Section tone="canvas">
         <Container>
           <div className="mb-8 max-w-2xl">
             <p className="text-[15px] leading-[24px] text-body min-[576px]:text-[16px] min-[576px]:leading-[26px]">
-              Search our packages, products, projects, guides, services and locations.
+              Search job-work packages, machined components, projects, trade guides, services, factory and pickup details.
             </p>
             <form action="/search" method="get" role="search" className="mt-4 flex max-w-xl flex-col gap-2.5 min-[576px]:flex-row">
               <label htmlFor="site-search" className="sr-only">
@@ -60,8 +60,8 @@ export default async function SearchPage({ searchParams }: Props) {
                   name="q"
                   type="search"
                   defaultValue={q}
-                  placeholder="Try “modular kitchen”, “2BHK package”, “Nagercoil”…"
-                  className="h-[45px] w-full rounded-[8px] border border-[#707070] bg-white pl-11 pr-4 text-[15px] text-ink placeholder:text-[#6c757d] focus:border-[#814882] focus:outline-none focus:ring-2 focus:ring-[#814882]/15"
+                  placeholder="Try “Cut list”, “CNC nesting”, “Nagercoil”…"
+                  className="h-[45px] w-full rounded-[8px] border border-[#6e665c] bg-white pl-11 pr-4 text-[15px] text-ink placeholder:text-[#6e665c] focus:border-[#1f3d30] focus:outline-none focus:ring-2 focus:ring-[#1f3d30]/15"
                 />
               </div>
               <button type="submit" className="dl-btn-main btn-sweep shrink-0">
@@ -71,7 +71,7 @@ export default async function SearchPage({ searchParams }: Props) {
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="text-xs text-muted">Popular:</span>
               {SUGGESTIONS.slice(0, 5).map((s) => (
-                <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="inline-flex h-9 items-center rounded-full border border-line px-3.5 text-xs text-body transition-colors hover:border-evergreen hover:text-evergreen">
+                <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="inline-flex h-11 items-center rounded-full border border-line px-3.5 text-xs text-body transition-colors hover:border-evergreen hover:text-evergreen">
                   {s}
                 </Link>
               ))}
@@ -80,15 +80,15 @@ export default async function SearchPage({ searchParams }: Props) {
           {!q || q.length < 2 ? (
             <div className="grid gap-4 min-[576px]:grid-cols-2 min-[992px]:grid-cols-4">
               {[
-                { t: 'Browse packages', d: 'Compare Craft, Signature and Signature Luxe', href: '/offers' },
-                { t: 'Explore rooms', d: 'Kitchen, bedroom, living, dining and more', href: '/products' },
-                { t: 'See projects', d: 'Completed homes with real budgets & timelines', href: '/projects' },
-                { t: 'Read guides', d: 'Cost guides, kitchen layouts and how-tos', href: '/blog' },
+                { t: 'Job-work packages', d: 'Cut & Nest, Complete Panel Kit and Production Partner', href: '/offers' },
+                { t: 'Browse components', d: 'Kitchen, wardrobe, furniture, shutters and feature panels', href: '/products' },
+                { t: 'See job-work projects', d: 'Real batches: sheets machined, scope and turnaround', href: '/projects' },
+                { t: 'Read trade guides', d: 'Cut lists, job-work rates, materials and machine quality', href: '/blog' },
               ].map((c) => (
                 <Link key={c.href} href={c.href} className="group rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-evergreen/50 hover:shadow-soft">
                   <p className="font-display text-xl text-ink group-hover:text-evergreen">{c.t}</p>
                   <p className="mt-1 text-sm text-body">{c.d}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#814882]">
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#1f3d30]">
                     Open <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
                 </Link>
@@ -100,7 +100,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 <X className="size-6" aria-hidden="true" />
               </span>
               <h2 className="mt-4 font-display text-2xl text-ink">No matches for “{q}”</h2>
-              <p className="mt-2 text-body">Try a shorter or more general term, or explore one of these:</p>
+              <p className="mt-2 text-body">Try a shorter or more general term like “nesting”, or explore one of these:</p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {SUGGESTIONS.map((s) => (
                   <Link key={s} href={`/search?q=${encodeURIComponent(s)}`} className="inline-flex h-10 items-center rounded-full border border-line bg-canvas px-4 text-sm text-evergreen transition-colors hover:border-evergreen/50">
@@ -115,30 +115,30 @@ export default async function SearchPage({ searchParams }: Props) {
                 {results.total} result{results.total === 1 ? '' : 's'} for “{results.query}”
               </p>
               {results.packages.length ? (
-                <Group title="Packages">
+                <Group title="Job-work packages">
                   {results.packages.map((p) => (
-                    <ResultRow key={p.id} href={`/offers/${p.slug}`} title={p.title} meta={`${p.bhk} · From ${formatLakh(p.offerPrice)}`} desc={p.tagline} />
+                    <ResultRow key={p.id} href={`/offers/${p.slug}`} title={p.title} meta={`${p.bhk} · From ${formatINR(p.offerPrice)}`} desc={p.tagline} />
                   ))}
                 </Group>
               ) : null}
               {results.products.length ? (
-                <Group title="Products">
+                <Group title="Components">
                   {results.products.map((p) => (
                     <ResultRow key={p.id} href={productHref(p)} title={p.name} meta={p.startingPrice ? `From ${formatINR(p.startingPrice)}` : 'Price on request'} desc={p.shortDescription} />
                   ))}
                 </Group>
               ) : null}
               {results.projects.length ? (
-                <Group title="Projects">
+                <Group title="Job-work projects">
                   {results.projects.map((p) => (
                     <ResultRow key={p.id} href={`/projects/${p.slug}`} title={p.title} meta={[p.bhk, p.style, p.city].filter(Boolean).join(' · ')} desc={p.challenge} />
                   ))}
                 </Group>
               ) : null}
               {results.posts.length ? (
-                <Group title="Guides & articles">
+                <Group title="Trade guides">
                   {results.posts.map((p) => (
-                    <ResultRow key={p.id} href={`/blog/${p.slug}`} title={p.title} meta="Guide" desc={p.quickAnswer || p.excerpt} />
+                    <ResultRow key={p.id} href={`/blog/${p.slug}`} title={p.title} meta="Trade guide" desc={p.quickAnswer || p.excerpt} />
                   ))}
                 </Group>
               ) : null}
@@ -150,9 +150,9 @@ export default async function SearchPage({ searchParams }: Props) {
                 </Group>
               ) : null}
               {results.locations.length ? (
-                <Group title="Locations">
+                <Group title="Factory & pickup point">
                   {results.locations.map((l) => (
-                    <ResultRow key={l.id} href={`/locations/${l.slug}`} title={`Home interiors in ${l.city}`} meta={l.state} desc={l.tagline} />
+                    <ResultRow key={l.id} href="/locations" title={`Factory & pickup point in ${l.city}`} meta={l.state} desc={l.tagline} />
                   ))}
                 </Group>
               ) : null}
@@ -169,17 +169,17 @@ export default async function SearchPage({ searchParams }: Props) {
           {q && results && results.total === 0 ? (
             <div className="mt-10 flex flex-col items-center justify-center gap-3 min-[576px]:flex-row">
               <ButtonLink href="/estimate" variant="primary" size="lg">
-                Get a free estimate instead
+                Get an indicative estimate
               </ButtonLink>
               <ButtonLink href="/contact" variant="outline" size="lg">
-                Ask a designer
+                Send us your cut list
               </ButtonLink>
             </div>
           ) : null}
         </Container>
       </Section>
 
-      <CtaBand eyebrow="Didn’t find it?" title="Tell us what you’re planning, and we’ll guide you." />
+      <CtaBand eyebrow="Didn’t find it?" title="Have a cut list or drawing? Send it over and we’ll quote." />
     </>
   )
 }
@@ -199,7 +199,7 @@ function ResultRow({ href, title, meta, desc }: { href: string; title: string; m
   return (
     <li>
       <Link href={href} className="group flex h-full flex-col rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-evergreen/50 hover:shadow-soft">
-        {meta ? <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#814882]">{meta}</span> : null}
+        {meta ? <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#1f3d30]">{meta}</span> : null}
         <span className="mt-1 flex items-start justify-between gap-3">
           <span className="font-display text-lg leading-snug text-ink group-hover:text-evergreen">{title}</span>
           <ArrowUpRight className="mt-1 size-4 shrink-0 text-evergreen transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

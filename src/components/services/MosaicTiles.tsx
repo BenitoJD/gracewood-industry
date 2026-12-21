@@ -15,13 +15,28 @@ export type MosaicTileItem = {
 }
 
 const TITLE_CLASS =
-  'pointer-events-none absolute left-1/2 top-1/2 z-10 w-full -translate-x-1/2 -translate-y-1/2 px-2 text-center font-display font-black uppercase leading-[1.05] text-white transition-colors duration-500 ease-out group-hover:text-[#814882] group-focus-visible:text-[#814882] motion-reduce:transition-none'
+  'pointer-events-none absolute left-1/2 top-1/2 z-10 w-full -translate-x-1/2 -translate-y-1/2 px-2 text-center font-display font-bold uppercase leading-[1.08] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.28)] transition-colors duration-500 ease-out group-hover:text-[#1f3d30] group-focus-visible:text-[#1f3d30] motion-reduce:transition-none break-words max-[991px]:[text-wrap:balance] min-[576px]:px-3'
 
-function Tile({ item, sizes, index }: { item: MosaicTileItem; sizes: string; index: number }) {
+function Tile({
+  item,
+  sizes,
+  index,
+  mobile = false,
+}: {
+  item: MosaicTileItem
+  sizes: string
+  index: number
+  mobile?: boolean
+}) {
+  const mobileFontSize = mobile
+    ? isLongTitle(item)
+      ? 'clamp(0.875rem,10cqw,1.875rem)'
+      : 'clamp(0.875rem,11.5cqw,2.125rem)'
+    : undefined
   return (
     <Link
       href={item.href}
-      className="group relative block h-full w-full overflow-hidden bg-white"
+      className="@container group relative block h-full w-full overflow-hidden bg-white"
       aria-label={item.alt ? `${item.title}: ${item.alt}` : item.title}
     >
       <div className="absolute inset-0 overflow-hidden transition-all duration-500 ease-out group-hover:scale-[1.1] group-hover:opacity-20 group-focus-visible:scale-[1.1] group-focus-visible:opacity-20 motion-reduce:transition-none">
@@ -35,21 +50,31 @@ function Tile({ item, sizes, index }: { item: MosaicTileItem; sizes: string; ind
           className="object-cover"
         />
       </div>
-      <span className={cn(TITLE_CLASS, item.titleClassName, 'leading-[normal]')}>{item.title}</span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(10,18,14,0.5)_0%,rgba(10,18,14,0.18)_58%,rgba(10,18,14,0.08)_100%)] transition-opacity duration-500 ease-out group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none"
+      />
+      <span
+        className={cn(TITLE_CLASS, item.titleClassName, 'min-[992px]:leading-[normal]')}
+        style={mobileFontSize ? { fontSize: mobileFontSize } : undefined}
+      >
+        {item.title}
+      </span>
     </Link>
   )
 }
 
-const MOBILE_TITLE =
-  'text-[26px] min-[390px]:text-[32px] min-[468px]:text-[38px] min-[576px]:text-[40px] min-[768px]:text-[42px]'
-// Single-word titles of 9+ characters need a touch less size on narrow tile widths.
-const MOBILE_TITLE_LONG =
-  'px-1 text-[26px] min-[390px]:text-[27px] min-[468px]:text-[32px] min-[576px]:text-[38px] min-[768px]:text-[42px]'
 const DESKTOP_TITLE =
-  'min-[992px]:text-[clamp(38px,4.2vw,46px)] min-[1200px]:text-[58px] min-[1441px]:text-[64px] min-[1551px]:text-[72px] min-[1681px]:text-[80px]'
+  'min-[992px]:text-[clamp(28px,3.2vw,38px)] min-[1200px]:text-[42px] min-[1441px]:text-[46px] min-[1551px]:text-[52px] min-[1681px]:text-[58px]'
+const DESKTOP_TITLE_LONG =
+  'min-[992px]:px-1 min-[992px]:text-[clamp(25px,2.9vw,34px)] min-[1200px]:text-[38px] min-[1441px]:text-[42px]'
 
-function mobileTitleFor(item: MosaicTileItem) {
-  return !item.title.includes(' ') && item.title.length >= 9 ? MOBILE_TITLE_LONG : MOBILE_TITLE
+function isLongTitle(item: MosaicTileItem) {
+  return (!item.title.includes(' ') && item.title.length >= 9) || item.title.length >= 11
+}
+
+function desktopTitleFor(item: MosaicTileItem) {
+  return isLongTitle(item) ? DESKTOP_TITLE_LONG : DESKTOP_TITLE
 }
 
 /**
@@ -70,7 +95,7 @@ export function MosaicTiles({ items, className }: { items: MosaicTileItem[]; cla
             <Tile
               item={{
                 ...tiles[0],
-                titleClassName: cn(mobileTitleFor(tiles[0]), DESKTOP_TITLE, tiles[0].titleClassName),
+                titleClassName: cn(desktopTitleFor(tiles[0]), tiles[0].titleClassName),
               }}
               sizes="(min-width: 1440px) 50vw, 52vw"
               index={0}
@@ -82,7 +107,7 @@ export function MosaicTiles({ items, className }: { items: MosaicTileItem[]; cla
                 <Tile
                   item={{
                     ...tiles[1],
-                    titleClassName: cn(mobileTitleFor(tiles[1]), DESKTOP_TITLE, tiles[1].titleClassName),
+                    titleClassName: cn(desktopTitleFor(tiles[1]), tiles[1].titleClassName),
                   }}
                   sizes="(min-width: 1440px) 26vw, 30vw"
                   index={1}
@@ -92,7 +117,7 @@ export function MosaicTiles({ items, className }: { items: MosaicTileItem[]; cla
                 <Tile
                   item={{
                     ...tiles[2],
-                    titleClassName: cn(mobileTitleFor(tiles[2]), DESKTOP_TITLE, tiles[2].titleClassName),
+                    titleClassName: cn(desktopTitleFor(tiles[2]), tiles[2].titleClassName),
                   }}
                   sizes="(min-width: 1440px) 26vw, 30vw"
                   index={2}
@@ -103,7 +128,7 @@ export function MosaicTiles({ items, className }: { items: MosaicTileItem[]; cla
               <Tile
                 item={{
                   ...tiles[3],
-                  titleClassName: cn(mobileTitleFor(tiles[3]), DESKTOP_TITLE, tiles[3].titleClassName),
+                  titleClassName: cn(desktopTitleFor(tiles[3]), tiles[3].titleClassName),
                 }}
                 sizes="(min-width: 1440px) 26vw, 30vw"
                 index={3}
@@ -116,7 +141,7 @@ export function MosaicTiles({ items, className }: { items: MosaicTileItem[]; cla
             <Tile
               item={{
                 ...tiles[4],
-                titleClassName: cn(mobileTitleFor(tiles[4]), DESKTOP_TITLE, tiles[4].titleClassName),
+                titleClassName: cn(desktopTitleFor(tiles[4]), tiles[4].titleClassName),
               }}
               sizes="(min-width: 1440px) 32vw, 36vw"
               index={4}
@@ -126,7 +151,7 @@ export function MosaicTiles({ items, className }: { items: MosaicTileItem[]; cla
             <Tile
               item={{
                 ...tiles[5],
-                titleClassName: cn(mobileTitleFor(tiles[5]), DESKTOP_TITLE, tiles[5].titleClassName),
+                titleClassName: cn(desktopTitleFor(tiles[5]), tiles[5].titleClassName),
               }}
               sizes="(min-width: 1440px) 32vw, 36vw"
               index={5}
@@ -143,10 +168,10 @@ export function MosaicTiles({ items, className }: { items: MosaicTileItem[]; cla
               item={{
                 ...item,
                 priority: item.priority ?? i === 0,
-                titleClassName: cn(mobileTitleFor(item), item.titleClassName),
               }}
               sizes="50vw"
               index={i}
+              mobile
             />
           </div>
         ))}

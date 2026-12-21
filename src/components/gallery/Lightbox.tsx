@@ -118,7 +118,7 @@ export function Lightbox({
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-[70] flex flex-col bg-[#1e1e1e]/90 text-white"
+      className="fixed inset-0 z-[90] flex flex-col bg-[#1e1e1e]/90 text-white"
       role="dialog"
       aria-modal="true"
       aria-label={label}

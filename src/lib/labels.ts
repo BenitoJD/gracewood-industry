@@ -1,25 +1,25 @@
 export const BUDGET_LABELS: Record<string, string> = {
-  'under-5l': 'Under ₹5 Lac',
-  '5-10l': '₹5–10 Lac',
-  '10-15l': '₹10–15 Lac',
-  '15-25l': '₹15–25 Lac',
-  '25l-plus': '₹25 Lac+',
+  'under-5l': 'Under ₹25,000',
+  '5-10l': '₹25,000–₹1 L',
+  '10-15l': '₹1–2 L',
+  '15-25l': '₹2–4 L',
+  '25l-plus': '₹4 L+',
 }
 
 export const PROPERTY_LABELS: Record<string, string> = {
-  apartment: 'Apartment',
-  villa: 'Villa',
-  'independent-house': 'Independent house',
-  commercial: 'Office / Commercial',
+  apartment: 'Kitchen & wardrobe batch',
+  villa: 'Full-home panel batch',
+  'independent-house': 'Builder / independent batch',
+  commercial: 'Commercial / studio',
 }
 
 export const FAQ_CATEGORY_LABELS: Record<string, string> = {
   general: 'General',
-  cost: 'Cost & Packages',
-  process: 'Timeline & Process',
-  warranty: 'Warranty & Service',
-  locations: 'Locations',
-  products: 'Products & Materials',
+  cost: 'Rates & Quotes',
+  process: 'Turnaround & Process',
+  warranty: 'Quality & Rework',
+  locations: 'Locations & Delivery',
+  products: 'Components & Materials',
   careers: 'Careers',
 }
 
@@ -32,4 +32,10 @@ export const ROOM_ICON_MAP: Record<string, string> = {
   'dining-room': 'dining',
   'kids-room': 'kids',
   'decorative-units': 'decor',
+  'kitchen-components': 'kitchen',
+  'wardrobe-components': 'bedroom',
+  'furniture-parts': 'living',
+  'shutters-doors': 'decor',
+  'feature-panels': 'dining',
+  'drawer-hardware-parts': 'kids',
 }

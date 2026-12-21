@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Roboto } from 'next/font/google'
+import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
 import React from 'react'
 import { FixedRail } from '@/components/layout/FixedRail'
 import { Footer } from '@/components/layout/Footer'
@@ -12,11 +12,19 @@ import { mediaAlt, mediaOgUrl } from '@/lib/relations'
 import { absoluteUrl, DEFAULT_OG_IMAGE, organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
-const roboto = Roboto({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '700', '900'],
+  weight: ['400', '500', '600', '700', '900'],
+  style: ['normal', 'italic'],
   display: 'swap',
-  variable: '--font-roboto',
+  variable: '--font-fraunces',
+})
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-jakarta',
 })
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#814882',
+  themeColor: '#1f3d30',
   width: 'device-width',
   initialScale: 1,
 }
@@ -56,7 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const graph = [organizationSchema(site), websiteSchema(site)]
 
   return (
-    <html lang="en-IN" className={roboto.variable}>
+    <html lang="en-IN" className={`${fraunces.variable} ${jakarta.variable}`}>
       <body className="bg-canvas text-body antialiased">
         <JsonLd id="site-schema" data={graph} />
         <a

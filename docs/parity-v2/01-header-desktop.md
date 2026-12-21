@@ -1,7 +1,7 @@
-# 01 — Desktop Header Parity Audit v2 (D'LIFE vs Gracewood)
+# 01 - Desktop Header Parity Audit v2 (D'LIFE vs Gracewood)
 
 **Date:** 2026-12-19
-**Sites:** D'LIFE — https://dlifeinteriors.com/ (live, Nitro CSS rev `da8ad17`, live CSS diffed against `/tmp/dlife-all.css`: only 35 unrelated rule diffs, no header diffs) · Gracewood — http://localhost:3000 (live dev server).
+**Sites:** D'LIFE - https://dlifeinteriors.com/ (live, Nitro CSS rev `da8ad17`, live CSS diffed against `/tmp/dlife-all.css`: only 35 unrelated rule diffs, no header diffs) · Gracewood - http://localhost:3000 (live dev server).
 **Viewports:** 1440×900, 1280×900, 1024×900; inner pages at 1440; sanity check at 800 (mobile drawer).
 **Method:** Live Playwright (Chromium, `node_modules/playwright`), DOM + computed styles + real mouse/keyboard interactions; raw data in `/tmp/audit2/dlife-{1440,1280,1024}.json`, `/tmp/audit2/ours-{1440,1280,1024}.json`, `/tmp/audit2/dlife-inner.json`, `/tmp/audit2/ours-inner.json`; scripts `/tmp/audit2/{dlife-audit,ours-audit,dlife-inner,ours-inner,ours-probe2,ours-probe3,ours-probe4,dlife-probe2,dlife-probe3}.mjs`. Screenshots: `/tmp/audit2/dlife/*.png`, `/tmp/audit2/ours/*.png`.
 
@@ -21,7 +21,7 @@
 | Sticky @ ≥400 | Threshold 400 exact on both, white 60px, purple logo persists, strip hidden, shadow/animation identical at 1440. At 1280/1024 D'LIFE sticky is 58/52px, ours 60. Inner pages verify (D'LIFE works after its delayed JS attaches `window.onscroll`). z-index header 60 vs D'LIFE 4/5 (ours covers FixedRail z-40; D'LIFE rail z-99 covers header). |
 
 **Severity summary**
-- **P0:** none remaining in the current snapshot (the old "desktop hamburger opens purple drawer" P0 was fixed by the 08:08 edit — verify regression test).
+- **P0:** none remaining in the current snapshot (the old "desktop hamburger opens purple drawer" P0 was fixed by the 08:08 edit - verify regression test).
 - **P1:** (1) dropdown panels cannot be dismissed reliably (2nd click / Esc / after link navigation) + aria-expanded desync; (2) nav hover underline missing on all dropdown triggers; (3) Call Now panel layout/overflow/hover/border mismatches + overlapping "THIRUVANANTHAPURAM"; (4) ticker + responsive header geometry at 1280/1024 (header 101 vs 125/118, nav 12px vs 13px, sticky 60 vs 58/52); (5) dropdown panel content/row-height mismatches (WWD/Products/Locations/Company) and missing aria-expanded/controls; (6) products/locations/utility link targets & data gaps (CSR/Annual Returns → /about, duplicate phones, 2-city ticker, 4-city locations).
 - **P2:** shadow/radius, chevron gap, letter-spacing, logo shrink, active underline parity, gradient stop, inset header shadow, white-header hamburger color, 992–1023 breakpoint, aria-label toggle, z-index vs rail.
 
@@ -58,7 +58,7 @@ Key CSS (live bundle, verified computed in Chromium):
 - Bars: 3 spans, **width 100% (40px), height 1px, background #fff (black `#000` when `.sticky`), `span~span { margin-top:6px }`**, transition all .3s. With `#Header.sticky` bars are `#000`; with `body.whiteHeader` bars are `#814882`.
 - Panel `#Cat0`: `position:absolute; top:100%; left:auto; right:0; min-width:225px; width:225px; padding:0; background:#fff; opacity:0; pointer-events:none; transform:translateY(13px); transition:all .3s; height:auto!important; border-radius:0 0 6px 6px` (the 6px bottom radius comes from Bootstrap `.accordion-item:last-of-type .accordion-collapse`). **No border, no box-shadow.** `top:100%` = y 101 at 1440 / 125 at 1280 / 118 at 1024.
 - Open trigger: **hover OR click**
-  - Hover: `#HeaderMenu .accordion-item:hover .accordion-collapse { opacity:1; pointer-events:all; transform:translateY(0); display:block }` — **does not change aria-expanded** (stays `"false"`) and class stays `accordion-collapse collapse`.
+  - Hover: `#HeaderMenu .accordion-item:hover .accordion-collapse { opacity:1; pointer-events:all; transform:translateY(0); display:block }` - **does not change aria-expanded** (stays `"false"`) and class stays `accordion-collapse collapse`.
   - Click: Bootstrap collapse toggles `.show` (**`accordion-collapse collapse show`**, `aria-expanded="true"`) and **pins it open after the mouse leaves**. Second click closes. Opening another accordion item closes it (`data-bs-parent`). **Outside click does NOT close. Escape does NOT close.** Body scroll is not locked; no modal opens.
   - Keyboard: focus alone does **not** open (opacity 0); `Enter` toggles `.show` + `aria-expanded`; focus outline is `none` (Bootstrap `.accordion-button` resets `box-shadow`/outline).
 - Rows: `<a>` `display:block; font-weight:500; font-size:14px; text-transform:uppercase; color:#000; padding:15px 20px` (**computed line-height `normal` → each link is 46px tall; li pitch 47px; panel height 281px**); `li:not(:last-of-type) { border-bottom:1px solid #e3e3e3 }`; hover `background:#814882; color:#fff`. Panel background #fff.
@@ -123,12 +123,12 @@ In `src/components/layout/HeaderClient.tsx`:
 | Logo x,y (top) | 55,24.5 | 83,13.5 | 55,36.5 | 83,13.5 | 50,33 | 73,18.5 |
 | Block (sticky) | 160×60 | 160×60 | 160×58 | 160×60 | 130×52 | 130×60 |
 | Logo (sticky) | 130×52 @ 55,4 (unchanged) | **56×56 @ 92,2** | 130×52 @ 55,3 | **56×56 @ 92,2** | 110×52 @ 50,0 | **52×52 @ 79,4** |
-| White logo line-height/size classes | — | top `64px`, xl `74px`, ≥1441 `88px`; scrolled `52px`, xl `56px` (:263–270) | | | | |
+| White logo line-height/size classes | - | top `64px`, xl `74px`, ≥1441 `88px`; scrolled `52px`, xl `56px` (:263–270) | | | | |
 
 Notes:
 - D'LIFE `.LogoSec a` fills the block (160×101 hit area); ours logo link is only the 74×74 image box (hit target smaller, clickable logo area is image only, not the purple block). P2.
 - D'LIFE `#Header #HeaderMain { box-shadow: inset 0 3px 20px 0 rgba(0,0,0,.06) }` (always, removed only for whiteHeader). Ours has no inset shadow (only sticky drop shadow).
-- Transparent-over-hero gradient: D'LIFE `#Header::before` 234px `linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 100%)` (2 stops, `display:none` when sticky/whiteHeader). Ours `h-[234px] bg-gradient-to-b from-black/60 via-black/25 to-transparent` (:244–250) — extra midpoint stop (fade is heavier at 50%: 25% vs D'LIFE's 30%), hidden via opacity instead of display.
+- Transparent-over-hero gradient: D'LIFE `#Header::before` 234px `linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 100%)` (2 stops, `display:none` when sticky/whiteHeader). Ours `h-[234px] bg-gradient-to-b from-black/60 via-black/25 to-transparent` (:244–250) - extra midpoint stop (fade is heavier at 50%: 25% vs D'LIFE's 30%), hidden via opacity instead of display.
 
 ### 2.2 Top utility strip (.TopMenu) + ticker
 
@@ -146,9 +146,9 @@ Cause on our side: `citiesText` (:210–212) built from `tickerCities`; fallback
 
 ### 2.3 Call Now trigger + panel
 
-Trigger (identical at 1440/1280/1024 in both — coordinates at 1440):
+Trigger (identical at 1440/1280/1024 in both - coordinates at 1440):
 - D'LIFE: button 1296.16×1400, y 7.5, **103.84×25**; icon circle 25×25 `#814882`, phone SVG 11px white, margin-right 10px; text "CALL NOW" 14px (15px ≥1551) white; wrapper margin-left 25px; hover does **not** change button text color; cursor pointer; no chevron.
-- Ours: **matches exactly** at 1440 (button 1296.2..1400, 103.8×25, y 7.5; icon 25px circle #814882, SVG 11×11; mr 10px; ml 25px; 14px text). Differences: on non-hero/white state ours adds `hover:text-[#814882]` (:303) — D'LIFE keeps `#4c4c4c`; ours lacks `aria-expanded`.
+- Ours: **matches exactly** at 1440 (button 1296.2..1400, 103.8×25, y 7.5; icon 25px circle #814882, SVG 11×11; mr 10px; ml 25px; 14px text). Differences: on non-hero/white state ours adds `hover:text-[#814882]` (:303) - D'LIFE keeps `#4c4c4c`; ours lacks `aria-expanded`.
 
 Panel (open state, live computed):
 
@@ -160,19 +160,19 @@ Panel (open state, live computed):
 | Border / radius / shadow | **1px solid rgba(0,0,0,.176) / 6px / none** | **0 / 0 / `0 10px 30px rgba(0,0,0,.12)`** |
 | Background / z-index | #fff / 1000 (inside header) | #fff / 50 (inside header) |
 | Position / transform | absolute right 0 top 0 of trigger wrapper, translateY(25px) → panel top 32.5; clicked `.show` uses inline translateY(27px) | absolute right-0 top-full (top 25px) + translate-y 13→0; hover rect top 32.5 ✓ |
-| Rows | **13 rows** (BENGALURU, KERALA, CHENNAI, COIMBATORE, MANGALURU, HYDERABAD, PUNE, NAVI MUMBAI, MUMBAI, UAE, AHMEDABAD, GURGAON, NOIDA) | **4 rows** (NAGERCOIL, KANYAKUMARI, TIRUNELVELI, THIRUVANANTHAPURAM) — and **all four show the same phone `+91 63740 43346`** |
+| Rows | **13 rows** (BENGALURU, KERALA, CHENNAI, COIMBATORE, MANGALURU, HYDERABAD, PUNE, NAVI MUMBAI, MUMBAI, UAE, AHMEDABAD, GURGAON, NOIDA) | **4 rows** (NAGERCOIL, KANYAKUMARI, TIRUNELVELI, THIRUVANANTHAPURAM) - and **all four show the same phone `+91 63740 43346`** |
 | Row layout | `li` flex align-center, **margin-bottom 5px** (pitch 16px); span `min-width:80px; padding-right:5px`; row height **11px** | flex align-center, `padding:2.5px 0`, height **20px**, pitch 20px, gap 5px |
 | Row text | **10px**, weight 400, color `#212529`, line-height normal; anchor padding 0, weight 400, 10px, nowrap, color #212529 | **11px**, line-height 15px, span weight **500**, uppercase; city span **fixed `w-[90px] shrink-0`** |
-| Overflow defect | n/a | **"THIRUVANANTHAPURAM" (≈105px) overflows the 90px column and collides with the phone number** — visible in `/tmp/audit2/ours/1440-callnow-hover.png` |
+| Overflow defect | n/a | **"THIRUVANANTHAPURAM" (≈105px) overflows the 90px column and collides with the phone number** - visible in `/tmp/audit2/ours/1440-callnow-hover.png` |
 | Row hover | bg `#f8f9fa` (Bootstrap .dropdown-item:hover), color stays `#212529` | color `#814882`, bg transparent |
 
 Evidence: `/tmp/audit2/dlife/1440-callnow-hover.png`, `/tmp/audit2/ours/1440-callnow-hover.png`, `dlife/1440-callnow-clicked-left.png`.
 
 **Exact fixes:**
-- `HeaderClient.tsx:311` panel class: `right-0 w-[195px] rounded-[6px] border border-black/[0.176] px-[15px] py-3` and drop the `panelCls` shadow for this panel (use a dedicated class without shadow) — matches D'LIFE 195.05px width with 10px text.
+- `HeaderClient.tsx:311` panel class: `right-0 w-[195px] rounded-[6px] border border-black/[0.176] px-[15px] py-3` and drop the `panelCls` shadow for this panel (use a dedicated class without shadow) - matches D'LIFE 195.05px width with 10px text.
 - Rows (:312–320): make each row wrapper `li`-like: font-size `10px`, font-weight 400, leading-normal (`leading-[normal]`), color `#212529`, `mb-[5px] last:mb-0`, no vertical padding; city span `min-w-[80px] w-auto shrink-0 pr-[5px] font-normal uppercase` (remove `w-[90px]` + `font-medium`); anchor/text `whitespace-nowrap`; hover `hover:bg-[#f8f9fa] hover:text-[#212529]`; remove gap 5px (padding-right 5 on span provides spacing). Panel then computes ≈195×229 for 13 rows; for our 4 rows it will be 4×16+24-5 = ~83px tall at 195 wide.
 - Trigger: add `aria-haspopup="menu"`/`aria-expanded` state if converting to controlled menu; at minimum add `onKeyDown` Escape → blur active element/close so Esc works. Keep outside-click (better than D'LIFE).
-- Data: per-location phone numbers (`locations` rows all fall back to site phone via `prettyPhone(l.phone, phone)` :124–130, :319) — seed phones or at least vary label/phone; expand rows/city list to approach D'LIFE's 13-row panel if parity of contents is required.
+- Data: per-location phone numbers (`locations` rows all fall back to site phone via `prettyPhone(l.phone, phone)` :124–130, :319) - seed phones or at least vary label/phone; expand rows/city list to approach D'LIFE's 13-row panel if parity of contents is required.
 - Non-hero state: remove `hover:text-[#814882]` on light-off trigger (:303) to keep `#4c4c4c`.
 
 ---
@@ -188,12 +188,12 @@ D'LIFE (live CSS + computed):
 | 992–1199 | **13px** | **18px 7px** | 12×12, margin-left **6px** | **51px** | 20px (x 190 @1024) | 1024: 190..941.2 |
 | 1200–1339 | **15px** | **20px 10px** | 12×12, margin-left **10px** | **58px** | 20px (x 220 @1280) | 1280: 220..1115.8 |
 | 1340–1440 | **17px** | **20px 12px** | 12×12, margin-left **10px** | **60px** | 20px (x 220 @1440) | 1440: 220..1230.4 |
-| 1441–1550 | 16px | 20px 16px | ml 10 | — | 30px | — |
-| 1551–1680 | 18px | 20px 16px | ml 10 | — | 30 | — |
+| 1441–1550 | 16px | 20px 16px | ml 10 | - | 30px | - |
+| 1551–1680 | 18px | 20px 16px | ml 10 | - | 30 | - |
 | 1681–1759 | 19px | 20px 20px | | | | |
 | 1760+ | 20px | 22px 25px | | | | |
 
-All items: font-weight 400, line-height normal, letter-spacing normal, uppercase, color #fff (over hero) / #000 (sticky) / #4c4c4c (whiteHeader). Chevron is a 12×12 **background SVG** (filled chevron, white; black in sticky) rendered via `::before`? no — `::after`; rotates 180° (`matrix(-1,0,0,-1,0,0)`) on `:hover` and `[aria-expanded=true]`; **only on `.hasAccord` items** (What We Do, Products, Locations). Company is a plain `<a href="/company/">` with **no chevron, no panel**.
+All items: font-weight 400, line-height normal, letter-spacing normal, uppercase, color #fff (over hero) / #000 (sticky) / #4c4c4c (whiteHeader). Chevron is a 12×12 **background SVG** (filled chevron, white; black in sticky) rendered via `::before`? no - `::after`; rotates 180° (`matrix(-1,0,0,-1,0,0)`) on `:hover` and `[aria-expanded=true]`; **only on `.hasAccord` items** (What We Do, Products, Locations). Company is a plain `<a href="/company/">` with **no chevron, no panel**.
 
 Ours (live computed):
 
@@ -219,7 +219,7 @@ D'LIFE desktop order (1440 item boxes, x/w): **HOME 220/72.3, COMPANY 292.3/104.
 
 Ours order: HOME 220/73, COMPANY 293/123.6 (button), WHAT WE DO 416.6/146.9, PRODUCTS 563.5/129.4, OFFERS 692.9/85.8, GALLERY 778.6/96.1, LOCATIONS 874.8/133.6, BLOGS 1008.4/77.4, CONTACT 1085.8/101.3, hamburger 1187.1/50. Widths close (total +7px) except Company +19.2px due to chevron.
 
-- **Underline:** D'LIFE `::before` on every `.accordion-button`: `position:absolute; bottom:0; left:10%; width:80%; height:2px; background:#814882; opacity:0; transition:.4s`; opacity 1 on `:hover`, `[aria-expanded=true]`, `.active` (works for all items incl. plain links and the hamburger button 32px wide). D'LIFE has **no route-active underline** — verified on `/` and `/offers/`: every nav item's underline is opacity 0 at rest (no `.active` classes on current page item; only `aria-expanded` when clicked). In sticky state hover underline still `#814882`.
+- **Underline:** D'LIFE `::before` on every `.accordion-button`: `position:absolute; bottom:0; left:10%; width:80%; height:2px; background:#814882; opacity:0; transition:.4s`; opacity 1 on `:hover`, `[aria-expanded=true]`, `.active` (works for all items incl. plain links and the hamburger button 32px wide). D'LIFE has **no route-active underline** - verified on `/` and `/offers/`: every nav item's underline is opacity 0 at rest (no `.active` classes on current page item; only `aria-expanded` when clicked). In sticky state hover underline still `#814882`.
 - **Ours underline:** `.dl-nav-underline` span, same geometry (#814882, 2px, 10%/80%, 400ms) but:
   1. **Hover does not show underline on COMPANY, WHAT WE DO, PRODUCTS, LOCATIONS.** Verified live: hovering each leaves `opacity: 0`. Cause: `globals.css:434–435` uses child combinator `.group:hover > .dl-nav-underline`, but for dropdown items the span is a child of the inner `<button>`, not of the `.group` wrapper (`HeaderClient.tsx:346–349, 361–364, 376–379, 404–407`). Direct links (Home/Offers/Gallery/Blogs/Contact) work because the `<a>` itself is the `.group`.
   2. Ours shows a **persistent active underline** via `data-active="true"` (:434–438): HOME underlined at rest on `/`; LOCATIONS on `/locations/*`; OFFERS on `/offers*`; on `/contact`, **both COMPANY and CONTACT** are underlined because `companyActive` (:203–206) includes `/contact` (same for `/blog`, `/careers`, `/faq`). D'LIFE shows none.
@@ -239,13 +239,13 @@ Ours CSS (`panelCls` :228–231): same positioning/animation values (left-0/righ
 | **What We Do** (`#Cat3`) | 225×93 at x 396.7,y 101 (under item). **2 links**: `CUSTOMIZED INTERIORS → /custom-made/`, `DESIGN AND BUILD → /design-and-build/`; rows 46px; panel 93. | 225×200 at x 416.6,y 101. **4 links**: `CUSTOMIZED INTERIORS → /products`, `DESIGN & BUILD → /design-and-build`, `OUR FACTORY → /factory`, `OUR SERVICES → /services`; rows 50.3px (last 49.3). | Content 4 vs 2 (extra factory/services), label "&" vs "and", height 200 vs 93, row height. |
 | **Products** (`#Cat4`) | 225×281 at x 546,y 101. **6 links in order**: KITCHEN, BEDROOM, **DINING ROOM, LIVING ROOM, DECORATIVE UNITS, KIDS ROOM** (→ `/custom-made/products/<slug>/`). No "All Products" row. | 225×350.8 at x 563.5,y 101. **7 links**: KITCHEN, BEDROOM, **LIVING ROOM, DINING ROOM, KIDS ROOM, DECORATIVE UNITS**, + `ALL PRODUCTS → /products` (purple text #814882, 49.3px, not in D'LIFE). | Order differs (living↔dining, kids↔decorative), extra 7th link, height 350.8 vs 281. |
 | **Locations** (`#Cat8`) | 600×280, right-aligned to trigger (x 393.7..993.7 @1440; 302.2..902.2 @1280; 154.7..754.7 @1024), padding 20px. `.locListing` flex-wrap, **4 columns × 25% = 140px each**, 8 state heads (KARNATAKA, HARYANA, KERALA, TAMILNADU, UTTAR PRADESH, TELANGANA, MAHARASHTRA, GUJARAT) as `<a class="head" href="#">`: **16px/700/uppercase/#555**, margin 0 0 6px, h 19px; links **13px/400/uppercase/#000**, padding 6px 0, line-height normal → **h 27px**; hover color **#814882**, no bg; `ul:has(+.head)` margin-bottom 15px; **22 city links**, no footer link. | 600×201.4, right-aligned to trigger (x 408.4..1008.4 @1440; 343.9..943.9 @1280; 149.1..749.1 @1024), padding 20. grid-cols-2 gap-x-32 gap-y-16; 2 heads (TAMIL NADU, KERALA) as `<p>`: 16/700/uppercase/#555 mb 6px, leading-none h 16px; links **"Interiors in {city}"** 13px/400, **mixed case** (panelCls normal-case), padding 6px 0, **line-height 17.875 (leading-snug) → h 29.9px**; hover color #814882 ✓; 4 links total; footer row `All locations & showroom` 13px/500 purple with border-top #e8e8e8 mt 16 pt 12 (not in D'LIFE). | Layout 2-col grid vs 4-col 25%; mixed-case + prefix vs uppercase city only; footer link extra; 4 cities vs 22; row 29.9 vs 27; heading h 16 vs 19; 16px gap vs 15px. |
-| **Company** | **Not a dropdown** — plain `<a href="/company/">COMPANY</a>`, 104.4×60, no chevron, no panel. | Dropdown: 225×**602** (12 links: About Us, Design ’N’ Build, Our Factory, Services, Projects, Testimonials, Video Gallery, Blog, Refer a Friend, Careers, FAQ, Contact Us), rows 50.3. | Structural deviation from D'LIFE; panel 602px tall. |
+| **Company** | **Not a dropdown** - plain `<a href="/company/">COMPANY</a>`, 104.4×60, no chevron, no panel. | Dropdown: 225×**602** (12 links: About Us, Design ’N’ Build, Our Factory, Services, Projects, Testimonials, Video Gallery, Blog, Refer a Friend, Careers, FAQ, Contact Us), rows 50.3. | Structural deviation from D'LIFE; panel 602px tall. |
 
 Hover states verified: D'LIFE first row hover = bg rgb(129,72,130), color #fff; ours identical. Locations link hover = color rgb(129,72,130), bg transparent; ours identical.
 
 Keyboard/click/aria:
 - D'LIFE: triggers are `<button aria-expanded="false" aria-controls="Cat3|Cat4|collapse8" data-bs-toggle="collapse">`; aria-expanded/`aria-controls` update/toggle on click (`.show` pins panel after mouse leaves; outside click does NOT close; Esc does NOT close; clicking a sibling trigger closes the previous one via `data-bs-parent`; clicking the trigger again closes it). Keyboard: focus alone does not open; Enter toggles; no visible focus outline (Bootstrap reset). Hover-open leaves aria-expanded false.
-- Ours: triggers are plain `<button aria-haspopup="true">` with **no aria-expanded / aria-controls / click handler** (:346, :361, :376, :404). Hover opens via `group-hover`; Tab focus opens immediately via `group-focus-within` (differs from D'LIFE focus=closed); click pins open because focus stays on the button; click again does nothing (stays open); outside click closes (blur); Esc does nothing (panel stays open while focus is inside); **clicking a panel link navigates but the panel remains visible on the new page** (verified: hover What We Do → click "Customized Interiors" → URL `/products` with WWD panel `visibility: visible; opacity: 1; focusInPanel: true`; screenshot `/tmp/audit2/ours/1440-after-wwd-click.png`). Focus ring: ours shows purple 2px `:focus-visible` outline (D'LIFE none — ours is an a11y improvement, keep).
+- Ours: triggers are plain `<button aria-haspopup="true">` with **no aria-expanded / aria-controls / click handler** (:346, :361, :376, :404). Hover opens via `group-hover`; Tab focus opens immediately via `group-focus-within` (differs from D'LIFE focus=closed); click pins open because focus stays on the button; click again does nothing (stays open); outside click closes (blur); Esc does nothing (panel stays open while focus is inside); **clicking a panel link navigates but the panel remains visible on the new page** (verified: hover What We Do → click "Customized Interiors" → URL `/products` with WWD panel `visibility: visible; opacity: 1; focusInPanel: true`; screenshot `/tmp/audit2/ours/1440-after-wwd-click.png`). Focus ring: ours shows purple 2px `:focus-visible` outline (D'LIFE none - ours is an a11y improvement, keep).
 - Sibling behavior: ours hovering/clicking another trigger closes previous because :hover/:focus move; clicking outside closes all (differs from D'LIFE which leaves clicked panels pinned until toggled).
 
 **Exact fixes for §3:**
@@ -280,7 +280,7 @@ Keyboard/click/aria:
 Notes:
 - At 1440 sticky parity is essentially exact (threshold, 60px, white, purple logo block, strip hidden, shadow, animation).
 - At 1280/1024 the height difference is caused by the top strip not wrapping (41 vs 67) and nav height fixed at 60; sticky heights differ 60 vs 58/52. If fixing, make top strip `min-h-[41px] py-[7px]` (no fixed `h`, no `truncate` on `<p>`, line-height 26px, `white-space: normal`) so it grows to 67px with a long ticker, and make nav/button heights padding-driven (`py-[18px]`/`py-[20px]`, font 13/15/17) instead of `h-[60px]`.
-- **Inner pages:** D'LIFE `/company/`, `/contacts/`, `/faq/` are also transparent-over-banner at top (no `whiteHeader`) and become sticky at ≥400 once Nitro's delayed JS attaches (`window.onscroll` was `null` for the first seconds after load; after interaction it attaches — verified `.sticky` fixed white, top strip none). Our inner pages (`/about`, `/offers`, `/locations/nagercoil`, `/contact`) behave the same: transparent over `.hero-under-header`, sticky at 400, white, 60px, purple logo persists, strip hidden ✓.
+- **Inner pages:** D'LIFE `/company/`, `/contacts/`, `/faq/` are also transparent-over-banner at top (no `whiteHeader`) and become sticky at ≥400 once Nitro's delayed JS attaches (`window.onscroll` was `null` for the first seconds after load; after interaction it attaches - verified `.sticky` fixed white, top strip none). Our inner pages (`/about`, `/offers`, `/locations/nagercoil`, `/contact`) behave the same: transparent over `.hero-under-header`, sticky at 400, white, 60px, purple logo persists, strip hidden ✓.
 - **White-header (non-hero) routes:** D'LIFE only uses `body.whiteHeader` on its 404 page: header bg #fff, gradient `display:none`, inset shadow none, strip border #e5e5e5, strip/nav text **#4c4c4c**, logo block purple, **hamburger bars #814882**, chevrons #4c4c4c. Ours non-hero routes (`/thank-you`, `/offers/[slug]`) render header bg #fff, strip/nav #4c4c4c, border #e5e5e5 ✓, but hamburger bars are **#4c4c4c** (:456) instead of **#814882**. Fix: class `text-[#814882]` when `!lightText && !scrolled` for the desktop hamburger (and mobile strip if matching).
 - Header top inset shadow missing on ours (see §2.1).
 
@@ -293,7 +293,7 @@ Notes:
 | Fixed side rail | `.fixedRit` **99** (WhatsApp / Send Mail / Free Estimate) | `FixedRail` **40** (`FixedRail.tsx:45,75`) |
 | Mobile bottom nav | `.fixedBottom` **99** | `MobileBottomNav` **50** |
 | Menu drawer / video modals | mobile `#HeaderMenu` z 5 (`#Header #HeaderMenu`); Bootstrap backdrop 1050, `.modal` 1055 | drawer **80** (`HeaderClient.tsx:485`), video modals **80**/home band **85**, Lightbox **70** |
-| Enquiry / product / job modals | — | Enquiry **120**, ProductEnquiry **130**, JobApply **1050** |
+| Enquiry / product / job modals | - | Enquiry **120**, ProductEnquiry **130**, JobApply **1050** |
 
 Consequences: modals & drawer cover the header in both ✓. But ours header (60) draws **above** the fixed rail (40) and mobile bottom nav (50), whereas D'LIFE's rail/bottom (99) draw above the header (5). At normal heights they don't overlap; on short viewports the D'LIFE rail covers the sticky header while ours would be covered by the header. Optional P2: raise `FixedRail` z to ≥70 (or lower header z below rail while keeping panels/modals correct).
 
@@ -301,10 +301,10 @@ Consequences: modals & drawer cover the header in both ✓. But ours header (60)
 
 ## 5. Discrepancy register (exact fixes)
 
-### P0 — blocking
+### P0 - blocking
 - **None remaining** in snapshot md5 `07bd4cca…` (08:08). Prior state (desktop hamburger → purple slide drawer) is fixed in the live file; keep a regression test asserting the desktop hamburger does not make the `[role="dialog"][aria-label="Menu"]` drawer visible at ≥1024.
 
-### P1 — high-impact parity / interaction defects
+### P1 - high-impact parity / interaction defects
 
 | # | Discrepancy | Ours (measured) | D'LIFE (measured) | Location | Fix |
 |---|---|---|---|---|---|
@@ -315,7 +315,7 @@ Consequences: modals & drawer cover the header in both ✓. But ours header (60)
 | P1-5 | Dropdown panel row height + content/order | Rows 50.3px; WWD 4 links (height 200); Products 7 links wrong order + "All Products" (350.8); Locations 2-col mixed-case "Interiors in X" + footer (201.4); Company 12-link panel (602) | Rows 46px (pitch 47), panels 93/281; WWD 2 links; Products 6 links order K,B,Dining,Living,Decorative,Kids; Locations 4×25% cols, 22 uppercase city links no prefix/footer, 280px; Company plain link, no chevron | `HeaderClient.tsx:43–48, 230–231, 345–441` | `leading-[normal]` in dropLinkCls; trim/reorder link arrays per §3.3; Locations `grid-cols-4 gap-0`, uppercase 13px leading-normal, drop prefix/footer, heading leading 19px; make Company a direct link (or document intentional deviation) |
 | P1-6 | Missing ARIA state on menu triggers | No aria-expanded/aria-controls on Company/WWD/Products/Locations/Call Now | `aria-expanded` + `aria-controls` present and toggled on click | `HeaderClient.tsx:298–300, 346, 361, 376, 404` | Add ids + aria-controls + stateful aria-expanded |
 
-### P2 — cosmetic / detail parity
+### P2 - cosmetic / detail parity
 
 | # | Discrepancy | Ours | D'LIFE | Location | Fix |
 |---|---|---|---|---|---|
@@ -334,11 +334,11 @@ Consequences: modals & drawer cover the header in both ✓. But ours header (60)
 
 ---
 
-## 6. Corrections to prior report (`docs/parity/01-home.md`) — verified independently
+## 6. Corrections to prior report (`docs/parity/01-home.md`) - verified independently
 
 - Prior report's Gracewood nav/hamburger section is **stale**: it describes a 22px/2px/4px-gap hamburger opening the left drawer, a 560px 2-column Products mega-grid, and Company as a dropdown; the live snapshot now has a 40px/1px/6px-gap desktop burger with a 225px utility dropdown, a 225px Products panel, and a Company panel. Its "D'LIFE no border/shadow" claim is correct, but it missed the hamburger panel's 6px bottom radius.
 - Prior report said D'LIFE sticky header is 60px; live at 1280 = **58px**, at 1024 = **52px** (60 only at 1340–1440). It also implied inner pages don't stick; live inner pages (`/company/`, `/contacts/`, `/faq/`) **do** stick at ≥400 once Nitro's delayed `window.onscroll` handler attaches (first seconds after load can miss it).
-- Prior report claimed D'LIFE panel "no border/shadow ✓ close" for ours; current ours still adds `shadow-[0_10px_30px_rgba(0,0,0,0.12)]` to every panel (including Call Now) — not parity.
+- Prior report claimed D'LIFE panel "no border/shadow ✓ close" for ours; current ours still adds `shadow-[0_10px_30px_rgba(0,0,0,0.12)]` to every panel (including Call Now) - not parity.
 - Prior report's "desktop hamburger has no dropdown (opens left drawer)" described the pre-08:08 file; current live behavior is the utility dropdown (see §1).
 
 ---

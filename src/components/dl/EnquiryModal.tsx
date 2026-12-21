@@ -90,7 +90,7 @@ export function EnquiryModal({
   source = 'contact',
   contact,
   snapshot,
-  submitLabel = 'Submit Enquiry',
+  submitLabel = 'Send enquiry',
   subtitle,
   modalSubtitle,
   requireCity = false,
@@ -159,7 +159,7 @@ export function EnquiryModal({
       return
     }
     if (requireCity && city.length < 2) {
-      fail('city', 'Please enter your project location')
+      fail('city', 'Please enter your job location or city')
       return
     }
     if (!values.consent) {
@@ -286,14 +286,14 @@ export function EnquiryModal({
               aria-describedby={describedBy('email')}
             />
             <label htmlFor={`enquiry-city-${uid}`} className="sr-only">
-              Project Location or City
+              Job Location or City
             </label>
             <input
               id={`enquiry-city-${uid}`}
               name="city"
               autoComplete="address-level2"
               className={DL_FIELD_CLASS}
-              placeholder="Project Location / City"
+              placeholder="Job Location / City"
               value={values.city}
               onChange={(e) => set('city', e.target.value)}
               required={requireCity}
@@ -302,20 +302,20 @@ export function EnquiryModal({
             />
           </div>
 
-          <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-[12px] leading-[18px] text-[#4c4c4c]">
+          <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-[12px] leading-[18px] text-[#4a4038]">
             <input
               type="checkbox"
               name="consent"
               checked={values.consent}
               onChange={(e) => set('consent', e.target.checked)}
-              className="mt-0.5 size-4 shrink-0 accent-[#814882]"
+              className="mt-0.5 size-4 shrink-0 accent-[#1f3d30]"
               required
               aria-invalid={invalid('consent')}
               aria-describedby={describedBy('consent')}
             />
             <span>
               I agree to be contacted by Gracewood Industry about my enquiry by call, WhatsApp or email, and I accept the{' '}
-              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#814882] underline underline-offset-2">
+              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#1f3d30] underline underline-offset-2">
                 privacy policy
               </a>
               . *

@@ -43,6 +43,21 @@ export const Media: CollectionConfig = {
       type: 'text',
     },
     {
+      name: 'credit',
+      type: 'text',
+      admin: { position: 'sidebar', description: 'Creator/photographer credit (for agent-sourced images).' },
+    },
+    {
+      name: 'sourceUrl',
+      type: 'text',
+      admin: { position: 'sidebar', description: 'Original source page URL for agent-sourced images.' },
+    },
+    {
+      name: 'license',
+      type: 'text',
+      admin: { position: 'sidebar', description: 'License label, e.g. CC0 1.0 or Public Domain.' },
+    },
+    {
       name: 'tags',
       type: 'text',
       hasMany: true,

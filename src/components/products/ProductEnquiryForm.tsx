@@ -94,7 +94,7 @@ export function ProductEnquiryForm({
   whatsappNumber = SITE_FALLBACK.whatsappNumber,
   slaMinutes = 5,
   turnstileSiteKey,
-  submitLabel = 'Submit Enquiry',
+  submitLabel = 'Request a Quote',
   onSubmittingChange,
   onDoneChange,
 }: ProductEnquiryFormProps) {
@@ -135,9 +135,9 @@ export function ProductEnquiryForm({
   }
 
   const validate = () => {
-    if (values.name.trim().length < 2) return fail('name', 'Please enter your name')
+    if (values.name.trim().length < 2) return fail('name', 'Please enter your name or business name')
     const digits = values.phone.replace(/\D/g, '')
-    if (digits.length < 10 || digits.length > 13) return fail('phone', 'Please enter a valid contact number')
+    if (digits.length < 10 || digits.length > 13) return fail('phone', 'Please enter a valid phone or WhatsApp number')
     const email = values.email.trim()
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('email', 'Please enter a valid email address')
     if (!values.consent) return fail('consent', 'Please accept the privacy consent to continue')
@@ -165,7 +165,7 @@ export function ProductEnquiryForm({
           phone: values.phone.trim(),
           email: values.email.trim() || undefined,
           city: values.city.trim() || undefined,
-          message: interestLabel ? `Enquiry about ${interestLabel}` : undefined,
+          message: interestLabel ? `Cut-list / quote request: ${interestLabel}` : undefined,
           source: 'product_enquiry',
           interestLabel,
           estimateSnapshot: snapshot,
@@ -216,6 +216,7 @@ export function ProductEnquiryForm({
         phone={phone}
         phoneE164={phoneE164}
         onReset={reset}
+        resetLabel="Request another quote"
       />
     )
   }
@@ -231,7 +232,7 @@ export function ProductEnquiryForm({
       <div className="grid gap-3 min-[576px]:gap-[15px] min-[1200px]:gap-[10px] min-[1551px]:gap-[15px]">
         <div>
           <label htmlFor={fid('name')} className="sr-only">
-            Name
+            Name or business name
           </label>
           <input
             ref={firstFieldRef}
@@ -239,7 +240,7 @@ export function ProductEnquiryForm({
             name="name"
             autoComplete="name"
             className={DL_FIELD_CLASS}
-            placeholder="Name"
+            placeholder="Name / Studio Name"
             value={values.name}
             onChange={(e) => set('name', e.target.value)}
             required
@@ -250,7 +251,7 @@ export function ProductEnquiryForm({
         </div>
         <div>
           <label htmlFor={fid('phone')} className="sr-only">
-            Contact Number
+            Phone or WhatsApp number
           </label>
           <input
             id={fid('phone')}
@@ -259,7 +260,7 @@ export function ProductEnquiryForm({
             inputMode="tel"
             autoComplete="tel"
             className={DL_FIELD_CLASS}
-            placeholder="Contact Number"
+            placeholder="Phone / WhatsApp Number"
             value={values.phone}
             onChange={(e) => set('phone', e.target.value)}
             required
@@ -270,7 +271,7 @@ export function ProductEnquiryForm({
         </div>
         <div>
           <label htmlFor={fid('email')} className="sr-only">
-            Email Address
+            Email address (optional)
           </label>
           <input
             id={fid('email')}
@@ -278,7 +279,7 @@ export function ProductEnquiryForm({
             type="email"
             autoComplete="email"
             className={DL_FIELD_CLASS}
-            placeholder="Email Address"
+            placeholder="Email Address (optional)"
             value={values.email}
             onChange={(e) => set('email', e.target.value)}
             aria-invalid={invalid('email')}
@@ -287,14 +288,14 @@ export function ProductEnquiryForm({
         </div>
         <div>
           <label htmlFor={fid('city')} className="sr-only">
-            Project Location
+            City or town
           </label>
           <input
             id={fid('city')}
             name="city"
             autoComplete="address-level2"
             className={DL_FIELD_CLASS}
-            placeholder="Project Location"
+            placeholder="City / Town"
             value={values.city}
             onChange={(e) => set('city', e.target.value)}
             aria-invalid={invalid('city')}
@@ -310,21 +311,21 @@ export function ProductEnquiryForm({
         </>
       ) : null}
 
-      <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-[12px] leading-[18px] text-[#4c4c4c]">
+      <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-[12px] leading-[18px] text-[#4a4038]">
         <input
           type="checkbox"
           name="consent"
           checked={values.consent}
           onChange={(e) => set('consent', e.target.checked)}
-          className="mt-0.5 size-4 shrink-0 accent-[#814882]"
+          className="mt-0.5 size-4 shrink-0 accent-[#1f3d30]"
           required
           aria-required="true"
           aria-invalid={invalid('consent')}
           aria-describedby={describedBy('consent')}
         />
         <span>
-          I agree to be contacted by Gracewood Industry about my enquiry by call, WhatsApp or email, and I accept the{' '}
-          <a href="/privacy-policy" className="text-[#814882] underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+          I agree to be contacted by Gracewood Industry about this quote request by call, WhatsApp or email, and I accept the{' '}
+          <a href="/privacy-policy" className="text-[#1f3d30] underline underline-offset-2" target="_blank" rel="noopener noreferrer">
             privacy policy
           </a>
           . *

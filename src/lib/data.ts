@@ -72,10 +72,11 @@ export type SiteSettingsView = {
 }
 
 const FALLBACK_STATS = [
-  { value: '5+', label: 'Years of experience', note: 'Serving homes across Kanyakumari district' },
-  { value: '500+', label: 'Projects delivered', note: 'Homes, offices and commercial spaces' },
-  { value: '0.1 mm', label: 'CNC precision', note: 'Cut, edged and bored on our own machines' },
-  { value: '100%', label: 'Factory-direct', note: 'No middlemen. No franchise markups.' },
+  { value: '0.1 mm', label: 'CNC positioning accuracy', note: 'Programmed and checked on our own machines' },
+  { value: '4', label: 'Core machine processes', note: 'Cold press · nesting · edge banding · side boring' },
+  { value: '5+', label: 'Years of experience', note: 'Based at our Chettikulam, Nagercoil factory' },
+  { value: '500+', label: 'Jobs machined', note: 'Kitchens, wardrobes, furniture & components' },
+  { value: 'Trade-only', label: 'B2B trade focus', note: 'We machine your parts, never your finished interiors' },
 ]
 
 export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
@@ -94,11 +95,11 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsView> => {
     mapsUrl: SITE_FALLBACK.mapsUrl,
     hours: SITE_FALLBACK.hours,
     instagram: SITE_FALLBACK.instagram,
-    tickerCities: ['Nagercoil', 'Kanyakumari'],
+    tickerCities: ['Chettikulam, Nagercoil', 'Factory & Pickup Point', 'Mon–Sat · 9:00 AM – 7:00 PM', 'Pickup or delivery at actuals'],
     trustStats: FALLBACK_STATS,
     analytics: {},
     seo: {
-      defaultTitle: 'Gracewood Industry | Factory-Direct Home Interiors in Nagercoil',
+      defaultTitle: 'Gracewood Industry | CNC Job Work & Panel Processing in Nagercoil',
       titleTemplate: '%s | Gracewood Industry',
       defaultDescription: SITE_FALLBACK.description,
       defaultOgImage: null,
@@ -171,7 +172,7 @@ export const getLeadSettings = cache(async (): Promise<LeadSetting> => {
       responseSlaMinutes: 5,
       businessHours: 'Mon–Sat · 9:00 AM – 7:00 PM',
       autoReplyText:
-        'Thank you for reaching out to Gracewood Industry. Our design consultant will call or WhatsApp you within 5 minutes during business hours.',
+        'Thank you for reaching out to Gracewood Industry. Our production team will review your cut list or drawing and call or WhatsApp you within 5 minutes during business hours.',
       updatedAt: '',
       createdAt: '',
     } as LeadSetting
@@ -182,22 +183,22 @@ export const getEstimatorSettings = cache(async (): Promise<EstimatorSetting> =>
   const defaults: EstimatorSetting = {
     id: 0,
     bhkOptions: [
-      { id: 'b1', label: '2BHK', factor: 1 },
-      { id: 'b2', label: '3BHK', factor: 1.35 },
-      { id: 'b3', label: '4BHK', factor: 1.75 },
-      { id: 'b4', label: 'Villa / Independent house', factor: 2.2 },
+      { id: 'b1', label: 'Up to 5 sheets', factor: 5 },
+      { id: 'b2', label: '6–10 sheets', factor: 10 },
+      { id: 'b3', label: '11–25 sheets', factor: 20 },
+      { id: 'b4', label: '25+ sheets', factor: 40 },
     ],
     cityOptions: [
       { id: 'c1', name: 'Nagercoil', factor: 1 },
-      { id: 'c2', name: 'Kanyakumari', factor: 1.02 },
-      { id: 'c3', name: 'Tirunelveli', factor: 1.05 },
-      { id: 'c4', name: 'Thiruvananthapuram', factor: 1.12 },
+      { id: 'c2', name: 'Kanyakumari', factor: 1.04 },
+      { id: 'c3', name: 'Tirunelveli', factor: 1.06 },
+      { id: 'c4', name: 'Thiruvananthapuram', factor: 1.1 },
     ],
     emi: { downPaymentPercent: 20, annualInterestRate: 12, tenureMonths: 36 },
     disclaimer:
-      'Indicative estimate only. Final price depends on site measurement, material selection and actual scope. GST and statutory charges extra where applicable.',
+      'Indicative estimate for machine work only, based on standard rates and assumed sheet counts. Customer-supplied boards; material supply, GST, packing, delivery and custom setup quoted separately. Final quote confirmed after cut-list review.',
     whatsappTemplate:
-      'Hi Gracewood Industry, I built an estimate on your website: {tier} for a {bhk} home in {city}. Estimated total: {total}. Please share the exact quote.',
+      'Hi Gracewood Industry, I built a job-work estimate: {tier} for {bhk} in {city}. Indicative total: {total}. Please confirm the quote.',
     updatedAt: '',
     createdAt: '',
   } as EstimatorSetting
@@ -618,13 +619,14 @@ export const getLocations = cache(async (): Promise<Location[]> => {
     const payload = await db()
     const res = await payload.find({
       collection: 'locations',
-      where: { isActive: { equals: true } },
+      where: { isActive: { equals: true }, isServiceArea: { not_equals: true } },
       sort: 'sortOrder',
       limit: 100,
       pagination: false,
       depth: 1,
     })
-    return res.docs
+    // Gracewood operates one physical factory & pickup point in Nagercoil; service areas are coverage only.
+    return res.docs.filter((l) => l.isServiceArea !== true)
   } catch {
     return []
   }
@@ -721,18 +723,18 @@ export async function searchSite(query: string): Promise<SearchResults> {
       payload.find({ collection: 'projects', where: { isActive: { equals: true }, or: [{ title: like }, { city: like }, { challenge: like }, { outcome: like }] }, limit: 6, depth: 1 }),
       payload.find({ collection: 'blog-posts', where: { _status: { equals: 'published' }, or: [{ title: like }, { excerpt: like }, { quickAnswer: like }] }, limit: 6, depth: 1 }),
       payload.find({ collection: 'services', where: { isActive: { equals: true }, or: [{ name: like }, { tagline: like }] }, limit: 6, depth: 0 }),
-      payload.find({ collection: 'locations', where: { isActive: { equals: true }, or: [{ city: like }, { tagline: like }] }, limit: 6, depth: 0 }),
+      payload.find({ collection: 'locations', where: { isActive: { equals: true }, isServiceArea: { not_equals: true }, or: [{ city: like }, { tagline: like }] }, limit: 6, depth: 0 }),
       payload.find({ collection: 'pages', where: { isActive: { equals: true }, _status: { equals: 'published' }, or: [{ title: like }, { heroSubheading: like }] }, limit: 5, depth: 0 }),
     ])
     const results: SearchResults = {
       query: q,
-      total: packages.totalDocs + products.totalDocs + projects.totalDocs + posts.totalDocs + services.totalDocs + locations.totalDocs + pages.totalDocs,
+      total: packages.totalDocs + products.totalDocs + projects.totalDocs + posts.totalDocs + services.totalDocs + locations.docs.filter((l) => l.isServiceArea !== true).length + pages.totalDocs,
       packages: packages.docs,
       products: products.docs,
       projects: projects.docs,
       posts: posts.docs,
       services: services.docs,
-      locations: locations.docs,
+      locations: locations.docs.filter((l) => l.isServiceArea !== true),
       pages: pages.docs,
     }
     return results

@@ -6,20 +6,20 @@ export type ButtonVariant = 'primary' | 'brass' | 'outline' | 'ghost' | 'light' 
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'btn-sweep border border-evergreen bg-evergreen text-white [--sweep-color:#996c9a]',
+  primary: 'btn-sweep border border-evergreen bg-evergreen text-white [--sweep-color:#3b6350]',
   // Legacy alias: yellow brass fills are no longer used as primary actions on D'LIFE-parity pages.
-  brass: 'btn-sweep border border-evergreen bg-evergreen text-white [--sweep-color:#996c9a]',
+  brass: 'btn-sweep border border-evergreen bg-evergreen text-white [--sweep-color:#3b6350]',
   outline: 'border border-evergreen bg-white text-evergreen hover:bg-evergreen hover:text-white',
-  ghost: 'text-evergreen hover:bg-[#f5eaf5]',
-  light: 'bg-white text-evergreen hover:bg-[#f5eaf5]',
+  ghost: 'text-evergreen hover:bg-[#efe6d8]',
+  light: 'bg-white text-evergreen hover:bg-[#efe6d8]',
   whatsapp: 'bg-whatsapp text-white hover:brightness-95',
-  dark: 'btn-sweep bg-[#2b172c] text-white [--sweep-color:#814882]',
+  dark: 'btn-sweep bg-[#2a1e16] text-white [--sweep-color:#1f3d30]',
 }
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-[38px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-1.5 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
-  md: 'h-[38px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-2 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
-  lg: 'h-[38px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-2 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
+  sm: 'h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-1.5 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
+  md: 'h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-2 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
+  lg: 'h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-2 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
 }
 
 export function buttonClasses(opts?: { variant?: ButtonVariant; size?: ButtonSize; className?: string }) {

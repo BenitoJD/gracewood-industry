@@ -58,7 +58,7 @@ export function ProjectGallery({ items }: { items: ProjectGalleryItem[] }) {
         index={index}
         onClose={() => setIndex(null)}
         onIndexChange={setIndex}
-        label="Project gallery"
+        label="Job-work gallery"
       />
     </>
   )

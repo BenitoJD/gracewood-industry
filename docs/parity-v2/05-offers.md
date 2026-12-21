@@ -1,4 +1,4 @@
-# 05 — Offers pages parity audit v2
+# 05 - Offers pages parity audit v2
 
 - **Date:** 2026-12-19
 - **Scope:** D'LIFE `https://dlifeinteriors.com/offers/` (+ its detail template `/offers/essential/`) vs Gracewood `http://localhost:3000/offers` and `/offers/signature`, `/offers/craft`, `/offers/signature-luxe`.
@@ -51,7 +51,7 @@ The D'LIFE architecture is now **implemented end-to-end** on both templates: ima
   - Mobile <992: padding `22px 12px 26px`, `text-align:center`; collapsed `#f4f2ee` → expanded `#f8f0e7`; price row + 12/13px tagline + toggle shown here (hidden ≥992).
   - Inclusions `.cntSec`: `column-count:2` ≥992; **column gap normal (16px)**; room blocks `margin-bottom:35px`; mobile single column, `.cntdiv` margin `45px 0 20px` (0 desktop).
   - Room heading: 1440 **22px / line-height 33.6px (1.5 inherit) / 500 / #000 / mb 8px**; mobile 20px/24px / 500 / centered / mb 12px.
-  - Lists: **no bullets** — `ul { margin:0; padding:0; list-style:none }` (computed `padding-left:0`, `list-style-type:none`), `li` 1440 **17px / line-height normal (20px) / 400 / #000**, `li:not(:last-of-type) { margin-bottom:8px }`; ≥1441 18px; mobile 16px centered (`lh ~19px`), no bullets.
+  - Lists: **no bullets** - `ul { margin:0; padding:0; list-style:none }` (computed `padding-left:0`, `list-style-type:none`), `li` 1440 **17px / line-height normal (20px) / 400 / #000**, `li:not(:last-of-type) { margin-bottom:8px }`; ≥1441 18px; mobile 16px centered (`lh ~19px`), no bullets.
   - Optional sub-list `.subCnt`: `margin-top:30px; padding-left:15px` **all widths**; `h5` 18px/24px 400 `#000` mb 10px; inner `li` 15px mobile / 16px ≥992, no bullets.
   - CTA row `.BtnGrp`: `padding-top:45 / 70 / 95 / 125px` at base/992/1200/1441; margin −6px mobile / −10px desktop; item padding 6px mobile / 10px desktop (full-width mobile). `.intBtn`: height 55px (58 ≥992), `width:fit-content` desktop / 100% mobile, `border:1px solid #814882`, white bg, `#000` text, 16px/400, padding `0 30px`, **radius 0**, label span `padding-right:20px`, icon 22px (play icon 15px). Min-widths desktop 306 / 292 / 320px. Hover: `::before` `#996c9a` sweeps `scaleX(0)→scaleX(1)` 0.6s (origin right→left), label + icon turn white (`filter:brightness(10)`).
   - Mobile disclosure `.ViewMore`: `min-width:142px; height:39px; background:#dfd4bd; border-radius:5px; font-size:15px; margin:20px auto 0`, label span pr 12px, chevron 12×7; JS toggles `.hide` on `.CBox` and `.extend` on the button, swaps text **View details ⇄ Close details** + chevron direction; per-package independent. Hover sweep + white text (inline CSS). Collapsed panel 150px total; expanded first panel 1311px.
@@ -79,13 +79,13 @@ The D'LIFE architecture is now **implemented end-to-end** on both templates: ima
 | Buy Direct start | last panel end + 88px | last panel end + 88px ✓ (6989.3) |
 | Page end of core block | 7015.8 | 7425 (same 85px pb) ✓ |
 
-**`/offers` 390**: banner 390×678.8 ✓; H1 22/28/700, 2 lines, pad 0 12 ✓; mobile intro 15/22 justified ✓ (shorter copy → 110px vs 220px); top cards hidden ✓; first showpiece y 939.4 (35px after intro ✓); image 350×260 ✓; plate 260×88 (D'LIFE 260×83, P2); collapsed CBox 151px `#f4f2ee` (D'LIFE 150px) ✓; toggle 142×39 `#dfd4bd` radius 5, 15px ✓; expanded panel `#f8f0e7`, centered single column, no bullets, buttons 326×55 ×3 at 12px spacing ✓; View details ⇄ Close details with aria-expanded ✓; expanded Craft panel 1442px (D'LIFE 1311px — larger because of data volume + line-height P1-1/P1-2).
+**`/offers` 390**: banner 390×678.8 ✓; H1 22/28/700, 2 lines, pad 0 12 ✓; mobile intro 15/22 justified ✓ (shorter copy → 110px vs 220px); top cards hidden ✓; first showpiece y 939.4 (35px after intro ✓); image 350×260 ✓; plate 260×88 (D'LIFE 260×83, P2); collapsed CBox 151px `#f4f2ee` (D'LIFE 150px) ✓; toggle 142×39 `#dfd4bd` radius 5, 15px ✓; expanded panel `#f8f0e7`, centered single column, no bullets, buttons 326×55 ×3 at 12px spacing ✓; View details ⇄ Close details with aria-expanded ✓; expanded Craft panel 1442px (D'LIFE 1311px - larger because of data volume + line-height P1-1/P1-2).
 
-**`/offers/signature` (detail)** — 1440:
+**`/offers/signature` (detail)** - 1440:
 - Header top: absolute, white, 101px ✓; scrolled: fixed white 60px (global header behaviour; D'LIFE scrolls away).
 - Wrapper `main > div` bg `#f8f8f8` starts y=101 (D'LIFE 141, missing 40px white band); first section `pt-60`; showcase `mt-10` (40px) → image starts **y=201** (D'LIFE 241); 390: image y=119 (D'LIFE 154).
 - Section bottom = CBox end + 85px ✓. Showcase: image 1320×806 ✓, plate 600×186 at x=420 bottom ✓, eyebrow shown (`MOST POPULAR`), CBox 1320×1095.1 `#f8f0e7`, padding 75/58 ✓, columns 2 ✓, 7 rooms, buttons 306 / 324.2 / 320 × 58 at y=1959.1: `/faq`, `/estimate?pkg=signature`, `#enquiry` ✓.
-- Extras after showpiece: Make it yours (white 226px, H2 34/38/400, link + description/customisationNote) → Terms & notes + 1 gallery image (transparent on `#f8f8f8`, 317.5px) → `#enquiry` `#f8f8f8` 585px (H2 34px, LeadForm card 678×315) → FAQ (white 276px, 3 `<details>` all closed) → Other packages (`#f8f8f8` 599px, two 420×391.5 offer cards linking `/offers/craft` and `/offers/signature-luxe`) → footer 883px. All H2s 34px/400 `#4c4c4c`, Roboto — same calm vocabulary as D'LIFE. No sticky chips/aside remain anywhere (`sticky` count = 0).
+- Extras after showpiece: Make it yours (white 226px, H2 34/38/400, link + description/customisationNote) → Terms & notes + 1 gallery image (transparent on `#f8f8f8`, 317.5px) → `#enquiry` `#f8f8f8` 585px (H2 34px, LeadForm card 678×315) → FAQ (white 276px, 3 `<details>` all closed) → Other packages (`#f8f8f8` 599px, two 420×391.5 offer cards linking `/offers/craft` and `/offers/signature-luxe`) → footer 883px. All H2s 34px/400 `#4c4c4c`, Roboto - same calm vocabulary as D'LIFE. No sticky chips/aside remain anywhere (`sticky` count = 0).
 - **`#enquiry` jump:** clicking “Contact Us for More Details” sets hash `#enquiry` and lands `eqTop = 206px` (146px gap below the 60px fixed header). Direct load `/offers/signature#enquiry` also eqTop 206. At 390: eqTop 206 under 70px fixed purple header (136px gap).
 - 390: image 350×260, plate 260×88 (eyebrow shown), CBox collapsed 151px `#f4f2ee`; expand → `#f8f0e7`, label Close details, aria-expanded true, height 1968px; extras stack cleanly; width 390 = scrollWidth 390.
 
@@ -95,11 +95,11 @@ The D'LIFE architecture is now **implemented end-to-end** on both templates: ima
 
 ## 2. Remaining discrepancies + fixes
 
-### P0 — none
+### P0 - none
 
 ### P1
 
-#### P1-1 — Cream inclusions list typography/indent differs from D'LIFE
+#### P1-1 - Cream inclusions list typography/indent differs from D'LIFE
 - **D'LIFE (live, 1440):** `ul` `padding-left: 0`, `list-style: none`; `li` `17px / line-height normal (20px) / 400 / #000`, `margin-bottom: 8px`; `h3` `22px / 33.6px / 500 / mb 8px`; columns 594px each. Mobile: `li` 16px / normal (~19px), centered, no bullets; `h3` 20/24 centered.
 - **Gracewood (live, 1440):** `ul` `padding-left: 20px`, `list-style: disc`; `li` `17px / 25.5px / 400`, `margin-bottom: 8px`; `h3` `22px / 26.4px / 500 / mb 8px`. Mobile: `li` `16px / 24px`, centered, no bullets. Result: every item row is ~5.5px taller (25.5 vs 20), text is indented 20px with bullets D'LIFE doesn't have, and the desktop room heading is 7.2px shorter. Visually the panel reads looser and heavier than D'LIFE (compare `/tmp/audit2/crop-dl-1440-craft.png` vs `/tmp/audit2/crop-gw-1440-craft.png`).
 - **Cause:** `src/components/offers/InclusionsDisclosure.tsx:80` (`h3` has `leading-[1.2]`) and `:83` (`ul` has `leading-normal` = **1.5 in Tailwind**, `min-[992px]:list-disc min-[992px]:pl-5`).
@@ -108,12 +108,12 @@ The D'LIFE architecture is now **implemented end-to-end** on both templates: ima
   - `ul`: remove `list-disc` / `pl-5`; use `list-none p-0` at all widths, `leading-[normal]` (or `leading-[1.2]`), keep `space-y-2` = 8px; mobile stay `text-[16px] leading-[1.2]` (19.2px).
   - Keep `text-start min-[992px]` and `break-inside-avoid` (safe improvement over D'LIFE).
 
-#### P1-2 — Item text appends internal notation `· 1 No` / `· As per layout` to nearly every line
+#### P1-2 - Item text appends internal notation `· 1 No` / `· As per layout` to nearly every line
 - **D'LIFE:** labels are plain sentences with quantity embedded only when meaningful: `Shoe rack unit with cabinets and shutters`, `Briano dining chair (3 Nos)`, `3 Seater dining bench – (1 No)`; brands/warranties inline (`Hettich (German Made – 15 years warranty) Accessories – 6 Nos*`).
 - **Gracewood:** `itemLine()` does `parts = [name, qty, brand]` joined with ` · `, so every row becomes `Shoe rack unit with cabinets & shutters · 1 No`, `Overhead cabinets with soft-close shutters · As per layout`, `Hettich soft-close hardware & accessories · 6 Nos · 15-year manufacturer warranty*`. It adds noise, forces wraps (warranty line wraps mid-phrase in Signature/Luxe), and inflates panel heights (Craft panel 805 vs D'LIFE 710; Luxe 1438).
 - **Fix:** in `InclusionsDisclosure.tsx:10-15`, drop `· 1 No` when qty ≤1 and omit `As per layout` (or render `(qty Nos)` only when >1, and render brand/warranty as quiet muted text/asterisk footnote). Best: clean the `qty` values in the Packages seed data (`src/scripts/seed-data.ts` / CMS) to natural labels, and suppress `qty === '1' || qty === '1 No' || /layout/i.test(qty)` in `itemLine()` as a safety net. Also reposition brand to parenthetical `(Brand)`.
 
-#### P1-3 — Anchor landings double-offset (listing cards + detail `#enquiry`)
+#### P1-3 - Anchor landings double-offset (listing cards + detail `#enquiry`)
 - **Measured:** click top card `#craft` at 1440 → `location.hash="#craft"`, `scrollY=911`, target top **170px** from viewport top while fixed header is 60px high → **110px of empty gap plus the bottom of the previous cards row** visible above the package (screenshot `/tmp/audit2/v2offers-anchor-landing-1440.png`). Detail CTA / deep link `#enquiry` → **eqTop=206px** (desktop 60px header → 146px gap; mobile 70px purple fixed header → 136px gap, screenshot `v2offers-detail-390-enquiry-landing.png`). D'LIFE anchors land target top at 0 (header is not sticky there).
 - **Cause:** `html { scroll-padding-top: 110px }` (`src/app/(frontend)/globals.css:92`) **adds to** `scroll-mt` on the target: `PackageShowcase.tsx:28` (`scroll-mt-[70px] min-[1024px]:scroll-mt-[60px]`, plus `min-[992px]:mt-10` on detail) and `offers/[slug]/page.tsx:145` (`scroll-mt-24` = 96px). Both apply: 110 + 60 = 170; 110 + 96 = 206.
 - **Fix:**
@@ -121,7 +121,7 @@ The D'LIFE architecture is now **implemented end-to-end** on both templates: ima
   - For these routes set the scroll offset to the sticky header height only: add a page-level override in `globals.css` (e.g. `html:has(#offers), html:has(#enquiry) { scroll-padding-top: 60px; }` plus `@media (max-width: 1023px) { scroll-padding-top: 70px; }` if the scrolled mobile header is kept), or scope via a class on `<main>`/`useEffect` setting `document.documentElement.style.scrollPaddingTop`. Desired landing: package image top / `#enquiry` section top at 60px desktop (flush under fixed header) and ~70px mobile (or 0 if mobile header remains off-screen when scrolled).
   - Verify smooth scroll from the top cards (header switches to fixed at scrollY≥400) and direct load with `#enquiry`/`#signature`.
 
-#### P1-4 — Buy Direct mobile: wrong heading weight + extra side padding
+#### P1-4 - Buy Direct mobile: wrong heading weight + extra side padding
 - **D'LIFE (measured 390):** H2 wrapper `x=20 w=350` (no extra side padding), `22px / 28px / weight 400 / #000`, second line span 500; paragraph `x=20 w=350`, 15/22 justified. 1440: wrapper `x=80 w=1280` (HeadingSec `padding: 0 20px`), ≥1441 `padding: 0 40px`; block mb 40/50/60.
 - **Gracewood (measured 390):** wrapper `x=40 w=310` and paragraph `x=40 w=310` because `px-5` is applied at all widths; H2 `22px / 28px / weight 700` (`font-bold`) with `<span>` also 700. Screenshot: `/tmp/audit2/crop-gw-390-buy.png` vs D'LIFE revealed mobile. Desktop 1440 matches (`x=80 w=1280`, H2 34/38/400) ✓.
 - **Fix (`BuyDirectBadges.tsx:18-26`):**
@@ -130,53 +130,53 @@ The D'LIFE architecture is now **implemented end-to-end** on both templates: ima
 
 ### P2
 
-#### P2-1 — Tailwind `leading-normal` (1.5) / `leading-none` misuse distorts plates, card panels and price rows
+#### P2-1 - Tailwind `leading-normal` (1.5) / `leading-none` misuse distorts plates, card panels and price rows
 - `leading-normal` in Tailwind is **1.5**, whereas D'LIFE uses CSS `line-height: normal` (~1.15–1.2). Measured impact:
   - Card plate: D'LIFE `265×110` (min-height governs; text lh 30+41 = 71 + 28 padding = 99 < 110). Gracewood eyebrow (26px × 1.5 = 39) + main (35px × 1.5 = 52.5) + 28 = **119.5** → card height 397.8 vs 390. Files: `OfferAnchorCard.tsx:32,36,43` (`leading-normal` on eyebrow/main/tagline; tagline 14px lh 21 vs D'LIFE ~16).
   - Showcase plate: Gracewood 186px vs D'LIFE 183px with eyebrow / 153px without: `PlateSub 39px` vs D'LIFE 30, `PlateMain 52.5px` vs 41, tagline 26.5 vs 26, price row **31px vs 45px** (`PriceTag.tsx:55-64` uses `leading-none` on the row and all spans; D'LIFE prices keep normal line-height + `4px 0` vertical padding on plate children → 20/33/37px row children). Mobile plate **88px vs 83px** (sub 25.5 vs 20, main 34.5 vs 27).
   - Mobile collapsed panel 151px vs 150 (tagline `leading-normal` 18px vs D'LIFE ~14px; `InclusionsDisclosure.tsx:49`).
 - **Fix:** replace `leading-normal` with `leading-[normal]` (arbitrary value = CSS normal) in `OfferAnchorCard.tsx:32,36,43`, `PackageShowcase.tsx:42,46,51`, `InclusionsDisclosure.tsx:49`; in `PriceTag.tsx` use `leading-[normal]` on label/old/new/unit and drop `leading-none` on the outer row, add `py-1` (4px) where D'LIFE's `.TitleBox > *` adds it; re-check plate heights.
 
-#### P2-2 — Anchor-card image ratio vs D'LIFE fixed heights
+#### P2-2 - Anchor-card image ratio vs D'LIFE fixed heights
 - `OfferAnchorCard.tsx:23` uses `aspect-[536/358]` → 429.3 wide = **286.8px** high; D'LIFE `.PackgBox .ImgBox` fixed **280px** ≥992 (258 base, 266 ≥576, 280 ≥992, 335 ≥1441, 355 ≥1600). Card total 397.8 vs 390.
 - **Fix:** replace aspect class with D'LIFE height ladder: `h-[258px] min-[576px]:h-[266px] min-[992px]:h-[280px] min-[1441px]:h-[335px]` (showcase uses its own ladder in `PackageShowcase.tsx:34` already matching 260/320/380/calc(100vh−94px) ✓).
 
-#### P2-3 — H1 hairline not full-bleed
+#### P2-3 - H1 hairline not full-bleed
 - D'LIFE `.linez::before` spans the full 1440 viewport; Gracewood `.dl-line-heading::before` sits inside `.container-page` → 1320px (x=60..1380).
 - **Fix:** `src/app/(frontend)/globals.css:551` `.dl-line-heading::before { left: calc(50% - 50vw); right: calc(50% - 50vw); }` (like `.dl-heading::before`), or move the heading outside the container. (Also `html` has `overflow-x: clip`, safe.)
 
-#### P2-4 — Detail page spacing, header strip and eyebrow vs D'LIFE detail
+#### P2-4 - Detail page spacing, header strip and eyebrow vs D'LIFE detail
 - **Top spacing:** D'LIFE wrapper `#f8f8f8` starts at 141px desktop (101 header + **40px white band**), image at **241px**; mobile image at **154px** (84 + 35 + 35). Gracewood: wrapper starts at 101px, image at **201px** desktop; mobile image at **119px**. Missing 40px desktop white band and 35px mobile offerPackageSec top margin, plus 40px desktop inner margin (currently `min-[992px]:mt-10` on the detail `PackageShowcase` only).
   - **Fix:** in `offers/[slug]/page.tsx:69,73`: `<div className="bg-[#f8f8f8] min-[992px]:mt-10">` and `PackageShowcase className="mt-[35px] min-[992px]:mt-10"`; or adjust section padding. Result: wrapper 141, image 241 (40+60+40); mobile 84+35+35 = 154.
 - **Header strip / sticky:** at top, Gracewood header is white on `<div className="#f8f8f8">` (D'LIFE mobile header bg is `#f8f8f8` so it blends); on scroll Gracewood becomes fixed white 60px desktop / **purple 70px mobile** (D'LIFE header scrolls away). This is the global header pattern (not offers-specific); if keeping it, account for 60/70px in P1-3 and optionally set detail header bg to `#f8f8f8` on mobile so the 84px strip blends.
 - **Detail eyebrow:** D'LIFE hides `.Sub` on its single-item detail (plate 600×153, no eyebrow). Gracewood shows eyebrow on detail (`PackageShowcase.tsx:40-44`) → plate 186px. Either hide eyebrow when `mode === 'detail'` (pass a prop / `{mode !== 'detail' && pkg.eyebrow ? …}`) for exact parity, or keep as a deliberate on-brand choice; note that combined with P2-1 it makes the detail plate noticeably taller than D'LIFE's.
 
-#### P2-5 — Buy Direct badge breakpoints at tablet
+#### P2-5 - Buy Direct badge breakpoints at tablet
 - Gracewood `BuyDirectBadges.tsx:38-49`: items `w-1/2` <576 then `w-1/3` 576–991, `w-auto` ≥992; non-active circle lilac `rgba(129,72,130,.2)` until 992, white ≥992.
 - D'LIFE: items **50% until 768**, **33.33% for 769–992**, auto ≥993; non-active circle lilac **≤768**, white **≥769**. So at 576–768 Gracewood shows a 3+1 arrangement with lilac circles where D'LIFE shows 2×2; at 769–991 Gracewood shows 2×2 lilac vs D'LIFE 3+1 white (verified at 576/768/900: Gracewood 3+1 at 576 & 768 with lilac, 2×2 at 900).
 - **Fix:** item classes `w-1/2 min-[769px]:w-1/3 min-[992px]:w-auto`, and circle non-active `bg-[rgba(129,72,130,0.2)] min-[769px]:bg-white` (keep `min-[769px]:hover:bg-[#814882]`).
 
-#### P2-6 — Compare table old-price strike + desktop hint
+#### P2-6 - Compare table old-price strike + desktop hint
 - The 2px rotated red slash (`priceStrikeClass`) was sized for 26px old prices; in `offers/page.tsx:168` it's applied to `text-xs` (12px) full INR (e.g. `₹7,85,000`) → the 2px slash is 1/6 of the glyph height and visually dominates/extends past digits at both 1440 and 390 (crops `/tmp/audit2/crop-gw-1440-compare.png`, `/tmp/audit2/crop-gw-390-compare.png`).
 - **Fix:** for the compare table use `line-through decoration-[#d80f0f] decoration-[1.5px]` or a dedicated 1px diagonal variant at 14px; and hide the note `On mobile, swipe the table sideways…` on `md+` (`md:hidden`) since it's desktop-visible today.
-- Otherwise the extras are **visually consistent with D'LIFE's vocabulary**: compare/FAQ/made-to-fit H2s are 34px/38px weight 400 `#4c4c4c`/`#000`, Roboto, plain sentence case; sections alternate `#fff`/`#f8f8f8`; table header `#f4f2ee`, 12px uppercase; FAQ cards square bordered, 15px answers; made-to-fit 3 cards square bordered; the CtaBand is a Gracewood brand block (purple bg, brass eyebrow, uppercase 36.8px display, yellow submit) — intentionally outside D'LIFE's calm vocabulary but consistent with the rest of Gracewood; no change required unless strict D'LIFE quietness is wanted.
+- Otherwise the extras are **visually consistent with D'LIFE's vocabulary**: compare/FAQ/made-to-fit H2s are 34px/38px weight 400 `#4c4c4c`/`#000`, Roboto, plain sentence case; sections alternate `#fff`/`#f8f8f8`; table header `#f4f2ee`, 12px uppercase; FAQ cards square bordered, 15px answers; made-to-fit 3 cards square bordered; the CtaBand is a Gracewood brand block (purple bg, brass eyebrow, uppercase 36.8px display, yellow submit) - intentionally outside D'LIFE's calm vocabulary but consistent with the rest of Gracewood; no change required unless strict D'LIFE quietness is wanted.
 
-#### P2-7 — Optional add-ons mobile indent + DOM nesting
+#### P2-7 - Optional add-ons mobile indent + DOM nesting
 - Desktop matches D'LIFE: `Optional add-ons` h5 18/24 400, nested li 15/16px, 15px left offset (measured nested ul x=153 vs room x=118) ✓.
 - Mobile: Gracewood `Optional add-ons` block starts at x=32 (same as room text, 0 indent) because the `pl-[15px]` is only `min-[992px]:pl-[15px]` (`InclusionsDisclosure.tsx:91`); D'LIFE `.subCnt` has `padding-left:15px` at all widths. Also the block is an `<li>` inside the main `<ul>` rather than a sibling `.subCnt` div, so it inherits list-item behaviour/margins.
 - **Fix:** render the optional block as a sibling `<div className="mt-[30px] pl-[15px] break-inside-avoid">` after the main list inside the room block (matches D'LIFE `.subCnt`), or at minimum add base `pl-[15px]`.
 
-#### P2-8 — Minor cosmetic/reference deltas
+#### P2-8 - Minor cosmetic/reference deltas
 - Card shine gradient: Gracewood `0 → rgba(255,255,255,.8) 50% → 0` (`globals.css:412`), D'LIFE `rgba(255,255,255,0) → rgba(255,255,255,.5)`; same 0.95s skew/sweep. Low priority.
 - Banner image: Gracewood uses `site.heroImage` (`hero-home-2.jpg`, portrait 1050×1200) cropped into the landscape/portrait banner; D'LIFE uses dedicated `offers-banner.jpg` (1920×670) + `offers-mobile-banner.jpg` (428×745). Layout/aspect ratios match exactly; consider seeding a dedicated offers banner for sharpness/composition.
 - CTA middle button label length (“Customise & See Live Estimate”, 324.2px vs D'LIFE's 292px video button) is content-driven; row wraps 2+1 at 1200–~1226px vs D'LIFE 1200–~1213px. Negligible.
-- Detail other-package cards inherit P2-1/P2-2 (420px wide → image aspect 280.4 vs D'LIFE fixed 280 — effectively fine).
-- `videoUrl` is null for all packages → “View Package Video” is replaced by “Customise & See Live Estimate” (`OfferCtaRow.tsx:42-52`); if videos are later seeded, raw `<a target=_blank>` is used instead of D'LIFE's lightbox — acceptable fallback, note for future.
+- Detail other-package cards inherit P2-1/P2-2 (420px wide → image aspect 280.4 vs D'LIFE fixed 280 - effectively fine).
+- `videoUrl` is null for all packages → “View Package Video” is replaced by “Customise & See Live Estimate” (`OfferCtaRow.tsx:42-52`); if videos are later seeded, raw `<a target=_blank>` is used instead of D'LIFE's lightbox - acceptable fallback, note for future.
 - Global FixedRail on mobile has vertical tab + glass pill (D'LIFE `/offers/` mobile only shows the purple Free Estimate tab); site-wide pattern, leaving as-is.
 
 ---
 
-## 3. Package showpieces — content/placement summary at 1440
+## 3. Package showpieces - content/placement summary at 1440
 
 | | Craft | Signature | Signature Luxe |
 |---|---:|---:|---:|
@@ -227,7 +227,7 @@ The D'LIFE architecture is now **implemented end-to-end** on both templates: ima
 
 ## 6. Corrections to `docs/parity/03-offers.md` (live D'LIFE contradicted two assumptions)
 
-1. **“List `ul li`: default disc bullets desktop”** — false live. D'LIFE `/offers/` computes `ul { padding-left:0; list-style:none }`, `li { list-style-type:none; padding-left:0; x = h3 x }`; the revealed 1440 screenshot confirms bullets are not rendered. `InclusionsDisclosure.tsx` inherited that error (`list-disc pl-5`). Remove bullets/indent.
-2. **“Buy Direct mobile H2: 22px/28px, weight 700”** — live computed style is **weight 400** (span/line 2 is 500); Gracewood's `font-bold` also inherited that error.
-3. **“li line-height 20px (1.18–1.5 normal since body 1.5)”** — live computed is `normal` (20px at 17px, ~19px at 16px); it is not 1.5. Tailwind `leading-normal` (1.5) is the source of the list/plate height drift.
-4. Everything else in 03 that was re-checked still holds (banner ratios, anchor cards, plate/CBox geometry, price split/two decimals — Gracewood now outputs 2 decimals in `PriceTag`. ✓ — CTA min widths/sweep, mobile disclosure sizes, Buy Direct desktop, D'LIFE detail being a single showpiece).
+1. **“List `ul li`: default disc bullets desktop”** - false live. D'LIFE `/offers/` computes `ul { padding-left:0; list-style:none }`, `li { list-style-type:none; padding-left:0; x = h3 x }`; the revealed 1440 screenshot confirms bullets are not rendered. `InclusionsDisclosure.tsx` inherited that error (`list-disc pl-5`). Remove bullets/indent.
+2. **“Buy Direct mobile H2: 22px/28px, weight 700”** - live computed style is **weight 400** (span/line 2 is 500); Gracewood's `font-bold` also inherited that error.
+3. **“li line-height 20px (1.18–1.5 normal since body 1.5)”** - live computed is `normal` (20px at 17px, ~19px at 16px); it is not 1.5. Tailwind `leading-normal` (1.5) is the source of the list/plate height drift.
+4. Everything else in 03 that was re-checked still holds (banner ratios, anchor cards, plate/CBox geometry, price split/two decimals - Gracewood now outputs 2 decimals in `PriceTag`. ✓ - CTA min widths/sweep, mobile disclosure sizes, Buy Direct desktop, D'LIFE detail being a single showpiece).

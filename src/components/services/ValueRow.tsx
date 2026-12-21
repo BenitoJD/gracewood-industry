@@ -43,7 +43,7 @@ export function ValueRow({
       : 'pt-0 pb-9 min-[576px]:pb-[60px] min-[1200px]:pt-[90px] min-[1200px]:pb-[100px] min-[1441px]:pt-[100px] min-[1441px]:pb-[110px]'
 
   return (
-    <section id={id} className={cn(tone === 'sand' ? 'bg-[#f8f8f8]' : 'bg-white', sectionPad, className)}>
+    <section id={id} className={cn(tone === 'sand' ? 'bg-[#f7f2e9]' : 'bg-white', sectionPad, className)}>
       {/* Mobile / tablet full-bleed image above text */}
       <div className={cn('relative w-full overflow-hidden min-[1200px]:hidden', reverse ? 'aspect-[390/260] min-[576px]:aspect-[763/481]' : 'aspect-[390/267] min-[576px]:aspect-[763/481]')}>
         <SmartImage media={image} alt={alt} label={alt} seed={imageSeed ?? alt} sizes="(max-width: 1199px) 100vw, 1px" className="object-cover" />
@@ -86,7 +86,7 @@ export function ValueRow({
                 {body.items.map((item) => (
                   <li
                     key={item}
-                    className="relative pl-5 text-[15px] leading-[30px] text-[#4c4c4c] before:absolute before:left-0 before:top-[11px] before:size-[7px] before:rounded-full before:bg-[#814882] min-[576px]:text-base min-[576px]:before:top-2 min-[992px]:text-lg min-[1441px]:text-xl"
+                    className="relative pl-5 text-[15px] leading-[30px] text-[#4a4038] before:absolute before:left-0 before:top-[11px] before:size-[7px] before:rounded-full before:bg-[#1f3d30] min-[576px]:text-base min-[576px]:before:top-2 min-[992px]:text-lg min-[1441px]:text-xl"
                   >
                     {item}
                   </li>

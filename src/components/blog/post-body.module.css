@@ -1,13 +1,13 @@
 /* D'LIFE single-post body typography (scoped to the blog article card). */
 .body {
-  color: #4c4c4c;
+  color: #4a4038;
   font-size: 15px;
   line-height: 25px;
   text-align: justify;
 }
 
 .body :global(.prose-gracewood) {
-  color: #4c4c4c;
+  color: #4a4038;
   font-size: inherit;
   line-height: inherit;
 }
@@ -19,7 +19,7 @@
 .body :global(.prose-gracewood) p {
   margin-top: 0;
   margin-bottom: 30px;
-  color: #4c4c4c;
+  color: #4a4038;
   font-size: inherit;
   line-height: inherit;
   text-align: justify;
@@ -55,7 +55,7 @@
 }
 
 .body :global(.prose-gracewood) a {
-  color: #814882;
+  color: #1f3d30;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -79,9 +79,9 @@
 
 .body :global(.prose-gracewood) blockquote {
   margin: 0 0 28px;
-  border-left: 3px solid #814882;
+  border-left: 3px solid #1f3d30;
   padding-left: 1rem;
-  color: #814882;
+  color: #1f3d30;
   font-size: 1rem;
   line-height: 26px;
   text-align: left;

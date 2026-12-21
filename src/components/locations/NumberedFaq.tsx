@@ -43,10 +43,10 @@ export function NumberedFaq({
             key={item.id ?? `${i}-${item.question}`}
             name={name}
             open={i === 0}
-            className="group mb-3 border border-[#d6d6d6] bg-white last:mb-0"
+            className="group mb-3 border border-[#d9cdbc] bg-white last:mb-0"
           >
             <summary className="relative flex cursor-pointer list-none items-start py-[15px] pl-[10px] pr-[40px] text-left font-display text-[16px] font-normal leading-[22px] text-black min-[992px]:py-[19px] min-[992px]:pl-[25px] min-[992px]:pr-[70px] min-[992px]:text-[19px] min-[992px]:leading-[22px]">
-              <span className="w-[26px] shrink-0 text-[16px] font-medium text-[#814882] min-[992px]:w-[38px] min-[992px]:text-[19px]">
+              <span className="w-[26px] shrink-0 text-[16px] font-medium text-[#1f3d30] min-[992px]:w-[38px] min-[992px]:text-[19px]">
                 {i + 1}.
               </span>
               <span className="flex-1 pr-2">{item.question}</span>
@@ -58,7 +58,7 @@ export function NumberedFaq({
                 <span className="hidden group-open:block">−</span>
               </span>
             </summary>
-            <div className="px-[25px] pb-[20px] pt-0 text-justify font-display text-[14px] leading-[20px] text-[#4c4c4c] min-[992px]:pt-[10px] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+            <div className="px-[25px] pb-[20px] pt-0 text-left font-display text-[14px] leading-[20px] text-[#4a4038] min-[992px]:pt-[10px] min-[992px]:text-justify min-[992px]:text-[16px] min-[992px]:leading-[26px]">
               {typeof item.answer === 'string' ? <p>{item.answer}</p> : item.answer}
             </div>
           </details>

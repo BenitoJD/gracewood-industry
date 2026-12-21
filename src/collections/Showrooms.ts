@@ -10,7 +10,7 @@ export const Showrooms: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'location', 'isActive'],
     group: 'Locations',
-    description: 'Physical experience centres / factory offices.',
+    description: 'Physical factory & pickup point, Nagercoil only. Do not add service areas here.',
   },
   access: {
     read: anyone,

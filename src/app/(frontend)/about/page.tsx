@@ -19,41 +19,41 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug('about')
   return buildMetadata({
-    title: page?.seo?.title || 'About Us: Factory-Direct Home Interiors',
+    title: page?.seo?.title || 'About Gracewood Industry: Trade-Only CNC Job Work in Nagercoil',
     description:
       page?.seo?.description ||
       page?.heroSubheading ||
-      'Meet Gracewood Industry: a Nagercoil-based interior design and manufacturing company with its own CNC factory.',
+      'Gracewood Industry is a trade-only CNC panel-processing and job-work partner in Chettikulam, Nagercoil, serving carpenters, kitchen and wardrobe studios, designers and builders.',
     path: '/about',
     image: page?.seo?.image || page?.heroImage,
   })
 }
 
 const WELCOME_FALLBACK = [
-  'Gracewood Industry began with a simple observation: homeowners were paying premium prices for furniture that was cut and assembled by third parties, with no one accountable when something went wrong.',
-  'So we built something different: a factory that designs, machines, finishes and installs its own work. Today, our team handles everything from the first design consultation to the final handover: CNC cutting, panel processing, furniture manufacturing, kitchen and wardrobes, assembly and quality control.',
+  'Gracewood Industry is a trade-only CNC panel-processing and job-work partner in Chettikulam, Nagercoil. Carpenters, modular kitchen and wardrobe studios, interior designers, architects, furniture makers and fit-out contractors bring us their blueprints, cut lists and DXF or DWG files, and we return machined components: pressed, nested, edge-banded, bored, labelled and packed.',
+  'We do not design, assemble, finish or install finished furniture or interiors. You keep your client, your drawings and your margin. We run cold press lamination, CNC nesting and cutting, edge banding and side boring on our own machines, with the option of bringing your own boards, laminate and edge tape, or asking us to quote material separately.',
 ]
 
 const COMPANY_STEPS: CompanyStep[] = [
   {
-    label: 'Consultation',
-    text: 'We begin with a free consultation at your home, our experience centre or over WhatsApp. We listen to how you live, measure the space and understand your budget and timeline before any drawings begin.',
+    label: 'Cut List & Files',
+    text: 'You send the cut list, DXF or DWG files, board thickness, laminate choice and edge-tape details by WhatsApp or at our counter. We check finished versus cut sizes, grain direction and any boring pattern or hardware template before quoting.',
   },
   {
-    label: 'Interior Design',
-    text: 'Our designers turn the brief into layouts, 3D views and material palettes. Every drawing is explained in plain language and refined with you until the plan is approved, with a transparent itemised quotation.',
+    label: 'Written Quote',
+    text: 'We prepare a nesting layout and a written quote with machine-work rates for cutting, pressing, banding, boring and packing listed separately, GST extra. Nothing is cut until you approve the scope and the material option.',
   },
   {
-    label: 'Production',
-    text: 'Approved designs go straight to our own factory, where CNC cutting, cold-press lamination, nesting, edge banding and side boring shape every panel to 0.1 mm precision under one roof.',
+    label: 'Machining',
+    text: 'Cold press lamination, CNC nesting and cutting, edge banding and side boring run on our own machines in Chettikulam. CNC cutting holds 0.1 mm positioning accuracy, and edge banding adds 0.8–2 mm per edge as confirmed on your cut list.',
   },
   {
-    label: 'Execution',
-    text: 'Factory-finished modules are delivered on schedule and fitted by our trained in-house team. We manage assembly, hardware, alignment and daily site clean-up so installation stays on time.',
+    label: 'QC & Labelling',
+    text: 'Every batch gets a first-piece check against your approved cut list. Each panel is labelled with part name, size and batch, then packed bundle-wise with edge protection for safe transport.',
   },
   {
-    label: 'After Sales Service',
-    text: 'Our relationship does not end at handover. Every project carries a 10-year warranty on woodwork, a care guide and lifetime service support from the same team that built your home.',
+    label: 'Pickup & Delivery',
+    text: 'Collect your labelled panels from our Chettikulam factory, or we arrange delivery and Porter at actuals across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram. Rush slots are subject to the production queue.',
   },
 ]
 
@@ -112,14 +112,16 @@ export default async function AboutPage() {
   const showroomImage = showrooms.map((showroom) => one(showroom.coverImage)).find((media): media is Media => Boolean(media)) ?? null
 
   const heroImage = one(page?.heroImage) ?? factoryImages[0] ?? interiorImages[0] ?? null
-  const splitImage = serviceMedia(services, 'kitchen-wardrobes') ?? interiorImages[0] ?? null
-  const branchImage = showroomImage ?? serviceMedia(services, 'kitchen-wardrobes') ?? interiorImages[0] ?? null
+  const splitImage = serviceMedia(services, 'cnc-cutting') ?? factoryImages[0] ?? interiorImages[0] ?? null
+  const branchImage = showroomImage ?? serviceMedia(services, 'cnc-cutting') ?? factoryImages[0] ?? interiorImages[0] ?? null
   const factoryPhotos = [
     ...factoryImages,
     serviceMedia(services, 'cnc-cutting'),
-    serviceMedia(services, 'furniture-manufacturing'),
+    serviceMedia(services, 'cold-press-lamination'),
+    serviceMedia(services, 'edge-banding'),
+    serviceMedia(services, 'side-boring'),
     serviceMedia(services, 'panel-processing'),
-    serviceMedia(services, 'assembly'),
+    serviceMedia(services, 'quality-control'),
   ]
     .filter((media): media is Media => Boolean(media))
     .slice(0, 4)
@@ -156,17 +158,17 @@ export default async function AboutPage() {
       >
         <Container>
           <div className="mx-auto max-w-[1455px] text-center">
-            <h1 className="mb-[12px] text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-light min-[992px]:leading-[38px] min-[992px]:text-[#4c4c4c] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
+            <h1 className="mb-[12px] text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-light min-[992px]:leading-[38px] min-[992px]:text-[#4a4038] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
               WELCOME TO <span className="font-bold">GRACEWOOD INDUSTRY</span>
             </h1>
-            <p className="mb-4 text-[18px] font-medium leading-[1.2] text-[#814882] min-[576px]:mb-[18px] min-[576px]:text-[20px] min-[992px]:mb-[22px] min-[992px]:text-[22px] min-[1200px]:mb-[26px] min-[1200px]:text-[24px] min-[1441px]:mb-[28px] min-[1441px]:text-[26px]">
+            <p className="mb-4 text-[18px] font-medium leading-[1.2] text-[#1f3d30] min-[576px]:mb-[18px] min-[576px]:text-[20px] min-[992px]:mb-[22px] min-[992px]:text-[22px] min-[1200px]:mb-[26px] min-[1200px]:text-[24px] min-[1441px]:mb-[28px] min-[1441px]:text-[26px]">
               #BuiltOnPrecision
             </p>
             <div className="space-y-[10px]">
               {welcomeParagraphs.map((paragraph) => (
                 <p
                   key={paragraph.slice(0, 48)}
-                  className="text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:leading-[26px] min-[1200px]:text-base"
+                  className="text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:leading-[26px] min-[1200px]:text-base"
                 >
                   {paragraph}
                 </p>
@@ -179,13 +181,13 @@ export default async function AboutPage() {
       {/* 3. Interior split */}
       <section
         id="InteriorSec"
-        className="bg-[#f8f8f8] pb-[45px] pt-0 min-[576px]:pb-12 min-[1200px]:pb-[54px] min-[1200px]:pt-12 min-[1441px]:pb-[58px] min-[1441px]:pt-[72px]"
+        className="bg-[#f7f2e9] pb-[45px] pt-0 min-[576px]:pb-12 min-[1200px]:pb-[54px] min-[1200px]:pt-12 min-[1441px]:pb-[58px] min-[1441px]:pt-[72px]"
       >
         <div className="relative aspect-[763/481] w-full overflow-hidden min-[1200px]:hidden">
           <SmartImage
             media={splitImage}
-            alt="Gracewood interior design and modular kitchen"
-            label="Interior design"
+            alt="CNC nesting machine cutting panels at the Gracewood job-work factory"
+            label="CNC panel job work"
             seed="about-interior"
             sizes="100vw"
           />
@@ -196,8 +198,8 @@ export default async function AboutPage() {
               <div className="relative aspect-[763/481] w-full overflow-hidden">
                 <SmartImage
                   media={splitImage}
-                  alt="Gracewood interior design and modular kitchen"
-                  label="Interior design"
+                  alt="CNC nesting machine cutting panels at the Gracewood job-work factory"
+                  label="CNC panel job work"
                   seed="about-interior"
                   sizes="(min-width: 1200px) 50vw, 100vw"
                 />
@@ -207,24 +209,25 @@ export default async function AboutPage() {
               delay={0.08}
               className="mt-[38px] w-full min-[1200px]:mt-0 min-[1200px]:w-1/2 min-[1200px]:pl-[52px] min-[1200px]:pr-[15px] min-[1441px]:pl-[74px] min-[1441px]:pr-[30px]"
             >
-              <h3 className="mb-[30px] text-[22px] font-medium leading-[24px] text-[#212529] min-[576px]:text-[24px] min-[992px]:text-[26px] min-[992px]:font-normal min-[1200px]:mb-[22px] min-[1200px]:text-[28px] min-[1200px]:leading-[1.2] min-[1441px]:text-[30px]">
-                Interior Design & Manufacturing, Under One Roof
+              <h3 className="mb-[30px] text-[22px] font-medium leading-[24px] text-[#241c16] min-[576px]:text-[24px] min-[992px]:text-[26px] min-[992px]:font-normal min-[1200px]:mb-[22px] min-[1200px]:text-[28px] min-[1200px]:leading-[1.2] min-[1441px]:text-[30px]">
+                Trade-Only CNC Panel Processing, Under One Roof
               </h3>
-              <p className="text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:leading-[26px] min-[1200px]:text-base">
-                Gracewood Industry is a Nagercoil-based interior design and manufacturing company with its own factory in
-                Chettikulam. We plan, design, machine, finish and install complete home interiors: modular kitchens,
-                wardrobes, TV units, pooja units, dining furniture and custom storage. Because design, production and
-                execution stay under one roof, you deal directly with the people who build your home, with transparent
-                pricing, dependable schedules and no dealer margins.
+              <p className="text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:leading-[26px] min-[1200px]:text-base">
+                Gracewood Industry is a job-work partner for the trade in Chettikulam, Nagercoil. Our customers are
+                carpenters, modular kitchen and wardrobe studios, interior designers and architects, furniture makers and
+                fit-out contractors who bring their own cut lists and drawings. We run their parts through cold press
+                lamination, CNC nesting and cutting, edge banding and side boring, and hand back labelled panels. Because
+                we stick to machine work, we never take your client, never redesign your job and never promise assembly or
+                installation. Bring your own boards, laminate and edge tape, or ask us to quote material separately.
               </p>
               <div className="mt-[25px] flex justify-center min-[468px]:mt-[35px] min-[992px]:mt-[55px] min-[992px]:justify-start">
                 <EnquiryButton
-                  title="Discuss Your Requirements"
-                  interestLabel="About: Discuss Your Requirements"
+                  title="Send Your Cut List"
+                  interestLabel="About: Send Your Cut List"
                   contact={contact}
                   className="min-[992px]:mx-0"
                 >
-                  Discuss Your Requirements
+                  Send Your Cut List
                 </EnquiryButton>
               </div>
             </Reveal>
@@ -232,23 +235,24 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      {/* 4. One company — 5-circle slider */}
+      {/* 4. One company - 5-circle slider */}
       <section
         id="ImplementationSec"
         className="bg-white pb-10 pt-9 min-[576px]:pb-[52px] min-[576px]:pt-[50px] min-[992px]:pb-16 min-[992px]:pt-[68px] min-[1441px]:pb-[76px] min-[1441px]:pt-[88px]"
       >
         <Container>
-          <h3 className="mx-auto mb-[30px] max-w-[960px] text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:mb-14 min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4c4c4c] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
-            Just One Company for
+          <h3 className="mx-auto mb-[30px] max-w-[960px] text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:mb-14 min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4a4038] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
+            Just One Partner for
             <br />
-            Interior Design, Production &amp; Implementation
+            Every Machined Batch
           </h3>
           <CompanyStepSlider steps={COMPANY_STEPS} />
-          <p className="mt-16 text-justify text-[15px] leading-[25px] text-[#4c4c4c] min-[576px]:text-base min-[576px]:leading-[26px] min-[1200px]:text-[17px] min-[1200px]:leading-[28px]">
-            It is not only about a good design or a well-equipped factory. It is about one accountable team that plans the
-            work, makes it, fits it and stands behind it long after handover. Because design, production and installation
-            all happen under one roof, nothing falls between the gaps, schedules stay realistic and every home is finished
-            to the same standard we would want in our own.
+          <p className="mt-16 text-justify text-[15px] leading-[25px] text-[#4a4038] min-[576px]:text-base min-[576px]:leading-[26px] min-[1200px]:text-[17px] min-[1200px]:leading-[28px]">
+            It is not only about a good cut list or a well-equipped factory. It is about one accountable team that checks
+            your files, nests the parts, runs the press, bands the edges, bores the holes and checks the panels before you
+            collect them. Because all four machine processes stay under one roof, nothing is lost between a designer, a
+            contractor and a carpenter. Our work stops at machined, labelled panels: the assembly, finishing and
+            installation stay with you.
           </p>
         </Container>
       </section>
@@ -256,28 +260,28 @@ export default async function AboutPage() {
       {/* 5. Factory block + photo grid */}
       <section
         id="FactorySection"
-        className="overflow-x-clip bg-[#f8f8f8] pb-0 pt-[38px] min-[576px]:pt-[55px] min-[992px]:pb-[90px] min-[992px]:pt-[70px] min-[1441px]:pb-[102px] min-[1441px]:pt-[90px]"
+        className="overflow-x-clip bg-[#f7f2e9] pb-0 pt-[38px] min-[576px]:pt-[55px] min-[992px]:pb-[90px] min-[992px]:pt-[70px] min-[1441px]:pb-[102px] min-[1441px]:pt-[90px]"
       >
         <Container>
           <div className="mx-auto max-w-[1365px]">
             <div className="mb-0 min-[992px]:mb-0">
               <h4 className="mb-[18px] text-left text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-[35px] min-[992px]:text-center min-[992px]:text-[37px] min-[992px]:font-normal min-[992px]:leading-[38px]">
-                A Fully Equipped, In-House Modular Furniture Factory
+                Inside Our CNC Job-Work Factory
               </h4>
-              <p className="text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:leading-[26px] min-[1200px]:text-base">
-                Inside our Chettikulam factory, every order moves from a digital drawing to a finished module without leaving
-                the building. CNC routers, cold-press lamination, nesting, edge banding and side boring work together under
-                one roof, so panels are cut, edged and drilled to 0.1 mm precision before assembly. Our own team handles each
-                stage, from the first quality check on raw board to the final inspection before dispatch, keeping timelines
-                predictable and finishes consistent.
+              <p className="text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:leading-[26px] min-[1200px]:text-base">
+                Inside our Chettikulam factory, every batch moves from a cut list to labelled panels without leaving the
+                building. Cold press lamination, CNC nesting and cutting, edge banding and side boring work together under
+                one roof, so panels are pressed, cut, edged and drilled to your approved sizes before they are packed. Our
+                own team handles each stage, from the intake check on boards and files to the first-piece check, part
+                labelling and final inspection before dispatch, keeping batch times predictable and edge quality consistent.
               </p>
             </div>
             <FactoryPhotoGrid
               className="mt-[18px] min-[576px]:mt-[25px] min-[992px]:mt-[35px] min-[1441px]:mt-10"
               images={factoryPhotos.map((photo, i) => ({
                 media: photo,
-                alt: photo.alt || 'Inside the Gracewood Industry factory',
-                label: 'Gracewood factory',
+                alt: photo.alt || 'Inside the Gracewood Industry job-work factory',
+                label: 'Gracewood job-work factory',
                 seed: `about-factory-${i}`,
               }))}
             />
@@ -291,72 +295,72 @@ export default async function AboutPage() {
         className="bg-white pb-[30px] pt-[38px] min-[576px]:pb-[50px] min-[576px]:pt-[50px] min-[992px]:pb-20 min-[992px]:pt-[68px] min-[1441px]:pb-[116px] min-[1441px]:pt-[88px]"
       >
         <Container>
-          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center">
-            <Reveal className="mx-auto mb-[30px] w-full max-w-[360px] min-[576px]:w-[375px] min-[576px]:max-w-none min-[992px]:mb-0 min-[992px]:w-[395px] min-[1441px]:w-[410px]">
-              <div className="flex h-[506px] w-full flex-col overflow-hidden bg-white px-[45px] py-[46px] shadow-[0_3px_30px_rgba(0,0,0,0.08)] min-[576px]:px-[50px] min-[992px]:px-[65px] min-[992px]:py-[60px]">
+          <div className="mx-auto flex max-w-[1320px] flex-col items-center min-[992px]:flex-row">
+            <Reveal className="mx-auto mb-[35px] w-full max-w-[360px] min-[768px]:max-w-[400px] min-[992px]:mb-0 min-[992px]:w-[395px] min-[992px]:max-w-none min-[1441px]:w-[410px]">
+              <div className="flex h-[506px] w-full flex-col overflow-hidden bg-white px-[28px] py-[32px] shadow-[0_3px_30px_rgba(0,0,0,0.08)] min-[576px]:px-[45px] min-[576px]:py-[40px] min-[992px]:px-[55px] min-[992px]:py-[55px] min-[1441px]:px-[60px] min-[1441px]:py-[60px]">
                 <div className="flex h-full flex-col" style={POSTER_FONT}>
-                  <p className="text-[27px] uppercase leading-[0.98] text-black min-[992px]:text-[30px]">
-                    Buy Direct
+                  <p className="text-[24px] uppercase leading-[0.98] text-black min-[576px]:text-[28px] min-[992px]:text-[30px]">
+                    Get It
                     <br />
-                    From
+                    Machined
                   </p>
-                  <p className="mt-1 text-[54px] uppercase leading-[0.88] text-black min-[992px]:text-[57px]">Gracewood</p>
-                  <p className="text-[64px] uppercase leading-[0.88] text-black min-[992px]:text-[68px]">Factory</p>
-                  <div className="mt-3 w-fit bg-[#814882] px-3 py-2">
-                    <span className="block text-[40px] uppercase leading-[0.9] text-white min-[992px]:text-[44px]">No Dealer</span>
+                  <p className="mt-1 text-[clamp(1.5rem,8.9vw,2.35rem)] uppercase leading-[0.9] text-black min-[576px]:text-[38px] min-[768px]:text-[42px] min-[992px]:text-[40px] min-[1441px]:text-[41px]">Gracewood</p>
+                  <p className="text-[clamp(1.45rem,8.2vw,2.3rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[62px] min-[992px]:text-[58px] min-[1441px]:text-[60px]">Factory</p>
+                  <div className="mt-3 w-fit bg-[#1f3d30] px-3 py-2">
+                    <span className="block text-[clamp(1.4rem,7.8vw,2.2rem)] uppercase leading-[0.9] text-white min-[576px]:text-[38px] min-[992px]:text-[40px] min-[1441px]:text-[42px]">Trade Only</span>
                   </div>
-                  <p className="mt-1 text-[62px] uppercase leading-[0.9] text-black min-[992px]:text-[66px]">Margins</p>
-                  <div className="mt-auto border-t border-[#e5e5e5] pt-3" style={{ fontFamily: 'var(--font-roboto), Roboto, sans-serif' }}>
-                    <p className="text-[11px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-[#814882]">
+                  <p className="mt-1 text-[clamp(1.4rem,8vw,2.25rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[60px] min-[992px]:text-[56px] min-[1441px]:text-[60px]">Partner</p>
+                  <div className="mt-auto border-t border-[#e9e0d3] pt-3" style={{ fontFamily: 'var(--font-roboto), Roboto, sans-serif' }}>
+                    <p className="text-[11px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-[#1f3d30]">
                       Gracewood Industry · Nagercoil
                     </p>
-                    <p className="mt-1 text-[12px] leading-[1.45] text-[#4c4c4c]">
-                      Designed, machined and finished in our own factory.
+                    <p className="mt-1 text-[12px] leading-[1.45] text-[#4a4038]">
+                      Pressed, nested, banded and bored in our own factory.
                     </p>
                   </div>
                 </div>
               </div>
             </Reveal>
 
-            <Reveal delay={0.08} className="flex w-full flex-1 items-center justify-center pl-0 min-[768px]:pl-[60px] min-[992px]:pl-[95px] min-[1441px]:pl-[144px]">
+            <Reveal delay={0.08} className="flex w-full flex-1 items-center justify-center pl-0 min-[992px]:pl-[95px] min-[1441px]:pl-[144px]">
               <div className="w-full max-w-[500px] min-[576px]:max-w-[610px] min-[992px]:max-w-[640px] min-[1441px]:max-w-[768px]">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#814882]">Factory-direct, explained</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">Job-work direct, explained</p>
                 <p className="mt-2 text-[20px] font-normal leading-[1.25] text-black min-[576px]:text-[24px] min-[992px]:text-[26px]">
-                  What you pay for: dealer route vs Gracewood direct
+                  What you pay for: middleman route vs Gracewood job work
                 </p>
 
-                <div className="mt-6 flex gap-3" role="img" aria-label="Illustrative bar chart comparing a typical dealer route with Gracewood factory-direct pricing">
+                <div className="mt-6 flex gap-3" role="img" aria-label="Illustrative bar chart comparing a typical middleman route with Gracewood job-work rates">
                   {/* Y axis */}
                   <div className="relative h-[230px] w-7 shrink-0 min-[576px]:h-[270px] min-[992px]:h-[290px]">
                     {[5, 4, 3, 2, 1].map((tick, index) => (
                       <span
                         key={tick}
-                        className="absolute right-0 -translate-y-1/2 text-[12px] leading-none text-[#4c4c4c]"
+                        className="absolute right-0 -translate-y-1/2 text-[12px] leading-none text-[#4a4038]"
                         style={{ top: `${index * 25}%` }}
                       >
                         {tick}
                       </span>
                     ))}
-                    <span className="absolute bottom-0 right-[-1px] top-0 w-px bg-[#bdbdbd]" aria-hidden="true" />
+                    <span className="absolute bottom-0 right-[-1px] top-0 w-px bg-[#b9ad9c]" aria-hidden="true" />
                   </div>
 
                   {/* Plot area */}
-                  <div className="relative h-[230px] flex-1 border-b border-[#bdbdbd] min-[576px]:h-[270px] min-[992px]:h-[290px]">
+                  <div className="relative h-[230px] flex-1 border-b border-[#b9ad9c] min-[576px]:h-[270px] min-[992px]:h-[290px]">
                     {[25, 50, 75].map((pct) => (
-                      <span key={pct} className="absolute inset-x-0 h-px bg-[#ececec]" style={{ top: `${pct}%` }} aria-hidden="true" />
+                      <span key={pct} className="absolute inset-x-0 h-px bg-[#f0e9de]" style={{ top: `${pct}%` }} aria-hidden="true" />
                     ))}
                     <div className="absolute inset-0 flex items-end justify-center gap-[16%] px-[8%]">
-                      {/* Typical dealer route — stacked illustrative layers */}
-                      <div className="flex h-[88%] w-[42%] max-w-[120px] flex-col overflow-hidden" title="Typical dealer route (illustrative)">
-                        <div className="h-[11%] w-full bg-[#d6d6d6]" />
-                        <div className="h-[16%] w-full border-t border-white bg-[#bdbdbd]" />
+                      {/* Typical middleman route - stacked illustrative layers */}
+                      <div className="flex h-[88%] w-[42%] max-w-[120px] flex-col overflow-hidden" title="Typical middleman route (illustrative)">
+                        <div className="h-[11%] w-full bg-[#d9cdbc]" />
+                        <div className="h-[16%] w-full border-t border-white bg-[#b9ad9c]" />
                         <div className="h-[23%] w-full border-t border-white bg-[#8a8a8a]" />
-                        <div className="h-[50%] w-full border-t border-white bg-[#4c4c4c]" />
+                        <div className="h-[50%] w-full border-t border-white bg-[#4a4038]" />
                       </div>
-                      {/* Gracewood factory-direct */}
-                      <div className="flex h-[58%] w-[42%] max-w-[120px] flex-col overflow-hidden" title="Gracewood factory-direct (illustrative)">
-                        <div className="h-[24%] w-full bg-[#814882]" />
-                        <div className="h-[76%] w-full border-t border-white bg-[#4c4c4c]" />
+                      {/* Gracewood job work */}
+                      <div className="flex h-[58%] w-[42%] max-w-[120px] flex-col overflow-hidden" title="Gracewood job work (illustrative)">
+                        <div className="h-[24%] w-full bg-[#1f3d30]" />
+                        <div className="h-[76%] w-full border-t border-white bg-[#4a4038]" />
                       </div>
                     </div>
                   </div>
@@ -365,34 +369,34 @@ export default async function AboutPage() {
                 {/* Bar labels */}
                 <div className="ml-10 mt-3 grid grid-cols-2 gap-4 text-center">
                   <div>
-                    <p className="text-[14px] font-medium leading-[1.3] text-black min-[576px]:text-[15px]">Typical dealer route</p>
-                    <p className="mt-1 text-[11px] leading-[16px] text-[#818285] min-[576px]:text-[12px] min-[576px]:leading-[18px]">
-                      Dealer margin, showroom overhead and franchise layers
+                    <p className="text-[14px] font-medium leading-[1.3] text-black min-[576px]:text-[15px]">Typical middleman route</p>
+                    <p className="mt-1 text-[11px] leading-[16px] text-[#6e665c] min-[576px]:text-[12px] min-[576px]:leading-[18px]">
+                      Dealer margin, transport layers and reseller overhead
                     </p>
                   </div>
                   <div>
-                    <p className="text-[14px] font-medium leading-[1.3] text-black min-[576px]:text-[15px]">Gracewood factory-direct</p>
-                    <p className="mt-1 text-[11px] leading-[16px] text-[#818285] min-[576px]:text-[12px] min-[576px]:leading-[18px]">
-                      Design, production and installation by one in-house team
+                    <p className="text-[14px] font-medium leading-[1.3] text-black min-[576px]:text-[15px]">Gracewood job work</p>
+                    <p className="mt-1 text-[11px] leading-[16px] text-[#6e665c] min-[576px]:text-[12px] min-[576px]:leading-[18px]">
+                      Machined in-house from your cut list; you keep your client and your margin
                     </p>
                   </div>
                 </div>
 
                 {/* Legend + disclaimer */}
-                <div className="ml-10 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] leading-[16px] text-[#4c4c4c]">
+                <div className="ml-10 mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] leading-[16px] text-[#4a4038]">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="size-2.5 bg-[#4c4c4c]" aria-hidden="true" /> Material &amp; production
+                    <span className="size-2.5 bg-[#4a4038]" aria-hidden="true" /> Machine work
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="size-2.5 bg-[#814882]" aria-hidden="true" /> Gracewood in-house margin
+                    <span className="size-2.5 bg-[#1f3d30]" aria-hidden="true" /> Gracewood in-house work
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="size-2.5 bg-[#bdbdbd]" aria-hidden="true" /> Dealer layers
+                    <span className="size-2.5 bg-[#b9ad9c]" aria-hidden="true" /> Middle layers
                   </span>
                 </div>
-                <p className="ml-10 mt-2 text-[11px] leading-[16px] text-[#818285]">
-                  Illustrative comparison only, not a quotation. Your final price depends on scope, materials, site
-                  conditions and finish choices.
+                <p className="ml-10 mt-2 text-[11px] leading-[16px] text-[#6e665c]">
+                  Illustrative comparison only, not a quotation. Indicative rates are per 8×4 sheet, GST extra, and depend
+                  on sheet count, material option and scope.
                 </p>
               </div>
             </Reveal>
@@ -400,11 +404,11 @@ export default async function AboutPage() {
 
           <div className="mt-[50px] flex justify-center min-[992px]:mt-[90px]">
             <EnquiryButton
-              title="Get Factory-Direct Pricing"
-              interestLabel="About: Get Factory-Direct Pricing"
+              title="Ask for a Job-Work Quote"
+              interestLabel="About: Ask for a Job-Work Quote"
               contact={contact}
             >
-              Get Factory-Direct Pricing
+              Ask for a Job-Work Quote
             </EnquiryButton>
           </div>
         </Container>
@@ -413,13 +417,13 @@ export default async function AboutPage() {
       {/* 7. Branch / factory visit split */}
       <section
         id="BranchLocation"
-        className="overflow-x-clip bg-[#f8f8f8] pb-8 pt-0 min-[576px]:pb-12 min-[1200px]:pb-[72px] min-[1200px]:pt-20"
+        className="overflow-x-clip bg-[#f7f2e9] pb-8 pt-0 min-[576px]:pb-12 min-[1200px]:pb-[72px] min-[1200px]:pt-20"
       >
         <div className="relative h-[255px] w-full overflow-hidden min-[576px]:h-[300px] min-[992px]:h-[390px] min-[1200px]:hidden">
           <SmartImage
             media={branchImage}
-            alt="Gracewood Industry factory and experience centre in Nagercoil"
-            label="Factory & experience centre"
+            alt="Gracewood Industry job-work factory in Chettikulam, Nagercoil"
+            label="Job-work factory"
             seed="about-branch"
             sizes="100vw"
           />
@@ -428,17 +432,17 @@ export default async function AboutPage() {
           <div className="flex flex-col min-[1200px]:flex-row min-[1200px]:items-start min-[1200px]:gap-4">
             <Reveal className="w-full pt-10 min-[1200px]:w-1/2 min-[1200px]:pt-0">
               <h3 className="mb-[22px] text-left text-[22px] font-medium leading-[28px] text-black min-[1200px]:text-[34px] min-[1200px]:font-normal min-[1200px]:leading-[38px]">
-                Visit Our Factory &amp; Experience Centre in Nagercoil
+                Visit Our Job-Work Factory in Nagercoil
               </h3>
-              <p className="mb-7 text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:leading-[26px] min-[1200px]:text-base">
-                Our factory and experience centre sit on Rajjakamangalam Road in Chettikulam, Nagercoil. Walk through the
-                machines that cut and edge every panel, touch the materials and finishes in person, and meet the designers
-                and craftspeople who will build your home. We serve homes across Kanyakumari district, Tirunelveli and
-                Thiruvananthapuram, and you are welcome to book a visit any working day, Monday to Saturday, 9 AM to 7 PM.
+              <p className="mb-7 text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:leading-[26px] min-[1200px]:text-base">
+                Our factory sits on Rajjakamangalam Road in Chettikulam, Nagercoil. Walk through the machines that press,
+                cut, band and bore every panel, see sample components and talk to the production team who will handle your
+                cut list. We serve trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram,
+                and you are welcome to visit any working day, Monday to Saturday, 9 AM to 7 PM.
               </p>
               <div className="flex justify-center min-[992px]:justify-start">
                 <Link href="/locations" className={cn(DL_BTN_SWEEP, 'min-[992px]:mx-0')}>
-                  Explore Our Factory &amp; Locations
+                  Explore Our Factory &amp; Service Areas
                 </Link>
               </div>
             </Reveal>
@@ -446,8 +450,8 @@ export default async function AboutPage() {
               <div className="relative h-[390px] w-full overflow-hidden">
                 <SmartImage
                   media={branchImage}
-                  alt="Gracewood Industry factory and experience centre in Nagercoil"
-                  label="Factory & experience centre"
+                  alt="Gracewood Industry job-work factory in Chettikulam, Nagercoil"
+                  label="Job-work factory"
                   seed="about-branch"
                   sizes="(min-width: 1200px) 50vw, 100vw"
                 />
@@ -464,23 +468,24 @@ export default async function AboutPage() {
       >
         <Container>
           <div className="mx-auto max-w-[1455px]">
-            <h3 className="mb-4 text-left text-[22px] font-medium leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-7 min-[992px]:text-center min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4c4c4c] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
-              Customer Support &amp; After Sales Service
+            <h3 className="mb-4 text-left text-[22px] font-medium leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-7 min-[992px]:text-center min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4a4038] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
+              Order Support &amp; Rework Policy
             </h3>
-            <p className="mb-[35px] text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:leading-[26px] min-[1200px]:text-base">
-              We understand that durable furniture and a long-term relationship go hand in hand. Every Gracewood project
-              carries a 10-year warranty on woodwork, a written handover checklist and a care guide for daily use. If a hinge
-              needs adjustment, a drawer needs attention or you simply want advice on caring for your finishes, our own
-              service team is a call away. Because the people who answer your call are the same team that designed and built
-              your interiors, support stays fast, accountable and personal long after the last module is fitted.
+            <p className="mb-[35px] text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:leading-[26px] min-[1200px]:text-base">
+              Every batch is checked against your approved cut list before it leaves the factory. If a machined panel does
+              not match the approved cut list, drawing or boring pattern, tell us within 48 hours of pickup or delivery
+              with the batch label intact so we can inspect it and put it right. Customer-supplied boards are machined at
+              customer risk; board grade, thickness, laminate and edge tape are your responsibility unless material is
+              quoted by us separately. Once a batch is cut, changes to sizes, banding or boring are treated as a new run.
+              The people who answer your call are the production team that runs your job, so support stays direct.
             </p>
             <div className="flex justify-center">
               <EnquiryButton
-                title="Meet Our Design Consultant"
-                interestLabel="About: Meet Our Design Consultant"
+                title="Talk to Our Production Team"
+                interestLabel="About: Talk to Our Production Team"
                 contact={contact}
               >
-                Meet Our Design Consultant
+                Talk to Our Production Team
               </EnquiryButton>
             </div>
           </div>

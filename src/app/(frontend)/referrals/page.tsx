@@ -19,10 +19,10 @@ const cormorant = Cormorant_Garamond({
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug('referrals')
   return buildMetadata({
-    title: page?.seo?.title || 'Refer a Friend: Referral & Partner Programme',
+    title: page?.seo?.title || 'Trade Partner Programme: Work With Gracewood Industry',
     description:
       page?.seo?.description ||
-      'Know someone planning home interiors? Refer them to Gracewood Industry: we’ll take great care of them and thank you for it. Architects and builders welcome too.',
+      'Carpenters, kitchen and wardrobe studios, interior designers, builders and furniture makers: refer a job-work batch or partner with Gracewood Industry for CNC panel processing in Nagercoil.',
     path: '/referrals',
     image: page?.seo?.image || page?.heroImage,
     noIndex: page?.seo?.noIndex,
@@ -37,11 +37,17 @@ export default async function ReferralsPage() {
     .flatMap((a) => (a.images || []).map((i) => one(i.image)))
     .filter((m): m is Media => Boolean(m))
 
-  const heroImage = one((packages.find((p) => p.slug === 'signature-luxe') ?? packages[0])?.heroImage)
-  const whyImage = site.heroImage ?? interiors.find((m) => m.filename?.includes('recent-work-1')) ?? interiors[0] ?? null
+  const heroImage = one((packages.find((p) => p.slug === 'complete-panel-kit') ?? packages[0])?.heroImage)
+  const whyImage =
+    site.heroImage ??
+    interiors.find((m) => m.filename?.includes('recent-work-1')) ??
+    interiors[0] ??
+    null
   const ctaImage =
     interiors.find((m) => m.filename?.includes('recent-work-3')) ??
     interiors.find((m) => m.filename?.includes('recent-work-5')) ??
+    interiors[2] ??
+    interiors[1] ??
     interiors[0] ??
     null
 
@@ -52,9 +58,9 @@ export default async function ReferralsPage() {
         data={[
           breadcrumbSchema([
             { name: 'Home', path: '/' },
-            { name: 'Refer a Friend', path: '/referrals' },
+            { name: 'Trade Partner Programme', path: '/referrals' },
           ]),
-          { '@type': 'WebPage', name: 'Refer a Friend: Gracewood Referral Programme', url: `${SITE_URL}/referrals` },
+          { '@type': 'WebPage', name: 'Trade Partner Programme: Gracewood Industry', url: `${SITE_URL}/referrals` },
           {
             '@type': 'FAQPage',
             mainEntity: REFERRAL_FAQS.map((f) => ({

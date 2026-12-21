@@ -9,7 +9,6 @@ import {
   getBlogCategories,
   getBlogPosts,
   getJobs,
-  getLocations,
   getPackages,
   getProjects,
   getRooms,
@@ -18,18 +17,19 @@ import {
   getTestimonials,
   one,
 } from '@/lib/data'
-import { buildMetadata } from '@/lib/seo'
+import { absoluteUrl, buildMetadata, SITE_URL } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: 'Sitemap',
-    description: 'Browse every page on Gracewood Industry: packages, products, projects, guides, services, locations and more.',
+    description:
+      'Browse every page on Gracewood Industry: CNC job-work packages, machined components, projects, trade guides, services, our Nagercoil factory and pickup point, and more.',
     path: '/sitemap',
   })
 }
 
 export default async function SitemapPage() {
-  const [packages, rooms, allCats, products, services, projects, posts, blogCats, locations, showrooms, jobs, testimonials] =
+  const [packages, rooms, allCats, products, services, projects, posts, blogCats, showrooms, jobs, testimonials] =
     await Promise.all([
       getPackages(),
       getRooms(),
@@ -39,7 +39,6 @@ export default async function SitemapPage() {
       getProjects(),
       getBlogPosts({ limit: 500, page: 1 }),
       getBlogCategories(),
-      getLocations(),
       getShowrooms(),
       getJobs(),
       getTestimonials(),
@@ -50,29 +49,29 @@ export default async function SitemapPage() {
       title: 'Main pages',
       links: [
         { label: 'Home', href: '/' },
-        { label: 'Package offers', href: '/offers' },
-        { label: 'Instant estimate', href: '/estimate' },
-        { label: 'Style quiz', href: '/style-quiz' },
-        { label: 'Products', href: '/products' },
+        { label: 'Job-work packages', href: '/offers' },
+        { label: 'Job-work estimator', href: '/estimate' },
+        { label: 'Panel finish finder', href: '/style-quiz' },
+        { label: 'Components', href: '/products' },
         { label: 'Projects', href: '/projects' },
         { label: 'Gallery', href: '/gallery' },
         { label: 'Testimonials', href: '/testimonials' },
-        { label: 'Blog', href: '/blog' },
+        { label: 'Trade guides', href: '/blog' },
         { label: 'About us', href: '/about' },
-        { label: 'Design ’N’ Build', href: '/design-and-build' },
+        { label: 'How job work works', href: '/design-and-build' },
         { label: 'Factory & quality', href: '/factory' },
         { label: 'Services', href: '/services' },
         { label: 'Video gallery', href: '/videos' },
-        { label: 'Refer a friend', href: '/referrals' },
+        { label: 'Trade partner programme', href: '/referrals' },
         { label: 'Careers', href: '/careers' },
         { label: 'FAQ', href: '/faq' },
         { label: 'Contact', href: '/contact' },
-        { label: 'Locations', href: '/locations' },
+        { label: 'Factory, pickup & service areas', href: '/locations' },
       ],
     },
-    { title: 'Package offers', links: packages.map((p) => ({ label: `${p.title} (${p.bhk})`, href: `/offers/${p.slug}` })) },
+    { title: 'Job-work packages', links: packages.map((p) => ({ label: `${p.title} (${p.bhk})`, href: `/offers/${p.slug}` })) },
     {
-      title: 'Products',
+      title: 'Components',
       links: rooms.flatMap((room) => {
         const types = allCats.filter(
           (c) => one(c.parent)?.id === room.id && products.some((p) => one(p.category)?.id === c.id),
@@ -91,24 +90,21 @@ export default async function SitemapPage() {
     { title: 'Services', links: services.map((s) => ({ label: s.name || '', href: `/services/${s.slug}` })) },
     { title: 'Projects', links: projects.map((p) => ({ label: p.title, href: `/projects/${p.slug}` })) },
     {
-      title: 'Journal',
+      title: 'Trade guides',
       links: [
-        ...blogCats.map((c) => ({ label: `Journal: ${c.name}`, href: `/blog/category/${c.slug}` })),
+        ...blogCats.map((c) => ({ label: `Trade guides: ${c.name}`, href: `/blog/category/${c.slug}` })),
         ...posts.docs.map((p) => ({ label: p.title, href: `/blog/${p.slug}` })),
       ],
     },
     {
-      title: 'Client stories',
-      links: testimonials.map((t) => ({ label: t.authorName || 'Client story', href: `/testimonials/${t.slug}` })),
+      title: 'Trade testimonials',
+      links: testimonials.map((t) => ({ label: t.authorName || 'Trade partner story', href: `/testimonials/${t.slug}` })),
     },
     {
-      title: 'Locations',
+      title: 'Factory & service areas',
       links: [
-        ...locations.map((l) => ({ label: `Interiors in ${l.city}`, href: `/locations/${l.slug}` })),
-        ...locations.flatMap((l) =>
-          services.map((s) => ({ label: `${s.name} in ${l.city}`, href: `/locations/${l.slug}/services/${s.slug}` })),
-        ),
-        ...showrooms.map((s) => ({ label: s.name || 'Experience Centre', href: `/showrooms/${s.slug}` })),
+        { label: 'Factory, pickup & service areas', href: '/locations' },
+        ...showrooms.map((s) => ({ label: s.name || 'Nagercoil factory', href: `/showrooms/${s.slug}` })),
       ],
     },
     { title: 'Careers', links: jobs.map((j) => ({ label: j.title, href: `/careers/${j.slug}` })) },
@@ -116,7 +112,7 @@ export default async function SitemapPage() {
       title: 'Legal',
       links: [
         { label: 'Privacy Policy', href: '/privacy-policy' },
-        { label: 'Terms of Service', href: '/terms' },
+        { label: 'Terms of Job Work', href: '/terms' },
       ],
     },
   ]
@@ -128,7 +124,7 @@ export default async function SitemapPage() {
     .filter((l) => l.label && !seen.has(l.href) && (seen.add(l.href), true))
     .sort((a, b) => a.label.localeCompare(b.label, 'en', { sensitivity: 'base' }))
 
-  const bannerPkg = packages.find((p) => p.slug === 'signature') ?? packages[0]
+  const bannerPkg = packages.find((p) => p.slug === 'complete-panel-kit') ?? packages[0]
   const banner = one(bannerPkg?.heroImage)
 
   return (
@@ -137,8 +133,13 @@ export default async function SitemapPage() {
         id="sitemap-schema"
         data={{
           '@type': 'WebPage',
+          '@id': `${absoluteUrl('/sitemap')}#webpage`,
           name: 'Sitemap',
-          url: `${process.env.NEXT_PUBLIC_SITE_URL || ''}/sitemap`,
+          description:
+            'Browse every page on Gracewood Industry: CNC job-work packages, machined components, projects, trade guides, services, our Nagercoil factory and pickup point, and more.',
+          url: absoluteUrl('/sitemap'),
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          inLanguage: 'en-IN',
         }}
       />
       <PageHero
@@ -150,7 +151,7 @@ export default async function SitemapPage() {
         title={
           <>
             <span className="border-b-2 border-white">Gracewood Industry</span>{' '}
-            <em>Built for the Way You Live</em>
+            <em>You design it. We machine it.</em>
           </>
         }
       />
@@ -165,11 +166,11 @@ export default async function SitemapPage() {
             {links.map((l) => (
               <li
                 key={l.href}
-                className="relative mb-5 break-inside-avoid pl-10 before:absolute before:left-0 before:top-[8px] before:size-1.5 before:rounded-full before:bg-[#814882] before:content-[''] min-[576px]:pr-10 min-[576px]:before:top-[9px] min-[1441px]:before:top-[10px]"
+                className="relative mb-5 break-inside-avoid pl-10 before:absolute before:left-0 before:top-[8px] before:size-1.5 before:rounded-full before:bg-[#1f3d30] before:content-[''] min-[576px]:pr-10 min-[576px]:before:top-[9px] min-[1441px]:before:top-[10px]"
               >
                 <Link
                   href={l.href}
-                  className="text-[18px] font-medium leading-[1.4] text-[#4c4c4c] transition-colors duration-500 hover:text-[#814882] min-[576px]:text-[19px] min-[1441px]:text-[20px]"
+                  className="text-[18px] font-medium leading-[1.4] text-[#4a4038] transition-colors duration-500 hover:text-[#1f3d30] min-[576px]:text-[19px] min-[1441px]:text-[20px]"
                 >
                   {l.label}
                 </Link>

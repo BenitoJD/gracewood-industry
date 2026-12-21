@@ -1,0 +1,40 @@
+name: Daily blog agent
+
+on:
+  schedule:
+    # 00:30 UTC = 06:00 IST, every day. GitHub cron can be delayed a few minutes.
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Create another draft even if one was already created today'
+        required: false
+        default: 'false'
+
+concurrency:
+  group: daily-blog-agent
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    name: Trigger /api/agent/daily
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call daily content agent endpoint
+        env:
+          SITE_URL: ${{ secrets.AGENT_SITE_URL || 'https://gracewoodindustry.in' }}
+          AGENT_CRON_SECRET: ${{ secrets.AGENT_CRON_SECRET }}
+        run: |
+          if [ -z "$AGENT_CRON_SECRET" ]; then
+            echo "Repository secret AGENT_CRON_SECRET is not set." >&2
+            exit 1
+          fi
+          URL="${SITE_URL%/}/api/agent/daily"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force }}" = "true" ]; then
+            URL="$URL?force=1"
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $AGENT_CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            "$URL"

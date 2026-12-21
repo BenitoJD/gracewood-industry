@@ -39,11 +39,15 @@ export function ModelCard({
   return (
     <Link
       href={item.href}
-      className={cn('group relative block w-full overflow-hidden bg-[#ececec] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#814882]', heightClass ?? DEFAULT_HEIGHT, className)}
+      className={cn('group relative block w-full overflow-hidden bg-[#f0e9de] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d30]', heightClass ?? DEFAULT_HEIGHT, className)}
     >
       <SmartImage
         media={item.media}
-        alt={item.name}
+        alt={
+          item.media && typeof item.media === 'object' && typeof item.media.alt === 'string' && item.media.alt
+            ? item.media.alt
+            : `${item.name} reference photo`
+        }
         label={item.name}
         seed={item.slug}
         sizes={sizes}

@@ -1,5 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { BlocksFeature, defaultEditorFeatures, FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import type { Plugin } from 'payload'
@@ -7,6 +7,7 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
+import { AgentRuns } from './collections/AgentRuns'
 import { Applications } from './collections/Applications'
 import { Authors } from './collections/Authors'
 import { BlogCategories } from './collections/BlogCategories'
@@ -34,6 +35,8 @@ import { EstimatorSettings } from './globals/EstimatorSettings'
 import { LeadSettings } from './globals/LeadSettings'
 import { SiteSettings } from './globals/SiteSettings'
 import { HomePage } from './globals/HomePage'
+import { AgentSettings } from './globals/AgentSettings'
+import { contentBlocks } from './blocks/definitions'
 import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
@@ -85,6 +88,21 @@ export default buildConfig({
     meta: {
       titleSuffix: ' · Gracewood Industry',
     },
+    components: {
+      graphics: {
+        Logo: '@/components/admin/Brand#BrandLogo',
+        Icon: '@/components/admin/Brand#BrandIcon',
+      },
+      beforeLogin: ['@/components/admin/Brand#LoginIntro'],
+      views: {
+        dashboard: {
+          Component: {
+            path: '@/components/admin/Dashboard',
+            exportName: 'AdminDashboard',
+          },
+        },
+      },
+    },
   },
   collections: [
     // Content
@@ -92,6 +110,7 @@ export default buildConfig({
     BlogPosts,
     BlogCategories,
     Authors,
+    AgentRuns,
     Projects,
     GalleryAlbums,
     Testimonials,
@@ -117,8 +136,16 @@ export default buildConfig({
     Redirects,
     Users,
   ],
-  globals: [HomePage, SiteSettings, LeadSettings, EstimatorSettings],
-  editor: lexicalEditor(),
+  globals: [HomePage, SiteSettings, LeadSettings, EstimatorSettings, AgentSettings],
+  // Shared content blocks (Callout, Key takeaways, Image with caption, Pull quote, CTA banner)
+  // available from the fixed toolbar or by typing `/` in any rich-text field (blog posts, pages).
+  editor: lexicalEditor({
+    features: [
+      ...defaultEditorFeatures,
+      FixedToolbarFeature(),
+      BlocksFeature({ blocks: contentBlocks }),
+    ],
+  }),
   secret: process.env.PAYLOAD_SECRET || '',
   serverURL,
   cors: [serverURL],

@@ -13,19 +13,19 @@ const PULSE_CSS = `
 `
 
 const FRAME_CLASS =
-  'relative isolate h-[285px] w-full overflow-hidden bg-[#2b172c] text-white min-[575px]:h-[350px] min-[768px]:h-[450px] min-[992px]:h-[550px] min-[1200px]:h-[650px] min-[1390px]:h-[750px]'
+  'relative isolate h-[285px] w-full overflow-hidden bg-[#2a1e16] text-white min-[575px]:h-[350px] min-[768px]:h-[450px] min-[992px]:h-[550px] min-[1200px]:h-[650px] min-[1390px]:h-[750px]'
 
 const PLAY_CIRCLE_CLASS =
-  'gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#814882] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]'
+  'gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#1f3d30] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]'
 
 const PLAY_TRIANGLE_CLASS =
   'ml-[2px] h-auto w-[11px] fill-current min-[575px]:w-[12px] min-[992px]:w-[14px] min-[1200px]:w-[16px] min-[1390px]:w-[19px] min-[1681px]:w-[22px]'
 
 const WATCH_LABEL_CLASS =
-  "relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#814882] group-hover/play:after:bg-[#814882] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]"
+  "relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#1f3d30] group-hover/play:after:bg-[#1f3d30] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]"
 
 /**
- * Homepage "Watch Our Story" band powered by the latest landscape reel from @gracewood_industry.
+ * Homepage video band powered by the latest landscape reel from @gracewood_industry.
  * Uses the poster frame for a lightweight first paint and loads the MP4 only when the visitor hits play.
  */
 export function HomeVideoBand({
@@ -65,9 +65,9 @@ export function HomeVideoBand({
         <div className="container-page">
           <div className={FRAME_CLASS}>
             {posterUrl ? (
-              <Image src={posterUrl} alt="" fill sizes="(min-width: 1390px) 1320px, 100vw" className="object-cover" />
+              <Image src={posterUrl} alt={`${title || 'Gracewood Industry shop-floor video'} poster`} fill sizes="(min-width: 1390px) 1320px, 100vw" className="object-cover" />
             ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-[#2b172c] via-[#5c345d] to-[#170d18]" aria-hidden="true" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2a1e16] via-[#3b6350] to-[#1b1611]" aria-hidden="true" />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/25" aria-hidden="true" />
 
@@ -82,7 +82,7 @@ export function HomeVideoBand({
                   <path d="M6 3.5v17l14-8.5-14-8.5Z" />
                 </svg>
               </span>
-              <span className={WATCH_LABEL_CLASS}>Watch Our Story</span>
+              <span className={WATCH_LABEL_CLASS}>See the machines at work</span>
               {title ? (
                 <span className="mt-6 hidden max-w-lg text-[13px] leading-[normal] text-white/75 min-[576px]:block min-[768px]:text-[14px]">{title}</span>
               ) : null}
@@ -93,7 +93,7 @@ export function HomeVideoBand({
 
       {open ? (
         <div
-          className="fixed inset-0 z-[85] flex items-center justify-center overflow-y-auto bg-[#170d18]/95 p-4 backdrop-blur-sm md:p-8"
+          className="fixed inset-0 z-[85] flex items-center justify-center overflow-y-auto bg-[#1b1611]/95 p-4 backdrop-blur-sm md:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={title}
@@ -127,12 +127,12 @@ export function HomeVideoBand({
                   href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#fcc524] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[#d9a441] hover:underline"
                 >
                   <InstagramIcon className="size-4" aria-hidden="true" /> View on Instagram <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </a>
               ) : null}
-              <Link href="/videos" onClick={() => setOpen(false)} className="text-white underline underline-offset-4 hover:text-[#fcc524]">
+              <Link href="/videos" onClick={() => setOpen(false)} className="text-white underline underline-offset-4 hover:text-[#d9a441]">
                 All videos
               </Link>
               {duration ? <span className="text-white/60">{duration}</span> : null}

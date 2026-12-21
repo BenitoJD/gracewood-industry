@@ -1,121 +1,117 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { PageHero } from '@/components/layout/PageHero'
-import { BranchDirectory } from '@/components/locations/BranchDirectory'
-import { buildBranchEntries } from '@/components/locations/directoryData'
-import { ExperienceCentreCards } from '@/components/locations/ExperienceCentreCards'
-import { PlanningCta } from '@/components/locations/PlanningCta'
+import { notFound } from 'next/navigation'
 import { DlHeading } from '@/components/locations/typography'
+import { NumberedFaq } from '@/components/locations/NumberedFaq'
+import { branchFaqs } from '@/components/locations/content'
+import {
+  CoverageRouteBoard,
+  DirectionsPanel,
+  FactorySnapshot,
+  OnSiteSplit,
+  VisitFacts,
+} from '@/components/locations/SingleBranchSections'
+import { PageHero } from '@/components/layout/PageHero'
+import { CtaBand } from '@/components/sections/CtaBand'
+import { ProcessSteps } from '@/components/sections/ProcessSteps'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { getGalleryAlbums, getLocations, getShowrooms, getSiteSettings, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, localBusinessSchema } from '@/lib/seo'
+import { getFAQs, getShowrooms, getSiteSettings } from '@/lib/data'
+import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locations = await getLocations()
+  const [showrooms] = await Promise.all([getShowrooms()])
+  const showroom = showrooms[0]
   return buildMetadata({
-    title: 'Locations & Showroom: Nagercoil, Kanyakumari, Tirunelveli, Thiruvananthapuram',
+    title: 'Factory, Pickup & Service Areas',
     description:
-      'Visit our factory and experience centre in Nagercoil, or book a free home consultation in Kanyakumari, Tirunelveli and Thiruvananthapuram.',
+      'One trade-only CNC factory and pickup point in Chettikulam, Nagercoil. Collect machined panels here, or arrange delivery/Porter at actuals across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
     path: '/locations',
-    image: locations[0]?.heroImage,
+    image: showroom?.coverImage,
   })
 }
 
 export default async function LocationsPage() {
-  const [locations, showrooms, site, albums] = await Promise.all([
-    getLocations(),
+  const [showrooms, site, locationFaqs] = await Promise.all([
     getShowrooms(),
     getSiteSettings(),
-    getGalleryAlbums(),
+    getFAQs('locations'),
   ])
   const showroom = showrooms[0]
-  const homeLocation = locations.find((l) => l.isServiceArea === false) || locations[0]
-  const showroomLocation = showroom ? one(showroom.location) : null
-  const showroomCityLocation =
-    showroomLocation && typeof showroomLocation === 'object'
-      ? locations.find((l) => l.id === showroomLocation.id) || homeLocation
-      : homeLocation
+  if (!showroom) notFound()
 
-  const interiorAlbum = albums.find((a) => a.albumType !== 'factory') || albums[0]
-  const heroImage =
-    one(showroom?.coverImage) ||
-    one(interiorAlbum?.images?.[0]?.image) ||
-    one(interiorAlbum?.cover) ||
-    one(homeLocation?.heroImage) ||
-    null
-
-  const branches = buildBranchEntries({
-    locations,
-    showrooms,
-    sitePhone: site.phone,
-    sitePhoneE164: site.phoneE164,
-    siteMapsUrl: site.mapsUrl,
-    siteHours: site.hours,
-  })
-
-  const introCopy = `Gracewood Industry is a factory-direct home interior company based in Chettikulam, Nagercoil. Our factory and experience centre sit under one roof, where you can see materials, hardware and finishes up close and watch furniture being cut on our own CNC machines. From here our designers and installation crew serve homes across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram. We do not run franchise showrooms: every project is handled by our own team, with itemised written quotes and the same factory-direct pricing. Scroll down to find your nearest branch, service area and map, or call or WhatsApp us at ${site.phone} to book a free consultation and site measurement.`
+  const faqs = branchFaqs({ showroom, phone: site.phone, dbFaqs: locationFaqs })
 
   return (
     <>
       <JsonLd
         id="locations-schema"
         data={[
-          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Locations', path: '/locations' }]),
-          ...(showroom ? [localBusinessSchema(showroom, site)] : []),
+          breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Factory, pickup & service areas', path: '/locations' }]),
+          ...(faqs.length ? [faqSchema(faqs.map((f) => ({ question: f.question, answer: String(f.answer || '') })))] : []),
         ]}
       />
+
       <PageHero
         ratio="contact"
         title={
           <>
-            <span className="border-b-2 border-white">Visit Our Factory</span>{' '}
-            <em>Across Tamil Nadu &amp; Kerala</em>
+            <span className="border-b-2 border-white">Factory &amp; pickup point</span>{' '}
+            <em>in Nagercoil</em>
           </>
         }
-        image={heroImage}
+        image={showroom.coverImage}
       />
 
-      <section className="bg-white pb-[28px] pt-[35px] min-[992px]:pb-[42px] min-[992px]:pt-[62px]">
+      <section className="bg-white pb-[30px] pt-[30px] min-[992px]:pb-[46px] min-[992px]:pt-[54px]">
         <div className="container-page">
-          <DlHeading bold className="mb-[22px] min-[992px]:mb-[34px]">
-            Our Locations &amp; Experience Centre
-          </DlHeading>
-          <p className="mx-auto max-w-[1320px] text-justify font-display text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
-            {introCopy}
-          </p>
+          <VisitFacts showroom={showroom} site={site} />
+          <div className="mt-[28px] grid gap-5 min-[992px]:mt-[38px] min-[992px]:grid-cols-[1.05fr_0.95fr] min-[992px]:items-start min-[992px]:gap-[52px]">
+            <DlHeading bold align="left" className="mb-0 max-w-[520px]">
+              One address. Every batch machined here.
+            </DlHeading>
+            <div className="space-y-3 text-[15px] leading-[24px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+              <p>
+                Gracewood Industry runs a trade-only CNC job-work factory and pickup point in Chettikulam, Nagercoil.
+                Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors hand over boards and a cut
+                list at the counter, see cold press lamination, CNC nesting, edge banding and side boring run, and collect
+                labelled panels when the batch is packed.
+              </p>
+              <p>
+                Pickup is at Chettikulam, Nagercoil. We serve trade partners across Nagercoil, Kanyakumari district,
+                Tirunelveli and Thiruvananthapuram (Kerala). These are service areas for pickup and delivery/Porter at
+                actuals, not branch offices. Every batch is machined by our own team under this one roof.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* State tabs + branch cards (desktop) / accordion (mobile) */}
-      <BranchDirectory branches={branches} />
+      <CoverageRouteBoard showroom={showroom} site={site} />
+      <OnSiteSplit showroom={showroom} />
+      <DirectionsPanel showroom={showroom} site={site} />
+      <FactorySnapshot />
 
-      {showroom && showroomCityLocation ? (
-        <ExperienceCentreCards
-          city={showroomCityLocation.city}
-          location={showroomCityLocation}
-          showrooms={[showroom]}
-          nearestShowroom={showroom}
-          sitePhone={site.phone}
-          siteMapsUrl={site.mapsUrl}
-          visitHref="/contact#enquiry"
-          after={
-            <div className="mx-auto flex max-w-[1000px] flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-[#e2e2e2] pt-6">
-              <span className="text-[15px] text-[#4c4c4c]">Explore each location:</span>
-              {locations.map((l) => (
-                <Link
-                  key={l.id}
-                  href={`/locations/${l.slug}`}
-                  className="text-[15px] font-medium text-[#814882] hover:underline"
-                >
-                  {l.city}
-                </Link>
-              ))}
-            </div>
-          }
-        />
-      ) : null}
+      <section className="bg-white pb-[34px] pt-[28px] min-[992px]:pb-[64px] min-[992px]:pt-[48px]">
+        <div className="container-page">
+          <DlHeading className="mb-[22px] min-[992px]:mb-[34px]">From cut list to labelled panels, one roof</DlHeading>
+          <ProcessSteps />
+        </div>
+      </section>
 
-      <PlanningCta />
+      <section className="bg-white pb-[42px] pt-[18px] min-[992px]:pb-[70px] min-[992px]:pt-[26px]">
+        <div className="container-page">
+          <NumberedFaq title="Factory, pickup & service-area FAQ" name="locations-faq" items={faqs} />
+        </div>
+      </section>
+
+      <CtaBand
+        title="Send the cut list. Collect at Chettikulam, or ask for delivery."
+        points={[
+          'Pickup at our Chettikulam, Nagercoil factory, or delivery/Porter at actuals',
+          'Indicative rates confirmed after cut-list review, GST extra',
+          'Bring your own boards, or ask us to quote material separately',
+        ]}
+        defaultCity="Nagercoil"
+      />
     </>
   )
 }

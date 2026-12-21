@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/format'
 
 const FIELD_CLASS =
-  'h-[50px] w-full rounded-[5px] border border-[#707070] bg-white px-[20px] text-[15px] text-[#212529] placeholder:text-[#707070] focus:border-[#814882] focus:outline-none focus:ring-2 focus:ring-[#814882]/15 max-[467px]:text-[13px]'
+  'h-[50px] w-full rounded-[5px] border border-[#6e665c] bg-white px-[20px] text-[15px] text-[#241c16] placeholder:text-[#6e665c] focus:border-[#1f3d30] focus:outline-none focus:ring-2 focus:ring-[#1f3d30]/15 max-[467px]:text-[13px]'
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])'
@@ -118,7 +118,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
       if (phone2.length < 10 || phone2.length > 13) return 'Please enter a valid Contact Number 2 or leave it blank'
     }
     if (!isValidEmail(values.email.trim())) return 'Please enter a valid email address'
-    if (values.location.trim().length < 2) return 'Please enter your project location'
+    if (values.location.trim().length < 2) return 'Please enter your job location or city'
     if (!values.consent) return 'Please accept the privacy consent to continue'
     return null
   }
@@ -146,12 +146,12 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
           city: values.location.trim(),
           message: [
             values.contact2.trim() ? `Contact Number 2: ${values.contact2.trim()}` : null,
-            'Planning enquiry from the video gallery.',
+            'Cut-list enquiry from the factory videos.',
           ]
             .filter(Boolean)
             .join(' '),
           source: 'other',
-          interestLabel: 'Home interiors planning (video gallery)',
+          interestLabel: 'Job-work enquiry (factory videos)',
           pageUrl: window.location.href,
           referrer: document.referrer || undefined,
           consent: values.consent,
@@ -184,14 +184,14 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
     >
       <div
         ref={panelRef}
-        className="relative my-auto w-[calc(100vw-16px)] max-w-[450px] rounded-[10px] bg-white text-[#212529]"
+        className="relative my-auto w-[calc(100vw-16px)] max-w-[450px] rounded-[10px] bg-white text-[#241c16]"
       >
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label="Close planning form"
-          className="absolute right-[14px] top-[16px] z-10 grid size-8 place-items-center rounded-full text-[#212529] transition-colors hover:bg-[#f2f2f2] hover:text-[#814882] min-[576px]:right-[20px] min-[576px]:top-[20px]"
+          aria-label="Close enquiry form"
+          className="absolute right-[14px] top-[16px] z-10 grid size-8 place-items-center rounded-full text-[#241c16] transition-colors hover:bg-[#f3ede3] hover:text-[#1f3d30] min-[576px]:right-[20px] min-[576px]:top-[20px]"
         >
           <X className="size-5" aria-hidden="true" />
         </button>
@@ -199,35 +199,35 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
         <div className="border-b border-[#ccc] px-[25px] pb-[20px] pt-[25px] min-[576px]:mx-[40px] min-[576px]:px-0 min-[576px]:pb-[18px] min-[576px]:pt-[24px]">
           <h2
             id={`planning-title-${uid}`}
-            className="pr-8 text-[19px] font-medium leading-[28.5px] text-[#212529] min-[576px]:text-[20px] min-[576px]:leading-[30px]"
+            className="pr-8 text-[19px] font-medium leading-[28.5px] text-[#241c16] min-[576px]:text-[20px] min-[576px]:leading-[30px]"
           >
-            Start Planning Your Home Interiors
+            Send a Cut List or Discuss a Job
           </h2>
         </div>
 
         <div className="px-[25px] pb-[40px] pt-[25px] min-[576px]:px-[40px]">
           {result ? (
             <div className="py-4 text-center" role="status" aria-live="polite">
-              <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#f5eaf5]">
-                <CheckCircle2 className="size-7 text-[#814882]" aria-hidden="true" />
+              <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#efe6d8]">
+                <CheckCircle2 className="size-7 text-[#1f3d30]" aria-hidden="true" />
               </span>
-              <p className="mt-4 text-[18px] font-medium text-[#212529]">Thank you, {values.name.trim().split(' ')[0] || 'there'}!</p>
-              <p className="mt-2 text-[15px] leading-[22px] text-[#4c4c4c]">
-                Your planning enquiry is in. Reference <strong className="text-[#212529]">{result.reference}</strong>. Our design
-                consultant will get back to you soon.
+              <p className="mt-4 text-[18px] font-medium text-[#241c16]">Thank you, {values.name.trim().split(' ')[0] || 'there'}!</p>
+              <p className="mt-2 text-[15px] leading-[22px] text-[#4a4038]">
+                Your cut-list enquiry is in. Reference <strong className="text-[#241c16]">{result.reference}</strong>. Our
+                job-work team will get back to you soon.
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-6 inline-flex h-[38px] items-center justify-center rounded-[5px] bg-[#814882] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#996c9a] min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:text-[15px]"
+                className="mt-6 inline-flex h-[44px] items-center justify-center rounded-[5px] bg-[#1f3d30] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#3b6350] min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:text-[15px]"
               >
                 Close
               </button>
             </div>
           ) : (
             <>
-              <p className="text-justify text-[15px] leading-[22px] text-[#212529] min-[576px]:text-[16px] min-[576px]:leading-[26px]">
-                Please fill out the enquiry below and we will get back to you as soon as possible
+              <p className="text-justify text-[15px] leading-[22px] text-[#241c16] min-[576px]:text-[16px] min-[576px]:leading-[26px]">
+                Share your cut list or job details below and our job-work team will get back to you as soon as possible.
               </p>
 
               <form onSubmit={submit} noValidate aria-busy={submitting} className="mt-[20px]">
@@ -313,30 +313,30 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
                   </div>
                   <div>
                     <label htmlFor={fid('location')} className="sr-only">
-                      Project Location
+                      Job Location or City
                     </label>
                     <input
                       id={fid('location')}
                       name="location"
                       autoComplete="address-level2"
                       className={FIELD_CLASS}
-                      placeholder="Project Location"
+                      placeholder="Job Location / City"
                       value={values.location}
                       onChange={(e) => set('location', e.target.value)}
                       required
-                      aria-invalid={error?.includes('project location') ? true : undefined}
+                      aria-invalid={error?.includes('job location') ? true : undefined}
                       aria-describedby={error ? errorId : undefined}
                     />
                   </div>
                 </div>
 
-                <label className="mt-[14px] flex cursor-pointer items-start gap-2.5 text-[12px] leading-[18px] text-[#212529] min-[576px]:text-[13px] min-[576px]:leading-[20px]">
+                <label className="mt-[14px] flex cursor-pointer items-start gap-2.5 text-[12px] leading-[18px] text-[#241c16] min-[576px]:text-[13px] min-[576px]:leading-[20px]">
                   <input
                     type="checkbox"
                     name="consent"
                     checked={values.consent}
                     onChange={(e) => set('consent', e.target.checked)}
-                    className="mt-0.5 size-4 shrink-0 rounded border-[#707070] accent-[#814882]"
+                    className="mt-0.5 size-4 shrink-0 rounded border-[#6e665c] accent-[#1f3d30]"
                     aria-invalid={error === 'Please accept the privacy consent to continue' ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
                   />
@@ -347,7 +347,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
                       href="/privacy-policy"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#814882] transition-colors hover:text-[#fcc524]"
+                      className="text-[#1f3d30] transition-colors hover:text-[#d9a441]"
                     >
                       privacy policy
                     </a>
@@ -365,7 +365,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
                   type="submit"
                   disabled={submitting}
                   className={cn(
-                    'mt-4 inline-flex h-[38px] w-full items-center justify-center gap-2 rounded-[5px] border border-[#814882] bg-[#814882] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#996c9a] disabled:opacity-60 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:text-[15px]',
+                    'mt-4 inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[5px] border border-[#1f3d30] bg-[#1f3d30] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#3b6350] disabled:opacity-60 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:text-[15px]',
                   )}
                 >
                   {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}

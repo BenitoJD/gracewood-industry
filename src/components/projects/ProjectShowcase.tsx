@@ -21,7 +21,7 @@ const STEP_DESKTOP = 2
 const STEP_MOBILE = 1
 
 /**
- * D'LIFE /completed-projects/ construction: alternating #f8f8f8 rows from 992px,
+ * Job-work case study rows: alternating #f7f2e9 rows from 992px,
  * left portrait label card + right auto-playing 2-up carousel with a dark right rail.
  * The desktop split starts at 769px; below that only the mobile main slide + 5-up
  * synced thumbnail strip render on white rows with a 32px gap.
@@ -82,7 +82,7 @@ export function ProjectShowcase({ projects }: { projects: ShowcaseProject[] }) {
           <button
             type="button"
             onClick={loadMore}
-            className="dl-load-btn btn-sweep relative z-10 [--sweep-color:#996c9a] hover:text-white max-[768px]:h-8 max-[768px]:min-w-[117px] max-[768px]:rounded-[3px] max-[768px]:px-0 max-[768px]:text-[15px]"
+            className="dl-load-btn btn-sweep relative z-10 [--sweep-color:#3b6350] hover:text-white max-[768px]:h-8 max-[768px]:min-w-[117px] max-[768px]:rounded-[3px] max-[768px]:px-0 max-[768px]:text-[15px]"
           >
             <span>Load More</span>
             <ChevronDown className="size-[13px] shrink-0 min-[1200px]:size-4" aria-hidden="true" />
@@ -124,7 +124,7 @@ function ProjectRow({ project, index }: { project: ShowcaseProject; index: numbe
     <section
       className={cn(
         'w-full bg-white min-[992px]:py-[46px] min-[992px]:pb-[50px]',
-        index % 2 === 0 ? 'min-[992px]:bg-[#f8f8f8]' : 'min-[992px]:bg-white',
+        index % 2 === 0 ? 'min-[992px]:bg-[#f7f2e9]' : 'min-[992px]:bg-white',
       )}
       aria-label={project.title}
       onMouseEnter={() => setPaused(true)}
@@ -135,10 +135,10 @@ function ProjectRow({ project, index }: { project: ShowcaseProject; index: numbe
       }}
     >
       <div className="container-page flex flex-col min-[769px]:flex-row min-[769px]:items-stretch min-[769px]:gap-0">
-        {/* Left label card — desktop split only (hidden on mobile) */}
+        {/* Left label card - desktop split only (hidden on mobile) */}
         <Link
           href={href}
-          className="group relative hidden h-[255px] w-full shrink-0 overflow-hidden bg-[#2b172c] min-[769px]:block min-[769px]:h-[305px] min-[769px]:w-[250px] min-[992px]:w-[290px] min-[1200px]:h-[330px] min-[1200px]:w-[320px] min-[1441px]:h-[360px] min-[1441px]:w-[350px] min-[1551px]:h-[390px] min-[1551px]:w-[390px]"
+          className="group relative hidden h-[255px] w-full shrink-0 overflow-hidden bg-[#2a1e16] min-[769px]:block min-[769px]:h-[305px] min-[769px]:w-[250px] min-[992px]:w-[290px] min-[1200px]:h-[330px] min-[1200px]:w-[320px] min-[1441px]:h-[360px] min-[1441px]:w-[350px] min-[1551px]:h-[390px] min-[1551px]:w-[390px]"
         >
           <Image
             src={project.images[0].src}
@@ -149,7 +149,7 @@ function ProjectRow({ project, index }: { project: ShowcaseProject; index: numbe
           />
           <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" aria-hidden="true" />
           <span className="absolute inset-x-3 bottom-[15px] flex flex-col items-center text-center">
-            <span className="mb-[6px] text-[22px] font-medium leading-tight text-[#b351b5] min-[1441px]:text-[24px]">
+            <span className="mb-[6px] text-[22px] font-medium leading-tight text-[#e8c892] min-[1441px]:text-[24px]">
               {project.title}
             </span>
             <span className="text-[16px] font-light leading-tight text-white min-[1441px]:text-[18px]">
@@ -225,7 +225,7 @@ function ProjectRow({ project, index }: { project: ShowcaseProject; index: numbe
             />
             <span className="absolute inset-x-0 bottom-0 h-[115px] bg-gradient-to-t from-black via-black/60 to-transparent" aria-hidden="true" />
             <span className="absolute inset-x-3 bottom-[15px] flex flex-col items-center text-center">
-              <span className="mb-[5px] text-[20px] font-medium leading-tight text-[#b351b5]">{project.title}</span>
+              <span className="mb-[5px] text-[20px] font-medium leading-tight text-[#e8c892]">{project.title}</span>
               <span className="text-[14px] font-light leading-tight text-white">{project.city}</span>
             </span>
           </Link>

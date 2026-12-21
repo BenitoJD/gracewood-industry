@@ -12,7 +12,7 @@ const FooterAccordionGroupContext = createContext<FooterAccordionGroupValue | nu
 
 /**
  * D'LIFE mobile footer accordion group: one panel open at a time (exclusive),
- * Showrooms open by default. Tapping the open panel closes it.
+ * Showrooms / factory entries open by default. Tapping the open panel closes it.
  */
 export function FooterAccordionGroup({
   defaultOpen,
@@ -75,14 +75,14 @@ export function FooterAccordion({
         aria-expanded={open}
         aria-controls={panelId}
         className={cn(
-          'relative flex w-full items-center justify-between gap-3 text-left font-display text-[18px] font-light uppercase leading-[25px] tracking-normal text-[#4c4c4c] min-[576px]:hidden',
+          'relative flex w-full items-center justify-between gap-3 text-left font-display text-[18px] font-light uppercase leading-[25px] tracking-normal text-[#4a4038] min-[576px]:hidden',
           open ? 'pb-[10px] pt-[22px]' : 'py-[15px] min-[400px]:py-[22px]',
         )}
       >
         <span className="block">{title}</span>
         <span
           aria-hidden="true"
-          className="absolute right-0 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center text-[18px] font-light leading-none text-[#4c4c4c]"
+          className="absolute right-0 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center text-[18px] font-light leading-none text-[#4a4038]"
         >
           {open ? '-' : '+'}
         </span>
@@ -90,12 +90,12 @@ export function FooterAccordion({
 
       {/* Desktop / tablet static heading (≥576px only, not interactive) */}
       <div className="hidden min-[576px]:block">
-        <div className="mb-[18px] font-display text-[18px] font-light uppercase leading-[normal] tracking-normal text-[#4c4c4c] min-[992px]:mb-[24px] min-[992px]:text-[20px] min-[1441px]:mb-[30px] min-[1441px]:text-[22px]">
+        <div className="mb-[18px] font-display text-[18px] font-light uppercase leading-[normal] tracking-normal text-[#4a4038] min-[992px]:mb-[24px] min-[992px]:text-[20px] min-[1441px]:mb-[30px] min-[1441px]:text-[22px]">
           {title}
           {subtitle ? (
             <>
               <br />
-              <span className="text-[14px] font-light uppercase leading-[normal] text-[#4c4c4c]/50 min-[992px]:text-[16px]">
+              <span className="text-[14px] font-light uppercase leading-[normal] text-[#4a4038]/50 min-[992px]:text-[16px]">
                 {subtitle}
               </span>
             </>

@@ -1,4 +1,3 @@
-import { MessageCircle } from 'lucide-react'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -10,11 +9,13 @@ import { getPackages, getSiteSettings, getTestimonials, getVideos, one } from '@
 import { normalizeMediaUrl, waLink } from '@/lib/format'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 import { youtubeId, youtubeThumb } from '@/lib/video'
+import { videoCreditFor } from '@/lib/video-credits'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Client Reviews & Testimonials',
-    description: 'Read client feedback shared with Gracewood Industry across Nagercoil, Kanyakumari and Tirunelveli.',
+    title: 'Trade Partner Testimonials & Feedback',
+    description:
+      'Read feedback from carpenters, kitchen and wardrobe studios, interior makers and contractors who send cut lists to Gracewood Industry for CNC job work.',
     path: '/testimonials',
   })
 }
@@ -44,6 +45,8 @@ export default async function TestimonialsPage() {
   const videoItems: VideoShowcaseItem[] = []
   for (const v of videos) {
     if (v.orientation === 'portrait') continue
+    // The testimonials reel strip stays limited to Gracewood-owned shop-floor clips.
+    if (videoCreditFor(v.slug)?.credit) continue
     if ((v.source ?? 'youtube') === 'mp4' && v.videoUrl) {
       videoItems.push({
         id: v.id,
@@ -69,7 +72,7 @@ export default async function TestimonialsPage() {
     })
   }
 
-  const bannerPkg = packages.find((p) => p.slug === 'signature-luxe') ?? packages[0]
+  const bannerPkg = packages.find((p) => p.slug === 'complete-panel-kit') ?? packages[0]
   const banner = one(bannerPkg?.heroImage)
 
   return (
@@ -78,7 +81,7 @@ export default async function TestimonialsPage() {
         id="testimonials-schema"
         data={[
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Testimonials', path: '/testimonials' }]),
-          { '@type': 'CollectionPage', name: 'Gracewood Industry Client Reviews' },
+          { '@type': 'CollectionPage', name: 'Gracewood Industry Trade Partner Feedback' },
         ]}
       />
 
@@ -90,8 +93,8 @@ export default async function TestimonialsPage() {
         image={banner}
         title={
           <>
-            <span className="border-b-2 border-white">Trusted in Homes Across</span>{' '}
-            <em>Kanyakumari &amp; Tirunelveli</em>
+            <span className="border-b-2 border-white">Trusted by Trade Partners</span>{' '}
+            <em>Across Nagercoil, Kanyakumari &amp; Tirunelveli</em>
           </>
         }
       />
@@ -109,28 +112,19 @@ export default async function TestimonialsPage() {
         <div className="px-3">
           <LineHeading as="h2" className="mb-4! min-[992px]:mb-10!">
             <span className="font-medium min-[576px]:font-normal min-[992px]:font-light">
-              Customer <span className="font-medium">Testimonials</span>
+              Trade Partner <span className="font-medium">Testimonials</span>
             </span>
           </LineHeading>
         </div>
 
         <Container>
-          <TestimonialsListing testimonials={list} />
-
-          <div className="mt-9 flex flex-col items-center justify-center gap-2 text-center text-[14px] text-[#818285] min-[576px]:flex-row min-[576px]:gap-3">
-            <span>Client feedback shared with the Gracewood team.</span>
-            <a
-              href={waLink(
-                site.whatsappNumber,
-                "Hi Gracewood Industry, I'm an existing client and would like to share my feedback about my project.",
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium text-[#814882] transition-colors duration-300 hover:text-[#fcc524]"
-            >
-              <MessageCircle className="size-4" aria-hidden="true" /> Share your experience on WhatsApp
-            </a>
-          </div>
+          <TestimonialsListing
+            testimonials={list}
+            feedbackHref={waLink(
+              site.whatsappNumber,
+              "Hi Gracewood Industry, I'm a trade partner and would like to share feedback about a job-work batch.",
+            )}
+          />
         </Container>
       </section>
     </>

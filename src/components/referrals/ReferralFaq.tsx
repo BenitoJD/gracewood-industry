@@ -23,12 +23,12 @@ export function ReferralFaq({ items }: { items: FaqEntry[] }) {
                 onClick={() => setOpen(isOpen ? -1 : i)}
                 className="group flex w-full items-center justify-between gap-4 bg-transparent py-6 text-left min-[992px]:pb-[11px] min-[992px]:pt-[29px]"
               >
-                <span className="pr-2 text-[16px] font-medium leading-[1.12] text-[#525252] transition-colors duration-300 group-hover:text-black min-[1200px]:text-[20px] min-[1551px]:text-[25px]">
+                <span className="pr-2 text-[16px] font-medium leading-[1.12] text-[#4a4038] transition-colors duration-300 group-hover:text-black min-[1200px]:text-[20px] min-[1551px]:text-[25px]">
                   {item.question}
                 </span>
                 <span
                   className={cn(
-                    'grid size-9 shrink-0 place-items-center rounded-full bg-[#212121] text-white transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]',
+                    'grid size-9 shrink-0 place-items-center rounded-full bg-[#241c16] text-white transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]',
                     isOpen && 'rotate-180',
                   )}
                   aria-hidden="true"
@@ -55,7 +55,7 @@ export function ReferralFaq({ items }: { items: FaqEntry[] }) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="mb-0 max-w-[650px] pb-[25px] pr-8 text-[12px] leading-[1.24] text-[#525252] min-[768px]:text-[15px] min-[1200px]:text-[17px] min-[1551px]:text-[22px]">
+                <p className="mb-0 max-w-[650px] pb-[25px] pr-8 text-[12px] leading-[1.24] text-[#4a4038] min-[768px]:text-[15px] min-[1200px]:text-[17px] min-[1551px]:text-[22px]">
                   {item.answer}
                 </p>
               </div>

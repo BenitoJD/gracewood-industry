@@ -1,23 +1,23 @@
 export const PROCESS_STEPS = [
   {
-    title: 'Talk to a designer',
-    description: 'Share your rooms, budget and timeline. Free consultation at home, at our Nagercoil centre or over WhatsApp.',
+    title: 'Send your cut list',
+    description: 'Share your cut list, DXF/DWG, PDF, Excel or photos with sheet material, edge tape and boring details.',
   },
   {
-    title: 'Drawings & approval',
-    description: 'Detailed layouts, 3D views and a clear itemised quote. Nothing is cut until you approve.',
+    title: 'File check & written quote',
+    description: 'We check the drawings, plan the nesting and send an indicative quote. Nothing is cut until you approve.',
   },
   {
-    title: 'CNC production at our factory',
-    description: 'Cold press, nesting, edge banding and side boring: precise to 0.1 mm, under one roof.',
+    title: 'Press, nest, band & bore',
+    description: 'Cold press lamination, CNC nesting and cutting, edge banding and side boring, with 0.1 mm CNC positioning accuracy under one roof.',
   },
   {
-    title: 'Delivery & installation',
-    description: 'Factory-finished modules delivered on schedule and fitted by our own assembly team.',
+    title: 'First-piece check & packing',
+    description: 'First-piece check against the approved cut list, then labelled panels packed in bundles ready for pickup or delivery.',
   },
   {
-    title: 'Handover & support',
-    description: 'Quality-checked handover with warranty documents, care guide and lifetime service support.',
+    title: 'Pickup or delivery',
+    description: 'Collect at our Nagercoil factory or arrange delivery/Porter at actuals. Bring your own boards, or ask us to quote material separately.',
   },
 ]
 

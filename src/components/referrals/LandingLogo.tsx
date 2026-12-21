@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-/** White Gracewood wordmark used inside the standalone referral landing shell. */
+/** White Gracewood logo used inside the standalone referral landing shell. */
 export function LandingLogo({
   className,
   priority = false,
@@ -10,13 +10,13 @@ export function LandingLogo({
 }) {
   return (
     <Image
-      src="/logo/gracewood-wordmark-white.svg"
+      src="/logo/gracewood-logo-white.png"
       alt="Gracewood Industry"
-      width={156}
-      height={51}
+      width={512}
+      height={512}
       priority={priority}
       unoptimized
-      className={className ? `w-auto object-contain ${className}` : 'w-auto object-contain'}
+      className={className ? `w-auto object-contain ${className}` : 'h-12 w-auto object-contain'}
     />
   )
 }

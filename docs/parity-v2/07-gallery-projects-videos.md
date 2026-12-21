@@ -1,4 +1,4 @@
-# Parity Audit v2 — 07 Gallery, Projects & Videos
+# Parity Audit v2 - 07 Gallery, Projects & Videos
 
 **Reference:** D'LIFE Interiors (`https://dlifeinteriors.com/gallery/`, `/gallery-images/`, `/completed-projects/`, `/home-interior-videos/`, `/celebrity-gallery/`)
 **Target:** Gracewood Industry Next.js app (`http://localhost:3000/gallery`, `/projects`, `/projects/chettikulam-courtyard-home`, `/videos`), repo `/Users/benito/Desktop/Gracewoodindustry`
@@ -35,7 +35,7 @@ D'LIFE's front end is still shipping **dead JavaScript** in headless/desktop Chr
 - The page's jQuery/Splide/Fancybox inline scripts are emitted as `<script type="nitropack/inlinescript">` and never execute; only Tidio (`code.tidio.co/...js`) is a normal external script.
 - `img.nitro-lazy` placeholders (270 on `/gallery/`, 913 on `/completed-projects/`) use `data:image/svg+xml` `src` until `nitro-lazy-src` is copied over; `[data-aos]` elements carry AOS hidden transforms.
 - Consequently `/gallery/` renders no grid items and `/completed-projects/` renders no carousels until forced. Forced captures and measurements below copy `nitro-lazy-src` → `src`, add `.aos-animate`, and slice the first 16/6 gallery items or 4/3 project rows as the D'LIFE scripts intend.
-- D'LIFE carousel motion cannot be observed live (Splide never mounts; dead-state slides compute 594.7px wide — **not** the intended geometry). Target slide/rail numbers are derived from D'LIFE CSS + the inline Splide config (`type:"loop", perPage:2, autoplay:true, interval:2000, pagination:false`): track 982px − 170px right padding = 812px → **406px slides** (398px image inside 4px side padding). Gracewood's 406px slides / 398px images confirm that derivation.
+- D'LIFE carousel motion cannot be observed live (Splide never mounts; dead-state slides compute 594.7px wide - **not** the intended geometry). Target slide/rail numbers are derived from D'LIFE CSS + the inline Splide config (`type:"loop", perPage:2, autoplay:true, interval:2000, pagination:false`): track 982px − 170px right padding = 812px → **406px slides** (398px image inside 4px side padding). Gracewood's 406px slides / 398px images confirm that derivation.
 
 ### D'LIFE forced-state targets actually measured (new/confirmed in v2)
 
@@ -54,7 +54,7 @@ D'LIFE's front end is still shipping **dead JavaScript** in headless/desktop Chr
 | Videos ytBtn / MainBtn | 344.8×45 / 244.8×45 | **299.6×38 / 219.2×38 (fit-content, centered)** |
 | Completed intro / first row y | h1 y572.5, copy y645.5 h104, btn y781.5, row y874.5 | h1 y713.8, copy y794.8 h330, btn y1154.8, row y1216.8 |
 | Completed row | 426px high, pad 46 0 50, y-step 426 | **468px high**, y-step **500px** (32px gap), white bg, no padding |
-| Completed mobile main / thumbs | — | 350×395 + 3px + 70px thumbs (5-up, 70px each, 1.5px padding) |
+| Completed mobile main / thumbs | - | 350×395 + 3px + 70px thumbs (5-up, 70px each, 1.5px padding) |
 | Load More | 165×43, right aligned, margin-top −35px | gallery 142×39 r3; completed **117×32 r3, margin-top −22px**; font 15 |
 
 ---
@@ -99,7 +99,7 @@ D'LIFE's front end is still shipping **dead JavaScript** in headless/desktop Chr
 
 ---
 
-## 4. `/gallery` — hub + interior grid
+## 4. `/gallery` - hub + interior grid
 
 ### 4.1 Hub cards (`.ProjectSec`)
 
@@ -142,7 +142,7 @@ GW’s “ACTUAL PROJECT PHOTOGRAPHS” wraps into two lines at 390 (heading h56
 
 ---
 
-## 5. `/projects` — completed projects showcase
+## 5. `/projects` - completed projects showcase
 
 ### 5.1 Desktop @1440
 
@@ -157,7 +157,7 @@ GW’s “ACTUAL PROJECT PHOTOGRAPHS” wraps into two lines at 390 (heading h56
 | Autoplay / controls | Splide loop, perPage 2, autoplay 2000ms, pagination off, prev hidden, next advances | **Verified:** track `translate3d(0 → -50% → -100%)` at ~2.1s/4.1s; pause on mouse hover held for 2.6s; arrow click advances; loops `(a+1)%count`; 5 slides rendered (3 + 2 clones) | **Pass** (pause-on-focus not implemented; enhancement) |
 | Load More | 165×43 right, `margin-top:-35px`; style matches | No Load More (only 3 rows). When data ≥5, container `lg:-mt-[35px] lg:pb-4` uses same button | **P0** content; remove `pb-4` if exact |
 
-### 5.2 Mobile @390 — **P0 defect**
+### 5.2 Mobile @390 - **P0 defect**
 
 | Check | D'LIFE | Gracewood | Status |
 |---|---|---|---|
@@ -188,7 +188,7 @@ GW’s “ACTUAL PROJECT PHOTOGRAPHS” wraps into two lines at 390 (heading h56
 
 ---
 
-## 6. `/videos` — video wall, CTA row, reels
+## 6. `/videos` - video wall, CTA row, reels
 
 | Check | D'LIFE | Gracewood | Status |
 |---|---|---|---|
@@ -207,7 +207,7 @@ GW’s “ACTUAL PROJECT PHOTOGRAPHS” wraps into two lines at 390 (heading h56
 | Order | Wall → CTA row → footer | Wall → CTA row → reels → footer (`ctaBeforeReels:true`) | Pass per prior recommendation |
 
 **Fixes (`src/app/(frontend)/videos/page.tsx`, `src/components/videos/VideoGallery.tsx`, seed/DB):**
-1. **P0 content:** add 8 landscape videos so wall has **9** (3×3) — use YouTube IDs (`youtubeUrl`) or mp4 + poster with `orientation:'landscape'`; currently only “Inside Gracewood: From Raw Boards to Finished Interiors” is landscape. Keep 6 reels as secondary.
+1. **P0 content:** add 8 landscape videos so wall has **9** (3×3) - use YouTube IDs (`youtubeUrl`) or mp4 + poster with `orientation:'landscape'`; currently only “Inside Gracewood: From Raw Boards to Finished Interiors” is landscape. Keep 6 reels as secondary.
 2. **P1 link:** `site.youtube` is unset (`src/globals/SiteSettings.ts` has field; `src/scripts/seed.ts` only seeds instagram). Seed the real YouTube channel URL into `socials.youtube`, and do **not** fall back to `instagramUrl` for a button labelled “YouTube Channel”. If Gracewood has no channel yet, relabel button to Instagram / hide it, or link to `/videos`.
 3. **P1 modal:** add `PlanningModal` (client) wired to MainBtn; reuse existing lead API/server action. Match D'LIFE forced spec: 450px white card r10, backdrop `rgba(54,54,54,.8)`, header 20/500 + close X, 5 inputs 50px r5 `#707070` 15px, submit 370×45 `#814882` r8 15/500, Esc/backdrop close, body lock, focus trap + restore. Use native `<button type="button">` (not Link) to open.
 4. **P1 mobile width:** remove `w-full` from ytBtn and MainBtn anchors (keep wrapper `w-full` so they center as fit-content, like current `.dl-btn-main` width fit-content + `mx-auto`): target 299.6×38 / 219.2×38 at 390; add `max-lg:mx-auto`.
@@ -215,7 +215,7 @@ GW’s “ACTUAL PROJECT PHOTOGRAPHS” wraps into two lines at 390 (heading h56
 
 ---
 
-## 7. `/projects/[slug]` — project detail components
+## 7. `/projects/[slug]` - project detail components
 
 D'LIFE has no project detail page, so this is judged against D'LIFE-grade media conventions and the prior parity plan.
 
@@ -234,7 +234,7 @@ D'LIFE has no project detail page, so this is judged against D'LIFE-grade media 
 | Testimonial | 5 stars, quote 24px desktop, author/home/city, “Verified client” chip; card border-line | Pass |
 | Sidebar | Project snapshot (359px), Scope (222), Materials (210) cards; estimate brass button; sticky | Pass |
 | Related projects | 2 cards at 1440 each **648×664.5** (image 646×484.5, 2 cols); mobile 350×441; images load (475×356 natural); hover shadow → `0 12px 36px rgba(0,0,0,.16)`; images were blank only in fast full-page capture, they load in normal scroll | Pass (large but fine; no empty 3-col hole) |
-| Page height | 5050px desktop / 5835px mobile | — |
+| Page height | 5050px desktop / 5835px mobile | - |
 
 **Fixes:**
 - **P1 content:** regenerate/replace each project's `*-before.jpg` so it shows the same room/angle as the corresponding after image (Chettikulam before should be the kitchen scene, not a living room). Files: `media/project-*-before.jpg` + seed references in `src/scripts/seed.ts` / seed-data.
@@ -258,52 +258,52 @@ D'LIFE has no project detail page, so this is judged against D'LIFE-grade media 
 
 | Probe | Result |
 |---|---|
-| Gallery hub hover (card image) | `scale:1.08` after 700ms; View button sweep `::before` matrix(1) + `#996c9c` fill, white text — **pass** |
-| Hub links | `/videos`, `#interior-gallery`, `/projects`; anchor scrolls to grid (lands 230px below top due scroll-margin/scroll-padding; acceptable), hash `#interior-gallery` — **pass** |
-| Gallery tile hover | overlay opacity 1 (`black/50`), zoom opacity 1 (45px), image `scale:1.06` — **pass** |
-| Gallery lightbox | opens `1 / 21`; focus `Close`; body overflow hidden; ArrowRight `2 / 21`; ArrowLeft `1 / 21`; prev hidden at index 0; Esc closes + focus restored; body overflow restored; filtered lightbox `1 / 3 → 3 / 3` with Next hidden at end — **pass**; Tab escapes dialog — **fail (P2)** |
-| Gallery filters | Room Kitchen 8/8 desktop, 6/8 + Load More mobile; + Contemporary 3/3; URL query sync; reload restores; toggle off; empty state; Clear all restores 16/6 — **pass** |
-| Gallery Load More | desktop 16→20→21; mobile 6→9→12→15→18→21; hides at exhaustion — **pass** |
-| Projects autoplay | 0% → −50% → −100% at ~2.1/4.1s on all rows — **pass** |
-| Projects pause on hover | hovered row held at −100% for 2.6s while others advanced — **pass** |
-| Projects arrow | click advanced row 0 by one slide — **pass** |
-| Projects mobile thumbs | 3 thumbs rendered; click thumb 2 sets `aria-current` + swaps main image; autoplay resumes — **pass** (geometry/opacity differ, P2) |
-| Projects filters | `Coastal` → URL `?style=Coastal`, 1 row, all 3 active “All” reset links work, no Load More — **pass** |
-| Videos wall/reel modal | opens, title/description/link, `<video>` controls/autoplay, body lock, Esc/backdrop/close button all close + unlock — **pass**; wall is mp4 not YouTube iframe (no YT seed); focus returns to BODY — **fail (P2)** |
+| Gallery hub hover (card image) | `scale:1.08` after 700ms; View button sweep `::before` matrix(1) + `#996c9c` fill, white text - **pass** |
+| Hub links | `/videos`, `#interior-gallery`, `/projects`; anchor scrolls to grid (lands 230px below top due scroll-margin/scroll-padding; acceptable), hash `#interior-gallery` - **pass** |
+| Gallery tile hover | overlay opacity 1 (`black/50`), zoom opacity 1 (45px), image `scale:1.06` - **pass** |
+| Gallery lightbox | opens `1 / 21`; focus `Close`; body overflow hidden; ArrowRight `2 / 21`; ArrowLeft `1 / 21`; prev hidden at index 0; Esc closes + focus restored; body overflow restored; filtered lightbox `1 / 3 → 3 / 3` with Next hidden at end - **pass**; Tab escapes dialog - **fail (P2)** |
+| Gallery filters | Room Kitchen 8/8 desktop, 6/8 + Load More mobile; + Contemporary 3/3; URL query sync; reload restores; toggle off; empty state; Clear all restores 16/6 - **pass** |
+| Gallery Load More | desktop 16→20→21; mobile 6→9→12→15→18→21; hides at exhaustion - **pass** |
+| Projects autoplay | 0% → −50% → −100% at ~2.1/4.1s on all rows - **pass** |
+| Projects pause on hover | hovered row held at −100% for 2.6s while others advanced - **pass** |
+| Projects arrow | click advanced row 0 by one slide - **pass** |
+| Projects mobile thumbs | 3 thumbs rendered; click thumb 2 sets `aria-current` + swaps main image; autoplay resumes - **pass** (geometry/opacity differ, P2) |
+| Projects filters | `Coastal` → URL `?style=Coastal`, 1 row, all 3 active “All” reset links work, no Load More - **pass** |
+| Videos wall/reel modal | opens, title/description/link, `<video>` controls/autoplay, body lock, Esc/backdrop/close button all close + unlock - **pass**; wall is mp4 not YouTube iframe (no YT seed); focus returns to BODY - **fail (P2)** |
 | Videos CTA | ytBtn href Instagram (**fail P1**); MainBtn navigates to `/contact#enquiry` (**no planning modal, P1**) |
-| Project detail BeforeAfter | drag 50→25 updates aria/clip; ArrowLeft×2, End, Home work; focus stays slider — **pass**; content unrelated rooms (**P1**) |
-| Project detail gallery | hover overlay/zoom/scale, lightbox 1/2→2/2, Esc closes + focus restored — **pass**; no focus trap — **P2** |
+| Project detail BeforeAfter | drag 50→25 updates aria/clip; ArrowLeft×2, End, Home work; focus stays slider - **pass**; content unrelated rooms (**P1**) |
+| Project detail gallery | hover overlay/zoom/scale, lightbox 1/2→2/2, Esc closes + focus restored - **pass**; no focus trap - **P2** |
 | Reduced motion | code checks `prefers-reduced-motion` before advancing project carousels; not separately measured in v2 | Code-reviewed only |
 
 ---
 
 ## 10. Prioritized remaining fix list
 
-### P0 — fix first
-1. **P0-1 `/projects` mobile row duplication** — `src/components/projects/ProjectShowcase.tsx`: hide left label card below desktop, render only `.slideSec` on mobile (468px = 395 + 3 + 70), white rows with 32px vertical gap, no mobile stripes/padding; 5-up 70px thumbnail slots; row y-step 500px. See §5.2 for exact classes.
-2. **P0-2 `/videos` wall content** — seed/API/DB (`Videos` collection + `src/scripts/seed*`): add 8 landscape videos so 9 render in 3×3. Currently 1 landscape + 6 portrait reels. Without content, the 3-col wall can never visually match D'LIFE.
-3. **P0-3 `/projects` content + Load More** — add ≥3 more projects (≥6 total, ≥5 images each) in `src/scripts/seed-data.ts` (`PROJECTS`) and `src/scripts/seed.ts`; then desktop 4 initial +2, mobile 3+1 Load More becomes testable; apply D'LIFE mobile Load More style (`117×32`, r3, 15px, `-mt-[22px]`).
+### P0 - fix first
+1. **P0-1 `/projects` mobile row duplication** - `src/components/projects/ProjectShowcase.tsx`: hide left label card below desktop, render only `.slideSec` on mobile (468px = 395 + 3 + 70), white rows with 32px vertical gap, no mobile stripes/padding; 5-up 70px thumbnail slots; row y-step 500px. See §5.2 for exact classes.
+2. **P0-2 `/videos` wall content** - seed/API/DB (`Videos` collection + `src/scripts/seed*`): add 8 landscape videos so 9 render in 3×3. Currently 1 landscape + 6 portrait reels. Without content, the 3-col wall can never visually match D'LIFE.
+3. **P0-3 `/projects` content + Load More** - add ≥3 more projects (≥6 total, ≥5 images each) in `src/scripts/seed-data.ts` (`PROJECTS`) and `src/scripts/seed.ts`; then desktop 4 initial +2, mobile 3+1 Load More becomes testable; apply D'LIFE mobile Load More style (`117×32`, r3, 15px, `-mt-[22px]`).
 
-### P1 — visible parity / functional
-4. **P1-1 Gallery hub cards** — `src/app/(frontend)/gallery/page.tsx`: uppercase title + `<br className="hidden lg:block" />` (2 lines/76px desktop); image wrapper `aspect-[786/758]` (414/337.5) instead of `536/503`; extend copy to 5–6 lines or `min-h` so cards ≈808px; mobile copy 15/22, mobile View button 60×36/13px/r5; outline-ring play SVG (`playBtnWhite.svg`) instead of solid disc/purple Lucide; margin 22/25px.
-5. **P1-2 Shared headings** — `src/components/ui/Section.tsx` + `globals.css`: make `.dl-line-heading` full-bleed viewport width (hairline x0→1440, mobile hub heading one line, wrapper 390 at mobile); wide variant 24/28 w400 mobile + bold span; base margin-bottom 22px mobile. Metrics: GW hairline 1320 vs D'LIFE 1440.
-6. **P1-3 Inner banner** — `src/components/layout/PageHero.tsx`: aspect-driven height with `<picture>`-style desktop (1920:670) and mobile portraits (428:745 gallery/projects → 678.8@390; 1006:1400 videos → 542.7@390); remove `max-md:pr-[64px]` (fix 3-line project title at 390); mobile caption `translateY(-45%)` full-height flex-end instead of `pb-10`; reduce/remove dark gradient; add mobile image prop for art direction. Keep desktop caption 70px bottom.
-7. **P1-4 `/projects` intro + desktop fidelity** — `src/app/(frontend)/projects/page.tsx`: replace `LineHeading` with plain h1 (no hairline, 35px desktop / 25px mobile mb; heading→copy gap 35 desktop); lengthen intro copy to ~4 desktop lines (104px / 330px mobile); remove “+” from count; compact filters (no D'LIFE equivalent; currently +165px/+253px). `ProjectShowcase.tsx`: use 1440 token values name 22/city 16/pl 18/pr 170/arrow right 45 + thin 24×78 arrow SVG; use 1441 breakpoint for 24/18/22 values.
-8. **P1-5 `/videos` CTA + modal + link** — `src/scripts/seed.ts`/SiteSettings: seed `socials.youtube` (ytBtn currently points to Instagram). `VideoGallery.tsx` / new `PlanningModal.tsx`: MainBtn opens 5-field planning modal (spec §6) instead of `/contact#enquiry`; remove `w-full` from mobile CTA anchors (fit-content 299.6 / 219.2 at 390).
-9. **P1-6 Project detail Before/After media** — replace `media/project-*-before.jpg` with same-room before shots; seed at least one `videoUrl` walkthrough. Files: `media/`, `src/scripts/seed.ts`, `src/app/(frontend)/projects/[slug]/page.tsx` (component already works).
-10. **P1-7 Focus management in media dialogs** — `src/components/gallery/Lightbox.tsx` + video modal in `VideoGallery.tsx`: add Tab/Shift+Tab focus trap; store/restore trigger element on close in video modal (currently focus falls to BODY). (Could be P2, grouped here because it affects both lightboxes and keyboard users.)
+### P1 - visible parity / functional
+4. **P1-1 Gallery hub cards** - `src/app/(frontend)/gallery/page.tsx`: uppercase title + `<br className="hidden lg:block" />` (2 lines/76px desktop); image wrapper `aspect-[786/758]` (414/337.5) instead of `536/503`; extend copy to 5–6 lines or `min-h` so cards ≈808px; mobile copy 15/22, mobile View button 60×36/13px/r5; outline-ring play SVG (`playBtnWhite.svg`) instead of solid disc/purple Lucide; margin 22/25px.
+5. **P1-2 Shared headings** - `src/components/ui/Section.tsx` + `globals.css`: make `.dl-line-heading` full-bleed viewport width (hairline x0→1440, mobile hub heading one line, wrapper 390 at mobile); wide variant 24/28 w400 mobile + bold span; base margin-bottom 22px mobile. Metrics: GW hairline 1320 vs D'LIFE 1440.
+6. **P1-3 Inner banner** - `src/components/layout/PageHero.tsx`: aspect-driven height with `<picture>`-style desktop (1920:670) and mobile portraits (428:745 gallery/projects → 678.8@390; 1006:1400 videos → 542.7@390); remove `max-md:pr-[64px]` (fix 3-line project title at 390); mobile caption `translateY(-45%)` full-height flex-end instead of `pb-10`; reduce/remove dark gradient; add mobile image prop for art direction. Keep desktop caption 70px bottom.
+7. **P1-4 `/projects` intro + desktop fidelity** - `src/app/(frontend)/projects/page.tsx`: replace `LineHeading` with plain h1 (no hairline, 35px desktop / 25px mobile mb; heading→copy gap 35 desktop); lengthen intro copy to ~4 desktop lines (104px / 330px mobile); remove “+” from count; compact filters (no D'LIFE equivalent; currently +165px/+253px). `ProjectShowcase.tsx`: use 1440 token values name 22/city 16/pl 18/pr 170/arrow right 45 + thin 24×78 arrow SVG; use 1441 breakpoint for 24/18/22 values.
+8. **P1-5 `/videos` CTA + modal + link** - `src/scripts/seed.ts`/SiteSettings: seed `socials.youtube` (ytBtn currently points to Instagram). `VideoGallery.tsx` / new `PlanningModal.tsx`: MainBtn opens 5-field planning modal (spec §6) instead of `/contact#enquiry`; remove `w-full` from mobile CTA anchors (fit-content 299.6 / 219.2 at 390).
+9. **P1-6 Project detail Before/After media** - replace `media/project-*-before.jpg` with same-room before shots; seed at least one `videoUrl` walkthrough. Files: `media/`, `src/scripts/seed.ts`, `src/app/(frontend)/projects/[slug]/page.tsx` (component already works).
+10. **P1-7 Focus management in media dialogs** - `src/components/gallery/Lightbox.tsx` + video modal in `VideoGallery.tsx`: add Tab/Shift+Tab focus trap; store/restore trigger element on close in video modal (currently focus falls to BODY). (Could be P2, grouped here because it affects both lightboxes and keyboard users.)
 
-### P2 — polish / decisions
+### P2 - polish / decisions
 11. **Gallery grid tile height:** `GalleryGrid.tsx` remove `aspect-[4/3]` / `xl:aspect-auto`; use `h-[270px] w-full` at all breakpoints (mobile 350×262.5 → 350×270).
 12. **Gallery filters footprint:** 163px desktop / 295px mobile before grid; consider collapsible filter disclosure on mobile or compact single row; keep URL state/count as Gracewood enhancement.
 13. **Gallery photo count:** 21 photos → add to ≥24 (two full +4/+3 Load More steps) and aim for D'LIFE density (266). D'LIFE `/gallery-images/` 189.
-14. **Projects mobile polish:** thumbs 5-up geometry (done in P0-1), remove inactive opacity-60 (D'LIFE full opacity), overlay bottom 15px + gradient to solid black; tablet breakpoint 769–1023 uses desktop split in D'LIFE but mobile in GW (GW switches at `lg` 1024) — align to `min-[769px]` if desired; D'LIFE card heights 255/305/330/360 vs GW 255/305/330/330 at 1440+.
+14. **Projects mobile polish:** thumbs 5-up geometry (done in P0-1), remove inactive opacity-60 (D'LIFE full opacity), overlay bottom 15px + gradient to solid black; tablet breakpoint 769–1023 uses desktop split in D'LIFE but mobile in GW (GW switches at `lg` 1024) - align to `min-[769px]` if desired; D'LIFE card heights 255/305/330/360 vs GW 255/305/330/330 at 1440+.
 15. **Projects post-card details:** remove `lg:pb-4`; optional pause on focus; project titles are long 2-line names vs D'LIFE short client names (consider client name + city like D'LIFE, with project title as secondary or shorten names).
-16. **Lightbox styling:** background `#1e1e1e/95` + blur vs D'LIFE `rgba(30,30,30,.9)` no blur; D'LIFE shows only close until hover with prev/next on hover; GW always-visible counter/arrows is better a11y — keep with optional alpha 0.90/no blur.
+16. **Lightbox styling:** background `#1e1e1e/95` + blur vs D'LIFE `rgba(30,30,30,.9)` no blur; D'LIFE shows only close until hover with prev/next on hover; GW always-visible counter/arrows is better a11y - keep with optional alpha 0.90/no blur.
 17. **Video polish:** “YouTube” vs D'LIFE “Youtube” (+3px width, 347.8 vs 344.8); keep hover scale/play disc as intentional enhancement or remove for strict parity; decide banner caption vs image-only; reels section is Gracewood-only enhancement (keep).
 18. **Route aliases / unmapped pages:** add redirects for `/gallery-images` → `/gallery#interior-gallery`, `/completed-projects` → `/projects`, `/home-interior-videos` → `/videos` (`next.config.ts` redirects); decide whether `/celebrity-gallery/` is intentionally omitted.
 19. **Category filter:** VideoGallery category chips only render when >1 category; currently 0 rendered. Fine.
-20. **SSR/hydration CLS:** GalleryGrid server-renders 16 items then shrinks to 6 on mobile in `useEffect`; initial HTML contains 16 `<li>` (mitigated by CSS? no) — consider SSR-safe initial count or CSS hiding (`hidden` classes driven by media query) to avoid mobile hydration reflow.
+20. **SSR/hydration CLS:** GalleryGrid server-renders 16 items then shrinks to 6 on mobile in `useEffect`; initial HTML contains 16 `<li>` (mitigated by CSS? no) - consider SSR-safe initial count or CSS hiding (`hidden` classes driven by media query) to avoid mobile hydration reflow.
 
 ---
 
@@ -323,7 +323,7 @@ D'LIFE has no project detail page, so this is judged against D'LIFE-grade media 
 
 ## 12. Evidence index (`/tmp/audit2/gallery-projects-videos/`)
 
-**Screenshots — D'LIFE forced-reveal / normal top**
+**Screenshots - D'LIFE forced-reveal / normal top**
 - `dl-gallery-1440-forced.png`, `dl-gallery-390-forced.png` (hub + 16/6 grid slice, lazy images swapped, AOS forced)
 - `dl-gallery-images-1440-forced.png`, `dl-gallery-images-390-forced.png`
 - `dl-completed-projects-1440-forced.png`, `dl-completed-projects-390-forced.png` (dead Splide state; carousels blank)
@@ -332,7 +332,7 @@ D'LIFE has no project detail page, so this is judged against D'LIFE-grade media 
 - `dl-celebrity-1440-forced.png`, `dl-celebrity-390-forced.png`
 - `*-normal-top.png` for all five D'LIFE URLs at 1440 and 390
 
-**Screenshots — Gracewood**
+**Screenshots - Gracewood**
 - `gw-gallery-1440.png` / `gw-gallery-390.png` (+ `-top` fold captures)
 - `gw-projects-1440.png` / `gw-projects-390.png` / `gw-projects-390-row.png` (duplicate mobile label card evidence)
 - `gw-videos-1440.png` / `gw-videos-390.png`

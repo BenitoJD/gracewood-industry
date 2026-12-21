@@ -20,7 +20,7 @@ export const Authors: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     slugField('name'),
-    { name: 'role', type: 'text', admin: { description: 'e.g. Design Lead, Gracewood Industry' } },
+    { name: 'role', type: 'text', admin: { description: 'e.g. CNC & Production, Gracewood Industry' } },
     { name: 'bio', type: 'textarea' },
     { name: 'avatar', type: 'upload', relationTo: 'media' },
   ],

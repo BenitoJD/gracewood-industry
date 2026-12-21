@@ -79,13 +79,13 @@ jobs:
           npm run seed
           npm run seed:art
 
-      - name: Vitest — unit & integration suites
+      - name: Vitest - unit & integration suites
         run: npm run test:int
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Playwright — end-to-end suite
+      - name: Playwright - end-to-end suite
         run: npm run test:e2e
 
       - name: Upload Playwright report on failure

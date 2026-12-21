@@ -6,33 +6,33 @@ export type DesignStep = {
 
 export const DESIGN_STEPS: DesignStep[] = [
   {
-    label: 'Talk to our Interior Designer & Get an Estimate',
-    lines: ['Talk to our Interior Designer', '& Get an Estimate'],
+    label: 'Send cut list / DXF & job details',
+    lines: ['Send cut list / DXF', '& job details'],
     description:
-      'Share your rooms, budget and timeline with our interior designer. Free consultation at home, at our Nagercoil centre or over WhatsApp, followed by a clear estimate.',
+      'Send your cut list, DXF/DWG or PDF drawings, board thickness, edge-tape details and quantity by WhatsApp or at our counter. We confirm the scope, the material option and the batch before anything is cut.',
   },
   {
-    label: 'Detailed Drawing and Approval',
-    lines: ['Detailed Drawing', 'and Approval'],
+    label: 'File check, nesting & written quote',
+    lines: ['File check, nesting', '& written quote'],
     description:
-      'Site measurement, detailed layouts, 3D views, material selection and a transparent itemised quote. Nothing is cut until you approve.',
+      'We check finished versus cut sizes, edge-band allowances, grain direction and boring patterns, prepare a nesting layout and share a written quote. Nothing is cut until you approve the scope.',
   },
   {
-    label: 'Production at Own Factories',
-    lines: ['Production at', 'Own Factories'],
+    label: 'Press, nest, band & bore in-house',
+    lines: ['Press, nest, band', '& bore in-house'],
     description:
-      'CAD drawings go straight to our own factory for CNC cutting, cold-press lamination, nesting, edge banding and side boring to 0.1 mm precision.',
+      'Cold press lamination, CNC nesting and cutting, edge banding and side boring run on our own machines in Chettikulam to 0.1 mm CNC positioning accuracy.',
   },
   {
-    label: 'Material Delivery & Execution',
-    lines: ['Material Delivery', '& Execution'],
+    label: 'First-piece check, labelling & packing',
+    lines: ['First-piece check,', 'labelling & packing'],
     description:
-      'Factory-finished modules are delivered on schedule and fitted by our trained in-house assembly team, with daily clean-up and alignment checks.',
+      'We run a first-article check against your approved cut list, then label every panel with part name, size and batch and pack them bundle-wise for safe transport.',
   },
   {
-    label: 'On Time Project Hand Over',
-    lines: ['On Time Project', 'Hand Over'],
+    label: 'Pickup at Nagercoil or delivery',
+    lines: ['Pickup at Nagercoil', 'or delivery'],
     description:
-      'Final walkthrough with a signed handover checklist, warranty documents and care guide, plus lifetime service support from the same team.',
+      'Collect your labelled panels from our Chettikulam factory, or we arrange delivery and Porter at actuals across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram.',
   },
 ]

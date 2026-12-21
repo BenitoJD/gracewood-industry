@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, CheckCircle2, Link2, MessageCircle, Minus
 import { useEffect, useMemo, useState } from 'react'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { Button } from '@/components/ui/Button'
-import { cn, calcEmi, formatINR, formatLakh, savingPercent, waLink } from '@/lib/format'
+import { cn, formatINR, waLink } from '@/lib/format'
 
 export type EstimatorItem = {
   name: string
@@ -37,7 +37,6 @@ export type EstimatorPackage = {
 export type EstimatorConfig = {
   bhkOptions: { label: string; factor: number }[]
   cityOptions: { name: string; factor: number }[]
-  emi: { downPaymentPercent?: number | null; annualInterestRate?: number | null; tenureMonths?: number | null }
   disclaimer?: string | null
   whatsappTemplate?: string | null
 }
@@ -53,7 +52,7 @@ type Props = {
   initial?: { pkg?: string; bhk?: number; city?: number; removed?: string; added?: string }
 }
 
-const STEPS = ['Choose package', 'Home & city', 'Customise & review']
+const STEPS = ['Choose workflow', 'Job size & location', 'Fine-tune & review']
 
 export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164, slaMinutes = 5, turnstileSiteKey, initial }: Props) {
   const initialPkg = packages.find((p) => p.slug === initial?.pkg) || packages[0]
@@ -72,7 +71,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
 
   const calc = useMemo(() => {
     if (!pkg) {
-      return { scaledBase: 0, adjustment: 0, total: 0, savings: 0, emi: 0, originalScaled: 0, credits: [] as { key: string; label: string; amount: number }[], additions: [] as { key: string; label: string; amount: number }[] }
+      return { scaledBase: 0, adjustment: 0, total: 0, originalScaled: 0, credits: [] as { key: string; label: string; amount: number }[], additions: [] as { key: string; label: string; amount: number }[] }
     }
     const factor = (bhk?.factor || 1) * (city?.factor || 1)
     const scaledBase = pkg.offerPrice * factor
@@ -99,13 +98,8 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
     })
 
     const total = Math.max(0, Math.round(scaledBase + adjustment))
-    const savings = Math.max(0, Math.round(originalScaled - total))
-    const down = (settings.emi?.downPaymentPercent ?? 20) / 100
-    const rate = settings.emi?.annualInterestRate ?? 12
-    const months = settings.emi?.tenureMonths ?? 36
-    const emi = calcEmi(Math.round(total * (1 - down)), rate, months)
-    return { scaledBase: Math.round(scaledBase), adjustment, total, savings, emi, originalScaled: Math.round(originalScaled), credits, additions }
-  }, [pkg, bhk, city, removed, added, settings.emi])
+    return { scaledBase: Math.round(scaledBase), adjustment, total, originalScaled: Math.round(originalScaled), credits, additions }
+  }, [pkg, bhk, city, removed, added])
 
   useEffect(() => {
     if (step === 2) {
@@ -119,7 +113,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
   if (!pkg) {
     return (
       <div className="rounded-card border border-line bg-card p-8 text-center text-body">
-        Our packages are being updated. Please call <a className="link-underline text-evergreen" href={`tel:${phoneE164}`}>{phone}</a> for a quote.
+        The estimator is temporarily unavailable. Please call <a className="link-underline text-evergreen" href={`tel:${phoneE164}`}>{phone}</a> for a quote.
       </div>
     )
   }
@@ -149,7 +143,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
     }
   }
 
-  const waMessage = (settings.whatsappTemplate || 'Hi Gracewood Industry, I built an estimate: {tier} for a {bhk} home in {city}. Estimated total: {total}.')
+  const waMessage = (settings.whatsappTemplate || 'Hi Gracewood Industry, I built a job-work estimate: {tier} for {bhk} in {city}. Indicative total: {total}. Please confirm the quote.')
     .replace('{tier}', pkg.title)
     .replace('{bhk}', bhk.label)
     .replace('{city}', city.name)
@@ -163,8 +157,6 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
     city: city.name,
     total: calc.total,
     originalTotal: calc.originalScaled,
-    savings: calc.savings,
-    emi: calc.emi,
     removedItems: calc.credits.map((c) => c.label),
     addedItems: calc.additions.map((c) => c.label),
     shareUrl: typeof window !== 'undefined' ? shareUrl() : undefined,
@@ -189,12 +181,13 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
 
         {step === 0 ? (
           <div>
-            <h2 className="font-display text-2xl text-ink md:text-3xl">Which package fits your home?</h2>
-            <p className="mt-2 text-body">Pick a starting point: you can fine-tune every item in the next steps.</p>
-            <div className="mt-6 grid gap-4 md:grid-cols-3" role="radiogroup" aria-label="Choose package">
+            <h2 className="font-display text-2xl text-ink md:text-3xl">Which job-work workflow fits your job?</h2>
+            <p className="mt-2 text-body">
+              Pick a starting point: you can fine-tune the process stages and optional extras in the next steps. Rates are per 8×4 sheet for customer-supplied boards, GST extra.
+            </p>
+            <div className="mt-6 grid gap-4 min-[576px]:grid-cols-2 min-[1200px]:grid-cols-3 min-[576px]:[&>button:nth-child(3)]:col-span-2 min-[576px]:[&>button:nth-child(3)]:mx-auto min-[576px]:[&>button:nth-child(3)]:w-[calc(50%-0.5rem)] min-[1200px]:[&>button:nth-child(3)]:col-span-1 min-[1200px]:[&>button:nth-child(3)]:w-auto" role="radiogroup" aria-label="Choose workflow">
               {packages.map((p) => {
                 const active = p.slug === pkg.slug
-                const save = savingPercent(p.originalPrice, p.offerPrice)
                 return (
                   <button
                     key={p.slug}
@@ -208,18 +201,19 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                     )}
                   >
                     <span className="flex items-center justify-between">
-                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#814882]">{p.eyebrow || p.bhk}</span>
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#1f3d30]">{p.eyebrow || p.bhk}</span>
                       <span className={cn('grid size-5 place-items-center rounded-full border', active ? 'border-evergreen bg-evergreen text-canvas' : 'border-line')}>
                         {active ? <Check className="size-3" aria-hidden="true" /> : null}
                       </span>
                     </span>
                     <span className="mt-1 font-display text-xl text-ink">{p.title}</span>
                     <span className="mt-1 text-xs text-muted">{p.tagline}</span>
-                    <span className="mt-4 flex items-baseline gap-2">
-                      <span className="font-display text-2xl text-evergreen">{formatLakh(p.offerPrice)}</span>
-                      <span className="text-xs text-muted line-through">{formatLakh(p.originalPrice)}</span>
+                    <span className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="text-xs text-muted">From</span>
+                      <span className="font-display text-2xl text-evergreen">{formatINR(p.offerPrice)}</span>
+                      <span className="text-xs text-muted">/sheet</span>
                     </span>
-                    {save ? <span className="mt-1 text-xs font-medium text-evergreen">Save {save}% · {p.bhk}</span> : null}
+                    <span className="mt-1 text-xs font-medium text-evergreen">{p.bhk} · GST extra</span>
                   </button>
                 )
               })}
@@ -234,11 +228,13 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
 
         {step === 1 ? (
           <div>
-            <h2 className="font-display text-2xl text-ink md:text-3xl">Tell us about your home</h2>
-            <p className="mt-2 text-body">Package prices scale with home size and location.</p>
+            <h2 className="font-display text-2xl text-ink md:text-3xl">Tell us about the job</h2>
+            <p className="mt-2 text-body">
+              Rates scale with the job size band and pickup/delivery zone. The sheet count is indicative: we confirm the actual count from your cut list.
+            </p>
 
             <fieldset className="mt-7">
-              <legend className="mb-2 text-sm font-medium text-ink">Home size</legend>
+              <legend className="mb-2 text-sm font-medium text-ink">Job size (8×4 sheets)</legend>
               <div className="flex flex-wrap gap-2">
                 {settings.bhkOptions.map((b, i) => (
                   <button
@@ -258,7 +254,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
             </fieldset>
 
             <fieldset className="mt-7">
-              <legend className="mb-2 text-sm font-medium text-ink">City / town</legend>
+              <legend className="mb-2 text-sm font-medium text-ink">Pickup / delivery zone</legend>
               <div className="flex flex-wrap gap-2">
                 {settings.cityOptions.map((c, i) => (
                   <button
@@ -290,9 +286,9 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
 
         {step === 2 ? (
           <div>
-            <h2 className="font-display text-2xl text-ink md:text-3xl">Build your package</h2>
+            <h2 className="font-display text-2xl text-ink md:text-3xl">Fine-tune the scope</h2>
             <p className="mt-2 text-body">
-              Remove what you don’t need and add optional extras: your estimate updates live. Everything can still be tailored after a site visit.
+              Remove process stages you don’t need and add optional extras: your estimate updates live. Final scope is confirmed after cut-list review.
             </p>
 
             <div className="mt-6 space-y-4">
@@ -325,7 +321,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                               aria-pressed={isRemoved}
                               className={cn(
                                 'inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-semibold transition-colors',
-                                isRemoved ? 'border-evergreen/40 bg-[#f5eaf5] text-evergreen' : 'border-line text-body hover:border-error/40 hover:text-error',
+                                isRemoved ? 'border-evergreen/40 bg-[#efe6d8] text-evergreen' : 'border-line text-body hover:border-error/40 hover:text-error',
                               )}
                             >
                               {isRemoved ? <Plus className="size-3.5" aria-hidden="true" /> : <Minus className="size-3.5" aria-hidden="true" />}
@@ -351,7 +347,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                               aria-pressed={isAdded}
                               className={cn(
                                 'inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 text-xs font-semibold transition-colors',
-                                isAdded ? 'border-evergreen/40 bg-[#f5eaf5] text-evergreen' : 'border-line text-evergreen hover:border-evergreen/40',
+                                isAdded ? 'border-evergreen/40 bg-[#efe6d8] text-evergreen' : 'border-line text-evergreen hover:border-evergreen/40',
                               )}
                             >
                               {isAdded ? <Check className="size-3.5" aria-hidden="true" /> : <Plus className="size-3.5" aria-hidden="true" />}
@@ -385,7 +381,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                 <ArrowLeft className="size-4" aria-hidden="true" /> Back
               </Button>
               <Button variant="outline" onClick={() => setStep(0)}>
-                Change package
+                Change workflow
               </Button>
             </div>
           </div>
@@ -396,7 +392,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
       <aside className="min-w-0 min-[992px]:sticky min-[992px]:top-[76px] min-[992px]:self-start">
         <div className="overflow-hidden rounded-card border border-evergreen/20 bg-evergreen-deep text-canvas shadow-overlay">
           <div className="border-b border-canvas/10 px-6 py-5">
-            <p className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white/70">Your indicative estimate</p>
+            <p className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white/70">Your indicative job-work estimate</p>
             <h3 className="mt-1 font-display text-2xl text-canvas">
               {pkg.title} <span className="text-canvas/60">· {bhk.label}</span>
             </h3>
@@ -408,16 +404,12 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
               <span className="font-display text-3xl leading-none text-canvas min-[576px]:text-4xl" style={{ fontVariantNumeric: 'lining-nums tabular-nums' }}>
                 {formatINR(calc.total)}
               </span>
-              {calc.originalScaled > calc.total ? (
-                <span className="text-sm text-canvas/50 line-through">{formatINR(calc.originalScaled)}</span>
-              ) : null}
             </div>
-            {calc.savings > 0 ? <p className="mt-1.5 text-xs font-medium text-white">You save {formatINR(calc.savings)} on MRP</p> : null}
 
             <dl className="mt-5 space-y-2 border-t border-canvas/10 pt-4 text-sm">
               <div className="flex justify-between gap-3 text-canvas/70">
                 <dt>
-                  {pkg.title} package × {bhk.label} × {city.name}
+                  {pkg.title} × {bhk.label} × {city.name}
                 </dt>
                 <dd className="tabular-nums text-canvas/90">{formatINR(calc.scaledBase)}</dd>
               </div>
@@ -434,16 +426,14 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
                 </div>
               ))}
               {calc.credits.length === 0 && calc.additions.length === 0 ? (
-                <div className="text-xs text-canvas/45">Customise items to see credits and add-ons here.</div>
+                <div className="text-xs text-canvas/45">Customise stages and extras to see credits and add-ons here.</div>
               ) : null}
             </dl>
 
             <div className="mt-4 rounded-control bg-canvas/10 px-4 py-3 text-sm">
-              <p className="font-medium text-canvas">
-                EMI from {formatINR(calc.emi)}/month
-              </p>
+              <p className="font-medium text-canvas">Rate basis</p>
               <p className="mt-0.5 text-xs text-canvas/60">
-                {settings.emi?.downPaymentPercent ?? 20}% down payment · {settings.emi?.annualInterestRate ?? 12}% p.a. · {settings.emi?.tenureMonths ?? 36} months (indicative)
+                {pkg.title} from {formatINR(pkg.offerPrice)}/sheet × {bhk.label} × {city.name} (zone factor {city.factor}×). Indicative for machine work only; GST extra and confirmed after cut-list review.
               </p>
             </div>
           </div>
@@ -465,7 +455,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
               rel="noopener noreferrer"
               className="inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-[8px] bg-whatsapp text-[13px] font-medium text-white"
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> Share on WhatsApp
+              <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp this estimate
             </a>
             <button
               type="button"
@@ -493,7 +483,7 @@ export function Estimator({ packages, settings, whatsappNumber, phone, phoneE164
             defaultBhk={bhk.label}
             snapshot={snapshot}
             title="Get your exact quote"
-            subtitle="We’ll confirm what’s included, arrange a free measurement visit, and send a written quote."
+            subtitle="We’ll review your cut list, confirm the machine stages and material (yours or ours), and send a written quote."
             submitLabel="Get my exact quote"
             slaMinutes={slaMinutes}
             phone={phone}

@@ -4,23 +4,23 @@ import type { PackageDoc } from '@/lib/types'
 import { PriceTag } from './PriceTag'
 
 /**
- * Compact D'LIFE-style offer card: image with centred translucent title plate, bottom panel with
- * OFFER / old price (diagonal strike) / new purple price / uppercase tagline. No badges, no buttons,
- * no bullets, no meta. Used for the desktop top anchor cards on /offers and "other packages" on detail.
+ * Compact job-work package card: image with centred translucent title plate, bottom panel with
+ * FROM rate / per-sheet unit / uppercase tagline. No badges, no buttons, no bullets, no meta.
+ * Used for the desktop top anchor cards on /offers and "other workflows" on detail.
  */
 export function OfferAnchorCard({ pkg, href }: { pkg: PackageDoc; href: string }) {
   return (
     <Link
       href={href}
       className="group relative block bg-white text-center text-black"
-      aria-label={`${pkg.title}: ${pkg.tagline}`}
+      aria-label={`${pkg.title} job-work package: ${pkg.tagline}`}
     >
       {/* D'LIFE shadow sits behind the bottom panel only */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[225px] shadow-[0_3px_25px_rgba(0,0,0,0.1)]"
       />
-      <div className="pack-shine relative z-10 h-[258px] overflow-hidden bg-[#2b172c] min-[576px]:h-[266px] min-[992px]:h-[280px] min-[1441px]:h-[335px] min-[1600px]:h-[355px]">
+      <div className="pack-shine relative z-10 h-[258px] overflow-hidden bg-[#2a1e16] min-[576px]:h-[266px] min-[992px]:h-[280px] min-[1441px]:h-[335px] min-[1600px]:h-[355px]">
         <SmartImage
           media={pkg.heroImage}
           label={pkg.title}
@@ -33,7 +33,7 @@ export function OfferAnchorCard({ pkg, href }: { pkg: PackageDoc; href: string }
               {pkg.eyebrow}
             </span>
           ) : null}
-          <span className="py-1 text-[23px] font-black leading-[normal] text-[#814882] min-[576px]:text-[24px] min-[992px]:text-[35px]">
+          <span className="py-1 text-[23px] font-black leading-[normal] text-[#1f3d30] min-[576px]:text-[24px] min-[992px]:text-[35px]">
             {pkg.title}
           </span>
         </div>

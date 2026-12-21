@@ -1,4 +1,4 @@
-# 08 · Testimonials, Referrals & Legal Pages — UI/UX Parity Audit
+# 08 · Testimonials, Referrals & Legal Pages - UI/UX Parity Audit
 
 **Date:** 19 Dec 2026 · **Mode:** Analysis only (no application source modified; only this report written)
 **Reference:** D'LIFE Interiors (`https://dlifeinteriors.com`) → Gracewood Industry (`http://localhost:3000`)
@@ -21,7 +21,7 @@ Measurements were captured with Playwright at **1440×900** and **390×844** (bo
 
 ---
 
-## 0. Executive summary — highest-impact gaps
+## 0. Executive summary - highest-impact gaps
 
 1. **Inner banner system is one-size-fits-all in Gracewood.** D'LIFE has 4 distinct page-open patterns: photo banner + 2-line oversized caption (`/testimonials/`, `/sitemap/`), photo banner with **no caption** (`/privacy-policy/`), **no banner** with solid white header + grey `#f8f8f8` body (`/testimonials/client/...`, `/thank-you/`), and a standalone campaign landing page with its own hero/nav/footer (`/platinum-membership/`). Our `PageHero` is used on every scoped page (incl. detail and privacy) and always adds breadcrumbs + eyebrow + description + children. Heights drift from 503→552 px desktop and are 600 px on all mobile pages because content grows the hero; D'LIFE is fixed at 503 px (1440) / 679 px (390) driven by art-directed 1920×670 / 428×745 images.
 2. **`/testimonials` is missing D'LIFE's video-testimonial showcase entirely** (centred 34 px H1 + review count + 3-video Splide carousel + 3-thumbnail strip + "View More Videos" link) and has no hairline "Customer Testimonials" heading.
@@ -45,7 +45,7 @@ Measurements were captured with Playwright at **1440×900** and **390×844** (bo
 | **A. Photo banner + caption** | `/testimonials/`, `/sitemap/` | `section#InnerBanner { height:auto; position:relative }`; `<picture>`: desktop source `media="(min-width:468px)"` (1920×670), mobile fallback (428×745) → rendered **1440×503 px** / **390×679 px**; `img { width/height:100%; object-fit:cover }`. No CSS overlay; `.caption` absolute inset, `display:flex; align-items:flex-end`, transform `translateY(-70px)` at 992–1440, `-125px` ≥1441, `-40px` 768–991, `-25px` 576–767, `-5%` 468–575, `-45%` <468. Inside `.container` (20 px padding mobile, 60 px ≥768, 100 px ≥1441). Title: **26/32 px mobile**, 20/26 at 468–767, 29/36 at 768–991, 46/52 at 992–1199, **52/56 at 1200–1440**, 60/75 ≥1441; `font-weight:500`, white, `text-shadow:0 1px 3px rgba(0,0,0,.5)`. First line `<strong>` weight 500 + `border-bottom:2px solid #fff`; second line `<span>` block width 100%, weight 300. Header is transparent over the banner (`#Header` 101 px desktop). Caption measured at 1440: title box y=321, h=112 (bottom 433 → 70 px above banner bottom). |
 | **B. Photo banner, no caption** | `/privacy-policy/` | Same `#InnerBanner` img/picture sizing (503 px / 679 px) with **no `.caption` element at all**. Content starts immediately after. |
 | **C. No banner + white header + grey body** | `/testimonials/client/honey-rose/`, `/thank-you/` | `body.whiteHeader` (solid white header). Wrapper `.testimonialPage.noBanner` / `.thankyouPage.DetailPage`: `background:#f8f8f8; margin-top:141px` (1200–1440; 124 px ≥992, 95 px ≥576, 84 px mobile, 143 px ≥1441). No inner banner, no breadcrumbs, no page hero. |
-| **D. Campaign landing page** | `/platinum-membership/`, `/silver-envoy/` | No site nav at all — hero `<header class="hero-section">` with logo top-left, own sections, own compact dark footer (`#212121`, 127 px). See §4. |
+| **D. Campaign landing page** | `/platinum-membership/`, `/silver-envoy/` | No site nav at all - hero `<header class="hero-section">` with logo top-left, own sections, own compact dark footer (`#212121`, 127 px). See §4. |
 
 Container baseline for standard D'LIFE pages: `.container { width:100%; max-width:100%; margin:auto; padding:0 20px }`, `≥768: 0 60px`, `≥1441: 0 100px`. At 1440 content is **x=60 → width 1320 px** (identical effective width to our `.container-page` at 1440: max-w 1380, gutter 30 → content 60→1380, 1320 px).
 
@@ -74,7 +74,7 @@ Measured heights:
 
 Type at 1440: H1 52/57.2, weight 500 (match); eyebrow 12 px `letter-spacing:2.64px`; description 16/26 white/85. Mobile H1 30/34.2 vs D'LIFE 26/32. Unlike D'LIFE, no 60 px step at ≥1441, no `<picture>` art direction, no fixed banner height.
 
-**Internal consistency (`/estimate`, `/style-quiz`):** both use `PageHero` identically (eyebrow, title with `em`, description, breadcrumb, optional children chips on `/style-quiz` and `/estimate`), so hero styling is internally consistent across the site — but every scoped page inherits the same structural divergences from D'LIFE. Any `PageHero` variant work fixes all of them at once.
+**Internal consistency (`/estimate`, `/style-quiz`):** both use `PageHero` identically (eyebrow, title with `em`, description, breadcrumb, optional children chips on `/style-quiz` and `/estimate`), so hero styling is internally consistent across the site - but every scoped page inherits the same structural divergences from D'LIFE. Any `PageHero` variant work fixes all of them at once.
 
 ### 1.3 Gaps & target spec for `PageHero`
 
@@ -95,12 +95,12 @@ Type at 1440: H1 52/57.2, weight 500 (match); eyebrow 12 px `letter-spacing:2.64
 
 ### 2.1 D'LIFE section-by-section (measured 1440 / 390)
 
-#### A. `#InnerBanner` — 503 px / 679 px, caption
+#### A. `#InnerBanner` - 503 px / 679 px, caption
 - Caption: **"Your Experience Means the World to Us"** (`<strong>`, 2 px underline) / **"Working Towards Client's Happiness"** (`<span>`, light 300).
 - Desktop image 1920×670; mobile 428×745 (`media="(min-width:468px)"`).
 - Header transparent overlay 101 px; fixed glass rail + purple "Free Estimate" pill on right are site chrome.
 
-#### B. `#testimonialSlideSec` — video testimonial showcase
+#### B. `#testimonialSlideSec` - video testimonial showcase
 - Section: `padding:60px 0` at 992–1440 (`44px 0` mobile, `75px 0` ≥1441); white background; `slideSec { max-width:1400px; margin:auto }` inside 1320 px container.
 - Heading (`.HeadingSec.cntr`): `<h1><span>14000+ SATISFIED CUSTOMERS |</span> D'LIFE Interiors Reviews</h1>` + `.count "( As per November 2025)"`.
   - H1: **34/38 px, weight 400** at 1440 (22/28 weight 700 mobile; 40/45 ≥1441); centred; black; `margin-bottom:12px` desktop (5 px mobile). Inner `<span>` weight 700 desktop.
@@ -110,11 +110,11 @@ Type at 1440: H1 52/57.2, weight 500 (match); eyebrow 12 px `letter-spacing:2.64
 - "View More Videos" link `.viewBtn`: centred flex, `font-size:18px` desktop (15 px mobile), purple `#814882`, `margin-top:44px` desktop (22 px mobile), 16 px right padding before arrow SVG (rotated 270°, width 10–12 px), hover → yellow `#fcc524`; links to video gallery page.
 - Measured box: section y=503 h=975; carousel 1320×480; thumbs 1334×200 at y=1160; link y=1397.
 
-#### C. `#Testimonials.Testimonial-details` — customer reviews
+#### C. `#Testimonials.Testimonial-details` - customer reviews
 - Section: `padding:0 0 80px` at 992–1440 (30 px mobile, 55 @576, 105 ≥1441), `#Testimonials` y=1478.
-- Heading `.HeadingSec.cntr.linez`: `<h3>Customer <span>Testimonials</span></h3>` — H3 **34/38 px**, weight **300**, `<span>` weight **500**, black, white background, `padding:0 18px`, `margin:0 auto 40px`, sitting on a **1 px `#ddd` horizontal rule** (`::before` at top:50%) that spans the viewport. Mobile ≤992: line hidden, heading 22/28, weight 500, margin-bottom 16 px, `padding:0 12px`.
+- Heading `.HeadingSec.cntr.linez`: `<h3>Customer <span>Testimonials</span></h3>` - H3 **34/38 px**, weight **300**, `<span>` weight **500**, black, white background, `padding:0 18px`, `margin:0 auto 40px`, sitting on a **1 px `#ddd` horizontal rule** (`::before` at top:50%) that spans the viewport. Mobile ≤992: line hidden, heading 22/28, weight 500, margin-bottom 16 px, `padding:0 12px`.
 - Grid `.testimonialListing`: flex wrap, margins -8 px, item `padding:8px`, item width **50% at ≥1200** / 100% below (6 px padding mobile). 85 reviews in source, 5-star `jquery-star-rating` icons 14 px, yellow `#FFC107`.
-- **Load More UX (inline JS):** initially shows **8 cards desktop / 4 mobile** (`slice(0, matchMedia('(min-width:992px)').matches ? 8 : 4).show()`); each "Load More" click reveals **+2** with jQuery `fadeIn('slow')`; button fades out when exhausted. Button `.loadBtn`: centred block, transparent bg, purple `#814882`, **18 px** desktop (15 mobile, 16 @992, 20 ≥1441), `margin-top:55px` desktop (45 @992, 25 mobile), label + chevron-down SVG (13×8 px), hover → text `#fcc524` + icon. (Observed: jQuery late-load leaves the listing blank until interaction on slow/headless loads — do not copy the fragility; implement progressive enhancement/server-rendered batch.)
+- **Load More UX (inline JS):** initially shows **8 cards desktop / 4 mobile** (`slice(0, matchMedia('(min-width:992px)').matches ? 8 : 4).show()`); each "Load More" click reveals **+2** with jQuery `fadeIn('slow')`; button fades out when exhausted. Button `.loadBtn`: centred block, transparent bg, purple `#814882`, **18 px** desktop (15 mobile, 16 @992, 20 ≥1441), `margin-top:55px` desktop (45 @992, 25 mobile), label + chevron-down SVG (13×8 px), hover → text `#fcc524` + icon. (Observed: jQuery late-load leaves the listing blank until interaction on slow/headless loads - do not copy the fragility; implement progressive enhancement/server-rendered batch.)
 - **Card `.testimonialBx`** (measured first card at 1440: **652×317 px**; at 390: **350×458 px**):
   - Box: white, `border-radius:0`, no border, `box-shadow:0 2px 6px rgba(0,0,0,.16)`, flex wrap, `align-items:center`; padding **32px 22px 35px** at 1200–1440, `32px 40px 35px 45px` @992, `35px 40px 35px 45px` ≥1441, `28px 45px 35px 40px` @576, **25px 30px 35px** mobile.
   - Left `.lftSec`: `.avatar` circle **130×130 px** at 1200–1440 (150 px @992, 112 px mobile, 134 @576, 178 ≥1441), white bg, `padding:6px`, `box-shadow:0 3px 20px rgba(0,0,0,.1)`, `border-radius:50%`, image cover. Purple quote badge `::before` circle at bottom-right: 32×32 px (34 px @576, 40 px ≥1441) bg `#814882`, white quote glyph 16–20 px. Mobile: avatar centred (`margin:auto; margin-bottom:20px`).
@@ -142,7 +142,7 @@ File: `src/app/(frontend)/testimonials/page.tsx`; card `src/components/cards/Car
 - **CtaBand** (`#callback`): purple `#814882` section 1440×561 (mobile 1063), eyebrow + display uppercase title + 3 check bullets + tel/WhatsApp buttons + `LeadForm` card "Request a callback". No D'LIFE equivalent on this page.
 - Total scroll height 2400 px at 1440 (D'LIFE 2736).
 
-### 2.3 Gap list — `/testimonials`
+### 2.3 Gap list - `/testimonials`
 
 | # | Gap | D'LIFE | Gracewood now | Fix target |
 |---|---|---|---|---|
@@ -163,7 +163,7 @@ File: `src/app/(frontend)/testimonials/page.tsx`; card `src/components/cards/Car
 
 - `body.whiteHeader`; wrapper `.testimonialPage.noBanner` at y=141, width 1440, height 573, `background:#f8f8f8`, `margin-top:141px` (84 px mobile, 95 @576, 124 @992, 143 ≥1441).
 - `section#Testimonials`: `padding:65px 0 130px` desktop (35 0 55 mobile); no breadcrumbs, no hero.
-- Heading `.HeadingSec.cntr`: `<h1>CUSTOMER <span>TESTIMONIALS</span></h1>` — y=306 h=38, **34/38 px**, "CUSTOMER" weight **300**, "TESTIMONIALS" weight **500**, centred, black; margin-bottom 55 px desktop (16 px mobile, 32 ≤992). Mobile: 22/28 weight 500.
+- Heading `.HeadingSec.cntr`: `<h1>CUSTOMER <span>TESTIMONIALS</span></h1>` - y=306 h=38, **34/38 px**, "CUSTOMER" weight **300**, "TESTIMONIALS" weight **500**, centred, black; margin-bottom 55 px desktop (16 px mobile, 32 ≤992). Mobile: 22/28 weight 500.
 - Single card `.testimonialBx` in `.testimonialListing` (item width 100%, padding 8 px): **1320×285 px** at 1440 (x=60, y=399), white, `box-shadow:0 2px 6px rgba(0,0,0,.16)`, square, flex row, padding **32px 60px 35px 45px** desktop (28 45 35 40 @576, 25 30 35 mobile).
   - Avatar `.avatar`: **152×152 px** white circle, padding 6 px, shadow `0 3px 20px rgba(0,0,0,.1)`, image cover, 40 px quote badge (34 px @576) at bottom-right. Mobile 112 px centred.
   - Right `.ritSec`: `calc(100% - 150px)` at ≥992, `padding-left:40px`; name row `.dflx` border-bottom `#e2e2e2` pb 20 mb 20 (in detail computed name line-height 33.6, h=34, box h=55): name `<h3>` 20 px weight 500 purple `#814882`; stars right.
@@ -181,14 +181,14 @@ File: `src/app/(frontend)/testimonials/[slug]/page.tsx`.
   - "The home behind this review": eyebrow + project card 940×238 (260 px image, title 24 px, buttons).
   - "All client stories" back link.
   - Sticky aside 340 px: sand estimate card (300 px height) + "More client stories" list (221 px).
-  - "More stories" section `bg-sand py-16`: heading + 3-col grid of compact cards (424×289) — note compact cards are `link={false}` so no read link; total 517 px.
+  - "More stories" section `bg-sand py-16`: heading + 3-col grid of compact cards (424×289) - note compact cards are `link={false}` so no read link; total 517 px.
   - CtaBand 561 px (mobile 1063). Total scroll height 3144 px (mobile: hero 600 + section 1947 + more 846 + CtaBand 1063).
 
-### 3.3 Gaps & fixes — detail page
+### 3.3 Gaps & fixes - detail page
 
 | # | Gap | Target |
 |---|---|---|
-| D1 | Full photo hero + author-name H1; D'LIFE detail has **no banner** and a white solid header | Remove `PageHero` from `testimonials/[slug]/page.tsx`; render `<main>` flow with `bg-[#f8f8f8] pt-[var(--header-h)]` (header is already solid white when no hero — verify `HeaderClient` route logic marks `/testimonials/` subroutes and `/referrals` etc. as white-header pages). Use a plain centred page heading above the card. |
+| D1 | Full photo hero + author-name H1; D'LIFE detail has **no banner** and a white solid header | Remove `PageHero` from `testimonials/[slug]/page.tsx`; render `<main>` flow with `bg-[#f8f8f8] pt-[var(--header-h)]` (header is already solid white when no hero - verify `HeaderClient` route logic marks `/testimonials/` subroutes and `/referrals` etc. as white-header pages). Use a plain centred page heading above the card. |
 | D2 | Missing "CUSTOMER TESTIMONIALS" split-weight heading | Add `<h1 class="text-center text-[22px] leading-[28px] font-medium lg:text-[34px] lg:leading-[38px] lg:font-light">CUSTOMER <span class="lg:font-medium">TESTIMONIALS</span></h1>` with `mb-4 lg:mb-[55px]`; keep customer name as the card name (or small eyebrow above quote if needed for SEO; set `<title>` unchanged). |
 | D3 | Card is display-quote heavy vs D'LIFE horizontal review card | Restructure top to single full-width card (max 1320) `bg-white shadow-[0_2px_6px_rgba(0,0,0,0.16)] flex flex-wrap items-center p-[25px_30px_35px] md:p-[32px_60px_35px_45px]`; avatar left `size-[130px] xl:size-[152px]` white ring + quote badge; right column flex-1 `lg:pl-10`; name row `flex justify-between border-b border-[#e2e2e2] pb-5 mb-5`: name `text-[20px] font-medium text-evergreen` + `Stars` right; quote `text-[15px] leading-[22px] md:text-[16px] md:leading-[26px] text-[#505050] md:text-justify`; footer source `text-[16px] text-[#afafaf]` with purple span. Drop the 220 px photo split/initials gradient; use client photo inside the avatar (130/152 px). |
 | D4 | Section spacing/background | Wrapper `bg-[#f8f8f8]`; section `pt-9 pb-[55px] md:pt-[65px] md:pb-[130px]`; no 64 px `py` white section around card. |
@@ -198,7 +198,7 @@ File: `src/app/(frontend)/testimonials/[slug]/page.tsx`.
 
 ## 4. D'LIFE `/platinum-membership/` (and `/silver-envoy/`) vs our `/referrals`
 
-### 4.1 D'LIFE `/platinum-membership/` — standalone campaign template
+### 4.1 D'LIFE `/platinum-membership/` - standalone campaign template
 
 **Page-level:** `<body>` has no theme wrapper; children = `header.hero-section#hero`, `main#main-content`, `footer.site-footer`, no site nav, no fixed rail, no contact modals, no forms. Total height 4092 px at 1440.
 
@@ -208,47 +208,47 @@ Container: `--container-max-width: 971px` at 1200–1550 (95% at 991–1199, 808
 
 **Buttons:** `.btn` pill `border-radius:9999px`, SF UI Display 600, `padding:.85rem 2.35rem` (`13.6px 37.6px`) at ≥768, `font-size:.9375rem` (15 px), `letter-spacing:.03em`; primary gold `#ffb914` text `#171717`, hover `#e5a40f`; focus-visible ring `0 0 0 3px rgba(255,185,20,.5)`; active `scale(.98)`.
 
-**Section 1 — Hero (`header.hero-section`, 100vh = 900 px at 1440×900, 844 px at 390×844):**
+**Section 1 - Hero (`header.hero-section`, 100vh = 900 px at 1440×900, 844 px at 390×844):**
 - Background full-bleed dark artwork: desktop `BannerDsk.jpg` (2268×1675), mobile `BannerMob.jpg` (585×1131) swapped at 576 px; `img object-fit:cover`, `bg #151515`.
 - Logo inside hero (not a nav): link absolute `left:0` at ≥992, `top:113px` at 1200–1550 (85 px mobile, 100 @768, 133 ≥1551); logo width `277px` at 1200–1550 (`141px` mobile, 200 @768, 349 ≥1551). Links to `#hero`.
 - Content wrapper `.hero-content-section`: full height flex, `align-items:flex-end`, `padding-bottom:134px` at 1200–1550 (`70px` mobile, 100 @768, 168 ≥1551).
-- H1 `.hero-section__heading`: "PLATINUM MEMBERSHIP" — **Cormorant Garamond 400**, `font-size:92px` at 1200–1550 (`49px` mobile, 55 @768, 72 @992, 117 ≥1551), `line-height:1.05`, `margin-bottom:15px`, max-width 580 px; **gradient text** `linear-gradient(96deg,#fff 41.37%,#999 99.07%)` with `background-clip:text` and transparent fill. Measured 580×193 at x=235 y=432.
+- H1 `.hero-section__heading`: "PLATINUM MEMBERSHIP" - **Cormorant Garamond 400**, `font-size:92px` at 1200–1550 (`49px` mobile, 55 @768, 72 @992, 117 ≥1551), `line-height:1.05`, `margin-bottom:15px`, max-width 580 px; **gradient text** `linear-gradient(96deg,#fff 41.37%,#999 99.07%)` with `background-clip:text` and transparent fill. Measured 580×193 at x=235 y=432.
 - Lead `.hero-section__lead`: **27px / 1.5 (40.5 px), weight 300**, white, `margin-bottom:.25rem`; `"Know someone planning their interiors? <strong>Refer them to D’LIFE and earn up to ₹25,000 when their project is confirmed.</strong>"`; measured 580×122.
 
-**Section 2 — Why Refer (white):**
+**Section 2 - Why Refer (white):**
 - `.why-refer`: `background:#fff; padding:87px 0 0` at 1200–1550 (54 px mobile, 60 @992, 112 ≥1551); h=512.
 - `.why-refer__grid`: column centred/text-centre below 992; row `gap:87px; align-items:center; text-align:left` ≥992 (gap 60 @992, 110 ≥1551).
-- Visual first (order 1 at ≥992), `width:45%; max-width:480px` (419×425 rendered) — platinum plaque on black pedestal art.
+- Visual first (order 1 at ≥992), `width:45%; max-width:480px` (419×425 rendered) - platinum plaque on black pedestal art.
 - Content second: `width:50%; max-width:580px`; H2 `.why-refer__heading` **45px, weight 600, line-height 1.5 (67.5), letter-spacing -1.7px**, black, `margin-bottom:15px`; paragraphs **22px/1.3 (28.6), `#525252`**, `margin-bottom:10px`, `strong` 600. Text: "Recommend a Name You Know and Trust through **PLATINUM MEMBERSHIP** referral programme." / "Your recommendation could be the start of their new home journey."
 
-**Section 3 — How It Works (`#f6f6f6`):**
+**Section 3 - How It Works (`#f6f6f6`):**
 - `.how-it-works`: `background:#f6f6f6; padding:86px 0 60px` at 1200–1550 (54 0 35 mobile, 60 0 45 @768, 108 0 76 ≥1551); h=996. AOS fade-up on header, each step, action.
 - Header: H2 **45/1.5, 600, -1.7px**, `margin-bottom:15px`; intro `<p>` **20px/1.2, `#666`, max-width 746px** (`margin-bottom` header 23 px).
 - Steps `.how-it-works__steps`: flex column, margin-bottom 33 px; each `.step-item` `display:flex; padding:29px 0; border-bottom:1px solid #aaa` (row at ≥768; last-child no border; 25 px 0 mobile, 33 ≥1551). Number `.step-item__number`: **37px, weight 300, line-height 1**, black, `width:35%; text-align:center` (30 px mobile block above content; 47 ≥1551). Content `.step-item__content { flex:1 }`: title H3 **24px, weight 600, `#212121`, `margin-bottom:9px`** (16 mobile, 20 @768, 30 ≥1551); desc **20px/1.2, `#525252`, max-width 650px** (14 mobile, 16 @768, 18 @992, 25 ≥1551; `<br>` after first line in step 01). Steps: `01 REFER`, `02 CONNECT`, `03 CONFIRM`, `04 REWARD`.
-- Action centred: gold pill button **"MAKE A REFERRAL"** — measured 217×56, 20 px/600, padding 5 px 30 px, radius 9999, letter-spacing -1.03 px, bg `#ffb914`; href `#referral-cta` (no form in DOM).
+- Action centred: gold pill button **"MAKE A REFERRAL"** - measured 217×56, 20 px/600, padding 5 px 30 px, radius 9999, letter-spacing -1.03 px, bg `#ffb914`; href `#referral-cta` (no form in DOM).
 
-**Section 4 — Disclaimer strip (`aside.eligibility-disclaimer`):**
+**Section 4 - Disclaimer strip (`aside.eligibility-disclaimer`):**
 - Full-bleed `background:#d9d9d9; padding:33px 0; text-align:center` (41 px ≥1551); h=114.
-- Text: *"*Clients who share a minimum of three leads can register as Silver Envoy Partners and become eligible for a 3% benefit from the fourth lead onwards."* — **italic, 19px/1.26 (23.9), `#525252`, weight 400, max-width 826px**, centred (14 px mobile, 17 @768, 24 ≥1551).
+- Text: *"*Clients who share a minimum of three leads can register as Silver Envoy Partners and become eligible for a 3% benefit from the fourth lead onwards."* - **italic, 19px/1.26 (23.9), `#525252`, weight 400, max-width 826px**, centred (14 px mobile, 17 @768, 24 ≥1551).
 
-**Section 5 — Referral CTA card (`#referral-cta`, white section):**
+**Section 5 - Referral CTA card (`#referral-cta`, white section):**
 - `.referral-cta`: `padding:78px 0` at 1200–1570 (36 0 45 mobile, 55 0 @768, 100 0 ≥1551); h=736.
 - `.referral-cta__card`: **971×580 px** within 971 container; **`border-radius:28px`** (20 px mobile), `overflow:hidden`, white text; desktop `flex row justify-between; min-height:580px; background:linear-gradient(90deg,#242426 0%,#2d2d30 35%,#464447 70%,#4b494c 100%)` (mobile: `linear-gradient(180deg,#353537 0%,#292929 45%,#1f1f21 100%)`, column, padding 2.5rem 1.5rem 0 / 3rem 2.25rem 0 @576).
-- Left content 50%, padding `56px 0 56px 56px`, flex centre: H2 3 stacked lines `KNOW SOMEONE / PLANNING THEIR / INTERIORS?` — **45px/1.15, 600, -1.7px**, white, mb 24; desc **18px/1.24, `#dadada`, max-width 520px, mb 24**; gold pill **"REFER NOW"** 162×50 (`15px/600`, `padding:13.6px 37.6px`, radius 9999, `#ffb914`/`#171717`, hover `#e5a40f`); contact label 18px/1.35 white mb 5: "Or call us on `<a>+91 949 508 7777</a>`" with `tel:` link (hover gold + underline), sub `rgba(255,255,255,.75)`: "to share a referral or check your referral status."
+- Left content 50%, padding `56px 0 56px 56px`, flex centre: H2 3 stacked lines `KNOW SOMEONE / PLANNING THEIR / INTERIORS?` - **45px/1.15, 600, -1.7px**, white, mb 24; desc **18px/1.24, `#dadada`, max-width 520px, mb 24**; gold pill **"REFER NOW"** 162×50 (`15px/600`, `padding:13.6px 37.6px`, radius 9999, `#ffb914`/`#171717`, hover `#e5a40f`); contact label 18px/1.35 white mb 5: "Or call us on `<a>+91 949 508 7777</a>`" with `tel:` link (hover gold + underline), sub `rgba(255,255,255,.75)`: "to share a referral or check your referral status."
 - Right visual 50%: flex align-end justify-centre, artwork image `max-width:672px; object-position:bottom right`; `::after` radial glow 446×446 `radial-gradient(50% 50% at 50% 50%,#494949 0%,rgba(175,175,175,0) 100%)` blur 88 px; mobile `height:243px`.
 
-**Section 6 — FAQs (`#faqs`, `#fefefe`):**
+**Section 6 - FAQs (`#faqs`, `#fefefe`):**
 - `.faq-section`: `padding:71px 0` (30 px mobile, 60 @768, 89 ≥1551); h=707.
 - Grid: flex row `align-items:center; justify-content:space-between; gap:5rem` ≥992 (column gap 2.5rem below); intro col `width:40%` (388 px), accordion `width:60%; flex:1` (503 px).
-- Intro: H2 3 lines "Platinum / Membership / Refer & Earn FAQs" — **45px/1.11, weight 400, `#212121`, mb 16** (36 px mobile, 56 ≥1551); desc **17px/1.35, `#525252`, max-width 435px** (14 mobile, 22 ≥1551).
+- Intro: H2 3 lines "Platinum / Membership / Refer & Earn FAQs" - **45px/1.11, weight 400, `#212121`, mb 16** (36 px mobile, 56 ≥1551); desc **17px/1.35, `#525252`, max-width 435px** (14 mobile, 22 ≥1551).
 - Accordion: `border-top:1px solid #aaa`; `.faq-item` `border-bottom:1px solid #aaa; overflow:hidden`. Trigger full-width flex between, gap 1rem, `padding:29px 0 11px` desktop (24px 0 mobile), text-left; question **20px/1.12, weight 500, `#525252`** (16 mobile, 25 ≥1551), hover `#000`; arrow icon-wrap 36×36 rotates 180° when `.is-expanded` (27 px icon desktop). Answer body `max-height` transition .3s cubic-bezier(.4,0,.2,1), inner `padding-bottom:25px`, answer text **17px/1.24, `#525252`, max-width 650px** (12 mobile, 15 @768, 22 ≥1551). First item open by default (`faq-item is-expanded`). 4 Q&As about participation, unlimited referrals, no end date, payout on project completion.
 - Note: both CTA anchors point to `#referral-cta`; no modal/form exists in the page DOM. Treat CTA destination as a gap to *improve* with a real LeadForm/modal or WhatsApp prefilled message.
 
-**Section 7 — Compact footer:** `.site-footer` `background:#212121; padding:35px 0 43px` (34 0 39 mobile, 44 0 54 ≥1551); h=127; 3-zone flex row ≥992 — D'LIFE logo 146 px left, copyright 14 px centre (`Copyright © 2026 DLIFE Interiors. All Rights Reserved.`), 7 round social icons 26 px right; mobile column centred, brand logo hidden. Total page 4092 px.
+**Section 7 - Compact footer:** `.site-footer` `background:#212121; padding:35px 0 43px` (34 0 39 mobile, 44 0 54 ≥1551); h=127; 3-zone flex row ≥992 - D'LIFE logo 146 px left, copyright 14 px centre (`Copyright © 2026 DLIFE Interiors. All Rights Reserved.`), 7 round social icons 26 px right; mobile column centred, brand logo hidden. Total page 4092 px.
 
-### 4.2 D'LIFE `/silver-envoy/` (partner/ambassador track) — relevant summary
+### 4.2 D'LIFE `/silver-envoy/` (partner/ambassador track) - relevant summary
 
-Separate standalone landing template (same idea, bootstrap 5 variant): hero 900 px `background:#18365d`, title "D'LIFE INTRODUCES THE SILVER ENVOY PROGRAMME" 83.2 px "SF UI Display Bold" white, "Apply Now" CTA + floating Apply Now/call buttons. Sections: `Join the Silver Envoy Programme` (38 px centered Westack heading, intro copy on partnership for professionals), `Silver Envoy Process` (4-step process with connecting visual: Contact Submission → Lead Verification → …), `Benefits for Silver Envoy` (5 service cards, e.g. 3% referral reward), `How to Share a Lead` (copy + contact form with name/phone/email etc., phone numbers 94950 87777 / 86069 62138), `Terms and Conditions` disclaimer, `FAQ` accordion (6 items), plus footer. Total ~4638 px at 1440; includes a real lead form (2 instances — inline + modal `#envoyModal`). If Gracewood wants parity for architect/builder partners, split `/referrals` (client refer & earn, Platinum-style) and a partner/Silver-Envoy-style track (either a section with steps+benefits+form or `/partners` route).
+Separate standalone landing template (same idea, bootstrap 5 variant): hero 900 px `background:#18365d`, title "D'LIFE INTRODUCES THE SILVER ENVOY PROGRAMME" 83.2 px "SF UI Display Bold" white, "Apply Now" CTA + floating Apply Now/call buttons. Sections: `Join the Silver Envoy Programme` (38 px centered Westack heading, intro copy on partnership for professionals), `Silver Envoy Process` (4-step process with connecting visual: Contact Submission → Lead Verification → …), `Benefits for Silver Envoy` (5 service cards, e.g. 3% referral reward), `How to Share a Lead` (copy + contact form with name/phone/email etc., phone numbers 94950 87777 / 86069 62138), `Terms and Conditions` disclaimer, `FAQ` accordion (6 items), plus footer. Total ~4638 px at 1440; includes a real lead form (2 instances - inline + modal `#envoyModal`). If Gracewood wants parity for architect/builder partners, split `/referrals` (client refer & earn, Platinum-style) and a partner/Silver-Envoy-style track (either a section with steps+benefits+form or `/partners` route).
 
 ### 4.3 Gracewood `/referrals` today
 
@@ -259,9 +259,9 @@ File: `src/app/(frontend)/referrals/page.tsx` (20 lines) → `<CmsPage slug="ref
 - Purple CtaBand 1440×561 (mobile 1063) with `LeadForm` callback + tel/WhatsApp buttons.
 - Total 3228 px at 1440 (mobile 4987? scroll 390: hero 600 + section 2501 + CtaBand 1063).
 
-### 4.4 Gap list & fix plan — `/referrals`
+### 4.4 Gap list & fix plan - `/referrals`
 
-**Priority P0 (template):** Replace the generic `CmsPage` on `/referrals` with a dedicated landing template composed in `src/app/(frontend)/referrals/page.tsx` + new section components (e.g. `src/components/referrals/*` or co-located). Keep header nav/footer (Gracewood site) unless a campaign header is explicitly wanted — D'LIFE hides nav, but our header is part of brand consistency; can render slim/logo-only variant if approved. Target specs:
+**Priority P0 (template):** Replace the generic `CmsPage` on `/referrals` with a dedicated landing template composed in `src/app/(frontend)/referrals/page.tsx` + new section components (e.g. `src/components/referrals/*` or co-located). Keep header nav/footer (Gracewood site) unless a campaign header is explicitly wanted - D'LIFE hides nav, but our header is part of brand consistency; can render slim/logo-only variant if approved. Target specs:
 
 | Section | Target implementation (Tailwind) | Notes / content mapping |
 |---|---|---|
@@ -282,11 +282,11 @@ Also: use `Reveal` (`src/components/ui/Reveal.tsx`) with fade-up 0.7 s/100 px on
 
 ### 5.1 D'LIFE `/privacy-policy/` (measured)
 
-- **Banner:** `#InnerBanner` 1440×503 (390×679) — image only, **no caption / no title**, desktop `privacy-banner.jpg` (1920×670), mobile `privacy-mobile-banner.jpg` (428×745). Header transparent overlay; content begins at y=503.
+- **Banner:** `#InnerBanner` 1440×503 (390×679) - image only, **no caption / no title**, desktop `privacy-banner.jpg` (1920×670), mobile `privacy-mobile-banner.jpg` (428×745). Header transparent overlay; content begins at y=503.
 - **Content section** `#privacyPolicy`: container padding `0 60px` desktop (20 mobile, 100 ≥1441) → **content 1320 px wide at 1440** (not a narrow blog column). `.privacyContents { padding:46px 0 80px }` desktop (35 0 50 mobile, 40 0 64 @576, 52 0 98 ≥1441).
 - **Typography (measured 1440):**
   - `p`: **16px / 26px**, color `#000` (computed rgb(0,0,0)), **text-align: justify**, `margin-bottom:35px` (25 mobile). Mobile measured 15/22 with 25 mb.
-  - `h2–h6`: uniform **24px, weight 500, color #000**, `padding:10px 0 22px` desktop (`10px 0 15px` mobile), `margin-bottom:0`, line-height normal (h4 28.8 px). Headings here use h4 then h3 without visual distinction — all identical.
+  - `h2–h6`: uniform **24px, weight 500, color #000**, `padding:10px 0 22px` desktop (`10px 0 15px` mobile), `margin-bottom:0`, line-height normal (h4 28.8 px). Headings here use h4 then h3 without visual distinction - all identical.
   - Links: global rule `text-decoration:none; font-size:24px; font-weight:500; color:#814882; transition:.4s`; but links inside `<p>` are overridden to **16px weight 400**; hover → yellow `#fcc524`. Standalone contact email/phone links at page end render **24 px/500 purple**.
   - Content copy ~6 sections; direct contact phone/email at end.
 - No sidebar, no CTA band, no cards; standard big footer follows. Scroll 2640 px at 1440.
@@ -294,13 +294,13 @@ Also: use `Reveal` (`src/components/ui/Reveal.tsx`) with fade-up 0.7 s/100 px on
 ### 5.2 Gracewood `/privacy-policy` and `/terms` (measured)
 
 - Both route files (`privacy-policy/page.tsx`, `terms/page.tsx`) delegate to `<CmsPage slug="…" legal />`.
-- **PageHero**: 1440×503 / 390×600. Breadcrumbs Home → Privacy Policy; eyebrow "LEGAL"; H1 "Privacy Policy" 52 px; description "How Gracewood Industry collects, uses and protects the information you share with us." 16/26. Hash banner `gallery-interiors-recent-work-3.jpg` for privacy, `—8.jpg` for terms.
+- **PageHero**: 1440×503 / 390×600. Breadcrumbs Home → Privacy Policy; eyebrow "LEGAL"; H1 "Privacy Policy" 52 px; description "How Gracewood Industry collects, uses and protects the information you share with us." 16/26. Hash banner `gallery-interiors-recent-work-3.jpg` for privacy, `-8.jpg` for terms.
 - **Section**: `py-20` (80 px desktop; 48 mobile) white; `<Container className="max-w-3xl">` (768 incl 30 px padding) then inner `max-w-[68ch]` → **text column 611 px wide** (x=366 at 1440; 360 wide at 390).
 - **Prose (`.prose-gracewood`)**: body **17px / 1.75 (29.75 px)**, `#4c4c4c`, left aligned; paragraph gap `1.1em`; H2 **28 px**, weight 400, **uppercase**, ink `#212529`, `margin-top:2em`; H3 1.3rem; links purple underlined 3 px offset; blockquote/table styles; section total height 1465 px at 1440 (1877 mobile).
 - No white card, no table of contents, no CTA band (`legal` hides sidebar and CtaBand). Footer 688 px.
 - Terms page identical shell/typography (only content differs). Scroll 2656 px privacy at 1440.
 
-### 5.3 Gaps & fixes — Privacy & Terms
+### 5.3 Gaps & fixes - Privacy & Terms
 
 | # | Gap | Target (Tailwind / CSS) |
 |---|---|---|
@@ -323,7 +323,7 @@ Also: use `Reveal` (`src/components/ui/Reveal.tsx`) with fade-up 0.7 s/100 px on
 - **Section `#siteMap`:** `padding:70px 0 90px` desktop (48 0 50 mobile, base); white; container 1320.
   - Heading `.HeadingSec.cntr h1` **"Sitemap"**: **34/38 px, weight 400, black, centred**, margin-bottom **55px** desktop (20 mobile, 35 @576, 70 ≥1441); mobile 22/28 weight 700, mb 20.
   - `.siteLinks`: `display:flex; flex-wrap:wrap`; direct children `width:100%; padding-right:40px` below 992; **50% at 992–1199; 33.333% at ≥1200** (3 columns × 440 px at 1440, right padding 40 px => 400 px list width); `<992` each col except last `margin-bottom:20px`; at 992–1199 last col `margin-top:30px`.
-  - Columns are plain `<ul>` with **no headings** — flat global link list split across 3 columns (39 links; 13/14/12 items). Each `li`: `position:relative; padding-left:40px; margin-bottom:20px` desktop (list item width 400, text starts x=100); `::before` **6×6 px purple `#814882` dot** at `left:0; top:9px` (top 8 mobile, 10 ≥1441). Link `a`: **19px** at 576–1440 (18 mobile, 20 ≥1441), **weight 500, color `#4c4c4c`**, transition .5s; hover → `#814882`.
+  - Columns are plain `<ul>` with **no headings** - flat global link list split across 3 columns (39 links; 13/14/12 items). Each `li`: `position:relative; padding-left:40px; margin-bottom:20px` desktop (list item width 400, text starts x=100); `::before` **6×6 px purple `#814882` dot** at `left:0; top:9px` (top 8 mobile, 10 ≥1441). Link `a`: **19px** at 576–1440 (18 mobile, 20 ≥1441), **weight 500, color `#4c4c4c`**, transition .5s; hover → `#814882`.
   - Measured columns y=666 h=582; section h=835; total page 2363 px.
   - Mobile: section 1767 px; single column 350 px wide; items left padding 40, 20 px mb; links 18 px/500; dot at x=20; heading "Sitemap" 22/28 700 centered.
 
@@ -336,7 +336,7 @@ File: `src/app/(frontend)/sitemap/page.tsx`.
 - Links: `text-[15px]` (0.9375rem), `#4c4c4c` body color, underlined via `.link-underline` (purple 50% underline 1 px offset 4), hover evergreen; `<ul>` `space-y-2` = 8 px rows (18 px line); no bullet dots, no 40 px indent; links rendered inline width auto.
 - Mobile: one column stacked, headings 16 px tall, links 15 px underlined, total 2620 px.
 
-### 6.3 Gaps & fixes — Sitemap
+### 6.3 Gaps & fixes - Sitemap
 
 | # | Gap | Target |
 |---|---|---|
@@ -359,7 +359,7 @@ File: `src/app/(frontend)/sitemap/page.tsx`.
   2. `<h3>` **"THANK YOU"**: **28px** desktop (24 mobile, 26 @576, 30 ≥1441), **weight 700, uppercase, color `#2c2a31`**, centred, `margin-bottom:16px` (20 mobile, 18 @576). (Note: semantic h3, not h1; keep an sr-only h1 if desired.)
   3. `<h5>` "Your enquiry has been submitted": **20px** desktop (18 mobile, 22 ≥1441), weight 400, `#51545a`, centred, `margin-bottom:15px`.
   4. `.infoBx`: `padding-bottom:35px; position:relative` with a **dashed divider image** (`Line-dashed.svg`) 2 px high across bottom (`::before`); `<p>` **14px, color `#51545a`**, centred; copy "One of our team members will contact you within 7 minutes. If you wish to contact us immediately, please call us on **`(+91) 974 475 6666`**" where the phone is a purple `#814882` link (14 px, weight 400), hover yellow inherited.
-  5. `.timing`: `margin-top:30px` desktop (40 mobile, 35 @576); `<h3>` **"WE ARE AVAILABLE FROM"** — 22px desktop (20 mobile, 24 ≥1441), weight 500, uppercase, **purple `#814882`**, centred, `margin-bottom:20px` (15 mobile, 25 ≥1441); `<ul>` centered, `li` **18px** desktop (16 mobile, 17 @576), weight 500, `#4c4c4c`, `margin-bottom:4px`; two lines: `8:00am - 10:00pm IST (Mon-Sat)` / `9:00am - 09:00pm IST (Sunday)`.
+  5. `.timing`: `margin-top:30px` desktop (40 mobile, 35 @576); `<h3>` **"WE ARE AVAILABLE FROM"** - 22px desktop (20 mobile, 24 ≥1441), weight 500, uppercase, **purple `#814882`**, centred, `margin-bottom:20px` (15 mobile, 25 ≥1441); `<ul>` centered, `li` **18px** desktop (16 mobile, 17 @576), weight 500, `#4c4c4c`, `margin-bottom:4px`; two lines: `8:00am - 10:00pm IST (Mon-Sat)` / `9:00am - 09:00pm IST (Sunday)`.
 - No buttons, no step cards, no links except the inline phone. Standard footer follows; total page 1840 px.
 
 ### 7.2 Gracewood `/thank-you` (measured)
@@ -368,14 +368,14 @@ File: `src/app/(frontend)/thank-you/page.tsx`.
 - Normal header (white), main `padding-top:101px`; section `bg-white py-20 md:py-28` (112 px top/bottom at desktop; 80 px mobile) → measured section 1440×804 at y=101; main h=905.
 - Container `max-w-2xl` (672 incl 30 px padding → 612), centred text.
 - Green circle: 64 px `rounded-full bg-success/10`, CheckCircle2 lucide 36 px `text-success`.
-- H1 "Thank you, we're on it." — **48px** desktop (36 mobile), weight 500, display font, `mt-24px`, color ink.
+- H1 "Thank you, we're on it." - **48px** desktop (36 mobile), weight 500, display font, `mt-24px`, color ink.
 - Paragraph: 18 px/28, `#4c4c4c`, max-w-lg (512), mt 16: "Your enquiry has reached our design team. A Gracewood consultant will call or WhatsApp you within 5 minutes during business hours (Mon–Sat · 9:00 AM – 7:00 PM)."
 - Buttons row mt 32: WhatsApp `ButtonLink` (min-h 50, rounded 8 px, green `#25d366`) "Continue on WhatsApp" + outline phone button "+91 63740 43346".
 - 3-step cards grid mt 48: `sm:grid-cols-3` gap 16, each white border `#e2e2e2` radius 2 px padding 20 px, 181×162 at desktop (360×94 stacked mobile): "1. Designer call", "2. Free site visit", "3. Factory production" with descriptions (18 px display title + 14 px body).
 - Footer links mt 32: "Back to home · Browse packages" purple underlined 14 px.
 - Total scroll height 1593 px (mobile 1881? section mobile 974 + header 84 + footer 823).
 
-### 7.3 Gaps & fixes — Thank-you
+### 7.3 Gaps & fixes - Thank-you
 
 | # | Gap | Target |
 |---|---|---|
@@ -390,36 +390,36 @@ File: `src/app/(frontend)/thank-you/page.tsx`.
 
 ## 8. Consolidated prioritized fix list
 
-### P0 — template-level construction (biggest parity wins)
+### P0 - template-level construction (biggest parity wins)
 
-1. **`src/components/layout/PageHero.tsx`** — add variants + fixed heights + art-directed mobile image + curated banner map + D'LIFE caption line styling.
+1. **`src/components/layout/PageHero.tsx`** - add variants + fixed heights + art-directed mobile image + curated banner map + D'LIFE caption line styling.
    - Variants: `caption` (default), `imageOnly` (privacy/terms), plus allow pages to skip `PageHero` entirely (detail, thank-you).
    - Desktop lock `md:h-[503px]`, mobile portrait art (`≤467px` image pair) yielding ~679 px at 390; container padding `min-[1441px]:px-[100px]`; title `text-[26px] leading-[32px] md:text-[52px] md:leading-[56px] min-[1441px]:text-[60px] min-[1441px]:leading-[75px]`; line 1 underline 2 px white, line 2 light; optional small-line `29/36` at 768.
    - New props: `mobileImage`, `variant`, `showBreadcrumbs`, `showEyebrow`, `showDescription`, `fixedHeight`; replace hash-picked factory banners with curated route→media map (testimonials, privacy, terms, sitemap, referrals, estimate, style-quiz, detail fallback).
-2. **`src/app/(frontend)/testimonials/page.tsx`** — rebuild page: banner caption; add `VideoTestimonials` section; centred hairline "Customer Testimonials" heading; new listing component with 2-col horizontal cards, D'LIFE typography/spacing, "+2" Load More (8 desktop / 4 mobile first batch). Keep CtaBand/verified strip only as secondary below grid.
-3. **`src/components/cards/Cards.tsx` (`TestimonialCard`)** — replace with D'LIFE horizontal card anatomy (130/150/178 px avatar + quote badge, 20 px purple name + stars row with 20 px divider, 16/26 justified quote, 16 px source/more footer, square shadow card, mobile centred 112 px avatar + 18 px name + 15/22 centred quote). Update compact variant used by "More stories" accordingly (or provide `variant="compact"` matching detail cards).
-4. **`src/app/(frontend)/testimonials/[slug]/page.tsx`** — remove PageHero + sidebar; `#f8f8f8` page, centred split-weight "CUSTOMER TESTIMONIALS" heading, single 1320-wide horizontal card with 152 px avatar and 16/26 quote; keep "home behind review"/"more stories" as optional bands below; drop/condense CtaBand.
-5. **`src/app/(frontend)/referrals/page.tsx`** — replace `CmsPage` with dedicated landing template: 100vh dark hero (Cormorant Garamond 92 px gradient heading, logo, lead), 971 px container, why-refer split, `#f6f6f6` 4-step rows with big light numbers + gold pill CTA, `#d9d9d9` italic disclaimer, 580 px dark gradient rounded CTA card + gold pill + contact line, two-column FAQ accordion (hairline, first open, animated), optional compact footer. Wire real CTA to a referral LeadForm/modal or prefilled WhatsApp — not `#` self-anchor. Use `Reveal` fade-up on sections.
-6. **`src/components/layout/CmsPage.tsx`** (legal branch) + **`src/app/(frontend)/privacy-policy/page.tsx`** / **`terms/page.tsx`** — legal variant uses image-only banner, full-width 1320 px content, `.prose-legal` typography (16/26 justified black, 35 mb, 24 px/500 headings padding 10/22, un-underlined purple links, 16/400 inline vs 24/500 standalone, section padding 46/80), remove `max-w-3xl` and `max-w-[68ch]` for legal. (Non-legal CmsPage usage — about — keep unchanged unless redesigned separately.)
-7. **`src/app/(frontend)/thank-you/page.tsx`** — restyle into grey `#f8f8f8` page + 520 px white shadow card: outlined 78 px circle with purple tick, 28 px bold uppercase `#2c2a31` "THANK YOU", 20 px `#51545a` subtitle, 14 px copy with inline purple phone link, dashed divider, purple uppercase availability block, 18 px/500 hours; move extra CTAs/links below card or drop step cards.
+2. **`src/app/(frontend)/testimonials/page.tsx`** - rebuild page: banner caption; add `VideoTestimonials` section; centred hairline "Customer Testimonials" heading; new listing component with 2-col horizontal cards, D'LIFE typography/spacing, "+2" Load More (8 desktop / 4 mobile first batch). Keep CtaBand/verified strip only as secondary below grid.
+3. **`src/components/cards/Cards.tsx` (`TestimonialCard`)** - replace with D'LIFE horizontal card anatomy (130/150/178 px avatar + quote badge, 20 px purple name + stars row with 20 px divider, 16/26 justified quote, 16 px source/more footer, square shadow card, mobile centred 112 px avatar + 18 px name + 15/22 centred quote). Update compact variant used by "More stories" accordingly (or provide `variant="compact"` matching detail cards).
+4. **`src/app/(frontend)/testimonials/[slug]/page.tsx`** - remove PageHero + sidebar; `#f8f8f8` page, centred split-weight "CUSTOMER TESTIMONIALS" heading, single 1320-wide horizontal card with 152 px avatar and 16/26 quote; keep "home behind review"/"more stories" as optional bands below; drop/condense CtaBand.
+5. **`src/app/(frontend)/referrals/page.tsx`** - replace `CmsPage` with dedicated landing template: 100vh dark hero (Cormorant Garamond 92 px gradient heading, logo, lead), 971 px container, why-refer split, `#f6f6f6` 4-step rows with big light numbers + gold pill CTA, `#d9d9d9` italic disclaimer, 580 px dark gradient rounded CTA card + gold pill + contact line, two-column FAQ accordion (hairline, first open, animated), optional compact footer. Wire real CTA to a referral LeadForm/modal or prefilled WhatsApp - not `#` self-anchor. Use `Reveal` fade-up on sections.
+6. **`src/components/layout/CmsPage.tsx`** (legal branch) + **`src/app/(frontend)/privacy-policy/page.tsx`** / **`terms/page.tsx`** - legal variant uses image-only banner, full-width 1320 px content, `.prose-legal` typography (16/26 justified black, 35 mb, 24 px/500 headings padding 10/22, un-underlined purple links, 16/400 inline vs 24/500 standalone, section padding 46/80), remove `max-w-3xl` and `max-w-[68ch]` for legal. (Non-legal CmsPage usage - about - keep unchanged unless redesigned separately.)
+7. **`src/app/(frontend)/thank-you/page.tsx`** - restyle into grey `#f8f8f8` page + 520 px white shadow card: outlined 78 px circle with purple tick, 28 px bold uppercase `#2c2a31` "THANK YOU", 20 px `#51545a` subtitle, 14 px copy with inline purple phone link, dashed divider, purple uppercase availability block, 18 px/500 hours; move extra CTAs/links below card or drop step cards.
 
-### P1 — layout & type refinements
+### P1 - layout & type refinements
 
-8. **`src/app/(frontend)/sitemap/page.tsx`** — banner caption variant + centered content "Sitemap" heading; flatten link list to 3-col (xl) / 2-col (lg) / 1-col layout with 19 px/500 `#4c4c4c` links, 40 px left padding, 6 px purple dot, 20 px row rhythm, no group headings (or visually de-emphasised), section padding 70/90 desktop / 48/50 mobile.
-9. **`src/components/ui/Accordion.tsx`** — add `variant="hairline"` (plain accordion: `border-t border-[#aaa]`, items `border-b border-[#aaa]`, trigger padding 29/11 desktop, 20 px/500 `#525252` questions, 17/1.24 answers, 36 px rotating arrow, animated height) for `/referrals` FAQ and reuse elsewhere.
-10. **`globals.css`** — add `.prose-legal` scope + optional `.dl-heading-linez` heading utility and `.dl-oval` etc.; keep existing `.dl-banner-title em` compatible.
-11. **`src/app/(frontend)/testimonials/page.tsx`** — consider `Reveal` on hero stats/cards/sections (D'LIFE AOS fade-up 100 px, 0.7 s) and proper image thumbnails for cards via media relation; ensure `Testing` image not factory shot.
+8. **`src/app/(frontend)/sitemap/page.tsx`** - banner caption variant + centered content "Sitemap" heading; flatten link list to 3-col (xl) / 2-col (lg) / 1-col layout with 19 px/500 `#4c4c4c` links, 40 px left padding, 6 px purple dot, 20 px row rhythm, no group headings (or visually de-emphasised), section padding 70/90 desktop / 48/50 mobile.
+9. **`src/components/ui/Accordion.tsx`** - add `variant="hairline"` (plain accordion: `border-t border-[#aaa]`, items `border-b border-[#aaa]`, trigger padding 29/11 desktop, 20 px/500 `#525252` questions, 17/1.24 answers, 36 px rotating arrow, animated height) for `/referrals` FAQ and reuse elsewhere.
+10. **`globals.css`** - add `.prose-legal` scope + optional `.dl-heading-linez` heading utility and `.dl-oval` etc.; keep existing `.dl-banner-title em` compatible.
+11. **`src/app/(frontend)/testimonials/page.tsx`** - consider `Reveal` on hero stats/cards/sections (D'LIFE AOS fade-up 100 px, 0.7 s) and proper image thumbnails for cards via media relation; ensure `Testing` image not factory shot.
 
-### P2 — content & polish
+### P2 - content & polish
 
 12. **Referrals content** (seed + CMS or hard-coded in new template): concise "Why refer", 4 steps, disclaimer strip, FAQ Q&As, reward copy ("thank-you reward" / amount as approved by business), contact phone/WhatsApp. Add `getFAQs`/dedicated FAQ group or local data.
 13. **Testimonials data**: upload client photos for the 3 existing testimonials (or add more reviews), ensure ratings render D'LIFE-style 14 px yellow stars (`#FFC107`), include source values; build video testimonial section from `getVideos()`.
-14. **Estimate/Style quiz**: inherit the updated `PageHero` fixed height + curated banner/mobile images; `/estimate` currently uses a factory photo (`gallery-inside-the-factory-4.jpg`) — swap to interiors/package image. Confirm em-light second lines still wrap correctly at fixed 503 px with chips/desc.
+14. **Estimate/Style quiz**: inherit the updated `PageHero` fixed height + curated banner/mobile images; `/estimate` currently uses a factory photo (`gallery-inside-the-factory-4.jpg`) - swap to interiors/package image. Confirm em-light second lines still wrap correctly at fixed 503 px with chips/desc.
 15. **CtaBand on testimonials/detail**: evaluate de-emphasis or removal on detail to match D'LIFE; if kept, keep after D'LIFE-style core sections and ensure it doesn't crowd the template.
 
 ---
 
-## Appendix A — Measured side-by-side matrix (1440 / 390)
+## Appendix A - Measured side-by-side matrix (1440 / 390)
 
 | Metric | D'LIFE | Gracewood | Target |
 |---|---|---|---|
@@ -431,7 +431,7 @@ File: `src/app/(frontend)/thank-you/page.tsx`.
 | Avatar | 130 circle left (150 @992, 112 mobile) + 32 purple quote badge | 40 px initials in footer | 130 / 112 |
 | Name / quote | 20 w500 `#814882`; 16/26 `#505050` justify | 14 w600 ink; 15/24.4 body | Match |
 | Load more | 8 init desktop / 4 mobile; +2/click fade; 18 px purple control | None | Implement (progressive) |
-| Page height / content | 2736; 85 reviews; 8 shown | 2400; 3 reviews; all shown | — |
+| Page height / content | 2736; 85 reviews; 8 shown | 2400; 3 reviews; all shown | - |
 | **Detail wrapper** | y=141, bg `#f8f8f8`, no banner, solid header | PageHero 503 + white section | Grey `#f8f8f8`, no hero |
 | Detail heading | "CUSTOMER TESTIMONIALS" 34/38 w300 + w500 span, mb 55 | Hero H1 = author name 52 px | Centered split heading |
 | Detail card | 1320×285; pad 32 60 35 45; avatar 152; quote 16/26 justify; source 16 #afafaf | 940×426; photo 220; quote 30.4/41.8; sidebar 340; more cards + CtaBand | Single wide card |
@@ -445,7 +445,7 @@ File: `src/app/(frontend)/thank-you/page.tsx`.
 | CTA card | 971×580, radius 28, dark gradient, 45 px heading, gold pill 15/600, tel link | Purple CtaBand 561 px + callback LeadForm | Build dark card |
 | FAQ | 40/60 split, 45 px 3-line heading, hairline accordion 20 px/500 Q, 17/1.24 A, first open | None | Build |
 | Footer | compact 127 px `#212121` | standard 688 px | Keep site footer or compact strip |
-| Total height | 4092 | 3228 | — |
+| Total height | 4092 | 3228 | - |
 | **Privacy** | Banner image only 503/679; container 1320; pad 46/80; p 16/26 black justify mb35; h 24/500 pad 10/22; links purple no underline (p 16/400, standalone 24/500) | Hero 503/600 with title+crumb+eyebrow+desc; column 611; 17/29.75 left #4c4c4c; h2 28 uppercase mt 2em; underlined links | Match D'LIFE |
 | Privacy total height | 2640 | 2656 (column 1465 vs 1112) | ~similar |
 | **Sitemap** | Banner caption brand slogan; content "Sitemap" 34/38 mb55; 3 cols ≥1200 (440 each, pr40); links 19/500 #4c4c4c; li pl40 mb20 + 6 px purple dot; no group headings; section pad 70/90 | Hero title "Every page, in one place" 52; 7 groups with 12 px uppercase purple h2 + 15 px underlined links, 8 px rows; 3 cols ≥1024; section pad 80; content 1516 tall | Flat dotted list |
@@ -453,7 +453,7 @@ File: `src/app/(frontend)/thank-you/page.tsx`.
 | **Thank you** | No banner; `#f8f8f8`; wrapper y=141/84; section pad 75/90 (18/70); card 520×650, pad 84 46 132, shadow 0 20 30 .08; tick 78 circle border #d1d1d1 + 36×24 purple check; h 28/700 uppercase #2c2a31; sub 20 #51545a; p 14 #51545a; dashed divider; timing h 22/500 uppercase purple; li 18/500 #4c4c4c | White py-28 (112); green 64 px circle + 36 green CheckCircle; H1 48 w500; p 18; 2 pill buttons; 3 step cards; footer links; no card | D'LIFE card pattern |
 | Thank-you total height | 1840 | 1593 | ~1840 |
 
-## Appendix B — Key D'LIFE CSS references (for implementation)
+## Appendix B - Key D'LIFE CSS references (for implementation)
 
 - Inner banner: `#InnerBanner{height:auto;position:relative}`; `.caption{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:flex-end;transform:translateY(-70px)}` (breakpoints: -45% <468; -5% ≥468; -25px ≥576; -40px ≥768; -70px ≥992; -125px ≥1441); title `font-size:26px/32px;font-weight:500;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)` → 20/26 ≥468 → 29/36 ≥768 → 46/52 ≥992 → 52/56 ≥1200 → 60/75 ≥1441; `h1 span{font-weight:300;width:100%}`; `h1 strong{border-bottom:2px solid #fff;font-weight:500}`.
 - Standard `.container{padding:0 20px}` → `0 60px` ≥768 → `0 100px` ≥1441; `max-width:100%`.

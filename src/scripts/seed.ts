@@ -46,33 +46,65 @@ async function main() {
     data: {
       brand: {
         siteName: 'Gracewood Industry',
-        tagline: 'Precision-made interiors, direct from our factory.',
+        tagline: 'B2B CNC job work & panel processing in Nagercoil.',
         defaultDescription:
-          'Gracewood Industry designs and builds custom home interiors, modular kitchens, wardrobes and CNC-precision furniture: direct from our Nagercoil factory.',
+          'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Nagercoil: CNC cutting and nesting, cold press lamination, edge banding and side boring for carpenters, kitchen and wardrobe studios, and interior makers.',
       },
       contact: {
         primaryPhone: '+91 63740 43346',
         primaryPhoneE164: '+916374043346',
         whatsappNumber: '916374043346',
-        whatsappMessage: "Hi Gracewood Industry, I'd like to discuss a home interior project.",
+        whatsappMessage: 'Hi Gracewood Industry, I have a cut list / drawing for CNC job work. Can you share a quote?',
         email: 'info.gracewoodindustry@gmail.com',
         addressLines: ['26J, Rajjakamangalam Road', 'Chettikulam, Nagercoil', 'Tamil Nadu, India'],
         mapsUrl: 'https://maps.app.goo.gl/WqeHAJjTARabCwjEA',
-        hours: 'Mon–Sat · 9:00 AM – 7:00 PM',
+        hours: 'Mon–Sat: 9:00 AM – 7:00 PM · Sunday: By appointment',
+      },
+      header: {
+        tickerCities: [
+          { city: 'Chettikulam, Nagercoil' },
+          { city: 'Factory & Pickup Point' },
+          { city: 'Mon–Sat · 9:00 AM – 7:00 PM' },
+          { city: 'Pickup or delivery at actuals' },
+        ],
       },
       socials: { instagram: 'https://www.instagram.com/gracewood_industry' },
       trustStats: [
-        { value: '5+', label: 'Years of experience', note: 'Serving homes across Kanyakumari district' },
-        { value: '500+', label: 'Projects delivered', note: 'Homes, offices and commercial spaces' },
-        { value: '0.1 mm', label: 'CNC precision', note: 'Cut, edged and bored on our own machines' },
-        { value: '100%', label: 'Factory-direct', note: 'No dealers. No franchise markups.' },
+        { value: '0.1 mm', label: 'CNC positioning accuracy', note: 'Programmed and checked on our own machines' },
+        { value: '4', label: 'Core machine processes', note: 'Cold press · nesting · edge banding · side boring' },
+        { value: '5+', label: 'Years of experience', note: 'Based at our Chettikulam, Nagercoil factory' },
+        { value: '500+', label: 'Jobs machined', note: 'Kitchens, wardrobes, furniture & components' },
+        { value: 'Trade-only', label: 'B2B trade focus', note: 'We machine your parts, never your finished interiors' },
       ],
       seo: {
-        defaultTitle: 'Gracewood Industry | Factory-Direct Home Interiors in Nagercoil',
+        defaultTitle: 'Gracewood Industry | CNC Job Work & Panel Processing in Nagercoil',
         titleTemplate: '%s | Gracewood Industry',
         defaultDescription:
-          'Factory-direct home interiors in Nagercoil: modular kitchens, wardrobes and complete home interiors, precision-made on our own CNC machines. Free estimate and site measurement.',
+          'CNC job work and panel processing in Nagercoil for trade partners: cutting and nesting, cold press lamination, edge banding and side boring from your cut list or DXF. Bring your own boards or ask us to quote material separately.',
       },
+    },
+  })
+  await payload.updateGlobal({
+    slug: 'estimator-settings',
+    context: ctx,
+    data: {
+      bhkOptions: [
+        { label: 'Up to 5 sheets', factor: 5 },
+        { label: '6–10 sheets', factor: 10 },
+        { label: '11–25 sheets', factor: 20 },
+        { label: '25+ sheets', factor: 40 },
+      ],
+      cityOptions: [
+        { name: 'Nagercoil', factor: 1 },
+        { name: 'Kanyakumari', factor: 1.04 },
+        { name: 'Tirunelveli', factor: 1.06 },
+        { name: 'Thiruvananthapuram', factor: 1.1 },
+      ],
+      emi: { downPaymentPercent: 20, annualInterestRate: 12, tenureMonths: 36 },
+      disclaimer:
+        'Indicative estimate for machine work only, based on standard rates and assumed sheet counts. Customer-supplied boards; material supply, GST, packing, delivery and custom setup quoted separately. Final quote confirmed after cut-list review.',
+      whatsappTemplate:
+        'Hi Gracewood Industry, I built a job-work estimate: {tier} for {bhk} in {city}. Indicative total: {total}. Please confirm the quote.',
     },
   })
   await payload.updateGlobal({
@@ -83,17 +115,17 @@ async function main() {
       responseSlaMinutes: 5,
       businessHours: 'Mon–Sat · 9:00 AM – 7:00 PM',
       autoReplyText:
-        'Thank you for reaching out to Gracewood Industry. Our design consultant will call or WhatsApp you within 5 minutes during business hours (9 AM – 7 PM).',
+        'Thank you for reaching out to Gracewood Industry. Our production team will call or WhatsApp you about your cut list or job-work enquiry within 5 minutes during business hours (9 AM – 7 PM).',
     },
   })
-  console.log('   · site settings & lead settings')
+  console.log('   · site settings, estimator settings & lead settings')
 
   /* ---------------------------- packages ---------------------------- */
   const existingPackages = await payload.count({ collection: 'packages' })
   if (existingPackages.totalDocs === 0) {
     for (const pkg of D.PACKAGES) {
-      const hero = await ensureMedia(`package-${pkg.slug}`, pkg.title, 1400, 900, `${pkg.title} interior package: ${pkg.tagline}`)
-      const detail = await ensureMedia(`package-${pkg.slug}-detail`, `${pkg.title} · Kitchen`, 1400, 900, `${pkg.title} package kitchen preview`)
+      const hero = await ensureMedia(`package-${pkg.slug}`, pkg.title, 1400, 900, `${pkg.title} CNC job-work package: ${pkg.tagline}`)
+      const detail = await ensureMedia(`package-${pkg.slug}-detail`, `${pkg.title} · Scope`, 1400, 900, `${pkg.title} job-work package scope and rates`)
       await payload.create({
         collection: 'packages',
         context: ctx,
@@ -112,7 +144,7 @@ async function main() {
   const catIds: Record<string, number> = {}
   if (existingCats.totalDocs === 0) {
     for (const room of D.ROOMS) {
-      const hero = await ensureMedia(`room-${room.slug}`, room.name, 1000, 1250, `${room.name} interiors by Gracewood Industry`)
+      const hero = await ensureMedia(`room-${room.slug}`, room.name, 1400, 900, `${room.name} machined components by Gracewood Industry`)
       const doc = await payload.create({
         collection: 'product-categories',
         context: ctx,
@@ -147,8 +179,8 @@ async function main() {
     console.log(`   · ${D.TYPES.length} product types`)
 
     for (const [i, p] of D.PRODUCTS.entries()) {
-      const cover = await ensureMedia(`product-${p.slug}`, p.name, 1100, 1100, `${p.name} by Gracewood Industry`)
-      const alt = await ensureMedia(`product-${p.slug}-2`, `${p.name} · detail`, 1100, 1100, `${p.name} detail view`)
+      const cover = await ensureMedia(`product-${p.slug}`, p.name, 1100, 1100, `${p.name} reference photo from woodworking and panel processing`)
+      const alt = await ensureMedia(`product-${p.slug}-2`, `${p.name} · detail`, 1100, 1100, `${p.name} process detail reference photo`)
       await payload.create({
         collection: 'products',
         context: ctx,
@@ -178,7 +210,7 @@ async function main() {
   const existingServices = await payload.count({ collection: 'services' })
   if (existingServices.totalDocs === 0) {
     for (const s of D.SERVICES) {
-      const hero = await ensureMedia(`service-${s.slug}`, s.name, 1400, 900, `${s.name} at Gracewood Industry`)
+      const hero = await ensureMedia(`service-${s.slug}`, s.name, 1400, 900, `${s.name} at Gracewood Industry's CNC job-work factory in Nagercoil`)
       await payload.create({
         collection: 'services',
         context: ctx,
@@ -203,7 +235,7 @@ async function main() {
   const locationIds: Record<string, number> = {}
   if (existingLocations.totalDocs === 0) {
     for (const loc of D.LOCATIONS) {
-      const hero = await ensureMedia(`location-${loc.slug}`, loc.city, 1400, 900, `Home interiors in ${loc.city} by Gracewood Industry`)
+      const hero = await ensureMedia(`location-${loc.slug}`, loc.city, 1400, 900, `CNC job work for trade partners in ${loc.city} by Gracewood Industry`)
       const doc = await payload.create({
         collection: 'locations',
         context: ctx,
@@ -224,22 +256,8 @@ async function main() {
       })
       locationIds[loc.slug] = doc.id
     }
-    // nearby links
-    const nagercoil = locationIds['nagercoil']
-    for (const [slug, id] of Object.entries(locationIds)) {
-      const nearby = Object.entries(locationIds)
-        .filter(([s]) => s !== slug)
-        .map(([, otherId]) => otherId)
-      await payload.update({
-        collection: 'locations',
-        id,
-        context: ctx,
-        data: { nearbyLocations: slug === 'nagercoil' ? nearby : [nagercoil, ...nearby.filter((n) => n !== nagercoil)].slice(0, 2) },
-      })
-      void id
-    }
-    const cover = await ensureMedia('showroom-nagercoil', 'Gracewood Factory & Experience Centre', 1400, 900, 'Gracewood Industry factory and experience centre in Chettikulam, Nagercoil')
-    const g2 = await ensureMedia('showroom-nagercoil-2', 'Experience centre · Materials', 1400, 900, 'Material and finish samples at Gracewood Industry')
+    const cover = await ensureMedia('showroom-nagercoil', 'Gracewood Factory & Pickup Point', 1400, 900, 'Gracewood Industry CNC job-work factory and pickup point in Chettikulam, Nagercoil')
+    const g2 = await ensureMedia('showroom-nagercoil-2', 'Material supply · Boards & laminate', 1400, 900, 'Customer-supplied boards or material supply quoted separately at Gracewood Industry')
     await payload.create({
       collection: 'showrooms',
       context: ctx,
@@ -251,21 +269,32 @@ async function main() {
         isActive: true,
       } as never,
     })
-    console.log(`   · ${D.LOCATIONS.length} locations + Nagercoil showroom`)
+    console.log(`   · Nagercoil factory & pickup point (single branch)`)
   }
 
   /* -------------------------- testimonials -------------------------- */
   const existingTestimonials = await payload.count({ collection: 'testimonials' })
   const testimonialIds: Record<string, number> = {}
   if (existingTestimonials.totalDocs === 0) {
-    for (const t of D.TESTIMONIALS) {
+    for (const item of D.TESTIMONIALS) {
+      const { portraitKey, ...t } = item
+      const portrait = portraitKey
+        ? await ensureMedia(
+            `review-portrait-${portraitKey}`,
+            `${t.authorName} portrait`,
+            900,
+            900,
+            `Portrait of ${t.authorName} for seeded sample trade partner review`,
+          )
+        : null
       const doc = await payload.create({
         collection: 'testimonials',
         context: ctx,
         data: {
           ...t,
+          ...(portrait ? { photo: portrait.id } : {}),
           isApproved: true,
-          isFeatured: true,
+          isFeatured: Boolean(t.isFeatured),
           verified: false,
         } as never,
       })
@@ -278,15 +307,33 @@ async function main() {
     const pkgBySlug: Record<string, number> = {}
     packages.docs.forEach((p) => (pkgBySlug[p.slug] = p.id))
     const testimonialByCity: Record<string, number> = {
-      Nagercoil: testimonialIds['priya-karthik'],
-      Kanyakumari: testimonialIds['abdul-rahman'],
-      Tirunelveli: testimonialIds['dr-lakshmi'],
+      Nagercoil: testimonialIds['arun-kitchen-studio'],
+      Kanyakumari: testimonialIds['lakshmi-interiors'],
+      Tirunelveli: testimonialIds['vignesh-furniture-works'],
+    }
+    const projectGalleryCopy: Record<string, [string, string]> = {
+      'kitchen-batch-nagercoil': [
+        'Cut plywood and panels checked against the approved kitchen cut list',
+        'Edge trimming and banding detail checked on a kitchen shutter panel',
+      ],
+      'wardrobe-batch-kanyakumari': [
+        'Wardrobe partitions and shelving planned from the approved cut list',
+        'Hinge fixing and boring detail checked on a wardrobe panel',
+      ],
+      'shutter-batch-tirunelveli': [
+        'Edge trimming and banding detail checked on a shutter panel',
+        'Hinge fixing detail checked on a timber door panel',
+      ],
     }
     for (const p of D.PROJECTS) {
-      const hero = await ensureMedia(`project-${p.slug}`, p.title, 1400, 1050, `${p.title}: ${p.bhk} ${p.style} interiors in ${p.city}`)
-      const before = await ensureMedia(`project-${p.slug}-before`, `${p.title} · Before`, 1400, 1050, `${p.title} before interiors`)
-      const g1 = await ensureMedia(`project-${p.slug}-gallery-1`, `${p.city} · Kitchen`, 1200, 900, `${p.title} kitchen`)
-      const g2 = await ensureMedia(`project-${p.slug}-gallery-2`, `${p.city} · Bedroom`, 1200, 900, `${p.title} bedroom`)
+      const [g1Caption, g2Caption] = projectGalleryCopy[p.slug] ?? [
+        `${p.bhk} batch: panels checked against the approved cut list`,
+        'Edge-banded and side-bored component detail checked before handover',
+      ]
+      const hero = await ensureMedia(`project-${p.slug}`, p.title, 1400, 1050, `${p.title}: woodworking and panel reference view for a ${p.style} job-work batch in ${p.city}`)
+      const before = await ensureMedia(`project-${p.slug}-before`, `${p.title} · Cut list`, 1400, 1050, `${p.title} cut list planning notes and desk review`)
+      const g1 = await ensureMedia(`project-${p.slug}-gallery-1`, `${p.city} · Machined panels`, 1200, 900, g1Caption)
+      const g2 = await ensureMedia(`project-${p.slug}-gallery-2`, `${p.city} · Edge-banded parts`, 1200, 900, g2Caption)
       const doc = await payload.create({
         collection: 'projects',
         context: ctx,
@@ -311,10 +358,10 @@ async function main() {
           beforeImage: before.id,
           afterImage: hero.id,
           gallery: [
-            { image: g1.id, caption: 'Modular kitchen with tall units', room: 'Kitchen' },
-            { image: g2.id, caption: 'Bedroom wardrobe and headboard', room: 'Bedroom' },
+            { image: g1.id, caption: g1Caption, room: 'Nesting' },
+            { image: g2.id, caption: g2Caption, room: 'Edge Banding' },
           ],
-          packageUsed: pkgBySlug['signature'],
+          packageUsed: pkgBySlug['complete-panel-kit'],
           testimonial: testimonialByCity[p.city],
           isFeatured: p.isFeatured,
           isActive: true,
@@ -354,6 +401,19 @@ async function main() {
       })
     }
     console.log(`   · ${D.GALLERY_ALBUMS.length} gallery albums`)
+  }
+
+  /* ------------------------------ videos ---------------------------- */
+  const existingVideos = await payload.count({ collection: 'videos' })
+  if (existingVideos.totalDocs === 0) {
+    for (const v of D.VIDEOS) {
+      await payload.create({
+        collection: 'videos',
+        context: ctx,
+        data: { ...v, isActive: true } as never,
+      })
+    }
+    console.log(`   · ${D.VIDEOS.length} videos`)
   }
 
   /* ------------------------------- FAQs ----------------------------- */

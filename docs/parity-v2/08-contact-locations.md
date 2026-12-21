@@ -1,4 +1,4 @@
-# Parity Audit v2 — 08 Contact & Locations
+# Parity Audit v2 - 08 Contact & Locations
 
 **Reference:** D'LIFE Interiors (`https://dlifeinteriors.com/contacts/`, `/location/bangalore/`, `/location/nagercoil/`)
 **Target:** Gracewood Industry Next.js app (`http://localhost:3000/contact`, `/locations`, `/locations/nagercoil`, `/locations/kanyakumari`, `/locations/nagercoil/services/kitchen-wardrobes`, `/showrooms/nagercoil`), repo `/Users/benito/Desktop/Gracewoodindustry`
@@ -35,7 +35,7 @@ The major remaining problems are **fidelity gaps inside the rebuilt sections**, 
 - Contact mosaic CTA button: **274.3×45** desktop / **246.4×38** mobile, radius 8/5, font 13/12; hover sweep verified (`::before` #996c9a, scaleX 0→1, 0.6s) after concurrent fix.
 - All primary buttons now use `.dl-btn-main.btn-sweep` (hover verified on every page at both widths) and sizes 45px/radius 8 (≥468) and 38px/radius 5 (<468) match D'LIFE `.btn/.MainBtn`.
 - Numbered FAQ internals: item border `#d6d6d6`, 12px gaps, summary 19/22 fw400 pad `19px 70px 19px 25px`, 19/500 purple number with 22px padding, right +/-; answer 16/26 justify pad 25/10/20 desktop; mobile summary 16/22 pad `15px 40px 15px 10px`, answer 14/20 pad `0 25 20`; first item open, one open at a time; click and Enter key verified.
-- Showroom gallery: 2 images in equal 2-up columns (657×492.8 desktop; 350×262.5 stacked mobile) — old orphan-column defect fixed.
+- Showroom gallery: 2 images in equal 2-up columns (657×492.8 desktop; 350×262.5 stacked mobile) - old orphan-column defect fixed.
 - All Google Map iframes load (301→Google `/maps/embed` 200, child frame renders map tiles/text) and "Open in Google Maps"/"Location Map" links target `_blank` with `rel=noopener noreferrer`. Blank map blocks visible in full-page screenshots are a Playwright iframe-position capture artifact; scrolled screenshots (`gw-map-*.png`) show the maps painted.
 - Video plays: `/media/reel-inside-gracewood.mp4` returns 206, `readyState=4`, 1280×720 source, poster loaded, controls on.
 - Every internal link on all six pages resolves (all 200; checked 101 lines of links).
@@ -86,7 +86,7 @@ Other agents modified these files while this audit ran:
 
 **File:** `src/components/locations/BranchDirectory.tsx`: card body 42–117, tabs 200–244, panel/cards 251–278, mobile accordion 281–323.
 
-### 3.2 `MosaicGallery` (`src/components/locations/MosaicGallery.tsx`) — `/contact` bottom
+### 3.2 `MosaicGallery` (`src/components/locations/MosaicGallery.tsx`) - `/contact` bottom
 
 | Check | D'LIFE live | Gracewood live snapshot | Verdict |
 |---|---|---|---|
@@ -111,11 +111,11 @@ Other agents modified these files while this audit ran:
 
 **File:** `src/components/locations/NumberedFaq.tsx:29-66` (wrap h2 + items in `max-w-[1235px] mx-auto`, or move max-width to root; add mobile `text-justify`).
 
-### 3.4 `PackageBand` (`src/components/locations/PackageBand.tsx`) — P0
+### 3.4 `PackageBand` (`src/components/locations/PackageBand.tsx`) - P0
 
 **P0 live regression (snapshot 10:40):** the grid at ≥992 resolves to **2 columns**, not 3:
 
-- live computed at 1440: `grid-template-columns: 650px 650px`; cards at x=170 (`y=1019`), x=840 (`y=1019`), x=170 (`y=1434`) — **2 + 1 wrapped**.
+- live computed at 1440: `grid-template-columns: 650px 650px`; cards at x=170 (`y=1019`), x=840 (`y=1019`), x=170 (`y=1434`) - **2 + 1 wrapped**.
 - Cause: `className="... md:grid-cols-2 min-[992px]:grid-cols-3 min-[992px]:gap-[20px]"` (`PackageBand.tsx:36`). Tailwind v4 orders the arbitrary `min-[992px]` variant before the named `md:` breakpoint in the generated CSS, so `md:grid-cols-2` wins at 1440. Same cascade pattern is latent in `ExperienceCentreCards.tsx:53` (only one showroom currently, so not visible yet).
 - Section height: Nagercoil/Kanyakumari **1230px** (was 812 before the 10:22 edit), service **1218px** (was 800); D'LIFE PackageOff **696px** desktop (Template B 684). Grid h810 vs D'LIFE 390.
 - Fix: use ordered arbitrary values consistently (`min-[768px]:grid-cols-2 min-[992px]:grid-cols-3`) or revert column switch to a named/valid cascade; test 992/1024/1440. Apply identically in `ExperienceCentreCards.tsx:53`.
@@ -140,7 +140,7 @@ Other PackageBand differences (after P0 fix):
 | Tile hover | `.Box:hover`: white bg, image opacity **0.2** + **scale 1.1** (.5s), title turns **#814882** | image `scale` **1.05** (.7s), dark overlay black/25→35, title stays white, no bg/opacity change | **P1/P2** hover interaction mismatch |
 | Mobile mosaic | grid 353×554 x18.5 (margin −1.5); tiles 350×195, **173.5×155** ×2, **350×195**; all titles **32/900**; heading 390-wide cutout h84 mb25; CTA mt30 | grid 350×**556** x20; tiles 350×195, **173.5×158** ×2, **350×197**; titles KITCHEN/DINING **38**, BEDROOM/LIVING 32; heading 350 wide h86.6 mb32 | **P2**: middle row +3h, dining +2h, KITCHEN/DINING +6px font, heading gap +7 |
 | CTA | 214.8×45, mt52; mobile 191×38, mt30; hover sweep | 214.8×45 / **191.5×38**, mt52 /30, sweep fixed | Pass |
-| Tile link | location page tiles link to product pages (kitchen etc) | `/products/kitchen`, `/bedroom`, `/living-room`, `/dining-room` — all 200 | Pass |
+| Tile link | location page tiles link to product pages (kitchen etc) | `/products/kitchen`, `/bedroom`, `/living-room`, `/dining-room` - all 200 | Pass |
 
 **File:** `src/components/locations/RoomMosaic.tsx:22-38` (title size ladder), `:68-98`; `typography.tsx:38-46` (`leading-normal` → 42px; use `leading-[normal]`/33px at desktop).
 
@@ -182,7 +182,7 @@ Other PackageBand differences (after P0 fix):
 
 | Check | D'LIFE Nagercoil live | Gracewood live snapshot | Verdict |
 |---|---|---|---|
-| Desktop section / rows | `#f8f8f8`, no padding; rows **501.8** + **501.8** (Nagercoil; Bangalore row2 415.2), section **1004**; image 660×501.8 (row1 right), 660×501.8 (row2 left); text width 600 x60/780; H3 33/33.6 fw400 `#212529` mb15; p 16/26 justify; row 1 **no CTA**, row 2 CTA **159.8×45** centered in col? x780 left-aligned | section **917**; row1 502 img 660×502 right; row2 **415** img 660×415 left; H3/p/padding match; row1 **extra CTA** 159.8×45 “Talk to Our Designer”; row2 CTA 155.6×45 “Get a Free Estimate” (`content.ts` adds both); row2 −87px vs Nagercoil | **P1**: Nagercoil row2 image height 415 vs 502; extra row1 CTA (D'LIFE row1 has none). (Bangalore D'LIFE row2 happens to be 415, but Nagercoil is 502 — prefer natural/auto image ratio.) |
+| Desktop section / rows | `#f8f8f8`, no padding; rows **501.8** + **501.8** (Nagercoil; Bangalore row2 415.2), section **1004**; image 660×501.8 (row1 right), 660×501.8 (row2 left); text width 600 x60/780; H3 33/33.6 fw400 `#212529` mb15; p 16/26 justify; row 1 **no CTA**, row 2 CTA **159.8×45** centered in col? x780 left-aligned | section **917**; row1 502 img 660×502 right; row2 **415** img 660×415 left; H3/p/padding match; row1 **extra CTA** 159.8×45 “Talk to Our Designer”; row2 CTA 155.6×45 “Get a Free Estimate” (`content.ts` adds both); row2 −87px vs Nagercoil | **P1**: Nagercoil row2 image height 415 vs 502; extra row1 CTA (D'LIFE row1 has none). (Bangalore D'LIFE row2 happens to be 415, but Nagercoil is 502 - prefer natural/auto image ratio.) |
 | Mobile | Nagercoil rows 768 + 670 = **1438**; image 350×**169**; text below: padding 25 top/32 bottom, H3 22/24 fw500 mb10, p 15/22 **justify**, row1 no CTA, row2 CTA **140.8×38** centered x124.6 | rows 563 + 563 = **1126** (much shorter copy); image 350×**190**; H3 22/24/p 15/22 **left**; **both rows** have CTA 140.8×38 left x20 | **P1/P2**: mobile images +21px (front-loaded), row1 extra CTA, mobile paragraphs left vs justify; section shorter mainly shorter copy (198px vs D'LIFE 484/352) |
 
 **File:** `src/components/locations/EditorialRows.tsx:27-59`; `src/components/locations/content.ts:77-90` (both rows include CTA; remove row-1 CTA label/href to match D'LIFE).
@@ -242,7 +242,7 @@ Details: intro copy density matches D'LIFE (4 lines, 104px). Contact directory t
 
 | Section | D'LIFE 1440 | GW 1440 | Δ | D'LIFE 390 | GW 390 | Δ / cause |
 |---|---:|---:|---:|---:|---:|---|
-| Banner | 502.5 | 502.5 | 0 | 728 | 728 | 0 — strong/span 52/56, 26/32 match; copy differs (brand) |
+| Banner | 502.5 | 502.5 | 0 | 728 | 728 | 0 - strong/span 52/56, 26/32 match; copy differs (brand) |
 | Intro | 303.5* | 292 | −11.5 | 446 | 500 | +54 longer copy; H1 34/38 400 /22/28 700; p 16/26, 15/22 justify match |
 | PackageOff | 696 | **1230** | **+534** | 1339 | 1387 | **P0** 2-col grid at 1440; mobile subline/disclaimer + image −30.6h |
 | Room mosaic (WatVDo) | 966 | 975 | +9 | 818 | 833 | heading line-height 42 vs 33; title sizes/hover |
@@ -251,15 +251,15 @@ Details: intro copy density matches D'LIFE (4 lines, 104px). Contact directory t
 | Video / reviews (TestimonialLoc) | 920 | 1157.6 | +238 | 1366 | 1204.9 | static 3 stacked 206px cards vs 2-up 156px carousel; mobile cards 301×217 vs 340×329, video 197 vs 265 |
 | Editorial rows (FlxSection) | 1004 | 917 | −87 | 1438 | 1126 | row2 415 vs 502; extra row1 CTA; image 190 vs169; copy shorter mobile |
 | FAQ | 1053 | 793 | −260 | 1144 | 883 | 7 vs 10 items; heading misaligned; mobile left vs justify |
-| Enquiry form | — | 693 | extra | — | 772 | intentional extra (no D'LIFE equivalent) |
+| Enquiry form | - | 693 | extra | - | 772 | intentional extra (no D'LIFE equivalent) |
 | Planning CTA | 472 | 566.6 | +94.6 | 506 | 629.6 | extra copy +95/+124; illustrations |
 | Doc height | 8161 | 9274 | +1113 | 10812 | 10100 | content differences + P0 |
 
 \*D'LIFE HeadingSection wrapper box 274px plus 30px paragraph margin/next flow = 303.5 to PackageOff start at 806.
 
-**Content / copy:** Intro prose is strong and locally accurate; D'LIFE 110–140 words vs GW 132 words (5 lines desktop, h? matches density). Section order matches D'LIFE exactly through FAQ/Planning with Gracewood's extra enquiry form inserted before PlanningCta; service and nearby links are added below the experience card. City FAQ now 7 service-specific/generative entries (6 generated in `content.ts:124-163` + 1 DB shared) — close to D'LIFE 10; add 2–3 more city-specific Qs if exact depth wanted. Package CTA wording/action differs (`Explore All Packages & Offers` → `/offers` vs D'LIFE `Avail 30% Discount on Retail Price` → `#Discount` modal). All section headings (except room-mosaic cutout) match D'LIFE typography 34/38 fw400 center / 22/28 fw500 (intro bold 700, ProjCompletion h3 700 mobile, FAQ 700, Planning 26/28.8 500 etc; see §3 for the few differences). Images: `<picture>` equivalents all render, video MP4 plays, map iframe loads, all links 200.
+**Content / copy:** Intro prose is strong and locally accurate; D'LIFE 110–140 words vs GW 132 words (5 lines desktop, h? matches density). Section order matches D'LIFE exactly through FAQ/Planning with Gracewood's extra enquiry form inserted before PlanningCta; service and nearby links are added below the experience card. City FAQ now 7 service-specific/generative entries (6 generated in `content.ts:124-163` + 1 DB shared) - close to D'LIFE 10; add 2–3 more city-specific Qs if exact depth wanted. Package CTA wording/action differs (`Explore All Packages & Offers` → `/offers` vs D'LIFE `Avail 30% Discount on Retail Price` → `#Discount` modal). All section headings (except room-mosaic cutout) match D'LIFE typography 34/38 fw400 center / 22/28 fw500 (intro bold 700, ProjCompletion h3 700 mobile, FAQ 700, Planning 26/28.8 500 etc; see §3 for the few differences). Images: `<picture>` equivalents all render, video MP4 plays, map iframe loads, all links 200.
 
-### 4.4 `/locations/kanyakumari` (no direct D'LIFE URL — service-area variant)
+### 4.4 `/locations/kanyakumari` (no direct D'LIFE URL - service-area variant)
 
 Same template as Nagercoil with these page-specific measurements:
 
@@ -268,7 +268,7 @@ Same template as Nagercoil with these page-specific measurements:
 - Process 427/497; VideoReviews 1157.6/1204.9 (same issues; heading/quote/award copy city-templated: “A Trusted Factory-Direct Interior Team for Kanyakumari Homes”; reviewer cards 651×206 / 301×216.8); EditorialRows 917/1126 (row2 415; extra row1 CTA; mobile images 190); FAQ 7 items 793/883 (heading x60, answers left mobile); Enquiry 693/772 extra; Planning 566.6/629.6; doc 8898/10285. All links 200; no horizontal overflow.
 - No showroom card in Kanyakumari (correct: service area); service links to `/locations/kanyakumari/services/*` all 200.
 
-### 4.5 `/locations/nagercoil/services/kitchen-wardrobes` (no direct D'LIFE URL — service × city)
+### 4.5 `/locations/nagercoil/services/kitchen-wardrobes` (no direct D'LIFE URL - service × city)
 
 **Measured structure (fresh):**
 
@@ -281,25 +281,25 @@ Same template as Nagercoil with these page-specific measurements:
 | PackageBand (tone sand) | **1218** | 1387.1 | **P0 two-col wrap** (cards x170 y2047, x840, x170 y2462; grid cols 650×650); D'LIFE Template B package band expected 684 desktop 3-up #f8f8f8 pt50/78; same extra subline/disclaimer/mobile card gaps |
 | FAQ | 793 | 879 | 7 items; same NumberedFaq alignment/mobile justify bug; h2 34/38 700 left /22/28 center; click toggles correctly |
 | Enquiry form | 693 | 750 | extra conversion block, intact columns; form 862×317 desktop /308×436 mobile; heading 34/38 center /22/28 500 |
-| Internal linking | 323.4 | 616.2 | two 630px cols desktop / stacked mobile; headings 24/28.8 500 (22/24 mobile); other services (5) + other cities (3) + back links; all 200 — keep as Gracewood strength |
+| Internal linking | 323.4 | 616.2 | two 630px cols desktop / stacked mobile; headings 24/28.8 500 (22/24 mobile); other services (5) + other cities (3) + back links; all 200 - keep as Gracewood strength |
 | Planning CTA | 566.6 | 629.6 | same copy/height/art gaps |
 | Doc height | 6142 | 7451 | no overflow |
 
-No ExperienceCentre map card, room mosaic, video/review or editorial rows on this service page (D'LIFE has no service×city equivalent; city-page conventions would favor adding the experience-centre map row and room mosaic for parity — P2 content/enhancement).
+No ExperienceCentre map card, room mosaic, video/review or editorial rows on this service page (D'LIFE has no service×city equivalent; city-page conventions would favor adding the experience-centre map row and room mosaic for parity - P2 content/enhancement).
 
-### 4.6 `/showrooms/nagercoil` (no direct D'LIFE URL — Template B/conventions)
+### 4.6 `/showrooms/nagercoil` (no direct D'LIFE URL - Template B/conventions)
 
 **Measured structure (fresh):**
 
 | Section | Desktop | Mobile | Notes |
 |---|---:|---:|---|
 | Hero | 502.5 | 678.8 | “Gracewood Factory / & Experience Centre” 52/56 +26/32; default ratio (679 mobile vs city 728) P2 consistency |
-| Intro + gallery | 827 | 1087 | pt76 pb26 /42/18; H2 “Visit Our Factory & Experience Centre In Nagercoil” 34/38 400 /22/28 700; intro 16/26 /15/22 justify; gallery 2 images 657×492.8 each at x60/723 (4:3), mobile 350×262.5 stacked (x20 y1216.8, 1485.3) — **old 1-of-3 orphan column fixed** |
-| 3-col info row | 532 | 1063 | pt20 pb58 /12/34; cols x60 434 (`WHAT YOU’LL FIND`, 20/24 purple uppercase, coverage p 17/26 justify, areas line 15/24, “Explore interiors in Nagercoil →”), x534 392.7 (`SHOWROOM ADDRESS:`, 20/24, address 17/26 left, Call 17, hours/email 15/24 icon rows), x967 413.3 (map wrapper 413×270 border 1px, iframe **411×268**, “Open in Google Maps” 179×25.6). Below: three actions — Get Directions 148.4×45, Call 193.7×45 (white/purple outline + sweep), Book a visit on WhatsApp 209×24. Mobile: cols stack 350 wide, heads 14/18, body 15/26, map wrapper 350×200 border → iframe **348×198**, actions wrap 132/173.9×38 + 197.6×22.4 |
+| Intro + gallery | 827 | 1087 | pt76 pb26 /42/18; H2 “Visit Our Factory & Experience Centre In Nagercoil” 34/38 400 /22/28 700; intro 16/26 /15/22 justify; gallery 2 images 657×492.8 each at x60/723 (4:3), mobile 350×262.5 stacked (x20 y1216.8, 1485.3) - **old 1-of-3 orphan column fixed** |
+| 3-col info row | 532 | 1063 | pt20 pb58 /12/34; cols x60 434 (`WHAT YOU’LL FIND`, 20/24 purple uppercase, coverage p 17/26 justify, areas line 15/24, “Explore interiors in Nagercoil →”), x534 392.7 (`SHOWROOM ADDRESS:`, 20/24, address 17/26 left, Call 17, hours/email 15/24 icon rows), x967 413.3 (map wrapper 413×270 border 1px, iframe **411×268**, “Open in Google Maps” 179×25.6). Below: three actions - Get Directions 148.4×45, Call 193.7×45 (white/purple outline + sweep), Book a visit on WhatsApp 209×24. Mobile: cols stack 350 wide, heads 14/18, body 15/26, map wrapper 350×200 border → iframe **348×198**, actions wrap 132/173.9×38 + 197.6×22.4 |
 | Why visit editorial | 602 | 838 | `#f8f8f8` pt64/66 pb; image 630×472.5 /350×262.5; H2 33/33.6 400 /22/26 500; p 16/26 justify desktop /15/22 **left** mobile; 3 bullets; button “Explore Our Interiors” 161.4×45 /142.2×38, sweep works |
-| Visit form | 508 | 766.5 | “Book a Guided Walkthrough” `DlHeading align=left bold` 34/38 400 desktop / **22/28 700** mobile (D'LIFE section H2 mobile 500 — P2); copy 16/26; compact LeadForm right 672×238 desktop /308×342.5 mobile |
+| Visit form | 508 | 766.5 | “Book a Guided Walkthrough” `DlHeading align=left bold` 34/38 400 desktop / **22/28 700** mobile (D'LIFE section H2 mobile 500 - P2); copy 16/26; compact LeadForm right 672×238 desktop /308×342.5 mobile |
 | Showroom FAQ | 603 | 623 | 5 items, first open, one-at-a-time, click toggled #2 close #1; same heading alignment x60 vs items x102.5; mobile answer left; section border-top #ededed |
-| Nearby Service Areas | 291 | 499 | heading 26/30 500 left /22/24 500 left; intro 16/26; 3 cards 430.7×80 desktop (3 cols) /350×80 stacked; all links 200; heading does not follow D'LIFE section heading system (22/28 500 center /34/38 400 center) — P2 |
+| Nearby Service Areas | 291 | 499 | heading 26/30 500 left /22/24 500 left; intro 16/26; 3 cards 430.7×80 desktop (3 cols) /350×80 stacked; all links 200; heading does not follow D'LIFE section heading system (22/28 500 center /34/38 400 center) - P2 |
 | Planning CTA | 566.6 | 630 | same copy/height/art gaps |
 | Doc height | 5138 | 6754 | no overflow |
 
@@ -319,8 +319,8 @@ Old S1–S5 gaps from the v1 audit (orphan gallery columns, missing map/address 
 | Branch map link hover | Pass: colour `#6b3a6c`, href official `https://maps.app.goo.gl/WqeHAJjTARabCwjEA`, target `_blank` |
 | Contact mosaic CTA hover | Pass (after concurrent fix): `::before` content `""`, bg `rgb(153,108,154)`, transform matrix(1); `#996c9a` sweep. Click target `/estimate`; D'LIFE opens `#Planning` modal |
 | Primary CTA hover across all pages | Pass (after concurrent fix): each page's first `.dl-btn-main` shows sweep `::before` bg `rgb(153,108,154)` & scaleX1; sizes/radii match |
-| City RoomMosaic tile hover | GW: `scale 1.05`, overlay `rgba(0,0,0,.35)`, title white, no white-bg/opacity change; D'LIFE hover: white bg, img opacity .2, scale 1.1, title `#814882` — mismatch P1/P2 |
-| ProcessStrip hover/state | GW: 4 purple circles + outlined last stay static on hover; D'LIFE cycles `.active` every 3s and fills connectors/arrowheads — mismatch P1 |
+| City RoomMosaic tile hover | GW: `scale 1.05`, overlay `rgba(0,0,0,.35)`, title white, no white-bg/opacity change; D'LIFE hover: white bg, img opacity .2, scale 1.1, title `#814882` - mismatch P1/P2 |
+| ProcessStrip hover/state | GW: 4 purple circles + outlined last stay static on hover; D'LIFE cycles `.active` every 3s and fills connectors/arrowheads - mismatch P1 |
 | Contact mosaic tile hover | GW scale 1.0387 after 500ms (transition ongoing to 1.05) + overlay; D'LIFE scale 1.1 plain; P2 |
 | Google Maps loading (locations, city, Kanyakumari, service-less, showroom) | Pass: iframes 301→`google.com/maps/embed` 200; child frame shows map text; no request failures. Full-page screenshot blank boxes are capture artifacts; `gw-map-*.png` show painted maps |
 | Video playback (Nagercoil) | Pass: poster `/media/reel-inside-gracewood.jpg` 200, mp4 206, readyState 4, 1280×720, duration 23.1s, controls on |
@@ -331,87 +331,87 @@ Old S1–S5 gaps from the v1 audit (orphan gallery columns, missing map/address 
 
 ## 6. Prioritized fix list (P0 → P1 → P2)
 
-### P0 — fix immediately
+### P0 - fix immediately
 
 **P0-1 · PackageBand desktop breaks 3-up into 2+1 at ≥992 (also latent in ExperienceCentreCards)**
 - **Live at snapshot:** `/locations/nagercoil`, `/locations/kanyakumari`, `/locations/nagercoil/services/kitchen-wardrobes` show cards at x=170/840 (`y=1019`) and x=170 (`y=1434`) with `grid-template-columns: 650px 650px`; PackageBand section 1230/1218px vs ~696/684 target (was ~812/800 before the 10:22 edit).
 - **Cause/fix:** `src/components/locations/PackageBand.tsx:36` mixes named `md:grid-cols-2` with `min-[992px]:grid-cols-3`; Tailwind emits the arbitrary variant before `md`, so `md` wins. Use an ordered arbitrary pair (`min-[768px]:grid-cols-2 min-[992px]:grid-cols-3`) or a non-conflicting named breakpoint. Apply the identical fix to `src/components/locations/ExperienceCentreCards.tsx:53` (multi-showroom grid). Add a viewport assertion at 1440 (and 992/1024) that 3 package cards share one row (top y equal).
 
-### P1 — visible high-impact parity gaps
+### P1 - visible high-impact parity gaps
 
-**P1-1 · `VideoReviews` reviews column, cards, carousel & mobile layout** — `src/components/locations/VideoReviews.tsx:40-191` (city pages ×2; Kanyakumari too)
+**P1-1 · `VideoReviews` reviews column, cards, carousel & mobile layout** - `src/components/locations/VideoReviews.tsx:40-191` (city pages ×2; Kanyakumari too)
 - Desktop: D'LIFE 2-card vertical carousel viewport 652×375, card 652×156 pad `18 26 26`, avatar 110, badge 28 inset 15; GW 3 static cards 651×206 pad `18 26 22`, avatar 92, badge 24 detached **50px below** avatar (fix wrapper `self-start` + badge inset), extra meta row/3-line clamp; add 2-up vertical carousel (or at minimum 375px viewport + 156px cards) or document intentional static list.
 - Mobile: D'LIFE 1-up horizontal 340×329 cards inside 350 track (`padding 0 5px`), pad `25 30 35`, shadow, avatar 112 centered above name/review 15/22 centered; GW 301×216.8 (86%) horizontal cards, pad `20 18 24`, 1px border no shadow, avatar 74 inline, 15/24 left, no centered stacked layout; video block 350×197 vs D'LIFE 350×265; View More left under video/right under list vs centered x154 both; award p left vs justify, H3 mb16 vs22. Fix geometry/mobile layout/typography; seed customer photos (currently initials SM/PK/AR).
 - Section height 1158 vs 920 desktop (+238).
 
-**P1-2 · `ProcessStrip` static 4-purple timeline vs D'LIFE animated progress; connectors/labels/gaps** — `src/components/locations/ProcessStrip.tsx:33-88` (city ×2, service ×2 templates, 3 pages audited)
+**P1-2 · `ProcessStrip` static 4-purple timeline vs D'LIFE animated progress; connectors/labels/gaps** - `src/components/locations/ProcessStrip.tsx:33-88` (city ×2, service ×2 templates, 3 pages audited)
 - Desktop: implement initial active step + 3s sequential `.active` fill (circle `#814882`, previous stay filled, connector line 0→100% over 3s, arrowhead recolors, reset cycle); inactive circles white + 1px `#707070`; heading→steps 46px (currently 38), steps→paragraph 62px (currently 26); connector should span ~188px ending 18px before next circle with 25.5px arrowhead and 50px icons (currently 164px touching next circle, 9px arrowhead, 40px icons); use explicit 2-line labels via `<br>` desktop.
 - Mobile: render connectors/arrows (D'LIFE 28×28 / 14px arrow), labels 12/18 (currently 13/20), icons 36 (currently 32), paragraph gap 40 (currently 26), section H3 fw700 mobile (current 500 because DlHeading default; D'LIFE ProjCompletion H3 is bold 700 at ≤991).
 
-**P1-3 · `PackageBand` card/mobile/copy fidelity (after P0 grid fix)** — `src/components/locations/PackageBand.tsx:27-88`
+**P1-3 · `PackageBand` card/mobile/copy fidelity (after P0 grid fix)** - `src/components/locations/PackageBand.tsx:27-88`
 - Desktop: shorten card eyebrow/title copy so white title plate stays 110px (currently 124.8px card 1, 159.8px card 3 due 2-line wraps); gap 12px / cards 430.6×390 if exact; remove or de-emphasize subline (52px) + disclaimer (18px) that add ~119px height D'LIFE doesn't have; align CTA copy/action (`Avail 30% Discount on Retail Price` → modal) or keep graceful `/offers` as documented deviation.
 - Mobile: h2 20/28 fw500 (current 22/28), image 350×258 (current 350×227.4; remove aspect 431/280 at mobile or use height 258), title plate 192×83 (current 265×84), prices 17/21 & desc 12 (current 19/22 & 14); card height 351 (current 329.4); align CTA width 215×38 if copy matched. Section 1387 vs 1339 mobile after fixes.
 
-**P1-4 · `RoomMosaic` desktop tile titles, mobile tile heights/labels, hover state, cutout line-height** — `src/components/locations/RoomMosaic.tsx:22-38, 68-98`; `typography.tsx:38-46`
+**P1-4 · `RoomMosaic` desktop tile titles, mobile tile heights/labels, hover state, cutout line-height** - `src/components/locations/RoomMosaic.tsx:22-38, 68-98`; `typography.tsx:38-46`
 - Desktop titles: make all four 80px/900 at 1440 (currently KITCHEN 80, BEDROOM/LIVING/DINING 68). Fix variant order so `min-[1400px]`/desktop 80/68 values apply consistently (target 80 for all).
 - Mobile: KITCHEN/DINING 38→32px 900; middle row h158→155, dining h197→195, grid outer width 350→353/full-bleed margins if strict (D'LIFE 353 grid with 1.5px negative margin); heading wrap mb32→~25 and height 86.6→84.
 - Hover: switch tile hover to D'LIFE effect (wrapper white bg, img opacity .2 + scale 1.1 over .5s, title `#814882`) instead of darkening overlay/scale 1.05.
 - Cutout heading desktop line-height 42→normal (~33px) shrinks section 975→966 and removes +9px.
 - 1440 desktop tile dimensions otherwise ≤1.7px of target; CTA exact.
 
-**P1-5 · `EditorialRows` row 2 height, extra row 1 CTA, mobile images/justify** — `src/components/locations/EditorialRows.tsx:27-59`; `src/components/locations/content.ts:77-90`
+**P1-5 · `EditorialRows` row 2 height, extra row 1 CTA, mobile images/justify** - `src/components/locations/EditorialRows.tsx:27-59`; `src/components/locations/content.ts:77-90`
 - Remove row-1 CTA data (D'LIFE row 1 has no CTA; row 2 has “Talk to Our Designer” only).
 - Desktop Nagercoil row 2 should be 501.8px image/row (D'LIFE natural image height) rather than fixed 415; use image natural aspect or per-city ratio (Bangalore D'LIFE row2 415).
 - Mobile images 190→169px (use aspect ~350/169), and long copy `text-justify` at mobile (D'LIFE 15/22 justify; current left).
 - Keep `#f8f8f8`, 660× widths, 33/33.6 H3, 16/26 p, padding, CTA geometry (155.6–159.8×45 / 136.8–140.8×38 match).
 
-**P1-6 · Contact directory: intro→tabs spacing, tab rail geometry, mobile accordion metrics/default** — `src/components/locations/BranchDirectory.tsx:200-323`; `src/app/(frontend)/contact/page.tsx:80-93`
+**P1-6 · Contact directory: intro→tabs spacing, tab rail geometry, mobile accordion metrics/default** - `src/components/locations/BranchDirectory.tsx:200-323`; `src/app/(frontend)/contact/page.tsx:80-93`
 - Increase contact intro bottom to create 82px desktop /42px mobile gap before rail (current 46/30).
 - Desktop tabs: height 68 (`line-height: normal`, padding 20px 0), width ~244px each, left-aligned text, 5px gap, active underline width 244; do not flex-1 to 340/centre. With 2 states, keep left-aligned 244px tabs starting at x100 (or intentionally scale, but record); future overflow arrows thin 12×35 (SVG chevrons, no white circle shadow, disabled opacity .3).
-- Mobile accordion: header h60.8 (line-height 28.8, padding `16px 20px`), item gap 8px (current 52px / 20px / 12px); decide default-open state (D'LIFE opens 2nd state Kerala; GW opens Tamil Nadu — keep main-region default only if deliberate, otherwise map to 2nd group). Panel/card styling and interactions already match.
+- Mobile accordion: header h60.8 (line-height 28.8, padding `16px 20px`), item gap 8px (current 52px / 20px / 12px); decide default-open state (D'LIFE opens 2nd state Kerala; GW opens Tamil Nadu - keep main-region default only if deliberate, otherwise map to 2nd group). Panel/card styling and interactions already match.
 
-**P1-7 · `PlanningCta` added copy, box height, illustrations** — `src/components/locations/PlanningCta.tsx:45-82` (all city/service/showroom/`/locations` pages; not `/contact`)
+**P1-7 · `PlanningCta` added copy, box height, illustrations** - `src/components/locations/PlanningCta.tsx:45-82` (all city/service/showroom/`/locations` pages; not `/contact`)
 - D'LIFE box 373.6 desktop /477.6 mobile contains only heading+button. Remove/move the added copy paragraph (or make it a single line and adjust box padding) so box returns to ~374/478 (currently 468.6/601.6, section +95/+124); H2 mb25 desktop /22 mobile (current 16/14). Keep CTA 163.3×45 /143.9×38 exact; decide modal vs `/estimate`.
 - Match illustration placement/form: desktop armchair ~300×229 at x1048, y boxTop+72, lamp 90×148 at x165; mobile lamp 76×125 at x90, armchair 198×294 at x142 (~y+159) instead of current tiny 170×107.7 at x192 / desktop 300×190 at bottom6. Either ship D'LIFE-equivalent lamp/sofa art or scale/position SVGs to those boxes.
 
-**P1-8 · `ExperienceCentreCards` card/map/section fidelity + service-area columns** — `src/components/locations/ExperienceCentreCards.tsx:39-219`
+**P1-8 · `ExperienceCentreCards` card/map/section fidelity + service-area columns** - `src/components/locations/ExperienceCentreCards.tsx:39-219`
 - Nagercoil desktop: card should be 431×524 with map 360.6×220 no border (current 431×571.4, iframe 357×218 with 1px border); trim hours/Location Map link or accept card growth but then reduce redundant `afterExperience` links/footer and align section padding to 72/98; current section 1013.4 vs 774 (+239). Mobile card 350×480 vs 500.6, map 300×178 inside border vs 300×180; section 970 vs 657.
 - Kanyakumari service-area row: use equal 3 cols 429×270 / map 429×270 (Template B); current 434/392.7/413.3 map 411×268; mobile map 350×200 no border (current 348×198 inside border). Keep truthful “SHOWROOM ADDRESS:” / Nagercoil link adaptation.
 
-### P2 — polish, consistency & decisions
+### P2 - polish, consistency & decisions
 
-**P2-1 · FAQ heading alignment, mobile justify, city FAQ depth** — `src/components/locations/NumberedFaq.tsx:29-66`, `src/components/locations/content.ts:124-163`
+**P2-1 · FAQ heading alignment, mobile justify, city FAQ depth** - `src/components/locations/NumberedFaq.tsx:29-66`, `src/components/locations/content.ts:124-163`
 - Put H2 inside `mx-auto w-full max-w-[1235px]` (with items) so desktop x=102.5 w=1235 instead of x60 w1320 (all FAQ pages). Change mobile answer wrapper `text-left` → `text-justify` at <992 (D'LIFE live 14/20 justify; keep 14/20). Add 2–3 city-specific FAQs (`cityFaqs`) to reach D'LIFE 9–10 (currently 7 Nagercoil/Kanyakumari; service 7 distinct queries).
 - Contact has extra 6-FAQ section not on D'LIFE `/contacts/`; keep if product wants but align styling/order and consider relocating below mosaic.
 
-**P2-2 · Contact `MosaicGallery` tile padding/width, mobile width/gaps, heading/CTA details** — `src/components/locations/MosaicGallery.tsx:34-65`
+**P2-2 · Contact `MosaicGallery` tile padding/width, mobile width/gaps, heading/CTA details** - `src/components/locations/MosaicGallery.tsx:34-65`
 - Desktop: target visible grid 1165px (tiles 790.3×491, 392.1×207, 368.7×704 with 3px tile padding inside 1171 grid w/6px visual gaps); currently grid 1177×710 with tiles 796×495.2, 395×208.8, 375×710. Set wrapper max-w-[1165px] with 3px inner padding or equivalent.
 - Mobile: target near full-bleed 382px box /385px grid x2.5 with 3px gaps and 1.5px padding (tiles 258.8×214, 127.9×90, 120.2×307); currently 350px grid x20, 6px gaps, tiles 239/116.5/105. Heading mb 35/15 vs 38/24. Tile hover 1.1 vs 1.05+overlay. Decide Fancybox lightbox vs `/gallery` links and `#Planning` modal vs `/estimate` (current all links 200 and sweep fixed).
 
-**P2-3 · Contact extra form & FAQ placement / `/locations` hero consistency** — `src/app/(frontend)/contact/page.tsx:95-220`, `src/app/(frontend)/locations/page.tsx:67-75`
+**P2-3 · Contact extra form & FAQ placement / `/locations` hero consistency** - `src/app/(frontend)/contact/page.tsx:95-220`, `src/app/(frontend)/locations/page.tsx:67-75`
 - D'LIFE `/contacts/` has only banner→intro→directory→mosaic; GW inserts LeadForm+direct cards (912/1514px) and FAQ (762/815px) before mosaic. Keep form as conversion strength, but consider directory-first hierarchy/mosaic before ancillary blocks or trim FAQ/form weight.
 - `/locations` hero is 502.5 desktop /678.8 mobile vs `/contact` 526.5/678.8 (contact uses `ratio="contact"`); use `ratio="contact"` on `/locations` for directory consistency.
 
-**P2-4 · `/locations` redundant showroom presentation** — `src/app/(frontend)/locations/page.tsx:91-115`, `ExperienceCentreCards.tsx:108-122`
+**P2-4 · `/locations` redundant showroom presentation** - `src/app/(frontend)/locations/page.tsx:91-115`, `ExperienceCentreCards.tsx:108-122`
 - Directory card already shows the Nagercoil factory/showroom; ExperienceCentreCards repeats it as a full card and “Explore each location” repeats all four links again. Consider showing the large experience-centre feature only for service-area info, or collapse the three surfaces into directory + short intro links. All cards/links otherwise 200.
 
-**P2-5 · `/showrooms/nagercoil` Template B details** — `src/app/(frontend)/showrooms/[slug]/page.tsx:113-400`
-- Info row equal 3 columns (current 1.05/.95/1fr → 434/392.7/413.3; target ~429 each), map 429×270 / 350×200 (current iframe 411×268 / 348×198 due 1px border/padding); address column alignment (current left; Template B body often justified — minor). Visit H2 mobile `fw700` via `DlHeading bold` (section H2 target fw500; keep bold only for page intro). Nearby heading 26/30 & 22/24 left does not match D'LIFE section heading system (22/28 500 / 34/38 400 centered); restyle or keep as Gracewood-only section. Why-visit/mobile copy left→justify for long-form consistency. FAQ alignment/text handled by P2-1. Gallery 2-up, map load, FAQ 5, nearby links, form, planning verified good.
+**P2-5 · `/showrooms/nagercoil` Template B details** - `src/app/(frontend)/showrooms/[slug]/page.tsx:113-400`
+- Info row equal 3 columns (current 1.05/.95/1fr → 434/392.7/413.3; target ~429 each), map 429×270 / 350×200 (current iframe 411×268 / 348×198 due 1px border/padding); address column alignment (current left; Template B body often justified - minor). Visit H2 mobile `fw700` via `DlHeading bold` (section H2 target fw500; keep bold only for page intro). Nearby heading 26/30 & 22/24 left does not match D'LIFE section heading system (22/28 500 / 34/38 400 centered); restyle or keep as Gracewood-only section. Why-visit/mobile copy left→justify for long-form consistency. FAQ alignment/text handled by P2-1. Gallery 2-up, map load, FAQ 5, nearby links, form, planning verified good.
 
-**P2-6 · Service page consistency** — `src/app/(frontend)/locations/[city]/services/[service]/page.tsx:114-286`
+**P2-6 · Service page consistency** - `src/app/(frontend)/locations/[city]/services/[service]/page.tsx:114-286`
 - Hero mobile 678.8 vs city/D'LIFE 728 (pass `ratio="city"` if locations-family banner parity wanted); split copy mobile left→justify; add ExperienceCentre map/coverage row and RoomMosaic (reuse components) if service pages should mirror city template; internal-linking section is a strength (keep). Shared P0/P1 fixes apply automatically.
 
-**P2-7 · Video/review polish & media** — `src/components/locations/VideoReviews.tsx:89-190`; seed/DB
-- Seed real photos for the 3 reviewers (currently initials SM/PK/AR; D'LIFE shows customer photos); `more...` color currently purple `#814882` vs D'LIFE `#afafaf` hover purple; extra video caption line (34px) not in D'LIFE; heading copy differs (truthful — keep, document); award mobile H3 mb22 / p justify (P1-1 group). Source row exists correctly.
+**P2-7 · Video/review polish & media** - `src/components/locations/VideoReviews.tsx:89-190`; seed/DB
+- Seed real photos for the 3 reviewers (currently initials SM/PK/AR; D'LIFE shows customer photos); `more...` color currently purple `#814882` vs D'LIFE `#afafaf` hover purple; extra video caption line (34px) not in D'LIFE; heading copy differs (truthful - keep, document); award mobile H3 mb22 / p justify (P1-1 group). Source row exists correctly.
 
-**P2-8 · Banner/caption fine-tuning** — `src/components/layout/PageHero.tsx`; city/service/showroom pages
-- Nagercoil/Kanyakumari mobile titles wrap 3 lines (97px, start y303–308) vs D'LIFE 2 lines (64px, y336–400); block bottom anchored same (~400), so visual difference is extra line height/height; shorten first line or lower font only on narrow if strict. Service/showroom mobile banner 678.8 vs city 728. Desktop location hero 502.5 exact; contact 526.5 vs527.3; strong underline/weights match. D'LIFE city banner has clean photo; GW keeps subtle `from-black/30` gradient (current after 10:27 edit) — optional removal for exact brightness.
+**P2-8 · Banner/caption fine-tuning** - `src/components/layout/PageHero.tsx`; city/service/showroom pages
+- Nagercoil/Kanyakumari mobile titles wrap 3 lines (97px, start y303–308) vs D'LIFE 2 lines (64px, y336–400); block bottom anchored same (~400), so visual difference is extra line height/height; shorten first line or lower font only on narrow if strict. Service/showroom mobile banner 678.8 vs city 728. Desktop location hero 502.5 exact; contact 526.5 vs527.3; strong underline/weights match. D'LIFE city banner has clean photo; GW keeps subtle `from-black/30` gradient (current after 10:27 edit) - optional removal for exact brightness.
 
-**P2-9 · Breakpoint hygiene / regression guard** — all `src/components/locations/*`, pages
+**P2-9 · Breakpoint hygiene / regression guard** - all `src/components/locations/*`, pages
 - The 10:22 sweep replaced `lg:` with arbitrary `min-[992px]:` across components; arbitrary variants sort differently from named `md:` and caused P0-1. Prefer consistent arbitrary `min-[768px]/min-[992px]/min-[1200px]` within mixed grids, or named breakpoints; add a Playwright layout test at 390, 768, 992, 1024, 1440 for 3-up package grid, 2-col editorial/process/media splits, tabs breakpoint.
 
 **P2-10 · Remaining content/deviation decisions**
-- D'LIFE city FAQ 9–10 vs GW 7; D'LIFE package CTA “Avail 30% Discount on Retail Price” modal vs GW “Explore All Packages & Offers” link; D'LIFE city forms are modals (Planning/Estimate/Discount) vs GW inline LeadForm and `/estimate` links; D'LIFE contacts has no FAQ/form vs GW extras. All are currently functional, 200 links, honest Gracewood claims — mark intentional or align in a content pass.
+- D'LIFE city FAQ 9–10 vs GW 7; D'LIFE package CTA “Avail 30% Discount on Retail Price” modal vs GW “Explore All Packages & Offers” link; D'LIFE city forms are modals (Planning/Estimate/Discount) vs GW inline LeadForm and `/estimate` links; D'LIFE contacts has no FAQ/form vs GW extras. All are currently functional, 200 links, honest Gracewood claims - mark intentional or align in a content pass.
 
 ---
 

@@ -47,6 +47,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const category = one(post.category)
   const author = one(post.author)
+  const heroMedia = one(post.heroImage)
   const linkedFaqs = many(post.faqs)
   const updated =
     post.updatedAt && post.publishedAt && new Date(post.updatedAt).getTime() - new Date(post.publishedAt).getTime() > 24 * 60 * 60 * 1000
@@ -61,7 +62,7 @@ export default async function BlogPostPage({ params }: Props) {
     .slice(0, 2)
   const path = `/blog/${post.slug}`
   const crumbs = [
-    { name: 'Blog', path: '/blog' },
+    { name: 'Trade Guides', path: '/blog' },
     ...(category ? [{ name: category.name, path: `/blog/category/${category.slug}` }] : []),
     { name: post.title, path },
   ]
@@ -80,18 +81,18 @@ export default async function BlogPostPage({ params }: Props) {
         ]}
       />
 
-      <article className="bg-[#f8f8f8] pb-[38px] pt-12 min-[576px]:pb-[60px] min-[576px]:pt-9 min-[992px]:pb-20 min-[992px]:pt-[73px] min-[1200px]:pt-[90px] min-[1441px]:pt-[92px]">
-        <div className="mx-auto w-full px-5 min-[768px]:px-[60px] min-[1441px]:px-[100px]">
+      <article className="bg-[#f7f2e9] pb-[38px] pt-12 min-[576px]:pb-[60px] min-[576px]:pt-9 min-[992px]:pb-20 min-[992px]:pt-[73px] min-[1200px]:pt-[90px] min-[1441px]:pt-[92px]">
+        <div className="container-page">
           <div className="grid min-[992px]:grid-cols-[minmax(0,1fr)_clamp(345px,32vw,429px)] min-[992px]:justify-center min-[992px]:gap-4">
             <div className="min-w-0 bg-white px-3 pb-[15px] pt-[25px] min-[576px]:px-5 min-[576px]:pb-[25px] min-[576px]:pt-[30px] min-[992px]:self-start min-[992px]:px-[25px] min-[992px]:pb-[75px] min-[992px]:pl-7 min-[992px]:pt-[35px] min-[1200px]:pb-[95px] min-[1200px]:pl-9 min-[1200px]:pr-[29px] min-[1200px]:pt-10 min-[1441px]:px-[35px] min-[1441px]:pb-[110px] min-[1441px]:pl-[50px] min-[1441px]:pt-[45px]">
               <nav aria-label="Breadcrumb" className="mb-3 text-[12px] leading-5 text-muted">
-                <Link href="/blog" className="transition-colors hover:text-[#814882]">
-                  Blog
+                <Link href="/blog" className="transition-colors hover:text-[#1f3d30]">
+                  Trade Guides
                 </Link>
                 {category ? (
                   <>
                     {' / '}
-                    <Link href={`/blog/category/${category.slug}`} className="transition-colors hover:text-[#814882]">
+                    <Link href={`/blog/category/${category.slug}`} className="transition-colors hover:text-[#1f3d30]">
                       {category.name}
                     </Link>
                   </>
@@ -103,13 +104,13 @@ export default async function BlogPostPage({ params }: Props) {
                   {post.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <time dateTime={post.publishedAt} className="text-[18px] font-normal leading-[normal] text-[#814882]">
+                  <time dateTime={post.publishedAt} className="text-[18px] font-normal leading-[normal] text-[#1f3d30]">
                     {formatDate(post.publishedAt)}
                   </time>
                   <span className="flex flex-wrap items-center gap-x-2 text-[12px] leading-5 text-muted">
                     {author ? (
-                      <span className="inline-flex items-center gap-1.5">
-                        <span className="grid size-5 place-items-center rounded-full bg-[#f5eaf5] text-[9px] font-semibold text-[#814882]">
+                      <span className="inline-flex items-center gap-1.5" title={author.role || undefined}>
+                        <span className="grid size-5 place-items-center rounded-full bg-[#efe6d8] text-[9px] font-semibold text-[#1f3d30]">
                           {initials(author.name)}
                         </span>
                         {author.name}
@@ -121,7 +122,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="relative mb-[22px] aspect-[3/2] w-full overflow-hidden bg-[#f5f4f5]">
+              <div className="relative mb-[22px] aspect-[3/2] w-full overflow-hidden bg-[#f0e9de]">
                 <SmartImage
                   media={post.heroImage}
                   label={post.title}
@@ -130,11 +131,30 @@ export default async function BlogPostPage({ params }: Props) {
                   priority
                 />
               </div>
+              {heroMedia?.credit ? (
+                <p className="-mt-[14px] mb-[22px] text-[12px] leading-5 text-muted">
+                  Image: {heroMedia.credit}
+                  {heroMedia.license ? ` (${heroMedia.license})` : ''}
+                  {heroMedia.sourceUrl && /^https?:\/\//i.test(heroMedia.sourceUrl) ? (
+                    <>
+                      {' · '}
+                      <a
+                        href={heroMedia.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2 hover:text-[#1f3d30]"
+                      >
+                        source
+                      </a>
+                    </>
+                  ) : null}
+                </p>
+              ) : null}
 
               {/* GEO: answer-first summary for readers and answer engines */}
               {post.quickAnswer ? (
-                <div className="mb-6 border-l-4 border-[#814882] bg-sand/70 p-5 min-[992px]:p-6">
-                  <p className="mb-2 text-[13px] font-medium text-[#814882]">Quick answer</p>
+                <div className="mb-6 border-l-4 border-[#1f3d30] bg-sand/70 p-5 min-[992px]:p-6">
+                  <p className="mb-2 text-[13px] font-medium text-[#1f3d30]">Quick answer</p>
                   <p className="font-display text-lg leading-snug text-ink md:text-[1.25rem]">{post.quickAnswer}</p>
                 </div>
               ) : null}
@@ -168,27 +188,27 @@ export default async function BlogPostPage({ params }: Props) {
               ) : null}
 
               {/* share */}
-              <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#e2e2e2] pt-6">
-                <span className="text-[14px] font-medium text-[#212529]">Found this useful? Share it:</span>
+              <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#e4d9cb] pt-6">
+                <span className="text-[14px] font-medium text-[#241c16]">Found this useful? Share it:</span>
                 <a
                   href={`https://wa.me/?text=${shareText}%20${shareUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-whatsapp px-4 text-[13px] font-semibold text-white"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-full bg-whatsapp px-4 text-[13px] font-semibold text-white"
                 >
                   <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
                 </a>
                 <Link
                   href="/blog"
-                  className="inline-flex h-9 items-center gap-1.5 border border-[#814882] px-4 text-[13px] font-medium text-[#814882] transition-colors hover:bg-[#814882] hover:text-white"
+                  className="inline-flex h-11 items-center gap-1.5 border border-[#1f3d30] px-4 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
                 >
-                  <ArrowLeft className="size-4" aria-hidden="true" /> All articles
+                  <ArrowLeft className="size-4" aria-hidden="true" /> All guides
                 </Link>
               </div>
 
               {related.length ? (
-                <div className="mt-10 border-t border-[#e2e2e2] pt-8">
-                  <h2 className="mb-5 text-[18px] font-normal leading-6 text-black min-[576px]:text-[20px] min-[992px]:text-[22px] min-[992px]:leading-[33.6px]">Related articles</h2>
+                <div className="mt-10 border-t border-[#e4d9cb] pt-8">
+                  <h2 className="mb-5 text-[18px] font-normal leading-6 text-black min-[576px]:text-[20px] min-[992px]:text-[22px] min-[992px]:leading-[33.6px]">Related guides</h2>
                   <div className={related.length === 1 ? 'grid grid-cols-1 gap-5 min-[576px]:max-w-[calc(50%-10px)]' : 'grid grid-cols-1 gap-5 min-[576px]:grid-cols-2'}>
                     {related.map((p) => (
                       <BlogTile key={p.id} post={p} />

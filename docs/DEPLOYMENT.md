@@ -13,7 +13,7 @@ CI/CD: GitHub Actions → checks + Vitest/Playwright → build & push image to G
 Backups: daily cron on the server → ./backups/daily (Postgres dump + MinIO/private archive), weekly copies in ./backups/weekly
 ```
 
-Repo deployment files: `Dockerfile`, `docker-compose.yml`, `Caddyfile`, `deploy/Caddyfile.test`, `.dockerignore`, `deploy/deploy.sh`, `deploy/backup.sh`, `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`.
+Repo deployment files: `Dockerfile`, `docker-compose.yml`, `Caddyfile`, `deploy/Caddyfile.test`, `.dockerignore`, `deploy/deploy.sh`, `deploy/backup.sh`, `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `.github/workflows/daily-blog.yml`.
 
 ---
 
@@ -239,6 +239,30 @@ docker compose exec -T postgres dropdb -U gracewood gracewood_restore_test
 
 ---
 
+## 4b. Daily content agent
+
+The optional blog-draft agent (`src/agent/`, full guide: [CONTENT-AGENT.md](CONTENT-AGENT.md)) creates one unpublished draft per day for admin review in **Content → Blog Posts** (marked `AI generated`, with staff-only research sources) and logs every run in **Content → Agent Runs**.
+
+1. Add to `/opt/gracewood/.env` (see `.env.example`):
+   - `AGENT_CRON_SECRET=<long random string>` - also add the same value as a GitHub repository secret named `AGENT_CRON_SECRET`
+   - Preferred: after deploy, open **Settings → AI Agent Settings** in admin, pick **OpenCode Go** or **Command Code (GOAT / Pro / Max)** and paste your own API key (encrypted at rest with `PAYLOAD_SECRET`, so changing that secret invalidates saved keys)
+   - Fallback only when no admin key is saved: `AGENT_LLM_API_KEY`, `AGENT_LLM_BASE_URL`, `AGENT_LLM_MODEL` - any OpenAI-compatible LLM provider
+   - optional `TAVILY_API_KEY` or `BRAVE_SEARCH_API_KEY` (web search API; without one the agent uses Google News + Google Trends RSS)
+   - optional `AGENT_IMAGE_PROVIDER=openverse` / `AGENT_IMAGE_LICENSES=cc0,pdm` (defaults; no key needed)
+2. Rebuild/redeploy the image so the new `Blog Posts` / ` Media` fields, `agent-runs` collection, `agent-settings` global and migrations `20261220_220000_add_content_agent` + `20261221_060000_add_agent_settings` are live (migrations run automatically at boot).
+3. The included GitHub Actions workflow **Daily blog agent** calls `POST https://gracewoodindustry.in/api/agent/daily` every day at 00:30 UTC (06:00 IST). Add repository secret `AGENT_CRON_SECRET`; optionally `AGENT_SITE_URL` if not using `https://gracewoodindustry.in`.
+4. Manual trigger: **Actions → Daily blog agent → Run workflow** (tick `force` to create another draft if today's already exists), or from the VPS:
+
+   ```bash
+   cd /opt/gracewood
+   docker compose --profile tools run --rm tools npm run agent:daily
+   # or: curl -fsS -X POST -H "Authorization: Bearer $AGENT_CRON_SECRET" https://gracewoodindustry.in/api/agent/daily
+   ```
+5. Verify: after a run, **Content → Blog Posts** shows a new draft and **Content → Agent Runs** shows a `success` row. Review the sources, edit and click **Publish changes** to go live. Failed runs log their error there too.
+6. Local dry run without keys/network: `npm run agent:daily -- --mock`.
+
+---
+
 ## 5. Monitoring & go-live checklist
 
 **Monitoring**
@@ -261,6 +285,7 @@ docker compose exec -T postgres dropdb -U gracewood gracewood_restore_test
 - [ ] Sitemap submitted; `robots.txt` correct
 - [ ] Resend domain verified (SPF/DKIM/DMARC), `LEADS_FROM_EMAIL` on your domain
 - [ ] Backup cron installed; backup.sh succeeded; restore tested
+- [ ] Daily content agent configured (`AGENT_CRON_SECRET` + LLM key in `.env`; GitHub secret `AGENT_CRON_SECRET`); test run produced an AI draft for review; failed-run log visible in Agent Runs
 - [ ] Zero-downtime redeploy verified (continuous requests during a deploy: zero failures)
 - [ ] Old Firebase site (`grace-wood-industry-d2899.web.app`) links/redirects point to the new domain; Firestore leads exported
 - [ ] Mobile Lighthouse ≥ 90 on Home, Offers, Estimate, Contact

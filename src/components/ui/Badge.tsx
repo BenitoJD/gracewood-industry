@@ -11,7 +11,7 @@ export function Badge({
   className?: string
 }) {
   const tones: Record<string, string> = {
-    sand: 'bg-[#f7eff7] text-evergreen',
+    sand: 'bg-[#f3ebdd] text-evergreen',
     brass: 'bg-brass text-[#211321]',
     evergreen: 'bg-evergreen text-white',
     error: 'bg-error text-white',

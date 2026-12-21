@@ -24,7 +24,7 @@ export const Jobs: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'department', type: 'text', admin: { width: '50%', description: 'e.g. Design, Production, Sales' } },
+        { name: 'department', type: 'text', admin: { width: '50%', description: 'e.g. Production, CNC, Quality' } },
         { name: 'location', type: 'text', defaultValue: 'Nagercoil', admin: { width: '50%' } },
       ],
     },
@@ -43,8 +43,8 @@ export const Jobs: CollectionConfig = {
           ],
           admin: { width: '33%' },
         },
-        { name: 'experience', type: 'text', admin: { width: '33%', description: 'e.g. 2–4 years' } },
-        { name: 'salaryRange', type: 'text', admin: { width: '34%', description: 'Optional, e.g. ₹25,000–₹40,000 / month' } },
+        { name: 'experience', type: 'text', admin: { width: '33%', description: 'e.g. 2+ years' } },
+        { name: 'salaryRange', type: 'text', admin: { width: '34%', description: 'Optional, e.g. ₹20,000–₹32,000 / month' } },
       ],
     },
     { name: 'description', type: 'richText' },

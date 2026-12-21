@@ -43,25 +43,25 @@ export function StatCircles({ stats }: { stats: Stat[] }) {
               setPaused(true)
               setActive(i)
             }}
-            className="flex w-1/3 cursor-default justify-center p-[5px] min-[576px]:w-1/4 min-[768px]:w-1/5 min-[992px]:w-1/6 min-[1200px]:px-[14px] min-[1200px]:py-0"
+            className="flex w-1/3 cursor-default justify-center p-[5px] min-[768px]:w-1/5 min-[992px]:w-1/6 min-[1200px]:px-[14px] min-[1200px]:py-0"
           >
             <div
               className={cn(
-                'flex size-[104px] shrink-0 flex-col items-center justify-center rounded-full border border-[#e2e2e2] p-2 text-center transition-colors duration-300 min-[360px]:size-[110px] min-[390px]:size-[118px] min-[576px]:size-[134px] min-[1390px]:size-[138px]',
-                isActive ? 'bg-[#814882]' : 'bg-white',
+                'flex size-[74px] shrink-0 flex-col items-center justify-center rounded-full border border-[#e4d9cb] p-1.5 text-center transition-colors duration-300 min-[320px]:size-[86px] min-[360px]:size-[96px] min-[390px]:size-[106px] min-[576px]:size-[124px] min-[768px]:size-[116px] min-[992px]:size-[134px] min-[1390px]:size-[138px]',
+                isActive ? 'bg-[#1f3d30]' : 'bg-white',
               )}
             >
               <span
                 className={cn(
-                  'mb-[4px] text-[14px] font-medium leading-[normal] transition-colors duration-300 min-[390px]:text-[15px] min-[576px]:text-[17px] min-[1390px]:text-[18px]',
-                  isActive ? 'text-white' : 'text-[#814882]',
+                  'mb-[4px] text-[12px] font-medium leading-[normal] transition-colors duration-300 min-[320px]:text-[13px] min-[360px]:text-[14px] min-[390px]:text-[15px] min-[576px]:text-[17px] min-[1390px]:text-[18px]',
+                  isActive ? 'text-white' : 'text-[#1f3d30]',
                 )}
               >
                 {stat.value}
               </span>
               <span
                 className={cn(
-                  'text-[12px] leading-[normal] transition-colors duration-300 min-[390px]:text-[13px] min-[1390px]:text-[14px]',
+                  'text-[10.5px] leading-[normal] transition-colors duration-300 min-[320px]:text-[11px] min-[360px]:text-[12px] min-[390px]:text-[13px] min-[1390px]:text-[14px]',
                   isActive ? 'text-white' : 'text-black',
                 )}
               >

@@ -1,4 +1,4 @@
-# Parity Audit 05 — Gallery, Projects & Videos
+# Parity Audit 05 - Gallery, Projects & Videos
 
 **Reference:** D'LIFE Interiors (`https://dlifeinteriors.com`)
 **Target:** Gracewood Industry Next.js app (`http://localhost:3000`, repo `/Users/benito/Desktop/Gracewoodindustry`)
@@ -67,7 +67,7 @@ Biggest parity wins (in order):
   - ≥1441: 185×45, font 20px. 992–1199: 144×42, 16px. Mobile: min-width 142px, height 39px, radius 3px, font 15px.
   - Hover: sweep to `#996c9a`, text + chevron white (same `.hoveranim`).
 - **Lightbox (Fancybox v3):** links are plain `<a data-fancybox="group" href="full-image-or-youtube-embed">`; options in markup/scripts: `buttons: ["close"]`, `loop: false`, `protect: true`, `infobar: false`, backdrop `#1e1e1e` at 0.9 opacity, toolbar/nav appear on hover/desktop. CSS makes image/video slides full-viewport on mobile (`object-fit: cover`). Videos open as YouTube iframe embeds inside Fancybox.
-- **Fixed rail:** `.fixedRit` right edge (white blurred glass + call/WhatsApp/mail icon column; purple `Free Estimate` tab at ≥992; vertical purple tab on mobile). Not repeated here — shared header/footer audit covers it.
+- **Fixed rail:** `.fixedRit` right edge (white blurred glass + call/WhatsApp/mail icon column; purple `Free Estimate` tab at ≥992; vertical purple tab on mobile). Not repeated here - shared header/footer audit covers it.
 
 > **Live-site bug observed (do not replicate):** In headless/current runtime `window.jQuery` is `undefined` on D'LIFE pages, so the inline scripts (`$("#galleryList .item").slice(0,16).show()`, `$("#projectList .items")...`, Splide mount) never execute. As a result `/gallery/` currently renders the heading + Load More with **zero visible tiles**, and `/completed-projects/` renders 4 empty stripe bands with **no carousels**. The intended design below is reconstructed from D'LIFE's CSS + inline scripts (verified by force-revealing the items). Gracewood must keep content server-rendered/visible and hydrate interactions without a jQuery dependency.
 
@@ -98,17 +98,17 @@ DOM: `#pageWrapper.galleryPage > #InnerBanner + #GallerySec + footer`.
     - `h5`: centered, **32px/38px weight 400** at 1200–1440 (29/34 ≥992, 35/42 ≥1441), black, margin-bottom 22px; second line `<span>` **weight 900**; `<br>` hidden ≤992.
     - `.infoBx p`: **16px/26px**, `#4c4c4c`, **text-align: justify**, margin-bottom 22px (25 ≥576).
     - `.MainBtn` "View": centered, height 38px, padding 9px 20px, radius 8px, font **17px weight 400**, purple `#814882`, white; sweep hover. Measured **79×38px**.
-  - **Card 1 — Video Gallery**
+  - **Card 1 - Video Gallery**
     - Image: woman portrait in interior with centered white play circle (`Video-Gallery.jpg`).
     - Heading: `VIDEO` / `GALLERY` (second line weight 900).
     - Copy: "If you are looking for clearly laid out answers and realistic inspirations to your questions over interior design, the design process, and how much our clients love our works, take the time to understand why we are the best for your dream home."
     - Link: `/home-interior-videos/`.
-  - **Card 2 — Interior Gallery**
+  - **Card 2 - Interior Gallery**
     - Image: dining room photo; no play icon.
     - Heading: `INTERIOR` / `GALLERY`.
     - Copy: "We have worked on a wide range of residential projects including apartments, luxury villas, family homes, and holiday homes. Having worked on residential projects for over 22 years we know what adds value and what you are looking for."
     - Link: `#galleryList` (smooth scroll down to the Interior Gallery grid on the same page).
-  - **Card 3 — Project-wise Gallery**
+  - **Card 3 - Project-wise Gallery**
     - Image: living room photo; no play icon.
     - Heading: `PROJECT-WISE` / `GALLERY`.
     - Copy: "We have designed interiors for modern families to luxury residential projects across India. From initial consultation to a completely finished home, we provide our clients with the best possible interior designs and ideas that are comfortable, affordable, and livable."
@@ -124,7 +124,7 @@ DOM: `#pageWrapper.galleryPage > #InnerBanner + #GallerySec + footer`.
     - 266 photos in source (no filters, no captions).
   - `.loadBtn#loadMore`: right aligned at ≥992 (`margin: 20px 0 0 auto`), 165×43px, `#f5eaf5`/`#814882`, radius 0, 18px, "Load More" text + 16×9 chevron.
 
-**3) Footer** — shared showroom/link columns; no CTA band between content and footer.
+**3) Footer** - shared showroom/link columns; no CTA band between content and footer.
 
 ---
 
@@ -135,7 +135,7 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 
 ### 3.3 `/home-interior-videos/`
 
-**1) `#InnerBanner`** — 503px image only (`DINING_WEB…` desktop / separate mobile image). **No caption text inside banner.**
+**1) `#InnerBanner`** - 503px image only (`DINING_WEB…` desktop / separate mobile image). **No caption text inside banner.**
 
 **2) `#video-gallery`**
 - Padding: `25px 0 50px` <576 → `35px 0 75px` ≥576 → **`55px 0 90px` ≥992** → `75px 0 115px` ≥1441.
@@ -157,23 +157,23 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 
 ### 3.4 `/completed-projects/`
 
-**1) `#InnerBanner`** — 503px.
+**1) `#InnerBanner`** - 503px.
 - Line 1 (strong, 2px underline): **"Timely Project Completion"**
 - Line 2 (span, weight 300): **"Ensuring Satisfaction"**
 
-**2) `#CompletedProjects`** — padding `35px 0 46px` mobile (desktop `~70px` top from layout; heading y=573 = 503 + 70).
+**2) `#CompletedProjects`** - padding `35px 0 46px` mobile (desktop `~70px` top from layout; heading y=573 = 503 + 70).
 - `.container > .HeadingSec.cntr.linez`:
-  - `h1`: **"14000+ Completed Projects Across India"** — 34/38 weight 400 centered, black, margin-bottom 35px (desktop; 25px mobile / 30 ≥576 / 48 ≥992 / 65 ≥1441 wrapper).
+  - `h1`: **"14000+ Completed Projects Across India"** - 34/38 weight 400 centered, black, margin-bottom 35px (desktop; 25px mobile / 30 ≥576 / 48 ≥992 / 65 ≥1441 wrapper).
   - `.infoBx p`: full-width 1320px, **16px/26px** `#4c4c4c`, **justified** ("Since 2004, we have been designing interiors…"; on mobile 15/22 and justified).
   - `.MainBtn`: centered, `margin-top: 32px`, **"Get a Free Design Consultation"**, measured **221×45px**, radius 8px, 13px/500, purple; hover sweep `#996c9a`.
-- **`.interiorprojectSec#projectList`** — 36 direct child `.items` rows (JS shows **4 on ≥992**, **3 on <992**, Load More adds **2 desktop / 1 mobile**, `fadeIn("slow")`, button fades at end).
+- **`.interiorprojectSec#projectList`** - 36 direct child `.items` rows (JS shows **4 on ≥992**, **3 on <992**, Load More adds **2 desktop / 1 mobile**, `fadeIn("slow")`, button fades at end).
   - Row (`.items`): full viewport width, **alternating background `#f8f8f8` on odd rows** and white on even rows; padding **`46px 0 50px`** ≥992 (mobile bottom margin 32px between rows).
-  - Inside `.container` (1320px): `.projectsSecs` flex wrap (hidden ≤768 — mobile uses `.slideSec` instead, see below). Row height **330px** at 1440.
-  - **Left `.lftSec`** — width **250px** (<992) / **290px** (≥992) / **320px** (≥1200) / 350px (≥1441)/390px (≥1551); card `.galleryBx` same fixed height as row (**330px** at 1200–1440; 255/305/360/390 responsive). Image absolute cover + bottom gradient. `.cnt` flex column bottom-center, padding-bottom 15px:
+  - Inside `.container` (1320px): `.projectsSecs` flex wrap (hidden ≤768 - mobile uses `.slideSec` instead, see below). Row height **330px** at 1440.
+  - **Left `.lftSec`** - width **250px** (<992) / **290px** (≥992) / **320px** (≥1200) / 350px (≥1441)/390px (≥1551); card `.galleryBx` same fixed height as row (**330px** at 1200–1440; 255/305/360/390 responsive). Image absolute cover + bottom gradient. `.cnt` flex column bottom-center, padding-bottom 15px:
     - `.name`: **22px** weight 500, color **`#b351b5`**, margin-bottom 6px (24px ≥1441, 20px mobile).
     - `.pos`: **16px** weight **300**, white (18px ≥1441, 14px mobile).
     - Not a link (static label card).
-  - **Right `.ritSec`** — width `calc(100% - 320px)`, padding-left 18px at 1200.
+  - **Right `.ritSec`** - width `calc(100% - 320px)`, padding-left 18px at 1200.
     - Splide carousel `.projectSplide` (`#projectBxSlider`): `type:"loop"`, **`perPage:2`**, **`autoplay:true`, `interval:2000ms`**, `flickMaxPages:1`, `updateOnMove:true`, `pagination:false`, `throttle:1`.
     - `.splide__track` `padding-right: 170px !important` at 1200 (90/130/170/210/230 responsive); `::after` dark panel **`rgba(0,0,0,.7)` width 166px** pinned right (88/126/166/206/226 px) with a white prev hidden / **next arrow 24×78px** positioned `right: 45px` (20×70 at 992; 16×56 mobile).
     - `.splide__slide`: height 330px at 1200 (255/305/330/360/390); padding `0 4px` (horizontal 8px gap); images 16:9 `object-fit:cover` (no captions/overlays).
@@ -185,13 +185,13 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 
 ### 3.5 `/celebrity-gallery/`
 
-**1) `#InnerBanner`** — 503px.
+**1) `#InnerBanner`** - 503px.
 - Line 1 (strong): **"Interiors for Celebrity Homes"**
 - Line 2 (span): **"Designed to Bring Happiness"**
 
 **2) `#Celeb-gallery`**
 - Padding: `35px 0 45px` <576 → **`110px 0 100px` ≥576**.
-- `.listingsecAll > .listingSec` — **8 groups**, each separated by `margin-bottom: 45 → 65 → 85 (≥992) → 105px (≥1441)`. Each group has 1 heading + 6 photos (2 rows × 3) → 48 gallery items total.
+- `.listingsecAll > .listingSec` - **8 groups**, each separated by `margin-bottom: 45 → 65 → 85 (≥992) → 105px (≥1441)`. Each group has 1 heading + 6 photos (2 rows × 3) → 48 gallery items total.
   - `.titleSec > .HeadingSec.linez > h4`: left aligned, **27px/38px weight 700** at ≥992 (30px ≥1441; 22/24px mobile), white bg, `padding: 0 18px 0 0`, `margin-bottom: 40px`; 1px `#ddd` rule runs full width behind heading (hidden <992). Example: `Mr. Antony Perumbavoor , Film Producer`.
   - `.galleryListing`: flex wrap, `margin: -4px -4.5px` (≥768); `.item` **33.33% ≥576** (50% below), padding `4px 4.5px` (9px gutter). Measured item/tile **434×325px** at 1440.
   - `.galleryBx`: height **325px ≥1200** (140/165/195/230/275/325/365 responsive), img cover `transition .6s`, hover **`scale(1.08)`** (no overlay/zoom icon); click opens Fancybox image lightbox.
@@ -199,7 +199,7 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 
 ---
 
-## 4. Gracewood — current implementation inventory (measured)
+## 4. Gracewood - current implementation inventory (measured)
 
 ### 4.1 Shared helpers
 - `PageHero` (`src/components/layout/PageHero.tsx`): height 503px desktop (matches D'LIFE), **600px mobile** (D'LIFE ~679px portrait banner). Shows breadcrumbs + uppercase eyebrow + h1 (52/57.2 desktop; 30/34.2 mobile, line 2 via `<em>` = weight 300) + description paragraph. Banner image is picked pseudo-randomly from gallery media pools per seed.
@@ -223,7 +223,7 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 ### 4.3 `/projects`
 - Files: `src/app/(frontend)/projects/page.tsx`, `src/components/cards/Cards.tsx` (`ProjectCard`).
 - `PageHero` 503px + eyebrow "COMPLETED PROJECTS" + "Homes we've delivered, / *in their own words.*" + description + crumbs.
-- Section: 3 filter rows (Style/City/Size) as `<Link>` pills (`h-9 rounded-full border px-3.5 text-sm`; active evergreen bg, idle white) — **rounded-full** differs from D'LIFE's square 3px pills on gallery. Count "Showing 3 of 3 projects" (14px, mt-5).
+- Section: 3 filter rows (Style/City/Size) as `<Link>` pills (`h-9 rounded-full border px-3.5 text-sm`; active evergreen bg, idle white) - **rounded-full** differs from D'LIFE's square 3px pills on gallery. Count "Showing 3 of 3 projects" (14px, mt-5).
 - Grid: `mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3` → 3 cols, each card **424×497px** desktop (360×449 mobile).
 - `ProjectCard`: white bordered card `rounded-card` (2px), hover `-translate-y-1 shadow-overlay`; image `aspect-[4/3]` scale 1.04; top-left badges (BHK + style); body `p-5`: map-pin city · sq ft, title `font-display text-xl`, challenge `line-clamp-2`, footer budget band + "View project ↗".
 - No project carousel, no alternating stripes, no Load More, no 2-up auto-play, no left portrait card with name overlay. Only 3 projects exist in dataset.
@@ -269,7 +269,7 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 | Gallery grid counts | 16 initial (≥992) / 6 mobile; +4 / +3 per Load More; 4 cols at ≥1200, 3 ≥768, 2 ≥576, 1 <576 | 12 initial, `pageSize=12`; 4 cols at ≥768, 2 cols below; 12 images total | **P0 / content** |
 | Gallery tiles | 270px fixed height, 3px padding gutters, 45px white zoom icon overlay, scale 1.06 | 6/5 aspect (~270px), 6px gap, 52px circle-bordered icon overlay, scale 1.06 | P1 (close) |
 | Gallery lightbox | Fancybox: `#1e1e1e` 90% backdrop, close-only, loop false, full-screen mobile cover | Custom: `#2b172c`/97 backdrop, counter, wrap-around prev/next, object-contain, caption | Keep ours (better a11y); minor style tune P2 |
-| Gallery filters | None | 3 filter rows + count line | P1 — keep as Gracewood enhancement but restyle/reposition below hub |
+| Gallery filters | None | 3 filter rows + count line | P1 - keep as Gracewood enhancement but restyle/reposition below hub |
 | `/projects` heading/intro | Centered h1 + justified 16/26 intro + centered 48px purple button | Hero only + filters + cards | **P0** |
 | `/projects` listing layout | Full-bleed alternating `#f8f8f8` rows; left 320×330 portrait card (purple name, white city) + right auto-playing 2-up carousel (330px slides, 170px right dark rail + arrow) | 3-col bordered cards in a 1320px container | **P0** |
 | `/projects` pagination | 4 initial desktop (+2), 3 mobile (+1) with Load More | Shows all 3; no Load More | P0 (needs content ≥5) |
@@ -287,7 +287,7 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 
 ## 6. Prioritized fix list (concrete)
 
-### P0-1 — Rebuild `/gallery` as D'LIFE hub
+### P0-1 - Rebuild `/gallery` as D'LIFE hub
 **Files:** `src/app/(frontend)/gallery/page.tsx`, `src/components/gallery/GalleryGrid.tsx`, `src/app/(frontend)/globals.css` (new `.dl-line-heading`, `.dl-btn-main`, `.dl-load-btn`, `.dl-hub-card` utilities), new `src/components/gallery/GalleryHubTiles.tsx` (optional presentational server component).
 
 1. **Banner copy**: change `PageHero` call to D'LIFE's two-line format:
@@ -322,16 +322,16 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
    - Make initial visible count responsive: default `pageSize = 16`; compute initial `visible` as `window.matchMedia('(min-width: 992px)').matches ? 16 : 6` on mount (render first 16 SSR-safe, shrink to 6 via effect on mobile); increment by `matchMedia('(min-width: 992px)').matches ? 4 : 3`.
    - Column breakpoints: `grid grid-cols-1 gap-0 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4` with each `<li className="p-[3px]">` (replaces `gap-[6px]`); tile `aspect-[6/5] xl:h-[270px] xl:aspect-auto` (4×270px at 1440).
    - Hover: keep `bg-black/50` overlay + `scale-[1.06]`; replace 52px bordered circle with **45px white `ZoomIn` icon** (`size-[45px] stroke-[1.25] text-white`), fade 600ms.
-   - Move/keep filters below the hub (above grid) and restyle to square 3px pills (already) — keep `aria-pressed`, count line, URL sync. `Load More` already matches; change `md:justify-end` to `justify-center lg:justify-end` and text size `text-[15px] lg:text-[16px] xl:text-[18px]` with `h-[39px] lg:h-[42px] xl:h-[43px] min-w-[142px] xl:min-w-[165px] rounded-[3px] lg:rounded-none`.
+   - Move/keep filters below the hub (above grid) and restyle to square 3px pills (already) - keep `aria-pressed`, count line, URL sync. `Load More` already matches; change `md:justify-end` to `justify-center lg:justify-end` and text size `text-[15px] lg:text-[16px] xl:text-[18px]` with `h-[39px] lg:h-[42px] xl:h-[43px] min-w-[142px] xl:min-w-[165px] rounded-[3px] lg:rounded-none`.
 5. **Content**: add enough gallery photos (≥17) so 4×4 + Load More is demonstrable; otherwise initial 16 hides Load More with 12 assets.
 6. Move `GalleryGrid` into `Section` padding matching D'LIFE: replace default `py-12 md:py-20` with `pt-[35px] pb-[35px] sm:pt-[45px] sm:pb-[55px] md:pt-[55px] md:pb-[75px] lg:pt-[65px] lg:pb-[85px] 2xl:pt-[75px] 2xl:pb-[95px]`.
 
-### P0-2 — Rebuild `/projects` listing using D'LIFE completed-projects construction
+### P0-2 - Rebuild `/projects` listing using D'LIFE completed-projects construction
 **Files:** `src/app/(frontend)/projects/page.tsx`, new `src/components/projects/ProjectShowcase.tsx` (client carousel/load-more wrapper), `src/components/projects/ProjectShowcaseCard.tsx` or reuse `Cards.tsx`.
 
 1. Hero: update copy to 2-line banner format; optionally keep eyebrow off. Title e.g. `Homes we've delivered,` (underline) / `in their own words.` (weight 300).
 2. Add intro block at top of white section (before filters):
-   - `linez` h1 centered 34/38 w400 ("Completed Projects Across Tamil Nadu & Kerala" or keep "14000+ Completed Projects" replaced with Gracewood's factual count, e.g. `{projects.length}+ Completed Projects` — avoid copying D'LIFE's claim).
+   - `linez` h1 centered 34/38 w400 ("Completed Projects Across Tamil Nadu & Kerala" or keep "14000+ Completed Projects" replaced with Gracewood's factual count, e.g. `{projects.length}+ Completed Projects` - avoid copying D'LIFE's claim).
    - Intro paragraph centered/justified `max-w-[1320px] text-base leading-[26px] text-[#4c4c4c]`.
    - `.MainBtn` "Get a Free Design Consultation" centered `mt-8 h-[45px] rounded-[8px] px-5 text-[13px] font-medium btn-sweep` linking to `/contact#enquiry` or opening the callback modal.
 3. Replace 3-col card grid with **`.items` showcase rows**:
@@ -349,31 +349,31 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 4. Keep filter pills (Style / City / Size) above rows, restyled to D'LIFE square pills: `h-9 rounded-[3px] border px-4 text-[13px] font-medium`, active `border-[#814882] bg-[#814882] text-white`, idle `border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]`. Keep count line and empty state. When filters are active, apply Load More to filtered results.
 5. `ProjectCard` remains for related projects on `/projects/[slug]` (restyle lightly: 4/3 image already; square badges; hover image scale 1.06).
 
-### P0-3 — Rebuild `/videos` as D'LIFE video wall + CTA row
+### P0-3 - Rebuild `/videos` as D'LIFE video wall + CTA row
 **Files:** `src/app/(frontend)/videos/page.tsx`, `src/components/videos/VideoGallery.tsx` (split wall + lightbox).
 
 1. Section wrapper paddings: `pt-[25px] pb-[50px] sm:pt-[35px] sm:pb-[75px] lg:pt-[55px] lg:pb-[90px] 2xl:pt-[75px] 2xl:pb-[115px]`.
 2. Add `linez` heading "VIDEO GALLERY" centered (34/38 w400) with `mb-[35px] sm:mb-[42px] lg:mb-[52px] xl:mb-[60px]`. (Keep `PageHero` above with Gracewood's descriptive hero title.)
 3. Replace landscape card grid with **flat 16:9 wall**:
    - Wrapper `flex flex-wrap -m-[6px] xl:-m-2`.
-   - Each item: `w-full p-[6px] sm:w-1/2 md:w-1/3 xl:p-2` (matches D'LIFE 1 col <468 — if keeping 468 breakpoint use `min-[468px]:w-1/2`; Tailwind v4 supports `min-[468px]:`).
-   - Tile button: `relative block aspect-video w-full overflow-hidden bg-[#2b172c]` with poster `<img>`/`SmartImage` `object-cover transition-transform duration-[600ms] group-hover:scale-[1.06]` (D'LIFE has no hover scale; a subtle 1.04–1.06 is recommended for affordance), optional small centered play circle on hover only, and `aria-label={title}`; no card shadow, no title/description below (title lives in `alt`/lightbox), no duration badge or keep tiny optional duration at bottom-right (D'LIFE has none — remove for parity).
+   - Each item: `w-full p-[6px] sm:w-1/2 md:w-1/3 xl:p-2` (matches D'LIFE 1 col <468 - if keeping 468 breakpoint use `min-[468px]:w-1/2`; Tailwind v4 supports `min-[468px]:`).
+   - Tile button: `relative block aspect-video w-full overflow-hidden bg-[#2b172c]` with poster `<img>`/`SmartImage` `object-cover transition-transform duration-[600ms] group-hover:scale-[1.06]` (D'LIFE has no hover scale; a subtle 1.04–1.06 is recommended for affordance), optional small centered play circle on hover only, and `aria-label={title}`; no card shadow, no title/description below (title lives in `alt`/lightbox), no duration badge or keep tiny optional duration at bottom-right (D'LIFE has none - remove for parity).
    - Keep existing category filter pills above grid only if `cats.length > 1` (restyle square 3px).
-   - Clicking a tile opens the existing lightbox (keep current VideoGallery lightbox markup/behavior, extracted as `VideoLightbox` or kept in same component); support `youtube` (iframe embed), `mp4`, and `instagram` links. Lightbox already has title/description/links — keep.
+   - Clicking a tile opens the existing lightbox (keep current VideoGallery lightbox markup/behavior, extracted as `VideoLightbox` or kept in same component); support `youtube` (iframe embed), `mp4`, and `instagram` links. Lightbox already has title/description/links - keep.
 4. **`.btnGrp` CTA row** below wall:
    - `flex flex-wrap justify-center pt-[35px] sm:pt-[95px] -mx-[9px] -my-[7px]`; children `p-[7px_9px] w-full lg:w-auto`.
    - Outlined YouTube button: `inline-flex h-[38px] min-[468px]:h-[45px] items-center justify-center rounded-[5px] min-[468px]:rounded-[8px] border border-[#4c4c4c] bg-transparent px-[15px] min-[468px]:px-2.5 lg:px-5 text-[12px] min-[468px]:text-[13px] font-medium text-black btn-sweep [--sweep-color:#ffffff] hover:border-[#814882] hover:text-[#814882]`; label "View More Videos on Our YouTube Channel" + YouTube SVG/icon `w-[26px] sm:w-9`; add `site.youtube` or default channel URL from `getSiteSettings()`.
    - Primary button: "Start Planning Your Home Interiors" using `.MainBtn` style `h-[38px] min-[468px]:h-[45px] rounded-[5px] min-[468px]:rounded-[8px] px-[15px] lg:px-5 text-[12px] min-[468px]:text-[13px] font-medium bg-[#814882] text-white btn-sweep [--sweep-color:#996c9a]`; wire to callback modal/`/contact#enquiry` or reuse `CtaBand`'s LeadForm in a dialog.
 5. **Keep portrait reels** as a secondary section below the wall (`Reels from the factory floor`): demote its heading to the same `linez` styling (or keep uppercase 26px with rule), keep 6-col xl grid and Instagram follow row; move the bottom follow block into a compact centered row so the page ends with the D'LIFE-style CTA row or reels block + CTA. Recommended order: wall → btnGrp → reels strip → footer.
-6. Content dependency: seed/curate 8+ landscape videos (YouTube IDs or MP4 posters) to fill the 3×3 wall; with 1 video the wall collapses to a single 1/3-width tile (acceptable fallback) — flag in seed data.
+6. Content dependency: seed/curate 8+ landscape videos (YouTube IDs or MP4 posters) to fill the 3×3 wall; with 1 video the wall collapses to a single 1/3-width tile (acceptable fallback) - flag in seed data.
 
-### P1-1 — Shared D'LIFE utilities & heading component
+### P1-1 - Shared D'LIFE utilities & heading component
 **Files:** `src/app/(frontend)/globals.css`, `src/components/ui/Section.tsx`, `src/components/layout/PageHero.tsx`.
 - Add CSS utilities `.dl-line-heading` (above), `.dl-btn-main` (`height:38px; padding:9px 15px; border-radius:5px; font-size:12px; font-weight:500; background:#814882; color:#fff; border:1px solid #814882; @media≥468 height:45px;padding:9px 10px;border-radius:8px;font-size:13px; @media≥992 padding:9px 20px`), `.dl-load-btn` (responsive 142×39 radius 3 → 144×42 radius 0 → 165×43 → 185×45, bg `#f5eaf5`, color `#814882`, font 15/16/18/20), `.dl-section-pad`.
 - `SectionHeading`: add `variant="line"` using `.dl-line-heading` so every page can render D'LIFE style headings consistently; keep current default for other pages.
 - `PageHero`: add optional props `underlineTitle?: boolean` (applies `border-b-2 border-white pb-0.5` to first line) and `minimal?: boolean` (hides breadcrumbs/eyebrow/description, matches D'LIFE inner banner construction); set mobile min-height to `min-h-[600px]` (current) or `min-h-[679px]` with `object-[center_40%]` when a portrait banner crop is available; ensure `PageHero` accepts a per-page banner image (already accepts `image`).
 
-### P1-2 — Project detail page: adopt D'LIFE-grade media components
+### P1-2 - Project detail page: adopt D'LIFE-grade media components
 **Files:** `src/app/(frontend)/projects/[slug]/page.tsx`, `src/components/projects/BeforeAfter.tsx`, new `src/components/gallery/Lightbox.tsx` (shared with `GalleryGrid.tsx`) and/or `src/components/projects/ProjectGallery.tsx`.
 
 1. **Extract shared `Lightbox`** from `GalleryGrid.tsx` (props: `images: {src, alt, caption?, meta?}[]`, `index`, `onClose`, `onIndexChange`, `loop = false`). Use in both `GalleryGrid` and new `ProjectGallery`. Style per D'LIFE/Fancybox + current accessibility:
@@ -388,14 +388,14 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
    - If only 1 image, still allow lightbox.
 4. **Walkthrough video**: if `project.videoUrl` is set, render a 16:9 media block (YouTube embed iframe via `youtubeId`/`youtubeEmbed`, or `<video controls poster={hero}>` / poster button opening lightbox) in the main column, e.g. after hero image before story or after Room by room. This mirrors D'LIFE's lightbox video behavior and uses an existing CMS field.
 5. **Related projects**: restyle as D'LIFE project rows if ≥2 or keep cards; if using cards, drop borders and use D'LIFE proportions/shadow `shadow-[0_3px_25px_rgba(0,0,0,0.1)]`, image aspect 4/3 with scale 1.08 hover. Ensure grid fills when 2 items (`md:grid-cols-2` not 3 with hole).
-6. **Hero/facts**: reduce hero min-height to 503px desktop by moving facts strip out of `PageHero` children into a strip below the hero (or keep facts in hero only if a compact single-row bar); D'LIFE banner caption sits 70px above bottom at 992. Keep facts cards but use D'LIFE-like clean layout: optional `.items` style band with `#f8f8f8` stripe, four inline stats (label 11–12px uppercase `#818285`, value 18–20px weight 500) — keeps SEO/utility without inflating hero past 503px.
+6. **Hero/facts**: reduce hero min-height to 503px desktop by moving facts strip out of `PageHero` children into a strip below the hero (or keep facts in hero only if a compact single-row bar); D'LIFE banner caption sits 70px above bottom at 992. Keep facts cards but use D'LIFE-like clean layout: optional `.items` style band with `#f8f8f8` stripe, four inline stats (label 11–12px uppercase `#818285`, value 18–20px weight 500) - keeps SEO/utility without inflating hero past 503px.
 7. **Sidebar**: matches card aesthetic already; align headings to D'LIFE `font-weight 400` 22–24px; keep sticky `lg:top-[120px]`.
 
-### P1-3 — Hero/banner parity
+### P1-3 - Hero/banner parity
 - Across `/gallery`, `/projects`, `/videos`: use `minimal` PageHero variant: drop breadcrumbs/eyebrow/description from overlay bars (D'LIFE puts none) or keep breadcrumbs visually hidden (`sr-only`) for SEO; title as two lines where copy fits: line 1 strong/underlined (`border-b-2 border-white`), line 2 weight 300. Target 52px/56px w500 at 1200–1440, 46/52 ≥992, 60/75 ≥1441, 29/36 ≥768, 26/32 mobile.
 - Optional dedicated mobile banner crop: pass `image` from a portrait media where available (D'LIFE swaps to a separate mobile picture). Keep height ~503px desktop / ~679px mobile.
 
-### P1-4 — CTA strategy decision (CtaBand vs D'LIFE modal/button pattern)
+### P1-4 - CTA strategy decision (CtaBand vs D'LIFE modal/button pattern)
 - D'LIFE has **no full-width purple band** on gallery/videos/completed-projects; conversion happens via:
   - Gallery hub tile "View" → videos page;
   - Videos `.btnGrp` purple button → Bootstrap modal with 5 fields;
@@ -404,10 +404,10 @@ Identical `#InnerBanner` ("Your Home. Our Designs / Expertly Crafted Interiors b
 - Gracewood currently appends `CtaBand` (561px desktop, ~1100px mobile) to every page, which shifts page length vs D'LIFE (e.g. `/gallery` 2922px vs D'LIFE 2798px; `/projects` footer huge because of CtaBand).
 - Recommendation: on these content pages, replace `CtaBand` with a shared `LeadModal` triggered from the D'LIFE-style purple `.MainBtn` buttons (videos `Start Planning Your Home Interiors`, completed projects `Get a Free Design Consultation`, gallery tile CTA) and keep `CtaBand` only on service/offer pages where a mid-page form is intentional. If the team prefers keeping `CtaBand`, at minimum match D'LIFE's section paddings/button row above it so the D'LIFE construction is present before the band.
 
-### P2 — Polish & responsive rules
+### P2 - Polish & responsive rules
 - **Gallery tile grid responsive** per D'LIFE: 1 col `<576`, 2 ≥576, 3 ≥768, 4 ≥1200; tiles `h-[270px]` ≥1200 (currently aspect 6/5 4 cols ≥768). Apply in `GalleryGrid`.
 - **Heading sizes** via `.dl-line-heading`: 22/28 w700 → 28/34 → 34/38 w400 ≥992 → 40/45 ≥1441; hidden hairline `<992`.
-- **Section gutters/mobile**: container `padding-inline: 20px` mobile (currently 15px via `--page-gutter` clamp min 0.9375rem — consider 20px min to match D'LIFE), 60px ≥768 (ours 30px at 1440 because max-w 1380 + 30px padding ≈ 60px from viewport edge — equivalent at 1440; at 768 ours is 24.6px vs D'LIFE 60px → widen to 60px ≥768).
+- **Section gutters/mobile**: container `padding-inline: 20px` mobile (currently 15px via `--page-gutter` clamp min 0.9375rem - consider 20px min to match D'LIFE), 60px ≥768 (ours 30px at 1440 because max-w 1380 + 30px padding ≈ 60px from viewport edge - equivalent at 1440; at 768 ours is 24.6px vs D'LIFE 60px → widen to 60px ≥768).
 - **Project detail mobile**: sidebar stacks after main content (matches); check hero facts grid 2 cols mobile (`grid-cols-2 sm:grid-cols-4`) consistent.
 - **Videos mobile**: wall items full width <468, 2 cols ≥468, 3 cols ≥768; `.btnGrp` stacked full-width buttons on <992 with centered text.
 - **Missing content to reach D'LIFE visual density**: ≥17 gallery images (for 4×4 + Load More), ≥9 landscape videos (for 3×3 wall), ≥5–6 projects (for 4 initial + Load More + carousel rows with multiple slides). Currently 12 photos, 1 landscape + 6 portrait reels, 3 projects. Flag for seed/content update (not a UI code bug).

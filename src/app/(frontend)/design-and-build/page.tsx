@@ -5,7 +5,7 @@ import { DESIGN_STEPS } from '@/components/dl/designStepsData'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
-import { getGalleryAlbums, getProjects, getServices, getShowrooms, getSiteSettings, one } from '@/lib/data'
+import { getGalleryAlbums, getProjects, getServices, getSiteSettings, one } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata, howToSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
 
@@ -13,75 +13,75 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: 'Design ’N’ Build: One Team From First Sketch to Handover',
+    title: 'How Job Work Works: From Cut List to Labelled Panels',
     description:
-      'Gracewood Industry’s Design ’N’ Build model: design, factory production, installation and handover: all by one accountable team. Free consultation, 3D layouts and itemised quotes.',
+      'How Gracewood Industry handles CNC panel job work: send your cut list or DXF, get a file check, nesting and written quote, then pressing, cutting, edge banding, side boring, QC and labelled packing.',
     path: '/design-and-build',
   })
 }
 
 const ROWS = [
   {
-    key: 'design',
-    title: 'Design',
+    key: 'files',
+    title: 'Cut List & File Check',
     bullets: [
-      'Free consultation at home, at our centre or on WhatsApp',
-      'Site measurement and detailed drawings',
-      '3D views, material and finish selection',
-      'Transparent, itemised quotation',
+      'Send a cut list, DXF, DWG, PDF or Excel file on WhatsApp or at our counter',
+      'We check finished versus cut sizes, edge-band allowances and grain direction',
+      'Confirm boring patterns, hardware templates and board thickness',
+      'Free cut-list and nesting review with your written quote',
     ],
-    ctaLabel: 'Meet Our Interior Designer',
+    ctaLabel: 'Send Your Cut List',
     background: 'sand' as const,
     reverse: false,
   },
   {
-    key: 'production',
-    title: 'Production',
+    key: 'machines',
+    title: 'Press, Nest, Band & Bore',
     bullets: [
-      'CAD drawings straight to the CNC router',
-      'Cold press lamination, nesting, edge banding and side boring',
-      '710-grade Gurjan and BWP plywood options',
-      'Multi-stage quality checks before dispatch',
+      'Cold press lamination from ₹350 per sheet per face',
+      'CNC nesting and cutting from ₹450 per 8×4 sheet',
+      'Edge banding 0.8/1/2 mm from ₹35 per running metre',
+      'Side boring on standard 32 mm and hinge patterns from ₹100 per panel',
     ],
-    ctaLabel: 'Get Customized Home Interiors',
+    ctaLabel: 'Ask for a Job-Work Quote',
     background: 'white' as const,
     reverse: true,
   },
   {
-    key: 'execution',
-    title: 'Execution',
+    key: 'material',
+    title: 'Your Boards or Ours',
     bullets: [
-      'Factory-finished modules arrive ready to install',
-      'Assembly and hardware fitting by trained in-house technicians',
-      'Dust control, daily clean-up and site care',
-      'Fitment, alignment and finish checks at every step',
+      'Bring your own boards, laminate and edge tape for pure job work',
+      'Gracewood-supplied material quoted separately on request',
+      'Board grade, thickness and condition checked at intake',
+      'Customer-supplied boards are machined at customer risk',
+      'Nothing is cut until you approve the cut list and scope',
     ],
-    ctaLabel: 'Plan an Interior Project',
+    ctaLabel: 'Discuss Material Options',
     background: 'sand' as const,
     reverse: false,
   },
   {
-    key: 'handover',
-    title: 'Project Handover',
+    key: 'qc',
+    title: 'QC, Labelling & Pickup',
     bullets: [
-      'Final walkthrough with a signed handover checklist',
-      'Warranty documents and a care guide for every finish',
-      '10-year warranty on woodwork',
-      'Lifetime service support from the same team',
-      'One accountable contact from first sketch to final handover',
+      'First-piece check against your approved cut list',
+      'Every panel labelled with part name, size and batch',
+      'Bundle-wise packing with edge protection for transport',
+      'Pickup at Chettikulam or delivery / Porter at actuals',
+      'Typical batch window 3–6 working days after approval',
     ],
-    ctaLabel: 'Deal Directly with the Company',
+    ctaLabel: 'Plan Your Batch',
     background: 'white' as const,
     reverse: true,
   },
 ]
 
 export default async function DesignAndBuildPage() {
-  const [albums, services, projects, showrooms, site] = await Promise.all([
+  const [albums, services, projects, site] = await Promise.all([
     getGalleryAlbums(),
     getServices(),
     getProjects(),
-    getShowrooms(),
     getSiteSettings(),
   ])
 
@@ -99,7 +99,6 @@ export default async function DesignAndBuildPage() {
     const project = projects.find((item) => item.slug === slug)
     return project ? (one(project.heroImage) ?? one(project.afterImage)) : null
   }
-  const showroomMedia = showrooms.map((showroom) => one(showroom.coverImage)).find((media): media is Media => Boolean(media)) ?? null
   const interiorMedia = albums
     .filter((album) => album.albumType !== 'factory')
     .flatMap((album) => (album.images || []).map((img) => one(img.image)))
@@ -109,28 +108,54 @@ export default async function DesignAndBuildPage() {
     .flatMap((album) => (album.images || []).map((img) => one(img.image)))
     .filter((media): media is Media => Boolean(media))
 
-  const bannerImage =
-    projectMedia('chettikulam-courtyard-home') ?? serviceMedia('kitchen-wardrobes') ?? factoryMedia[0] ?? interiorMedia[0] ?? null
+  const cncHero = serviceMedia('cnc-cutting')
+  const cncGallery = factoryMedia[1] ?? interiorMedia[0] ?? null
+  const filesVisual = {
+    image: cncHero ?? cncGallery,
+    alt: 'CNC nesting machine cutting panels at the Gracewood job-work factory',
+  }
+
+  const panelHero = serviceMedia('panel-processing')
+  const coldPressHero = serviceMedia('cold-press-lamination')
+  const edgeHero = serviceMedia('edge-banding')
+  const machinesFallback = coldPressHero ?? factoryMedia[0] ?? interiorMedia[1] ?? null
+  const machinesVisual = panelHero
+    ? { image: panelHero, alt: '2x2 grid of cold press, CNC nesting, edge banding and side boring machines at Gracewood Industry' }
+    : { image: machinesFallback, alt: 'Cold press lamination of panels at the Gracewood job-work factory' }
+
+  const materialVisual = coldPressHero
+    ? { image: coldPressHero, alt: 'Cold press lamination of panels at the Gracewood job-work factory' }
+    : edgeHero
+      ? { image: edgeHero, alt: 'Edge banding machine finishing panel edges at Gracewood Industry' }
+      : { image: factoryMedia[0] ?? interiorMedia[1] ?? null, alt: 'Cold press lamination of panels at the Gracewood job-work factory' }
+
+  const qualityHero = serviceMedia('quality-control')
+  const qcSideBoringFallback = serviceMedia('side-boring') ?? factoryMedia[3] ?? interiorMedia[3] ?? null
+  const qcVisual = qualityHero
+    ? { image: qualityHero, alt: 'Labelled bundles of quality-checked panels ready for dispatch at Gracewood Industry' }
+    : { image: qcSideBoringFallback, alt: 'Side boring machine drilling shelf-pin and hinge holes at Gracewood Industry' }
+
+  const bannerImage = cncHero ?? cncGallery ?? projectMedia('kitchen-batch-nagercoil')
 
   const rowImages: Record<string, { image: Media | number | null; alt: string; seed: string }> = {
-    design: {
-      image: showroomMedia ?? serviceMedia('kitchen-wardrobes') ?? projects[0]?.heroImage ?? null,
-      alt: 'Design consultation with material and finish samples',
+    files: {
+      image: filesVisual.image,
+      alt: filesVisual.alt,
       seed: 'design-build-design',
     },
-    production: {
-      image: serviceMedia('furniture-manufacturing') ?? factoryMedia[0] ?? null,
-      alt: 'Precision woodwork and furniture manufacturing at the Gracewood factory',
+    machines: {
+      image: machinesVisual.image,
+      alt: machinesVisual.alt,
       seed: 'design-build-production',
     },
-    execution: {
-      image: serviceMedia('assembly') ?? serviceMedia('panel-processing') ?? factoryMedia[3] ?? null,
-      alt: 'Gracewood assembly team fitting factory-finished modules',
+    material: {
+      image: materialVisual.image,
+      alt: materialVisual.alt,
       seed: 'design-build-execution',
     },
-    handover: {
-      image: projectMedia('kanyakumari-coastal-retreat') ?? serviceMedia('kitchen-wardrobes') ?? projects[1]?.heroImage ?? null,
-      alt: 'A completed Gracewood home interior ready for handover',
+    qc: {
+      image: qcVisual.image,
+      alt: qcVisual.alt,
       seed: 'design-build-handover',
     },
   }
@@ -144,12 +169,13 @@ export default async function DesignAndBuildPage() {
         data={[
           breadcrumbSchema([
             { name: 'Home', path: '/' },
-            { name: 'Design ’N’ Build', path: '/design-and-build' },
+            { name: 'How Job Work Works', path: '/design-and-build' },
           ]),
           {
             '@type': 'Service',
-            name: 'Design ’N’ Build Home Interiors',
-            serviceType: 'Design and build home interiors',
+            name: 'CNC Panel Job Work',
+            serviceType: 'CNC panel processing job work',
+            url: `${siteUrl}/design-and-build`,
             provider: { '@id': `${siteUrl}/#organization` },
             areaServed: [
               { '@type': 'City', name: 'Nagercoil' },
@@ -159,7 +185,8 @@ export default async function DesignAndBuildPage() {
             ],
           },
           howToSchema({
-            name: 'How the Gracewood Design ’N’ Build process works',
+            name: 'How Gracewood CNC panel job work works',
+            url: '/design-and-build',
             steps: DESIGN_STEPS.map((step) => ({ title: step.label, description: step.description })),
           }),
         ]}
@@ -171,8 +198,8 @@ export default async function DesignAndBuildPage() {
         titleTag="div"
         title={
           <>
-            <span className="border-b-2 border-white">Design, Production &amp; Execution</span>{' '}
-            <em>By One Company</em>
+            <span className="border-b-2 border-white">Your Cut List In</span>{' '}
+            <em>Labelled Panels Out</em>
           </>
         }
       />
@@ -186,21 +213,20 @@ export default async function DesignAndBuildPage() {
           <div className="min-[1200px]:px-[75px] min-[1441px]:px-[125px]">
             <div className="text-center">
               <h1 className="mb-[15px] text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:mb-[22px] min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-[30px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[1441px]:mb-[38px]">
-                Design ’N’ Build
+                How Job Work Works
               </h1>
-              <p className="text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[576px]:leading-[26px] min-[1200px]:text-base">
-                Complete customization by qualified and experienced interior designers is at the heart of Gracewood’s Design
-                ’N’ Build model. From sharp, focused space planning and interior design to furniture, furnishings and final
-                installation, we provide complete solutions for your home under one roof. Every project begins with a
-                conversation about how you live, followed by detailed drawings, 3D views and a transparent itemised
-                quotation. Once you approve the plan, our own factory produces every module and our in-house team fits and
-                finishes it, so nothing is lost between a designer, a contractor and a carpenter.
+              <p className="text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:leading-[26px] min-[1200px]:text-base">
+                Gracewood Industry is a trade-only CNC panel job-work partner in Chettikulam, Nagercoil. You bring the
+                blueprint: a cut list, DXF/DWG files or drawings. We check the files, nest them, press, cut, band and bore
+                on our own machines, then return labelled panels. No design service, no assembly and no installation: you
+                keep the client and the finished job; we run the machines. Bring your own boards, laminate and edge tape,
+                or ask us to quote material separately.
               </p>
             </div>
 
             <div className="mt-[55px] min-[576px]:mt-[65px] min-[992px]:mt-[75px] min-[1441px]:mt-[85px]">
               <h2 className="mb-[30px] text-center text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:mb-[65px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px]">
-                100% Customized Home Interiors By Experts
+                From Cut List to Labelled Panels, Under One Roof
               </h2>
             </div>
           </div>
@@ -218,7 +244,7 @@ export default async function DesignAndBuildPage() {
               title={row.title}
               bullets={row.bullets}
               ctaLabel={row.ctaLabel}
-              interestLabel={`Design ’N’ Build: ${row.title}`}
+              interestLabel={`Job Work: ${row.title}`}
               image={media?.image ?? null}
               imageAlt={media?.alt ?? row.title}
               imageSeed={media?.seed ?? row.key}

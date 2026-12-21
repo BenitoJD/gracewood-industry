@@ -10,7 +10,6 @@ import { StatCircles } from '@/components/home/StatCircles'
 import { TestimonialCarousel } from '@/components/home/TestimonialCarousel'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
-import { Price } from '@/components/ui/Price'
 import { Reveal } from '@/components/ui/Reveal'
 import { SmartImage } from '@/components/ui/SmartImage'
 import {
@@ -25,7 +24,7 @@ import {
   getVideos,
   one,
 } from '@/lib/data'
-import { cn, formatLakh, initials, normalizeMediaUrl } from '@/lib/format'
+import { cn, formatINR, initials, normalizeMediaUrl } from '@/lib/format'
 import { DEFAULT_HOME_BLOCKS, normalizeHomeBlocks, type HomeBlock } from '@/lib/home'
 import { buildMetadata, itemListSchema } from '@/lib/seo'
 
@@ -46,7 +45,7 @@ export const dynamic = 'force-dynamic'
  * 45px/13px/r8/p9x10 at ≥468, p9x20 at ≥992. Implemented as caller classes on the shared Button.
  */
 const HOME_CTA_CLASS =
-  'h-[38px] !rounded-[5px] border border-evergreen px-[15px] py-[9px] text-[12px] tracking-normal min-[468px]:h-[45px] min-[468px]:!rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5'
+  'h-[44px] !rounded-[5px] border border-evergreen px-[15px] py-[9px] text-[12px] tracking-normal min-[468px]:h-[45px] min-[468px]:!rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5'
 
 function paragraphs(body?: string | null): string[] {
   if (!body) return []
@@ -84,7 +83,7 @@ function CenterHead({
       ? 'relative z-[1] mx-auto w-fit max-w-[calc(100%_-_16px)] bg-white px-5 text-center text-[22px] font-normal uppercase leading-[28px] text-black [text-wrap:wrap] min-[468px]:px-[25px] min-[468px]:text-[28px] min-[468px]:leading-[normal] min-[576px]:px-[30px] min-[576px]:text-[30px] min-[1200px]:px-10 min-[1200px]:text-[40px] min-[1700px]:text-[40px]'
       : 'relative z-[1] mx-auto w-fit max-w-[calc(100%_-_16px)] bg-white px-5 text-center text-[26px] font-normal uppercase leading-[28px] text-black [text-wrap:wrap] min-[468px]:px-[25px] min-[468px]:text-[28px] min-[468px]:leading-[normal] min-[576px]:px-[30px] min-[576px]:text-[30px] min-[1200px]:px-10 min-[1200px]:text-[28px] min-[1700px]:text-[32px]'
   return (
-    <div className={cn('relative text-center', className)}>
+    <div className={cn('relative pl-[var(--page-gutter)] pr-[calc(var(--page-gutter)_+_var(--rail-safe))] text-center', className)}>
       <span
         aria-hidden="true"
         className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-[rgba(112,112,112,0.2)]"
@@ -114,31 +113,33 @@ export default async function HomePage() {
   const blocks: HomeBlock[] = savedBlocks.length ? savedBlocks : DEFAULT_HOME_BLOCKS
 
   const roomBySlug = (slug: string) => rooms.find((r) => r.slug === slug)
-  const kitchen = roomBySlug('kitchen') ?? rooms[0]
-  const bedroom = roomBySlug('bedroom') ?? rooms[1]
-  const living = roomBySlug('living-room') ?? rooms[2]
-  const dining = roomBySlug('dining-room') ?? rooms[3]
+  const kitchen = roomBySlug('kitchen-components') ?? rooms[0]
+  const wardrobe = roomBySlug('wardrobe-components') ?? rooms[1]
+  const furniture = roomBySlug('furniture-parts') ?? rooms[2]
+  const shutters = roomBySlug('shutters-doors') ?? rooms[3]
 
   const factoryAlbum = albums.find((a) => a.albumType === 'factory')
   const factoryImages = (factoryAlbum?.images || []).map((i) => one(i.image)).filter(Boolean).slice(0, 2)
-  const interiorImage = one(projects[0]?.heroImage) ?? one(kitchen?.heroImage) ?? site.heroImage
-  const editorialFactoryImage = factoryImages[0] ?? one(kitchen?.heroImage) ?? site.heroImage
+  const machinedAlbum = albums.find((a) => a.albumType !== 'factory')
+  const machinedImages = (machinedAlbum?.images || []).map((i) => one(i.image)).filter(Boolean)
+  const machinedImage = machinedImages[0] ?? one(projects[0]?.heroImage) ?? site.heroImage
+  const editorialFactoryImage = factoryImages[0] ?? machinedImages[0] ?? site.heroImage
 
   const cheapest = [...packages].sort((a, b) => a.offerPrice - b.offerPrice)[0]
-  const lowestLabel = formatLakh(cheapest?.offerPrice ?? 565000)
+  const lowestLabel = `${formatINR(cheapest?.offerPrice ?? 450)}/sheet`
   const applyTokens = (value?: string | null) => (value ? value.replace(/\{lowestPrice\}/g, lowestLabel) : value)
 
-  const projectFact = site.trustStats.find((s) => /project/i.test(s.label))
+  const projectFact = site.trustStats.find((s) => /job|project/i.test(s.label))
   const projectsStat = projectFact?.value || '500+'
-  const projectsLabel = projectFact?.label || 'Projects delivered'
-  const stats = [...site.trustStats]
-  const extras = [
-    { value: '40 Days', label: 'Project completion', note: null as string | null },
-    { value: 'Lifelong', label: 'Service support', note: null as string | null },
+  const projectsLabel = projectFact?.label || 'Jobs machined'
+  const fallbackStats = [
+    { value: '0.1 mm', label: 'CNC positioning accuracy', note: 'Programmed and checked on our own machines' },
+    { value: '4', label: 'Core machine processes', note: 'Cold press · nesting · edge banding · side boring' },
+    { value: '5+', label: 'Years of experience', note: 'Serving trade partners across Kanyakumari' },
+    { value: '500+', label: 'Jobs machined', note: 'Kitchens, wardrobes, furniture & components' },
+    { value: 'Trade-only', label: 'B2B trade focus', note: 'We machine your parts, never your finished interiors' },
   ]
-  for (const extra of extras) {
-    if (stats.length < 6) stats.push(extra)
-  }
+  const stats = site.trustStats.length ? [...site.trustStats] : fallbackStats
 
   const featuredMp4 =
     videos.find((v) => v.source === 'mp4' && v.videoUrl && (v.orientation ?? 'landscape') === 'landscape') ??
@@ -147,39 +148,39 @@ export default async function HomePage() {
   const instagramUrl = site.instagram || 'https://www.instagram.com/gracewood_industry/'
 
   const heroFallbackImages = [
-    interiorImage ?? site.heroImage,
-    site.heroImage ?? one(kitchen?.heroImage),
-    one(kitchen?.heroImage) ?? site.heroImage,
-    factoryImages[0] ?? site.heroImage ?? one(bedroom?.heroImage),
+    factoryImages[0] ?? site.heroImage ?? machinedImages[0],
+    machinedImages[0] ?? site.heroImage ?? factoryImages[1],
+    machinedImages[5] ?? machinedImages[1] ?? factoryImages[1] ?? site.heroImage,
+    machinedImages[2] ?? site.heroImage ?? factoryImages[0],
   ]
   const defaultSlides: HeroSlide[] = [
     {
       image: heroFallbackImages[0],
-      title: 'Factory-made interiors, built to fit your home.',
-      badge: `Starting at ${lowestLabel}*`,
-      note: '*T&C Apply · Starting prices exclude GST, electrical points and civil work.',
-      href: '/offers',
-    },
-    {
-      image: heroFallbackImages[1],
-      title: 'Spaces that feel like you, designed, built and installed by one team.',
-      badge: 'Book a Free Consultation',
-      note: 'Free site measurement across Nagercoil & Kanyakumari district',
+      title: 'You design it. We machine it.',
+      badge: 'CNC job work in Nagercoil',
+      note: 'Send your cut list or DXF. Get labelled panels back.',
       href: '/contact',
     },
     {
+      image: heroFallbackImages[1],
+      title: 'Your cut list in. Machined panels out.',
+      badge: 'Press · Nest · Band · Bore',
+      note: 'Cold press lamination, nesting, edge banding and side boring under one roof.',
+      href: '/services',
+    },
+    {
       image: heroFallbackImages[2],
-      title: 'Modular kitchens, wardrobes & complete home interiors. Honest, itemised pricing.',
-      badge: 'Get a Free Estimate',
-      note: 'Transparent factory-direct pricing with EMI options',
-      href: '/estimate',
+      title: 'Bring your own boards, or ask us to quote material.',
+      badge: 'Trade-only job work',
+      note: 'Customer-supplied or Gracewood-supplied material, priced separately.',
+      href: '/offers/complete-panel-kit',
     },
     {
       image: heroFallbackImages[3],
-      title: 'See how your interiors are made at our own CNC factory in Nagercoil.',
-      badge: 'Visit Our Factory',
-      note: 'Precision panel processing at 0.1 mm accuracy',
-      href: '/about',
+      title: 'See the machines that make your panels.',
+      badge: 'Visit our Nagercoil factory',
+      note: 'Watch cold press, nesting, edge banding and side boring in action.',
+      href: '/factory',
     },
   ]
 
@@ -208,36 +209,38 @@ export default async function HomePage() {
     }))
   }
 
-  const uniformTileTitle =
-    'text-[28px] min-[390px]:text-[32px] min-[468px]:text-[46px] min-[576px]:text-[52px] min-[768px]:text-[64px] min-[992px]:text-[80px] min-[1700px]:text-[97px] font-black uppercase leading-[normal] tracking-normal text-white [text-shadow:none]'
+  const wideTileTitle =
+    'text-[30px] min-[390px]:text-[36px] min-[468px]:text-[46px] min-[576px]:text-[52px] min-[768px]:text-[64px] min-[992px]:text-[72px] min-[1200px]:text-[76px] min-[1700px]:text-[90px] font-bold uppercase leading-[normal] tracking-normal text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.28)]'
+  const narrowTileTitle =
+    'text-[clamp(15px,11.5cqw,30px)] min-[576px]:text-[30px] min-[768px]:text-[30px] min-[992px]:text-[38px] min-[1200px]:text-[42px] min-[1681px]:text-[52px] font-bold uppercase leading-[1.05] min-[576px]:leading-[normal] tracking-normal text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.28)] break-words'
   const mosaic = [
     {
       room: kitchen,
       label: 'Kitchen',
-      slug: 'kitchen',
+      slug: 'kitchen-components',
       cls: 'col-span-2 h-[195px] min-[768px]:h-[320px] min-[1681px]:h-[380px]',
-      titleCls: uniformTileTitle,
+      titleCls: wideTileTitle,
     },
     {
-      room: bedroom,
-      label: 'Bedroom',
-      slug: 'bedroom',
+      room: wardrobe,
+      label: 'Wardrobe',
+      slug: 'wardrobe-components',
       cls: 'h-[155px] min-[768px]:h-[320px] min-[1681px]:h-[380px]',
-      titleCls: uniformTileTitle,
+      titleCls: narrowTileTitle,
     },
     {
-      room: living,
-      label: 'Living',
-      slug: 'living-room',
+      room: furniture,
+      label: 'Furniture',
+      slug: 'furniture-parts',
       cls: 'h-[155px] min-[768px]:h-[320px] min-[1681px]:h-[380px]',
-      titleCls: uniformTileTitle,
+      titleCls: narrowTileTitle,
     },
     {
-      room: dining,
-      label: 'Dining',
-      slug: 'dining-room',
+      room: shutters,
+      label: 'Shutters',
+      slug: 'shutters-doors',
       cls: 'h-[195px] min-[768px]:h-[275px] min-[1200px]:h-[646px] min-[1681px]:h-[766px]',
-      titleCls: uniformTileTitle,
+      titleCls: narrowTileTitle,
     },
   ]
 
@@ -248,7 +251,7 @@ export default async function HomePage() {
       delay={i * 0.1}
       distance={70}
       duration={0.65}
-      className={cn('group relative overflow-hidden bg-white', tile.cls)}
+      className={cn('@container group relative overflow-hidden bg-white', tile.cls)}
     >
       <Link href={`/products/${tile.slug}`} className="relative block h-full w-full">
         <span className="absolute inset-0 block transition-all duration-500 ease-out group-hover:scale-110 group-hover:opacity-20">
@@ -261,7 +264,7 @@ export default async function HomePage() {
         </span>
         <span
           className={cn(
-            'pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center transition-colors duration-500 group-hover:text-[#814882]',
+            'pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center transition-colors duration-500 group-hover:text-[#1f3d30]',
             tile.titleCls,
           )}
         >
@@ -278,12 +281,12 @@ export default async function HomePage() {
     <section
       key={`editorial-intro-${firstRoomsIndex}`}
       aria-label="About Gracewood Industry"
-      className="bg-[#f8f8f8] min-[468px]:hidden"
+      className="bg-[#f7f2e9] min-[468px]:hidden"
     >
       <div className="container-page">
         <div className="flex flex-col">
           <Reveal direction="up" distance={70} duration={0.7} className="pb-[20px] pt-[40px]">
-            <h2 className="mb-[35px] w-full text-center text-[22px] font-semibold uppercase leading-[18px] text-[#4c4c4c] [text-wrap:wrap]">
+            <h2 className="mb-[35px] w-full text-center text-[22px] font-semibold uppercase leading-[18px] text-[#4a4038] [text-wrap:wrap]">
               {editorialIntroRow.heading}
             </h2>
             <ReadMoreText
@@ -291,14 +294,14 @@ export default async function HomePage() {
               wrapperClassName="[&>p+p]:mt-[10px]"
               collapsedClassName="line-clamp-6"
               expandedClassName="[&>p+p]:mt-[10px]"
-              paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4c4c4c] [text-wrap:wrap]"
+              paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4a4038] [text-wrap:wrap]"
               buttonClassName="mt-0 block self-start"
             />
           </Reveal>
           <Reveal direction="up" delay={0.12} distance={80} duration={0.75} className="pb-[30px]">
-            <div className="relative aspect-[1280/618] w-full overflow-hidden bg-[#2b172c]">
+            <div className="relative aspect-[1280/618] w-full overflow-hidden bg-[#2a1e16]">
               <SmartImage
-                media={editorialIntroRow.image ?? interiorImage}
+                media={editorialIntroRow.image ?? machinedImage}
                 label={editorialIntroRow.heading}
                 seed="editorial-intro"
                 sizes="100vw"
@@ -312,8 +315,8 @@ export default async function HomePage() {
 
   const homeGraph: Record<string, unknown>[] = [
     itemListSchema(
-      packages.slice(0, 3).map((p) => ({ name: `${p.title}: ${p.bhk} interior package`, url: `/offers/${p.slug}`, description: p.tagline })),
-      'Gracewood Industry package offers',
+      packages.slice(0, 3).map((p) => ({ name: `${p.title}: ${p.bhk} job-work package`, url: `/offers/${p.slug}`, description: p.tagline })),
+      'Gracewood Industry CNC job-work packages',
     ),
   ]
 
@@ -331,7 +334,7 @@ export default async function HomePage() {
           >
             <h2
               id="home-stats-heading"
-              className="mx-auto mb-[25px] w-full px-5 text-center text-[18px] font-normal uppercase leading-[28px] text-black min-[468px]:text-[28px] min-[468px]:leading-[normal] min-[768px]:mb-[35px] min-[1200px]:px-10"
+              className="mx-auto mb-[25px] w-full pl-[var(--page-gutter)] pr-[calc(var(--page-gutter)_+_var(--rail-safe))] text-center text-[18px] font-normal uppercase leading-[28px] text-black min-[468px]:text-[28px] min-[468px]:leading-[normal] min-[768px]:mb-[35px]"
             >
               {block.heading}
             </h2>
@@ -349,7 +352,7 @@ export default async function HomePage() {
               {block.heading}
             </CenterHead>
             <div className="container-page">
-              <div className="grid grid-cols-1 min-[769px]:grid-cols-2 min-[992px]:grid-cols-3 min-[992px]:gap-3">
+              <div className="grid grid-cols-1 min-[992px]:grid-cols-3 min-[992px]:gap-3">
                 {packages.slice(0, block.limit).map((pkg, i) => (
                   <Reveal
                     key={pkg.id}
@@ -357,13 +360,13 @@ export default async function HomePage() {
                     delay={i * 0.12}
                     distance={70}
                     duration={0.65}
-                    className="h-full py-[10px] min-[769px]:p-[10px] min-[992px]:p-0"
+                    className="h-full py-[10px] min-[992px]:p-0"
                   >
                     <Link
                       href={`/offers/${pkg.slug}`}
                       className="group flex h-full flex-col bg-white text-center text-black"
                     >
-                      <div className="pack-shine relative h-[258px] overflow-hidden bg-[#2b172c] after:bg-[linear-gradient(to_right,rgba(255,255,255,0)_0%,rgba(255,255,255,0.5)_100%)] min-[576px]:h-[266px] min-[992px]:h-[280px] min-[1441px]:h-[335px] min-[1600px]:h-[355px]">
+                      <div className="pack-shine relative h-[258px] overflow-hidden bg-[#2a1e16] after:bg-[linear-gradient(to_right,rgba(255,255,255,0)_0%,rgba(255,255,255,0.5)_100%)] min-[576px]:h-[266px] min-[992px]:h-[280px] min-[1441px]:h-[335px] min-[1600px]:h-[355px]">
                         <SmartImage
                           media={pkg.heroImage}
                           label={pkg.title}
@@ -384,23 +387,16 @@ export default async function HomePage() {
                         </div>
                       </div>
                       <div className="relative px-[15px] pb-[28px] pt-[22px] text-center before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:h-[225px] before:shadow-[0_3px_25px_rgba(0,0,0,0.1)] before:content-[''] min-[992px]:pb-[35px] min-[992px]:pt-[25px]">
-                        <div className="relative mb-[5px] flex items-center justify-center">
-                          <span className="mr-[15px] text-[14px] uppercase leading-[normal] text-[#4c4c4c] min-[576px]:text-[17px] min-[1200px]:text-[15px] min-[1441px]:text-[17px]">
-                            Offer
+                        <div className="relative mb-[5px] flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5">
+                          <span className="text-[14px] uppercase leading-[normal] text-[#4a4038] min-[576px]:text-[17px] min-[1200px]:text-[15px] min-[1441px]:text-[17px]">
+                            From
                           </span>
-                          <div className="flex items-center">
-                            <Price
-                              value={pkg.originalPrice}
-                              className="relative mr-[17px] text-[17px] text-[#4c4c4c] after:absolute after:left-0 after:top-1/2 after:h-[2px] after:w-full after:-translate-y-1/2 after:rotate-[10deg] after:bg-[#d80f0f] after:content-[''] min-[576px]:text-[20px] min-[992px]:text-[23px] min-[1200px]:text-[22px] min-[1441px]:text-[26px]"
-                              unitClassName="ml-2 text-[11px] min-[576px]:text-[13px] min-[992px]:text-[15px] min-[1200px]:text-[17px]"
-                            />
-                            <Price
-                              value={pkg.offerPrice}
-                              unitSuffix="*"
-                              className="text-[21px] font-semibold text-[#814882] min-[576px]:text-[24px] min-[992px]:text-[27px] min-[1200px]:text-[25px] min-[1441px]:text-[31px]"
-                              unitClassName="ml-2 font-normal text-[14px] min-[576px]:text-[16px] min-[992px]:text-[19px] min-[1200px]:text-[21px]"
-                            />
-                          </div>
+                          <span className="text-[21px] font-semibold leading-[normal] text-[#1f3d30] min-[576px]:text-[24px] min-[992px]:text-[27px] min-[1200px]:text-[25px] min-[1441px]:text-[31px]">
+                            {formatINR(pkg.offerPrice)}
+                            <span className="ml-2 text-[14px] font-normal min-[576px]:text-[16px] min-[992px]:text-[19px] min-[1200px]:text-[21px]">
+                              /sheet*
+                            </span>
+                          </span>
                         </div>
                         {pkg.tagline ? (
                           <p className="m-0 text-[12px] uppercase leading-[normal] text-black min-[576px]:text-[13px] min-[992px]:text-[14px] min-[1441px]:text-[16px]">
@@ -412,6 +408,9 @@ export default async function HomePage() {
                   </Reveal>
                 ))}
               </div>
+              <p className="mx-auto mt-[2px] max-w-[760px] px-1 text-center text-[11px] leading-[16px] text-[#6e665c] min-[576px]:mt-[6px] min-[576px]:text-[12px] min-[576px]:leading-[18px] min-[992px]:mt-[14px]">
+                *Indicative starting rates per 8×4 sheet for customer-supplied boards; GST extra. Final quote confirmed after cut-list review. Material supply available on request and quoted separately.
+              </p>
             </div>
           </section>
         )
@@ -460,19 +459,19 @@ export default async function HomePage() {
             >
               {block.headingPrefix}{' '}
               {block.headingAccent ? (
-                <span className="block font-semibold text-[#814882] min-[576px]:inline-block min-[576px]:font-normal">
+                <span className="block font-semibold text-[#1f3d30] min-[576px]:inline-block min-[576px]:font-normal">
                   {block.headingAccent.replace(/\*$/, '')}
                   {/\*$/.test(block.headingAccent) ? (
                     <>
                       <span
                         className="cursor-help"
-                        title="Applies to standard 2BHK home interiors; final duration depends on scope, site readiness and approvals."
+                        title="Typical batch time 3–6 working days after cut-list approval; varies with queue and scope."
                       >
                         *
                       </span>
                       <span className="sr-only">
                         {' '}
-                        Applies to standard 2BHK home interiors; final duration depends on scope, site readiness and approvals.
+                        Typical batch time 3–6 working days after cut-list approval; varies with queue and scope.
                       </span>
                     </>
                   ) : null}
@@ -488,10 +487,10 @@ export default async function HomePage() {
       case 'editorial':
         if (!block.rows.length) return null
         return (
-          <section key={`editorial-${index}`} aria-label="About Gracewood Industry" className="bg-[#f8f8f8]">
+          <section key={`editorial-${index}`} aria-label="About Gracewood Industry" className="bg-[#f7f2e9]">
             {block.rows.map((row, i) => {
               const imageLeft = i % 2 === 1
-              const img = row.image ?? (imageLeft ? editorialFactoryImage : interiorImage)
+              const img = row.image ?? (imageLeft ? editorialFactoryImage : machinedImage)
               const bodyParagraphs = paragraphs(row.body)
               const textCol = (
                 <Reveal
@@ -513,7 +512,7 @@ export default async function HomePage() {
                       wrapperClassName="min-[576px]:[&>p+p]:mt-[10px] min-[1200px]:pr-3"
                       collapsedClassName="line-clamp-6 min-[576px]:line-clamp-none"
                       expandedClassName="[&>p+p]:mt-[10px]"
-                      paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4c4c4c] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
+                      paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4a4038] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
                       buttonClassName="mt-0 block self-start min-[576px]:hidden"
                     />
                   ) : (
@@ -523,7 +522,7 @@ export default async function HomePage() {
                         wrapperClassName="min-[1200px]:max-h-[130px] min-[1200px]:overflow-y-auto min-[1200px]:pr-[12px] min-[1200px]:[&>p+p]:mt-0"
                         collapsedClassName="line-clamp-6 min-[1200px]:line-clamp-none"
                         expandedClassName="[&>p+p]:mt-[10px] min-[1200px]:[&>p+p]:mt-0"
-                        paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4c4c4c] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
+                        paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4a4038] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
                         buttonClassName="mt-0 block self-start min-[1200px]:hidden"
                       />
                       {row.ctaLabel ? (
@@ -546,12 +545,12 @@ export default async function HomePage() {
                   delay={0.12}
                   distance={80}
                   duration={0.75}
-                  className="relative aspect-[895/680] max-h-[260px] w-full overflow-hidden bg-[#2b172c] max-[467px]:hidden min-[992px]:max-h-[450px] min-[1200px]:max-h-none min-[1200px]:w-1/2"
+                  className="relative aspect-[895/680] max-h-[260px] w-full overflow-hidden bg-[#2a1e16] max-[467px]:hidden min-[992px]:max-h-[450px] min-[1200px]:max-h-none min-[1200px]:w-1/2"
                 >
                   <SmartImage
                     media={img}
                     label={row.heading}
-                    seed={imageLeft ? 'editorial-factory' : 'editorial-interiors'}
+                    seed={imageLeft ? 'editorial-factory' : 'editorial-panels'}
                     sizes="(min-width: 1200px) 50vw, 100vw"
                   />
                 </Reveal>
@@ -594,7 +593,7 @@ export default async function HomePage() {
                 id="customers-heading"
                 className="mb-[25px] text-center text-[22px] font-normal uppercase leading-[28px] text-black [text-wrap:wrap] min-[468px]:text-[25px] min-[468px]:leading-[normal] min-[575px]:text-[28px] min-[768px]:mb-[35px] min-[768px]:text-[32px] min-[992px]:text-[36px] min-[1200px]:text-[40px]"
               >
-                <span className="block font-normal text-[#814882] min-[576px]:inline">{customerPrefix}</span>{' '}
+                <span className="block font-normal text-[#1f3d30] min-[576px]:inline">{customerPrefix}</span>{' '}
                 {customerTitle}
               </h2>
               <TestimonialCarousel items={items} />
@@ -624,11 +623,11 @@ export default async function HomePage() {
         return (
           <section key={`video-${index}`} aria-label="Gracewood videos" className="relative bg-white">
             <div className="container-page">
-              <div className="relative isolate h-[285px] w-full overflow-hidden bg-[#2b172c] text-white min-[575px]:h-[350px] min-[768px]:h-[450px] min-[992px]:h-[550px] min-[1200px]:h-[650px] min-[1390px]:h-[750px]">
+              <div className="relative isolate h-[285px] w-full overflow-hidden bg-[#2a1e16] text-white min-[575px]:h-[350px] min-[768px]:h-[450px] min-[992px]:h-[550px] min-[1200px]:h-[650px] min-[1390px]:h-[750px]">
                 <div className="absolute inset-0">
                   <SmartImage
-                    media={factoryImages[1] ?? factoryImages[0] ?? interiorImage}
-                    label="Inside the Gracewood factory"
+                    media={factoryImages[1] ?? factoryImages[0] ?? machinedImage}
+                    label="Inside the Gracewood job-work factory"
                     seed="video-band"
                     sizes="(min-width: 1390px) 1320px, 100vw"
                   />
@@ -638,7 +637,7 @@ export default async function HomePage() {
                   href="/videos"
                   className="group/play absolute inset-0 z-10 flex flex-col items-center justify-center px-5 text-center"
                 >
-                  <span className="gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#814882] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]">
+                  <span className="gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#1f3d30] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]">
                     <svg
                       viewBox="0 0 24 24"
                       aria-hidden="true"
@@ -647,8 +646,8 @@ export default async function HomePage() {
                       <path d="M6 3.5v17l14-8.5-14-8.5Z" />
                     </svg>
                   </span>
-                  <span className="relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#814882] group-hover/play:after:bg-[#814882] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]">
-                    Watch Our Story
+                  <span className="relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#1f3d30] group-hover/play:after:bg-[#1f3d30] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]">
+                    See the machines at work
                   </span>
                 </Link>
               </div>
@@ -662,14 +661,14 @@ export default async function HomePage() {
         const pics = custom.length
           ? custom
           : [
-              { image: factoryImages[0] ?? one(kitchen?.heroImage) ?? null, caption: 'Production Unit - 1' },
-              { image: factoryImages[1] ?? one(bedroom?.heroImage) ?? null, caption: 'Production Unit - 2' },
+              { image: factoryImages[0] ?? machinedImages[0] ?? null, caption: 'Cold press & lamination' },
+              { image: factoryImages[1] ?? machinedImages[1] ?? null, caption: 'CNC nesting & cutting' },
             ]
         return (
           <section
             key={`factory-${index}`}
             aria-labelledby="factory-heading"
-            className="bg-[#f8f8f8] py-[45px] min-[575px]:py-[65px] min-[992px]:py-[95px] min-[1200px]:pb-[120px] min-[1200px]:pt-[105px]"
+            className="bg-[#f7f2e9] py-[45px] min-[575px]:py-[65px] min-[992px]:py-[95px] min-[1200px]:pb-[120px] min-[1200px]:pt-[105px]"
           >
             <div className="container-page">
               <div className="grid items-center gap-y-[20px] min-[992px]:grid-cols-[541fr_721fr] min-[992px]:gap-x-[58px] min-[992px]:gap-y-0">
@@ -684,7 +683,7 @@ export default async function HomePage() {
                     paragraphs={paragraphs(block.body)}
                     collapsedClassName="line-clamp-6 overflow-hidden"
                     expandedClassName="[&>p+p]:mt-[5px]"
-                    paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4c4c4c] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
+                    paragraphClassName="m-0 text-[15px] leading-[22px] text-justify text-[#4a4038] [text-wrap:wrap] min-[576px]:text-[16px] min-[576px]:leading-[26px]"
                     buttonClassName="mt-[5px] block"
                   />
                   {block.ctaLabel ? (
@@ -708,7 +707,7 @@ export default async function HomePage() {
                     >
                       <SmartImage
                         media={pic.image}
-                        label={pic.caption || (i === 0 ? 'Production unit 1' : 'Production unit 2')}
+                        label={pic.caption || (i === 0 ? 'Cold press & lamination' : 'CNC nesting & cutting')}
                         seed={`factory-unit-${i}`}
                         sizes="(min-width: 992px) 28vw, (min-width: 576px) 50vw, 100vw"
                         className="object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.08]"
@@ -745,8 +744,8 @@ export default async function HomePage() {
               <h3 className="mb-2 mt-3 line-clamp-2 text-[16px] font-normal leading-[normal] text-[#1c1c1c] [text-wrap:wrap] min-[768px]:mb-3 min-[768px]:mt-4 min-[768px]:text-[18px] min-[1200px]:mb-[18px] min-[1200px]:mt-6 min-[1200px]:text-[20px] min-[1441px]:mb-[26px] min-[1441px]:mt-[34px] min-[1441px]:text-[22px] min-[1681px]:mb-[32px] min-[1681px]:mt-[42px] min-[1681px]:text-[24px]">
                 {post.title}
               </h3>
-              <div className="flex items-center justify-between border-t border-[#e6e6e6] pt-2 min-[768px]:pt-2.5 min-[1200px]:pt-[15px] min-[1441px]:pt-5">
-                <span className="text-[13px] leading-[normal] text-[#814882] min-[768px]:text-[14px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1681px]:text-[18px]">
+              <div className="flex items-center justify-between border-t border-[#e9e0d3] pt-2 min-[768px]:pt-2.5 min-[1200px]:pt-[15px] min-[1441px]:pt-5">
+                <span className="text-[13px] leading-[normal] text-[#1f3d30] min-[768px]:text-[14px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1681px]:text-[18px]">
                   {formatBlogDate(post.publishedAt)}
                 </span>
               </div>
@@ -773,7 +772,7 @@ export default async function HomePage() {
                   <Reveal direction="up" distance={40} duration={0.65}>
                     <Link
                       href={block.buttonHref || '/blog'}
-                      className="btn-sweep inline-flex h-[30px] min-w-[104px] items-center justify-center border-2 border-[#bbb] bg-transparent px-3 text-[12px] leading-none text-black transition-colors duration-300 [--sweep-color:#f3e7f3] hover:border-[#814882] hover:text-[#814882] min-[575px]:h-[38px] min-[575px]:min-w-[128px] min-[575px]:px-4 min-[575px]:text-[14px] min-[992px]:h-[45px] min-[992px]:min-w-[148px] min-[992px]:px-5 min-[992px]:text-[16px]"
+                      className="btn-sweep inline-flex h-[30px] min-w-[104px] items-center justify-center border-2 border-[#bbb] bg-transparent px-3 text-[12px] leading-none text-black transition-colors duration-300 [--sweep-color:#f3e7f3] hover:border-[#1f3d30] hover:text-[#1f3d30] min-[575px]:h-[44px] min-[575px]:min-w-[128px] min-[575px]:px-4 min-[575px]:text-[14px] min-[992px]:h-[45px] min-[992px]:min-w-[148px] min-[992px]:px-5 min-[992px]:text-[16px]"
                     >
                       {block.buttonLabel}
                     </Link>

@@ -177,7 +177,7 @@ export function EnquiryDialog({
                 if (!busyRef.current) onCloseRef.current()
               }}
               disabled={busy}
-              className="-my-2 -mr-2.5 grid size-11 shrink-0 place-items-center rounded-full text-black transition-colors hover:text-[#814882] disabled:cursor-not-allowed disabled:opacity-40"
+              className="-my-2 -mr-2.5 grid size-11 shrink-0 place-items-center rounded-full text-black transition-colors hover:text-[#1f3d30] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <X
                 className="size-[18px] min-[576px]:size-[22px] min-[992px]:size-[27px] min-[1200px]:size-5 min-[1551px]:size-[27px]"

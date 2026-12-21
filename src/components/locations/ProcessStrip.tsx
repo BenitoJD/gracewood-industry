@@ -20,23 +20,23 @@ const ICONS: Record<ProcessStepIcon, { src: string; width: number; height: numbe
 }
 
 export const DEFAULT_PROCESS_STEPS: ProcessStep[] = [
-  { title: 'Talk to our Interior Designer & Get an Estimate', icon: 'consult' },
-  { title: 'Detailed Drawing and Approval', icon: 'draw' },
-  { title: 'Production at Own Factories', icon: 'factory' },
-  { title: 'Material Delivery & Execution', icon: 'delivery' },
-  { title: 'On Time Project Hand Over', icon: 'handover' },
+  { title: 'Send Cut List / DXF & Job Details', icon: 'consult' },
+  { title: 'File Check, Nesting & Written Quote', icon: 'draw' },
+  { title: 'Press, Nest, Band & Bore In-House', icon: 'factory' },
+  { title: 'First-Piece Check, Labelling & Packing', icon: 'delivery' },
+  { title: 'Pickup at Nagercoil or Delivery', icon: 'handover' },
 ]
 
 const STEP_LINES: Record<string, [string, string]> = {
-  'Talk to our Interior Designer & Get an Estimate': ['Talk to our Interior Designer', '& Get an Estimate'],
-  'Detailed Drawing and Approval': ['Detailed Drawing', 'and Approval'],
-  'Production at Own Factories': ['Production at Own', 'Factories'],
-  'Material Delivery & Execution': ['Material Delivery', '& Execution'],
-  'On Time Project Hand Over': ['On Time Project', 'Hand Over'],
+  'Send Cut List / DXF & Job Details': ['Send Cut List / DXF', '& Job Details'],
+  'File Check, Nesting & Written Quote': ['File Check, Nesting', '& Written Quote'],
+  'Press, Nest, Band & Bore In-House': ['Press, Nest, Band', '& Bore In-House'],
+  'First-Piece Check, Labelling & Packing': ['First-Piece Check,', 'Labelling & Packing'],
+  'Pickup at Nagercoil or Delivery': ['Pickup at Nagercoil', 'or Delivery'],
 }
 
 const CIRCLE_CLASS =
-  'relative z-10 grid size-[84px] shrink-0 place-items-center rounded-full border border-[#707070] transition-colors duration-300 group-hover/step:bg-[#814882] min-[468px]:size-[94px] min-[992px]:size-[150px] min-[1200px]:size-[100px] min-[1441px]:size-[165px] mb-[15px] min-[468px]:mb-[18px] min-[768px]:mb-[25px] min-[992px]:mb-[35px] min-[1200px]:mb-[25px] min-[1441px]:mb-[35px]'
+  'relative z-10 grid size-[84px] shrink-0 place-items-center rounded-full border border-[#6e665c] transition-colors duration-300 group-hover/step:bg-[#1f3d30] min-[468px]:size-[94px] min-[992px]:size-[150px] min-[1200px]:size-[100px] min-[1441px]:size-[165px] mb-[15px] min-[468px]:mb-[18px] min-[768px]:mb-[25px] min-[992px]:mb-[35px] min-[1200px]:mb-[25px] min-[1441px]:mb-[35px]'
 
 const ICON_CLASS =
   'h-auto w-auto object-contain transition-[filter] duration-300 max-w-[36px] min-[468px]:max-w-[40px] min-[577px]:max-w-[50px] min-[1441px]:max-w-[75px]'
@@ -51,13 +51,13 @@ const ARROW_CLASS =
   'absolute right-[1px] top-1/2 size-[10px] -translate-y-1/2 rotate-45 border-r border-t bg-transparent transition-colors duration-300 min-[400px]:size-[14px] min-[576px]:right-1 min-[576px]:size-[18px] min-[768px]:size-[22px] min-[992px]:size-[28px] min-[1200px]:size-[18px] min-[1681px]:size-[28px]'
 
 /**
- * D'LIFE #ProjCompletion 5-step circular icon timeline used on city, service and showroom pages.
+ * Five-step circular icon timeline used on city, service and factory pages.
  * Steps fill cumulatively every 3s (1→2→3→4→5 then reset), each connector sweeps left-to-right
  * over 3s and the arrowhead recolours; pauses on hover/focus; reduced motion stays static.
  * Below 992px it is a 3-up auto-advancing strip with visible mobile connectors.
  */
 export function ProcessStrip({
-  heading = 'Design, Production & Execution By Just One Company',
+  heading = 'From Cut List to Labelled Panels By One Team',
   steps = DEFAULT_PROCESS_STEPS,
   paragraph,
   className,
@@ -94,11 +94,11 @@ export function ProcessStrip({
     <span aria-hidden="true" className={CONNECTOR_CLASS}>
       <span
         className={cn(
-          'absolute inset-y-0 left-0 w-full origin-left bg-[#814882] transition-transform duration-[3000ms] ease-linear motion-reduce:transition-none',
+          'absolute inset-y-0 left-0 w-full origin-left bg-[#1f3d30] transition-transform duration-[3000ms] ease-linear motion-reduce:transition-none',
           isFilled ? 'scale-x-100' : 'scale-x-0',
         )}
       />
-      <span className={cn(ARROW_CLASS, isFilled ? 'border-[#814882] delay-[3000ms]' : 'border-black delay-0')} />
+      <span className={cn(ARROW_CLASS, isFilled ? 'border-[#1f3d30] delay-[3000ms]' : 'border-black delay-0')} />
     </span>
   )
 
@@ -111,7 +111,7 @@ export function ProcessStrip({
     return (
       <>
         {!isLast ? connector(i < count - 1) : null}
-        <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#814882]' : 'bg-white')}>
+        <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#1f3d30]' : 'bg-white')}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={icon.src}
@@ -150,7 +150,7 @@ export function ProcessStrip({
 
         {/* Desktop (≥992px) */}
         <div className="hidden min-[992px]:block">
-          <ol className="flex w-full items-start" aria-label="Our five-step process">
+          <ol className="flex w-full items-start" aria-label="Our five-step job-work process">
             {steps.map((step, i) => (
               <li key={step.title} className="group/step relative flex flex-1 flex-col items-center text-center">
                 {renderStepContent(step, i, i === steps.length - 1)}
@@ -171,7 +171,7 @@ export function ProcessStrip({
         </div>
 
         {paragraph ? (
-          <p className="mx-auto mt-[40px] max-w-[1320px] text-justify text-[15px] leading-[22px] text-[#4c4c4c] min-[992px]:mt-[62px] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+          <p className="mx-auto mt-[40px] max-w-[1320px] text-justify text-[15px] leading-[22px] text-[#4a4038] min-[992px]:mt-[62px] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
             {paragraph}
           </p>
         ) : null}

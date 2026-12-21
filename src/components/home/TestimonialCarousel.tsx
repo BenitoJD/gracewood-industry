@@ -74,6 +74,15 @@ export function TestimonialCarousel({ items }: { items: TestimonialItem[] }) {
   const view = Math.min(perView, items.length || 1)
   const pages = Math.max(1, Math.ceil(items.length / view))
   const safePage = Math.min(page, pages - 1)
+  // Spread items evenly across pages so the last page never leaves a sparse row of orphans
+  // (e.g. 12 reviews at 5 per view become 4 + 4 + 4 instead of 5 + 5 + 2).
+  const baseSize = Math.floor(items.length / pages)
+  const remainder = items.length % pages
+  const pageRanges = Array.from({ length: pages }, (_, p) => {
+    const start = p * baseSize + Math.min(p, remainder)
+    const size = baseSize + (p < remainder ? 1 : 0)
+    return { start, end: start + size }
+  })
 
   useEffect(() => {
     if (!playing || paused || pages <= 1) return
@@ -98,22 +107,22 @@ export function TestimonialCarousel({ items }: { items: TestimonialItem[] }) {
               loading="lazy"
             />
           ) : (
-            <span className="flex size-full items-center justify-center rounded-full bg-[#f3f3f3] font-display text-[32px] font-medium leading-none text-[#4c4c4c] transition-transform duration-500 ease-out group-hover:scale-[1.08]">
+            <span className="flex size-full items-center justify-center rounded-full bg-[#f3f3f3] font-display text-[32px] font-medium leading-none text-[#4a4038] transition-transform duration-500 ease-out group-hover:scale-[1.08]">
               {t.initials}
             </span>
           )}
         </div>
         <span
-          className="absolute bottom-[7px] right-[7px] z-[3] grid size-[28px] place-items-center rounded-full bg-[#814882] text-white min-[575px]:size-[32px] min-[768px]:size-[36px] min-[992px]:size-[40px]"
+          className="absolute bottom-[7px] right-[7px] z-[3] grid size-[28px] place-items-center rounded-full bg-[#1f3d30] text-white min-[575px]:size-[32px] min-[768px]:size-[36px] min-[992px]:size-[40px]"
           aria-hidden="true"
         >
           <QuoteMark className="w-[13px] min-[575px]:w-[15px] min-[768px]:w-[17px] min-[992px]:w-[19px]" />
         </span>
       </div>
-      <p className="mb-[5px] text-[16px] font-normal leading-[normal] text-[#814882] min-[575px]:mb-[6px] min-[575px]:text-[17px] min-[768px]:mb-[7px] min-[768px]:text-[18px] min-[992px]:mb-[8px] min-[992px]:text-[20px]">
+      <p className="mb-[5px] text-[16px] font-normal leading-[normal] text-[#1f3d30] min-[575px]:mb-[6px] min-[575px]:text-[17px] min-[768px]:mb-[7px] min-[768px]:text-[18px] min-[992px]:mb-[8px] min-[992px]:text-[20px]">
         {t.name}
       </p>
-      <p className="line-clamp-2 text-[13px] font-normal leading-[normal] text-[#4c4c4c] min-[575px]:text-[14px] min-[992px]:text-[15px]">
+      <p className="line-clamp-2 text-[13px] font-normal leading-[normal] text-[#4a4038] min-[575px]:text-[14px] min-[992px]:text-[15px]">
         {cleanQuote(t.quote)}
       </p>
     </Link>
@@ -143,18 +152,21 @@ export function TestimonialCarousel({ items }: { items: TestimonialItem[] }) {
           className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ transform: `translate3d(-${safePage * 100}%, 0, 0)` }}
         >
-          {Array.from({ length: pages }).map((_, p) => (
-            <div key={p} className="flex w-full shrink-0" style={{ gap }}>
-              {Array.from({ length: view }).map((__, j) => {
-                const t = items[(p * view + j) % items.length]
-                return (
-                  <div key={`${p}-${t.id}-${j}`} style={{ flex: '1 1 0%', minWidth: 0 }}>
+          {pageRanges.map(({ start, end }, p) => {
+            const pageItems = items.slice(start, end)
+            return (
+              <div key={p} className="flex w-full shrink-0 justify-center" style={{ gap }}>
+                {pageItems.map((t) => (
+                  <div
+                    key={`${p}-${t.id}`}
+                    style={{ flex: `0 0 calc((100% - ${(view - 1) * gap}px) / ${view})`, minWidth: 0 }}
+                  >
                     {card(t)}
                   </div>
-                )
-              })}
-            </div>
-          ))}
+                ))}
+              </div>
+            )
+          })}
         </div>
       </div>
 
@@ -168,7 +180,7 @@ export function TestimonialCarousel({ items }: { items: TestimonialItem[] }) {
             aria-current={i === safePage ? 'true' : undefined}
             className={cn(
               'relative size-[7px] rounded-full border-0 p-0 transition-colors duration-300 after:absolute after:-inset-[8px] after:content-[""] min-[575px]:size-[8px] min-[992px]:size-[10px]',
-              i === safePage ? 'bg-[#814882]' : 'bg-[#dbdbdb] hover:bg-[#814882]/50',
+              i === safePage ? 'bg-[#1f3d30]' : 'bg-[#dbdbdb] hover:bg-[#1f3d30]/50',
             )}
           />
         ))}

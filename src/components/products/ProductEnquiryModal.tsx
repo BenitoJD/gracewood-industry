@@ -2,8 +2,9 @@
 
 import { useCallback, useState } from 'react'
 import { EnquiryDialog } from '@/components/dl/EnquiryDialog'
-import { DEFAULT_ENQUIRY_SUBTITLE } from '@/components/dl/formTokens'
 import { ProductEnquiryForm } from './ProductEnquiryForm'
+
+const QUOTE_SUBTITLE = 'Share your requirement and we will review your cut list or drawing and get back to you with a quote.'
 
 export type ProductEnquiryModalProps = {
   open: boolean
@@ -18,7 +19,7 @@ export type ProductEnquiryModalProps = {
   turnstileSiteKey?: string
 }
 
-/** Accessible D'LIFE `.jobPopup` enquiry dialog: Esc/backdrop close, focus trap, scroll lock, focus restore. */
+/** Accessible D'LIFE `.jobPopup` component quote request dialog: Esc/backdrop close, focus trap, scroll lock, focus restore. */
 export function ProductEnquiryModal({
   open,
   onClose,
@@ -47,7 +48,7 @@ export function ProductEnquiryModal({
   return (
     <EnquiryDialog
       title={title}
-      subtitle={done ? undefined : DEFAULT_ENQUIRY_SUBTITLE}
+      subtitle={done ? undefined : QUOTE_SUBTITLE}
       busy={busy}
       onClose={handleClose}
     >

@@ -27,7 +27,7 @@ const LEGAL_PROSE = [
   '[&_h3]:m-0! [&_h3]:p-[10px_0_15px]! [&_h3]:text-[24px]! [&_h3]:font-medium! [&_h3]:leading-[1.2]! [&_h3]:normal-case! [&_h3]:text-black!',
   '[&_h4]:m-0! [&_h4]:p-[10px_0_15px]! [&_h4]:text-[24px]! [&_h4]:font-medium! [&_h4]:leading-[1.2]! [&_h4]:normal-case! [&_h4]:text-black!',
   'min-[576px]:[&_h2]:p-[10px_0_22px]! min-[576px]:[&_h3]:p-[10px_0_22px]! min-[576px]:[&_h4]:p-[10px_0_22px]!',
-  '[&_a]:text-[#814882]! [&_a]:font-normal! [&_a]:no-underline! [&_a]:transition-colors [&_a]:duration-[400ms] [&_a:hover]:text-[#fcc524]!',
+  '[&_a]:text-[#1f3d30]! [&_a]:font-normal! [&_a]:no-underline! [&_a]:transition-colors [&_a]:duration-[400ms] [&_a:hover]:text-[#d9a441]!',
   '[&_p_a]:text-[16px]! [&_p_a]:font-normal!',
   '[&_a.legal-standalone]:text-[24px]! [&_a.legal-standalone]:font-medium! [&_a.legal-standalone]:leading-[1.4]! [&_a.legal-standalone]:no-underline!',
   '[&_ul]:mb-[25px]! [&_ul]:list-disc! [&_ul]:pl-6! [&_ol]:mb-[25px]! [&_ol]:list-decimal! [&_ol]:pl-6!',
@@ -58,7 +58,7 @@ export async function CmsPage({ slug, legal = false }: { slug: string; legal?: b
             <Container>
               <div className="pb-[50px] pt-[35px] min-[576px]:pb-16 min-[576px]:pt-10 min-[992px]:pb-20 min-[992px]:pt-[46px] min-[1441px]:pb-[98px] min-[1441px]:pt-[52px]">
                 {page.updatedAt ? (
-                  <p className="m-0 mb-[25px] text-[14px] leading-[1.5] text-[#525252] min-[576px]:mb-[35px]">
+                  <p className="m-0 mb-[25px] text-[14px] leading-[1.5] text-[#4a4038] min-[576px]:mb-[35px]">
                     Last updated:{' '}
                     {new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
                       new Date(page.updatedAt),
@@ -89,21 +89,21 @@ export async function CmsPage({ slug, legal = false }: { slug: string; legal?: b
                 <RichText data={page.content} />
               </div>
               <aside className="space-y-5 min-[992px]:sticky min-[992px]:top-[76px] min-[992px]:self-start">
-                <div className="rounded-card border border-[#e2e2e2] bg-[#f8f8f8] p-6">
-                  <h2 className="font-display text-xl text-ink">Know your budget in under a minute</h2>
-                  <p className="mt-2 text-sm text-body">Pick a package, home size and city: see an indicative price with EMI instantly.</p>
+                <div className="rounded-card border border-[#e4d9cb] bg-[#f7f2e9] p-6">
+                  <h2 className="font-display text-xl text-ink">Get an indicative job-work estimate</h2>
+                  <p className="mt-2 text-sm text-body">Pick a package, sheet count and city: see an indicative machine-work price for your cut list.</p>
                   <ButtonLink href="/estimate" variant="primary" size="md" className="mt-4 w-full">
-                    Start estimate <ArrowRight className="size-4" aria-hidden="true" />
+                    Start job-work estimate <ArrowRight className="size-4" aria-hidden="true" />
                   </ButtonLink>
                 </div>
                 <div className="rounded-card border border-line bg-card p-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Explore</p>
                   <ul className="mt-3 space-y-2 text-sm">
                     {[
-                      { label: 'Package offers', href: '/offers' },
+                      { label: 'Job-work packages', href: '/offers' },
                       { label: 'Our factory & quality', href: '/factory' },
-                      { label: 'Completed projects', href: '/projects' },
-                      { label: 'Services', href: '/services' },
+                      { label: 'Job-work case studies', href: '/projects' },
+                      { label: 'Machine processes', href: '/services' },
                       { label: 'Contact us', href: '/contact' },
                     ].map((l) => (
                       <li key={l.href}>
@@ -115,7 +115,7 @@ export async function CmsPage({ slug, legal = false }: { slug: string; legal?: b
               </aside>
             </Container>
           </Section>
-          <CtaBand eyebrow="Let’s talk" title="Have a floor plan or an idea? We’d love to hear it." />
+          <CtaBand eyebrow="Let’s talk" title="Have a cut list or DXF? Send it across and we’ll get it machined." />
         </>
       )}
     </>

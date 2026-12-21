@@ -21,20 +21,20 @@ type Props = {
   initial?: { room?: string; style?: string; city?: string }
 }
 
-/** D'LIFE .galleryListing: 16 initial (4×4) / 6 mobile, +4 / +3 per Load More. */
+/** Job-work gallery listing: 16 initial (4×4) / 6 mobile, +4 / +3 per Load More. */
 const INITIAL_DESKTOP = 16
 const INITIAL_MOBILE = 6
 const STEP_DESKTOP = 4
 const STEP_MOBILE = 3
-const DESKTOP_MQ = '(min-width: 992px)'
+const DESKTOP_MQ = '(min-width: 1200px)'
 
 export function GalleryGrid({ images, initial }: Props) {
   const [room, setRoom] = useState(initial?.room || '')
   const [style, setStyle] = useState(initial?.style || '')
   const [city, setCity] = useState(initial?.city || '')
   // Deterministic SSR limits for both breakpoints. Extra server-rendered tiles stay in
-  // the DOM with CSS visibility classes (`hidden min-[992px]:block`), so mobile never
-  // collapses from 16 tiles to 6 after hydration.
+  // the DOM with CSS visibility classes (`hidden min-[1200px]:block`), so mobile never
+  // collapses from 16 tiles to 6 after hydration when the 4-col grid starts at 1200px.
   const [limits, setLimits] = useState({ desktop: INITIAL_DESKTOP, mobile: INITIAL_MOBILE })
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [lightbox, setLightbox] = useState<number | null>(null)
@@ -109,7 +109,7 @@ export function GalleryGrid({ images, initial }: Props) {
               onClick={() => setFiltersOpen((v) => !v)}
               aria-expanded={filtersOpen}
               aria-controls="gallery-filters"
-              className="inline-flex h-9 items-center gap-1.5 rounded-[3px] border border-[#814882] bg-white px-3 text-[13px] font-medium text-[#814882] transition-colors hover:bg-[#f5eaf5] min-[992px]:hidden"
+              className="inline-flex h-11 items-center gap-1.5 rounded-[3px] border border-[#1f3d30] bg-white px-3 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#efe6d8] min-[1200px]:hidden"
             >
               Filters{activeFilterCount ? ` (${activeFilterCount})` : ''}
               <ChevronDown
@@ -117,11 +117,11 @@ export function GalleryGrid({ images, initial }: Props) {
                 aria-hidden="true"
               />
             </button>
-            <p className="text-[13px] text-[#818285] min-[992px]:ml-auto" aria-live="polite">
-              <span className="min-[992px]:hidden">
+            <p className="text-[13px] text-[#6e665c] min-[1200px]:ml-auto" aria-live="polite">
+              <span className="min-[1200px]:hidden">
                 Showing {Math.min(limits.mobile, filtered.length)} of {filtered.length} photos{filteredLabel}
               </span>
-              <span className="hidden min-[992px]:inline">
+              <span className="hidden min-[1200px]:inline">
                 Showing {Math.min(limits.desktop, filtered.length)} of {filtered.length} photos{filteredLabel}
               </span>
             </p>
@@ -129,12 +129,12 @@ export function GalleryGrid({ images, initial }: Props) {
           <div
             id="gallery-filters"
             className={cn(
-              'mt-3 flex flex-wrap items-start gap-x-6 gap-y-2.5 min-[992px]:mt-4',
-              filtersOpen ? 'flex' : 'hidden min-[992px]:flex',
+              'mt-3 flex flex-wrap items-start gap-x-6 gap-y-2.5 min-[1200px]:mt-4',
+              filtersOpen ? 'flex' : 'hidden min-[1200px]:flex',
             )}
           >
-            <FilterRow label="Room" options={facets.room} value={room} onChange={withReset(setRoom)} />
-            <FilterRow label="Style" options={facets.style} value={style} onChange={withReset(setStyle)} />
+            <FilterRow label="Process" options={facets.room} value={room} onChange={withReset(setRoom)} />
+            <FilterRow label="Finish" options={facets.style} value={style} onChange={withReset(setStyle)} />
             <FilterRow label="City" options={facets.city} value={city} onChange={withReset(setCity)} />
           </div>
         </div>
@@ -151,7 +151,7 @@ export function GalleryGrid({ images, initial }: Props) {
               setCity('')
               resetLimits()
             }}
-            className="mt-3 text-sm font-semibold text-[#814882] transition-colors hover:text-[#fcc524]"
+            className="mt-3 text-sm font-semibold text-[#1f3d30] transition-colors hover:text-[#d9a441]"
           >
             Clear all filters
           </button>
@@ -169,9 +169,9 @@ export function GalleryGrid({ images, initial }: Props) {
                   showDesktop && showMobile
                     ? ''
                     : showDesktop
-                      ? 'hidden min-[992px]:block'
+                      ? 'hidden min-[1200px]:block'
                       : showMobile
-                        ? 'min-[992px]:hidden'
+                        ? 'min-[1200px]:hidden'
                         : 'hidden',
                 )}
               >
@@ -206,18 +206,18 @@ export function GalleryGrid({ images, initial }: Props) {
       {needsDesktop || needsMobile ? (
         <div
           className={cn(
-            'mt-5 justify-center min-[992px]:justify-end',
+            'mt-5 justify-center min-[1200px]:justify-end',
             needsDesktop && needsMobile
               ? 'flex'
               : needsDesktop
-                ? 'hidden min-[992px]:flex'
-                : 'flex min-[992px]:hidden',
+                ? 'hidden min-[1200px]:flex'
+                : 'flex min-[1200px]:hidden',
           )}
         >
           <button
             type="button"
             onClick={loadMore}
-            className="dl-load-btn btn-sweep [--sweep-color:#996c9a] hover:text-white"
+            className="dl-load-btn btn-sweep [--sweep-color:#3b6350] hover:text-white"
           >
             <span>Load More</span>
             <ChevronDown className="size-[13px] shrink-0 min-[1200px]:size-4" aria-hidden="true" />
@@ -250,16 +250,16 @@ function FilterRow({
   if (!options.length) return null
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="w-14 shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#818285]">{label}</span>
+      <span className="w-14 shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">{label}</span>
       <button
         type="button"
         onClick={() => onChange('')}
         aria-pressed={!value}
         className={cn(
-          'h-9 rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
+          'h-11 rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
           !value
-            ? 'border-[#814882] bg-[#814882] text-white'
-            : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
+            ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
+            : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
         )}
       >
         All
@@ -271,10 +271,10 @@ function FilterRow({
           onClick={() => onChange(value === opt ? '' : opt)}
           aria-pressed={value === opt}
           className={cn(
-            'h-9 rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
+            'h-11 rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
             value === opt
-              ? 'border-[#814882] bg-[#814882] text-white'
-              : 'border-[#e2e2e2] bg-white text-[#4c4c4c] hover:border-[#814882]/40 hover:bg-[#f5eaf5] hover:text-[#814882]',
+              ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
+              : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
           )}
         >
           {opt}

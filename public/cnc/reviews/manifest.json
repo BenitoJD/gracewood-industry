@@ -1,0 +1,415 @@
+{
+  "portraits": [
+    {
+      "file": "review-01.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-man-in-front-of-wooden-doorway-33017777/",
+      "directUrl": "https://images.pexels.com/photos/33017777/pexels-photo-33017777.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Gladin Joseph",
+      "license": "Pexels Free License",
+      "subject": "Man in a blue shirt standing in front of a carved wooden doorway, Kochi, Kerala",
+      "gender": "man",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-02.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-smiling-woman-in-tamil-nadu-40084378/",
+      "directUrl": "https://images.pexels.com/photos/40084378/pexels-photo-40084378.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Aradra P",
+      "license": "Pexels Free License",
+      "subject": "Smiling young woman in patterned traditional attire indoors, Tamil Nadu",
+      "gender": "woman",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-03.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-smiling-man-with-professional-camera-5528969/",
+      "directUrl": "https://images.pexels.com/photos/5528969/pexels-photo-5528969.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Sadanand Gunaga",
+      "license": "Pexels Free License",
+      "subject": "Smiling man in a maroon sweater holding a camera, outdoors in India",
+      "gender": "man",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-04.jpg",
+      "sourcePage": "https://www.pexels.com/photo/smiling-woman-in-traditional-clothing-24235344/",
+      "directUrl": "https://images.pexels.com/photos/24235344/pexels-photo-24235344.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "D. krishna",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a green patterned saree leaning against a wooden pillar",
+      "gender": "woman",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-05.jpg",
+      "sourcePage": "https://www.pexels.com/photo/studio-portrait-of-a-young-man-with-a-stubble-19332636/",
+      "directUrl": "https://images.pexels.com/photos/19332636/pexels-photo-19332636.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "T K DHAMU",
+      "license": "Pexels Free License",
+      "subject": "Smiling young man in a blue t-shirt and beaded necklace, studio portrait, Chennai",
+      "gender": "man",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-06.jpg",
+      "sourcePage": "https://www.pexels.com/photo/smiling-woman-in-traditional-yellow-saree-indoors-39459425/",
+      "directUrl": "https://images.pexels.com/photos/39459425/pexels-photo-39459425.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Anil Sharma",
+      "license": "Pexels Free License",
+      "subject": "Smiling middle-aged woman in a yellow saree and glasses, seated indoors",
+      "gender": "woman",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-07.jpg",
+      "sourcePage": "https://www.pexels.com/photo/smiling-man-wearing-sunglasses-outdoors-in-coimbatore-38726164/",
+      "directUrl": "https://images.pexels.com/photos/38726164/pexels-photo-38726164.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Karthick s",
+      "license": "Pexels Free License",
+      "subject": "Smiling bearded man in sunglasses and a dark shirt outdoors, Coimbatore, Tamil Nadu",
+      "gender": "man",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-08.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-woman-in-a-store-6949788/",
+      "directUrl": "https://images.pexels.com/photos/6949788/pexels-photo-6949788.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Prem Kumar",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a green saree standing by stocked shelves in a store",
+      "gender": "woman",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-09.jpg",
+      "sourcePage": "https://www.pexels.com/photo/a-portrait-of-a-man-in-black-shirt-10987899/",
+      "directUrl": "https://images.pexels.com/photos/10987899/pexels-photo-10987899.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Nidhin K S",
+      "license": "Pexels Free License",
+      "subject": "Smiling young man in a black shirt, close-up portrait, Kozhikode, Kerala",
+      "gender": "man",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-10.jpg",
+      "sourcePage": "https://www.pexels.com/photo/smiling-woman-in-bengaluru-clock-store-38556206/",
+      "directUrl": "https://images.pexels.com/photos/38556206/pexels-photo-38556206.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Aditya Oberai",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a light floral top in front of a wall of clocks, Bengaluru, Karnataka",
+      "gender": "woman",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-11.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-man-in-black-shirt-by-riverside-28772241/",
+      "directUrl": "https://images.pexels.com/photos/28772241/pexels-photo-28772241.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Shafeeque k",
+      "license": "Pexels Free License",
+      "subject": "Bearded man in a black shirt beside a riverside, Nilambur, Kerala",
+      "gender": "man",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-12.jpg",
+      "sourcePage": "https://www.pexels.com/photo/smiling-woman-in-floral-dress-outdoors-34602395/",
+      "directUrl": "https://images.pexels.com/photos/34602395/pexels-photo-34602395.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Basith Nazeer",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a floral outfit looking back on a street, Kochi, Kerala",
+      "gender": "woman",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-13.jpg",
+      "sourcePage": "https://www.pexels.com/photo/brunette-man-sitting-in-cap-and-eyeglasses-25401967/",
+      "directUrl": "https://images.pexels.com/photos/25401967/pexels-photo-25401967.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Himanshu Sabharwal",
+      "license": "Pexels Free License",
+      "subject": "Smiling man in a cap and glasses seated outdoors, Madikeri, Karnataka",
+      "gender": "man",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-14.jpg",
+      "sourcePage": "https://www.pexels.com/photo/woman-wearing-a-saree-looking-away-5463111/",
+      "directUrl": "https://images.pexels.com/photos/5463111/pexels-photo-5463111.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Sohani Kamat",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a maroon and blue saree with traditional jewellery, Ankola, Karnataka",
+      "gender": "woman",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-15.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-man-with-a-mustache-15583403/",
+      "directUrl": "https://images.pexels.com/photos/15583403/pexels-photo-15583403.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "ANJAAM VEDHAM",
+      "license": "Pexels Free License",
+      "subject": "Man with a moustache in a grey jacket looking to the side, Ernakulam, Kerala",
+      "gender": "man",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-16.jpg",
+      "sourcePage": "https://www.pexels.com/photo/smiling-woman-outdoors-in-casual-attire-41074117/",
+      "directUrl": "https://images.pexels.com/photos/41074117/pexels-photo-41074117.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Ravinder Ravi",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a navy blue top, close-up outdoors",
+      "gender": "woman",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-17.jpg",
+      "sourcePage": "https://www.pexels.com/photo/casual-outdoor-portrait-of-a-man-in-chennai-41614815/",
+      "directUrl": "https://images.pexels.com/photos/41614815/pexels-photo-41614815.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Jaihind kabilan",
+      "license": "Pexels Free License",
+      "subject": "Smiling young man in a grey shirt outdoors with greenery, Chennai, Tamil Nadu",
+      "gender": "man",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-18.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-woman-in-shirt-17329048/",
+      "directUrl": "https://images.pexels.com/photos/17329048/pexels-photo-17329048.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "TONI&GUY PONDICHERRY",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman with long dark hair in a light blue shirt against a brick wall",
+      "gender": "woman",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-19.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-man-with-a-beard-wearing-a-flat-cap-9212726/",
+      "directUrl": "https://images.pexels.com/photos/9212726/pexels-photo-9212726.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Nipin Niravath",
+      "license": "Pexels Free License",
+      "subject": "Bearded man in a black flat cap seated at a work desk, holding a pen, India",
+      "gender": "man",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-20.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-smiling-woman-in-traditional-attire-29251868/",
+      "directUrl": "https://images.pexels.com/photos/29251868/pexels-photo-29251868.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "P G",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in traditional Kerala attire and jewellery outdoors, Ernakulam, Kerala",
+      "gender": "woman",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-21.jpg",
+      "sourcePage": "https://www.pexels.com/photo/casual-outdoor-portrait-of-smiling-man-32938938/",
+      "directUrl": "https://images.pexels.com/photos/32938938/pexels-photo-32938938.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Jibin Yesudasan",
+      "license": "Pexels Free License",
+      "subject": "Smiling young man in a white shirt standing by large stone blocks (Kerala-based photographer)",
+      "gender": "man",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-22.jpg",
+      "sourcePage": "https://www.pexels.com/photo/charming-portrait-of-smiling-indian-woman-outdoors-39002915/",
+      "directUrl": "https://images.pexels.com/photos/39002915/pexels-photo-39002915.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Ravi Roshan",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a red top and gold earrings outdoors among greenery, Bengaluru, Karnataka",
+      "gender": "woman",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-23.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-in-nadukani-tea-plantation-kerala-30589229/",
+      "directUrl": "https://images.pexels.com/photos/30589229/pexels-photo-30589229.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Shafeeque k",
+      "license": "Pexels Free License",
+      "subject": "Man in a maroon t-shirt standing before green tea plantations, Nadukani, Kerala",
+      "gender": "man",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-24.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-smiling-brunette-woman-20644125/",
+      "directUrl": "https://images.pexels.com/photos/20644125/pexels-photo-20644125.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "PREM GS",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a light jacket and smartwatch, hand on chin, outdoors, Thiruvananthapuram, Kerala",
+      "gender": "woman",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-25.jpg",
+      "sourcePage": "https://www.pexels.com/photo/young-man-smiling-in-outdoor-portrait-30109427/",
+      "directUrl": "https://images.pexels.com/photos/30109427/pexels-photo-30109427.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Shafeeque k",
+      "license": "Pexels Free License",
+      "subject": "Smiling young man in a black zip jacket and beaded necklace, outdoors",
+      "gender": "man",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-26.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-woman-wearing-yellow-sari-18685528/",
+      "directUrl": "https://images.pexels.com/photos/18685528/pexels-photo-18685528.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "T K DHAMU",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a yellow saree with green blouse and traditional jewellery, Chennai, Tamil Nadu",
+      "gender": "woman",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-27.jpg",
+      "sourcePage": "https://www.pexels.com/photo/stylish-portrait-of-a-man-with-glasses-in-kochi-34937347/",
+      "directUrl": "https://images.pexels.com/photos/34937347/pexels-photo-34937347.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Ravi Roshan",
+      "license": "Pexels Free License",
+      "subject": "Young man in glasses and a patterned shirt, indoor portrait, Kochi, Kerala",
+      "gender": "man",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-28.jpg",
+      "sourcePage": "https://www.pexels.com/photo/woman-in-brown-and-green-sari-7879389/",
+      "directUrl": "https://images.pexels.com/photos/7879389/pexels-photo-7879389.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Sohani Kamat",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a brown and green saree with traditional jewellery",
+      "gender": "woman",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-29.jpg",
+      "sourcePage": "https://www.pexels.com/photo/smiling-man-in-traditional-indian-market-setting-36818426/",
+      "directUrl": "https://images.pexels.com/photos/36818426/pexels-photo-36818426.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "pierre matile",
+      "license": "Pexels Free License",
+      "subject": "Smiling man in a light shirt at a traditional Indian market, India",
+      "gender": "man",
+      "ageBand": "30s"
+    },
+    {
+      "file": "review-30.jpg",
+      "sourcePage": "https://www.pexels.com/photo/elegant-south-asian-woman-in-traditional-saree-34060872/",
+      "directUrl": "https://images.pexels.com/photos/34060872/pexels-photo-34060872.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Michael Takahashi",
+      "license": "Pexels Free License",
+      "subject": "Smiling woman in a teal saree and traditional jewellery against a stone wall, Kerala",
+      "gender": "woman",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-31.jpg",
+      "sourcePage": "https://www.pexels.com/photo/a-bearded-man-wearing-a-sweater-11716455/",
+      "directUrl": "https://images.pexels.com/photos/11716455/pexels-photo-11716455.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "T K DHAMU",
+      "license": "Pexels Free License",
+      "subject": "Bearded young man in a black sweater and scarf outdoors, Chennai, Tamil Nadu",
+      "gender": "man",
+      "ageBand": "20s"
+    },
+    {
+      "file": "review-32.jpg",
+      "sourcePage": "https://www.pexels.com/photo/casual-portrait-of-a-smiling-man-outdoors-40033482/",
+      "directUrl": "https://images.pexels.com/photos/40033482/pexels-photo-40033482.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Vikesh zen",
+      "license": "Pexels Free License",
+      "subject": "Smiling middle-aged man in a beige shirt against a brick wall",
+      "gender": "man",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-33.jpg",
+      "sourcePage": "https://www.pexels.com/photo/gentleman-india-indian-man-man-1067622/",
+      "directUrl": "https://images.pexels.com/photos/1067622/pexels-photo-1067622.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "G N",
+      "license": "Pexels Free License",
+      "subject": "Mature man with a grey-streaked beard in a striped shirt, close-up outdoors, Hyderabad",
+      "gender": "man",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-34.jpg",
+      "sourcePage": "https://www.pexels.com/photo/glad-aged-male-near-entrance-of-house-5910252/",
+      "directUrl": "https://images.pexels.com/photos/5910252/pexels-photo-5910252.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Plato Terentev",
+      "license": "Pexels Free License",
+      "subject": "Smiling man in a dark grey shirt standing at the entrance of a building",
+      "gender": "man",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-35.jpg",
+      "sourcePage": "https://www.pexels.com/photo/portrait-of-a-man-standing-beside-a-motorcycle-14904221/",
+      "directUrl": "https://images.pexels.com/photos/14904221/pexels-photo-14904221.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Amar .M",
+      "license": "Pexels Free License",
+      "subject": "Mature man in a grey shirt standing outdoors in a village, Karakathikkottai, Tamil Nadu",
+      "gender": "man",
+      "ageBand": "40s"
+    },
+    {
+      "file": "review-36.jpg",
+      "sourcePage": "https://www.pexels.com/photo/elegant-south-asian-man-in-traditional-attire-30155209/",
+      "directUrl": "https://images.pexels.com/photos/30155209/pexels-photo-30155209.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "shajahan shaan",
+      "license": "Pexels Free License",
+      "subject": "Smiling young man in a patterned pink kurta, Hyderabad, Telangana",
+      "gender": "man",
+      "ageBand": "20s"
+    }
+  ],
+  "people": [
+    {
+      "file": "people-01.jpg",
+      "sourcePage": "https://www.pexels.com/photo/carpenter-in-workshop-18947395/",
+      "directUrl": "https://images.pexels.com/photos/18947395/pexels-photo-18947395.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "GOWTHAM AGM",
+      "license": "Pexels Free License",
+      "subject": "Carpenter in a turban and glasses planing wood in a traditional workshop (location not stated on source page)"
+    },
+    {
+      "file": "people-02.jpg",
+      "sourcePage": "https://www.pexels.com/photo/carpenter-in-a-traditional-workshop-sanding-wooden-frames-18947392/",
+      "directUrl": "https://images.pexels.com/photos/18947392/pexels-photo-18947392.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "GOWTHAM AGM",
+      "license": "Pexels Free License",
+      "subject": "Senior carpenter seated among timber and wooden frames in a traditional workshop (location not stated on source page)"
+    },
+    {
+      "file": "people-03.jpg",
+      "sourcePage": "https://www.pexels.com/photo/carpenter-sanding-a-wooden-frame-18947380/",
+      "directUrl": "https://images.pexels.com/photos/18947380/pexels-photo-18947380.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "GOWTHAM AGM",
+      "license": "Pexels Free License",
+      "subject": "Senior carpenter in a white vest sanding a wooden frame in a workshop (location not stated on source page)"
+    },
+    {
+      "file": "people-04.jpg",
+      "sourcePage": "https://www.pexels.com/photo/a-carpenter-working-with-wood-in-a-workshop-18947396/",
+      "directUrl": "https://images.pexels.com/photos/18947396/pexels-photo-18947396.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "GOWTHAM AGM",
+      "license": "Pexels Free License",
+      "subject": "Carpenter in a turban and glasses working at a bench surrounded by wood pieces (location not stated on source page)"
+    },
+    {
+      "file": "people-05.jpg",
+      "sourcePage": "https://www.pexels.com/photo/detailed-wood-carving-process-in-indian-workshop-37384622/",
+      "directUrl": "https://images.pexels.com/photos/37384622/pexels-photo-37384622.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Ketan Shanker",
+      "license": "Pexels Free License",
+      "subject": "Close-up of hands carving decorative patterns into wood with a chisel, Bengaluru workshop, Karnataka"
+    },
+    {
+      "file": "people-06.jpg",
+      "sourcePage": "https://www.pexels.com/photo/elderly-artisan-working-26762723/",
+      "directUrl": "https://images.pexels.com/photos/26762723/pexels-photo-26762723.jpeg?auto=compress&cs=tinysrgb&w=4000",
+      "photographer": "Alwin Suhas",
+      "license": "Pexels Free License",
+      "subject": "Senior artisan in glasses shaping a brass lamp in a workshop, Natchiarkoil, Tamil Nadu (metal craft, not woodwork)"
+    }
+  ],
+  "notes": "All 42 files in public/cnc/reviews/ are real photographs downloaded from Pexels on 2026-12-21 under the Pexels Free License (free for commercial use, attribution not required; photographer credits retained in this manifest). review-01..review-36 are square 900x900 sRGB JPEG exports (quality 86, under 350 KB each) cropped from the high-resolution Pexels originals using automatic face detection for a top-biased head-and-shoulders crop; people-01..people-06 are supporting carpenter/workshop photos cropped and exported the same way. No AI-generated images, illustrations, SVGs, children, celebrities or politicians were intentionally included. Every source page showed camera/edit metadata consistent with a real photograph; nothing was watermarked. IMPORTANT: these are licensed stock portraits of unrelated real people, NOT Gracewood Industry customers, partners or employees, and nothing here implies their endorsement. They are for seeded sample reviews / UI mock-ups only. Replace them with real, consented customer or trade-partner portraits, or obtain explicit stakeholder approval, before launch. Locations in subject notes come from the Pexels source page or photographer profile (23 of 36 portraits list a South Indian state: Kerala, Tamil Nadu, Karnataka or Telangana); where the source listed no location it is described as India or left unstated. Pexels visibility/ethnicity descriptions were not treated as proof of identity and no names were invented for subjects. people-01..people-04 are by Gowtham AGM (Tamil photographer; location not stated on Pexels); people-05 is a woodcarver in Bengaluru (Ketan Shanker); people-06 is a Natchiarkoil, Tamil Nadu workshop artisan shaping metal, included as a Tamil workshop photo because verified South Indian woodworker portraits with faces were limited on Pexels. Photographer fields are as shown on Pexels; directUrl is the exact Pexels CDN URL pattern used for the high-resolution download; sourcePage is the canonical Pexels photo page."
+}

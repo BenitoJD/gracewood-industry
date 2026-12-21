@@ -33,17 +33,17 @@ export function sourceLabelFor(source?: string | null): string | null {
 
 /**
  * Only claim a platform source when the review actually has a source URL.
- * Otherwise show the neutral "Client feedback" label.
+ * Otherwise show the neutral "Trade partner feedback" label.
  */
 function displaySource(t: TestimonialView): string {
   const label = t.sourceLabel?.trim()
   const hasPlatformLink = Boolean(label && t.sourceUrl?.trim() && label.toLowerCase() !== 'direct')
-  return hasPlatformLink && label ? label : 'Client feedback'
+  return hasPlatformLink && label ? label : 'Trade partner feedback'
 }
 
 /**
  * D'LIFE-style horizontal review card.
- * - listing: 2-col grid card with "more..." link; avatar left at ≥768, centred stacked on mobile.
+ * - listing: 2-col grid card with "Read more" link; avatar left at ≥768, centred stacked on mobile.
  * - detail: single 1320px card with larger 152px avatar and wider padding.
  */
 export function TestimonialCard({ t, detail = false }: { t: TestimonialView; detail?: boolean }) {
@@ -87,24 +87,24 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
           className={cn(
             'mb-[15px] flex flex-col-reverse items-center',
             detail
-              ? 'min-[992px]:mb-[20px] min-[992px]:flex-row min-[992px]:items-center min-[992px]:justify-between min-[992px]:border-b min-[992px]:border-[#e2e2e2] min-[992px]:pb-[20px]'
-              : 'min-[768px]:mb-[20px] min-[768px]:flex-row min-[768px]:items-center min-[768px]:justify-between min-[768px]:border-b min-[768px]:border-[#e2e2e2] min-[768px]:pb-[20px]',
+              ? 'min-[992px]:mb-[20px] min-[992px]:flex-row min-[992px]:items-center min-[992px]:justify-between min-[992px]:border-b min-[992px]:border-[#e4d9cb] min-[992px]:pb-[20px]'
+              : 'min-[768px]:mb-[20px] min-[768px]:flex-row min-[768px]:items-center min-[768px]:justify-between min-[768px]:border-b min-[768px]:border-[#e4d9cb] min-[768px]:pb-[20px]',
           )}
         >
           <h3
             className={cn(
-              'mb-0 text-[18px] font-medium leading-[24px] text-[#814882] min-[768px]:pr-5 min-[768px]:text-[20px]',
+              'mb-0 text-[18px] font-medium leading-[24px] text-[#1f3d30] min-[768px]:pr-5 min-[768px]:text-[20px]',
               detail ? 'min-[992px]:leading-[33.6px]' : 'min-[768px]:mb-1',
             )}
           >
             {t.authorName}
             {t.verified === true ? (
               <span
-                className="ml-1.5 inline-flex translate-y-[-1px] items-center align-middle text-[#814882]"
-                title="Verified client"
+                className="ml-1.5 inline-flex translate-y-[-1px] items-center align-middle text-[#1f3d30]"
+                title="Verified trade partner"
               >
                 <ShieldCheck className="size-[15px]" aria-hidden="true" />
-                <span className="sr-only">Verified client</span>
+                <span className="sr-only">Verified trade partner</span>
               </span>
             ) : null}
           </h3>
@@ -114,7 +114,7 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
         {/* Quote */}
         <blockquote
           className={cn(
-            'text-[#505050]',
+            'text-[#4a4038]',
             detail
               ? 'pb-[25px] text-[15px] leading-[22px] min-[992px]:pb-[62px] min-[992px]:pt-[10px] min-[992px]:text-left min-[992px]:text-[16px] min-[992px]:leading-[26px] min-[992px]:text-justify'
               : 'pb-[25px] text-[15px] leading-[22px] min-[576px]:pb-[28px] min-[768px]:text-[16px] min-[768px]:leading-[26px] min-[768px]:text-justify min-[1200px]:pb-[32px] min-[1441px]:pb-8',
@@ -126,12 +126,12 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
         {/* Footer: source + meta + more link */}
         <div
           className={cn(
-            'flex flex-row items-center justify-between gap-x-4 text-[16px] leading-[normal] text-[#afafaf]',
+            'flex flex-col items-start gap-1.5 text-[14px] leading-[21px] text-[#6e665c] min-[576px]:flex-row min-[576px]:flex-wrap min-[576px]:items-center min-[576px]:justify-between min-[576px]:gap-x-4 min-[576px]:gap-y-1',
             detail && 'text-left',
           )}
         >
-          <p className="m-0 min-w-0 truncate">
-            Source : <span className="text-[#814882]">{source}</span>
+          <p className="m-0 min-w-0 max-w-full whitespace-normal break-words text-balance">
+            Source: <span className="text-[#1f3d30]">{source}</span>
             {meta ? (
               <>
                 {' · '}
@@ -145,7 +145,7 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
                 href={t.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="shrink-0 text-[#814882] transition-colors duration-300 hover:text-[#fcc524]"
+                className="relative inline-flex shrink-0 items-center text-[#1f3d30] transition-colors duration-300 after:absolute after:-inset-x-2 after:-inset-y-[12px] after:content-[''] hover:text-[#d9a441]"
               >
                 View original review
               </a>
@@ -153,10 +153,10 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
           ) : (
             <Link
               href={`/testimonials/${t.slug}`}
-              className="shrink-0 text-[#afafaf] transition-colors duration-300 hover:text-[#814882]"
+              className="relative inline-flex shrink-0 items-center text-[13px] font-medium text-[#6e665c] transition-colors duration-300 after:absolute after:-inset-x-2 after:-inset-y-[12px] after:content-[''] hover:text-[#1f3d30]"
               aria-label={`Read the full review from ${t.authorName}`}
             >
-              more...
+              Read more
             </Link>
           )}
         </div>
@@ -179,18 +179,18 @@ export function CompactTestimonialCard({ t }: { t: TestimonialView }) {
             badgeClassName="size-[24px]"
           />
           <div className="min-w-0">
-            <h3 className="truncate text-[18px] font-medium leading-[24px] text-[#814882] transition-colors group-hover:text-[#5f2e60]">
+            <h3 className="truncate text-[18px] font-medium leading-[24px] text-[#1f3d30] transition-colors group-hover:text-[#8c5e1f]">
               {t.authorName}
             </h3>
             <RatingStars rating={t.rating} className="mt-1" />
-            {meta ? <p className="mt-1 truncate text-[13px] text-[#afafaf]">{meta}</p> : null}
+            {meta ? <p className="mt-1 truncate text-[13px] text-[#b3a797]">{meta}</p> : null}
           </div>
         </div>
-        <blockquote className="mt-4 line-clamp-5 min-w-0 flex-1 break-words text-[15px] leading-[24px] text-[#505050]">
+        <blockquote className="mt-4 line-clamp-5 min-w-0 flex-1 break-words text-[15px] leading-[24px] text-[#4a4038]">
           {t.quote}
         </blockquote>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#814882]">
-          Read story
+        <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30]">
+          Read review
           <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
       </Link>

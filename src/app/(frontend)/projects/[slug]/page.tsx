@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, Check, MapPin, Quote, Ruler, Wallet } from 'lucide-react'
+import { ArrowRight, Calendar, Check, MapPin, Quote, Wallet } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProjectBySlug(slug)
   if (!project) return {}
   return buildMetadata({
-    title: project.seo?.title || `${project.title}: ${project.bhk || ''} ${project.style || ''} Interiors in ${project.city}`.trim(),
+    title: project.seo?.title || `${project.title} | CNC Job Work in ${project.city || 'Nagercoil'}`,
     description: project.seo?.description || project.challenge || project.outcome || undefined,
     path: `/projects/${project.slug}`,
     image: project.seo?.image || project.heroImage,
@@ -48,7 +48,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const relatedProjects = related.length ? related : fallbackRelated
 
   const crumbs = [
-    { name: 'Projects', path: '/projects' },
+    { name: 'Job-Work Case Studies', path: '/projects' },
     { name: project.title, path: `/projects/${project.slug}` },
   ]
   const testimonial = one(project.testimonial)
@@ -58,17 +58,16 @@ export default async function ProjectDetailPage({ params }: Props) {
   const gallery = (project.gallery || []).filter((g) => mediaUrl(g.image))
   const galleryItems: ProjectGalleryItem[] = gallery.map((g, i) => ({
     src: mediaUrl(g.image) as string,
-    alt: g.caption || g.room || `${project.title} interior ${i + 1}`,
+    alt: one(g.image)?.alt || g.caption || g.room || `${project.title} machined components ${i + 1}`,
     caption: g.caption || null,
     room: g.room || null,
   }))
   const ytId = youtubeId(project.videoUrl)
 
   const facts = [
-    project.propertyType ? { icon: MapPin, label: 'Property', value: PROPERTY_LABELS[project.propertyType] || project.propertyType } : null,
-    project.areaSqft ? { icon: Ruler, label: 'Area', value: `${project.areaSqft.toLocaleString('en-IN')} sq ft` } : null,
-    project.budgetBand ? { icon: Wallet, label: 'Budget band', value: BUDGET_LABELS[project.budgetBand] || project.budgetBand } : null,
-    project.handoverDate ? { icon: Calendar, label: 'Handed over', value: formatDate(project.handoverDate) } : null,
+    project.propertyType ? { icon: MapPin, label: 'Batch type', value: PROPERTY_LABELS[project.propertyType] || project.propertyType } : null,
+    project.budgetBand ? { icon: Wallet, label: 'Job value band', value: BUDGET_LABELS[project.budgetBand] || project.budgetBand } : null,
+    project.handoverDate ? { icon: Calendar, label: 'Batch completed', value: formatDate(project.handoverDate) } : null,
   ].filter((f): f is { icon: typeof MapPin; label: string; value: string } => Boolean(f))
 
   return (
@@ -83,15 +82,15 @@ export default async function ProjectDetailPage({ params }: Props) {
       <PageHero title={project.title} image={project.heroImage} />
 
       {facts.length ? (
-        <section className="border-b border-[#ececec] bg-[#f8f8f8]">
+        <section className="border-b border-[#f0e9de] bg-[#f7f2e9]">
           <Container>
-            <dl className="grid grid-cols-2 md:grid-cols-4">
+            <dl className="grid grid-cols-2 md:grid-cols-3">
               {facts.map((f) => (
-                <div key={f.label} className="border-[#e6e6e6] px-2 py-4 md:border-l md:px-6 md:py-5 md:first:border-l-0">
-                  <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#818285]">
-                    <f.icon className="size-3.5 text-[#814882]" aria-hidden="true" /> {f.label}
+                <div key={f.label} className="border-[#e9e0d3] px-2 py-4 max-md:last:col-span-2 max-md:last:border-t max-md:last:text-center md:border-l md:px-6 md:py-5 md:first:border-l-0">
+                  <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#6e665c]">
+                    <f.icon className="size-3.5 text-[#1f3d30]" aria-hidden="true" /> {f.label}
                   </dt>
-                  <dd className="mt-1 text-[17px] font-medium text-[#212529] md:text-[19px]">{f.value}</dd>
+                  <dd className="mt-1 text-[17px] font-medium text-[#241c16] md:text-[19px]">{f.value}</dd>
                 </div>
               ))}
             </dl>
@@ -110,19 +109,19 @@ export default async function ProjectDetailPage({ params }: Props) {
             <div className="mt-10 grid gap-8">
               {project.challenge ? (
                 <div>
-                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">The brief</h2>
+                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">The cut-list brief</h2>
                   <p className="text-[1.0625rem] leading-relaxed text-body">{project.challenge}</p>
                 </div>
               ) : null}
               {project.approach ? (
                 <div>
-                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">Our approach</h2>
+                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">How we machined it</h2>
                   <p className="text-[1.0625rem] leading-relaxed text-body">{project.approach}</p>
                 </div>
               ) : null}
               {project.outcome ? (
-                <div className="rounded-card border-l-4 border-[#814882] bg-sand/70 p-6">
-                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">The result</h2>
+                <div className="rounded-card border-l-4 border-[#1f3d30] bg-sand/70 p-6">
+                  <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">The outcome</h2>
                   <p className="text-[1.0625rem] leading-relaxed text-ink">{project.outcome}</p>
                 </div>
               ) : null}
@@ -131,20 +130,26 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Before / After */}
             {beforeUrl && afterUrl ? (
               <div className="mt-10">
-                <h2 className="mb-4 font-display text-2xl text-ink">See the transformation</h2>
-                <BeforeAfter beforeSrc={beforeUrl} afterSrc={afterUrl} alt={project.title} />
+                <h2 className="mb-4 font-display text-2xl text-ink">From cut list to machined parts</h2>
+                <BeforeAfter
+                  beforeSrc={beforeUrl}
+                  afterSrc={afterUrl}
+                  alt={project.title}
+                  beforeLabel="Cut list & board intake"
+                  afterLabel="Machined & labelled"
+                />
               </div>
             ) : null}
 
-            {/* Walkthrough video */}
+            {/* Batch video */}
             {project.videoUrl ? (
               <div className="mt-10">
-                <h2 className="mb-4 font-display text-2xl text-ink">See the home on video</h2>
+                <h2 className="mb-4 font-display text-2xl text-ink">See the batch on video</h2>
                 {ytId ? (
                   <div className="relative aspect-video w-full overflow-hidden rounded-panel bg-black">
                     <iframe
                       src={youtubeEmbed(ytId)}
-                      title={`${project.title} walkthrough`}
+                      title={`${project.title} job-work video`}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                       className="absolute inset-0 h-full w-full"
@@ -162,10 +167,10 @@ export default async function ProjectDetailPage({ params }: Props) {
               </div>
             ) : null}
 
-            {/* Gallery by room — D'LIFE-style click-to-zoom gallery */}
+            {/* Gallery by process stage - click-to-zoom gallery */}
             {galleryItems.length ? (
               <div className="mt-10">
-                <h2 className="mb-4 font-display text-2xl text-ink">Room by room</h2>
+                <h2 className="mb-4 font-display text-2xl text-ink">Stage by stage</h2>
                 <ProjectGallery items={galleryItems} />
               </div>
             ) : null}
@@ -175,12 +180,12 @@ export default async function ProjectDetailPage({ params }: Props) {
               <figure className="mt-10 rounded-card border border-line bg-card p-6 md:p-8">
                 <div className="flex items-center justify-between">
                   <Stars rating={testimonial.rating} />
-                  <Quote className="size-6 text-[#814882]/40" aria-hidden="true" />
+                  <Quote className="size-6 text-[#1f3d30]/40" aria-hidden="true" />
                 </div>
                 <blockquote className="mt-4 font-display text-xl leading-relaxed text-ink md:text-2xl">“{testimonial.quote}”</blockquote>
                 <figcaption className="mt-4 text-sm text-muted">
                   <span className="font-semibold text-ink">{testimonial.authorName}</span> · {[testimonial.homeType, testimonial.city].filter(Boolean).join(', ')}
-                  {testimonial.verified ? <span className="ml-2 rounded-full bg-[#f5eaf5] px-2 py-0.5 text-xs font-medium text-[#814882]">Verified client</span> : null}
+                  {testimonial.verified ? <span className="ml-2 rounded-full bg-[#efe6d8] px-2 py-0.5 text-xs font-medium text-[#1f3d30]">Trade partner</span> : null}
                 </figcaption>
               </figure>
             ) : null}
@@ -189,19 +194,19 @@ export default async function ProjectDetailPage({ params }: Props) {
           {/* Sidebar */}
           <aside className="space-y-6 min-[992px]:sticky min-[992px]:top-[76px] min-[992px]:self-start">
             <div className="rounded-card border border-line bg-card p-6">
-              <h2 className="font-display text-xl text-ink">Project snapshot</h2>
+              <h2 className="font-display text-xl text-ink">Job snapshot</h2>
               <dl className="mt-4 space-y-2.5 text-sm">
-                <div className="flex justify-between gap-3"><dt className="text-muted">Client</dt><dd className="text-right font-medium text-ink">{project.client || 'Private residence'}</dd></div>
+                <div className="flex justify-between gap-3"><dt className="text-muted">Trade partner</dt><dd className="text-right font-medium text-ink">{project.client || 'Trade partner'}</dd></div>
                 <div className="flex justify-between gap-3"><dt className="text-muted">Location</dt><dd className="text-right font-medium text-ink">{project.city}</dd></div>
-                {project.bhk ? <div className="flex justify-between gap-3"><dt className="text-muted">Configuration</dt><dd className="text-right font-medium text-ink">{project.bhk}</dd></div> : null}
-                {project.style ? <div className="flex justify-between gap-3"><dt className="text-muted">Style</dt><dd className="text-right font-medium text-ink">{project.style}</dd></div> : null}
-                {project.startDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Started</dt><dd className="text-right font-medium text-ink">{formatDate(project.startDate)}</dd></div> : null}
-                {project.handoverDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Handover</dt><dd className="text-right font-medium text-ink">{formatDate(project.handoverDate)}</dd></div> : null}
+                {project.bhk ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch size</dt><dd className="text-right font-medium text-ink">{project.bhk}</dd></div> : null}
+                {project.style ? <div className="flex justify-between gap-3"><dt className="text-muted">Finish / workflow</dt><dd className="text-right font-medium text-ink">{project.style}</dd></div> : null}
+                {project.startDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch started</dt><dd className="text-right font-medium text-ink">{formatDate(project.startDate)}</dd></div> : null}
+                {project.handoverDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch completed</dt><dd className="text-right font-medium text-ink">{formatDate(project.handoverDate)}</dd></div> : null}
                 {pkg ? (
                   <div className="flex justify-between gap-3">
                     <dt className="text-muted">Package</dt>
                     <dd className="text-right font-medium text-evergreen">
-                      <Link href={`/offers/${pkg.slug}`} className="text-[#814882] transition-colors hover:text-[#fcc524]">
+                      <Link href={`/offers/${pkg.slug}`} className="text-[#1f3d30] transition-colors hover:text-[#d9a441]">
                         {pkg.title}
                       </Link>
                     </dd>
@@ -209,13 +214,13 @@ export default async function ProjectDetailPage({ params }: Props) {
                 ) : null}
               </dl>
               <ButtonLink href="/estimate" variant="primary" size="md" className="mt-5 w-full">
-                Get a similar estimate
+                Estimate a similar batch
               </ButtonLink>
             </div>
 
             {project.scope?.length ? (
               <div className="rounded-card border border-line bg-card p-6">
-                <h2 className="font-display text-xl text-ink">Scope of work</h2>
+                <h2 className="font-display text-xl text-ink">Processes included</h2>
                 <ul className="mt-3 space-y-2 text-sm text-body">
                   {project.scope.map((s) => (
                     <li key={s} className="flex items-start gap-2">
@@ -228,7 +233,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
             {project.materials?.length ? (
               <div className="rounded-card border border-line bg-card p-6">
-                <h2 className="font-display text-xl text-ink">Materials & finishes</h2>
+                <h2 className="font-display text-xl text-ink">Materials &amp; finishes</h2>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {project.materials.map((m) => (
                     <span key={m} className="rounded-full bg-sand px-3 py-1 text-xs font-medium text-evergreen">{m}</span>
@@ -245,13 +250,13 @@ export default async function ProjectDetailPage({ params }: Props) {
           <Container>
             <SectionHeading
               eyebrow="More case studies"
-              title="Explore other homes"
+              title="Explore other jobs machined"
               action={
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#814882] transition-colors hover:text-[#fcc524]"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#1f3d30] transition-colors hover:text-[#d9a441]"
                 >
-                  All projects <ArrowRight className="size-4" aria-hidden="true" />
+                  All case studies <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               }
             />

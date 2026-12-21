@@ -27,7 +27,7 @@ export function EnquirySuccess({
   phone,
   phoneE164,
   onReset,
-  resetLabel = 'Submit another enquiry',
+  resetLabel = 'Send another enquiry',
 }: EnquirySuccessProps) {
   const headingRef = useRef<HTMLHeadingElement>(null)
 
@@ -38,18 +38,18 @@ export function EnquirySuccess({
 
   return (
     <div role="status" aria-live="polite" className="py-2 text-center">
-      <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#f5eaf5]">
-        <CheckCircle2 className="size-8 text-[#814882]" aria-hidden="true" />
+      <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#efe6d8]">
+        <CheckCircle2 className="size-8 text-[#1f3d30]" aria-hidden="true" />
       </span>
       <h3 ref={headingRef} tabIndex={-1} className="mt-4 text-[20px] font-medium leading-tight text-black outline-none">
         Thank you, {firstName}!
       </h3>
-      <p className="mt-2 text-[14px] leading-[22px] text-[#4c4c4c]">
-        Your enquiry is in. Reference <strong className="text-black">{reference}</strong>.
+      <p className="mt-2 text-[14px] leading-[22px] text-[#4a4038]">
+        We received your enquiry. Reference <strong className="text-black">{reference}</strong>.
       </p>
-      <p className="mt-2 text-[14px] leading-[22px] text-[#4c4c4c]">
-        A Gracewood design consultant will call or WhatsApp you within{' '}
-        <strong className="text-[#814882]">{slaMinutes} minutes</strong> during business hours.
+      <p className="mt-2 text-[14px] leading-[22px] text-[#4a4038]">
+        Our job-work team will call or WhatsApp you within{' '}
+        <strong className="text-[#1f3d30]">{slaMinutes} minutes</strong> during business hours.
       </p>
       <div className="mt-5 flex flex-col gap-2.5">
         <a
@@ -65,7 +65,7 @@ export function EnquirySuccess({
         </a>
         <a
           href={`tel:${phoneE164}`}
-          className="inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-[8px] border border-[#814882] bg-white px-5 text-[14px] font-medium text-[#814882] transition-colors hover:bg-[#f5eaf5]"
+          className="inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-[8px] border border-[#1f3d30] bg-white px-5 text-[14px] font-medium text-[#1f3d30] transition-colors hover:bg-[#efe6d8]"
         >
           <Phone className="size-4" aria-hidden="true" /> {phone}
         </a>
@@ -73,7 +73,7 @@ export function EnquirySuccess({
       <button
         type="button"
         onClick={onReset}
-        className="mt-4 text-[13px] text-[#4c4c4c] underline underline-offset-4 transition-colors hover:text-[#814882]"
+        className="mt-4 text-[13px] text-[#4a4038] underline underline-offset-4 transition-colors hover:text-[#1f3d30]"
       >
         {resetLabel}
       </button>

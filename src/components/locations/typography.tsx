@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/format'
 
 /** D'LIFE long-form body copy: 16/26 justified, 15/22 on phones. */
-export const DL_BODY = 'text-[15px] leading-[22px] text-[#4c4c4c] text-justify min-[992px]:text-[16px] min-[992px]:leading-[26px]'
+export const DL_BODY = 'text-[15px] leading-[22px] text-[#4a4038] text-justify min-[992px]:text-[16px] min-[992px]:leading-[26px]'
 
 /** D'LIFE centered sentence-case section heading: 34/38 fw400 desktop, 22/28 fw500 mobile. */
 export function DlHeading({
@@ -38,8 +38,8 @@ export function DlHeading({
 export function CutoutHeading({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cn('relative mb-[25px] text-center min-[992px]:mb-[70px]', className)}>
-      <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-[#e2e2e2]" aria-hidden="true" />
-      <h2 className="relative inline-block bg-white px-5 text-[26px] font-normal uppercase leading-[28px] text-black min-[992px]:px-10 min-[992px]:text-[28px] min-[992px]:leading-[normal]">
+      <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-[#e4d9cb]" aria-hidden="true" />
+      <h2 className="relative inline-block bg-white px-2 text-[26px] font-normal uppercase leading-[28px] text-black min-[390px]:px-5 min-[992px]:px-10 min-[992px]:text-[28px] min-[992px]:leading-[normal]">
         {children}
       </h2>
     </div>
@@ -62,7 +62,7 @@ export function MapLink({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'inline-flex items-center gap-2 text-[16px] font-medium leading-none text-[#814882] transition-colors hover:text-[#6b3a6c] min-[992px]:text-[17px]',
+        'inline-flex items-center gap-2 text-[16px] font-medium leading-none text-[#1f3d30] transition-colors hover:text-[#4b3929] min-[992px]:text-[17px]',
         className,
       )}
     >

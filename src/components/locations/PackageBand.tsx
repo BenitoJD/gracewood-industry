@@ -1,18 +1,18 @@
 import Link from 'next/link'
 import { DlHeading } from '@/components/locations/typography'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { formatLakh } from '@/lib/format'
+import { formatINR } from '@/lib/format'
 import type { PackageDoc } from '@/lib/types'
 
 /**
- * D'LIFE "Buy Direct" packages band:
- * 3 compact cards 431x390 (image 431x280 with white/65 title plate), price row, centered CTA.
+ * Job-work packages band:
+ * 3 compact cards 431x390 (image 431x280 with white/65 title plate), starting-rate row, centered CTA.
  */
 export function PackageBand({
   packages,
   city,
   tone = 'white',
-  heading = 'Buy Direct – Save on Interior Packages',
+  heading = 'Job-Work Packages',
   subline,
 }: {
   packages: PackageDoc[]
@@ -25,7 +25,7 @@ export function PackageBand({
   void subline
   const cards = packages.slice(0, 3)
   return (
-    <section className={tone === 'sand' ? 'bg-[#f8f8f8] pb-[55px] pt-[40px] min-[992px]:pb-[78px] min-[992px]:pt-[50px]' : 'bg-white pb-[55px] pt-[40px] min-[992px]:pb-[72px] min-[992px]:pt-[68px]'}>
+    <section className={tone === 'sand' ? 'bg-[#f7f2e9] pb-[55px] pt-[40px] min-[992px]:pb-[78px] min-[992px]:pt-[50px]' : 'bg-white pb-[55px] pt-[40px] min-[992px]:pb-[72px] min-[992px]:pt-[68px]'}>
       <div className="container-page">
         <DlHeading className="mb-[24px] text-[20px] leading-[28px] min-[992px]:mb-[38px] min-[992px]:text-[34px] min-[992px]:leading-[38px]">{heading}</DlHeading>
 
@@ -34,10 +34,10 @@ export function PackageBand({
             <Link
               key={pkg.id}
               href={`/offers/${pkg.slug}`}
-              aria-label={`${pkg.title} interior package${city ? ` in ${city}` : ''}`}
+              aria-label={`${pkg.title} job-work package${city ? ` in ${city}` : ''}`}
               className="group block w-full max-w-[431px] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.07)] transition-shadow duration-300 hover:shadow-[0_8px_28px_rgba(0,0,0,0.12)]"
             >
-              <div className="relative h-[258px] w-full overflow-hidden bg-[#2b172c] min-[992px]:h-auto min-[992px]:aspect-[431/280]">
+              <div className="relative h-[258px] w-full overflow-hidden bg-[#2a1e16] min-[992px]:h-auto min-[992px]:aspect-[431/280]">
                 <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]">
                   <SmartImage
                     media={pkg.heroImage}
@@ -50,23 +50,20 @@ export function PackageBand({
                   {pkg.eyebrow ? (
                     <span className="whitespace-nowrap text-[15px] font-normal leading-[1.15] min-[992px]:text-[18px]">{pkg.eyebrow}</span>
                   ) : null}
-                  <span className="mt-0.5 whitespace-nowrap text-[21px] font-black leading-none tracking-[0.01em] min-[992px]:text-[28px]">
+                  <span className="mt-0.5 whitespace-nowrap text-[19px] font-black leading-none tracking-[0.01em] min-[390px]:text-[21px] min-[992px]:text-[24px] min-[1200px]:text-[28px]">
                     {pkg.title}
                   </span>
                 </span>
               </div>
               <div className="px-[15px] pb-[28px] pt-[22px] text-center min-[992px]:pb-[35px] min-[992px]:pt-[25px]">
                 <div className="flex flex-wrap items-baseline justify-center gap-x-[12px] gap-y-1">
-                  <span className="text-[15px] leading-none text-[#4c4c4c]">Offer</span>
-                  <span className="text-[17px] leading-none text-[#4c4c4c] line-through decoration-1 min-[992px]:text-[22px]">
-                    {formatLakh(pkg.originalPrice)}
-                  </span>
-                  <span className="text-[21px] font-semibold leading-none text-[#814882] min-[992px]:text-[25px]">
-                    {formatLakh(pkg.offerPrice)}*
+                  <span className="text-[15px] leading-none text-[#4a4038]">From</span>
+                  <span className="text-[21px] font-semibold leading-none text-[#1f3d30] min-[992px]:text-[25px]">
+                    {formatINR(pkg.offerPrice)}*
                   </span>
                 </div>
                 <p className="mt-2.5 text-[12px] leading-[18px] text-black min-[992px]:text-[14px] min-[992px]:leading-[20px]">
-                  {pkg.tagline || `Interiors for a ${pkg.bhk || ''} home`}
+                  {pkg.tagline || `Panel job work for ${pkg.bhk || 'your batch'}`}
                 </p>
               </div>
             </Link>
@@ -75,11 +72,12 @@ export function PackageBand({
 
         <div className="mt-[26px] text-center min-[992px]:mt-[45px]">
           <Link href="/offers" className="dl-btn-main btn-sweep">
-            Explore All Packages &amp; Offers
+            Explore All Job-Work Packages
           </Link>
         </div>
-        <p className="mt-4 text-center text-[12px] leading-[18px] text-[#818285]">
-          *Indicative starting prices. Final quote follows a free site measurement; excludes GST, electrical points and civil work.
+        <p className="mt-4 text-center text-[12px] leading-[18px] text-[#6e665c]">
+          *Indicative starting rates per 8×4 sheet for customer-supplied boards; GST extra. Final quote confirmed after
+          cut-list review. Material supply quoted separately.
         </p>
       </div>
     </section>

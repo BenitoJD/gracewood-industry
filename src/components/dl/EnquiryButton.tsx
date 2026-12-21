@@ -41,7 +41,7 @@ export function EnquiryButton({
 }: EnquiryButtonProps) {
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
-  const resolvedTitle = title ?? modalTitle ?? (typeof children === 'string' ? children : 'Enquiry')
+  const resolvedTitle = title ?? modalTitle ?? (typeof children === 'string' ? children : 'Job-work enquiry')
 
   return (
     <>

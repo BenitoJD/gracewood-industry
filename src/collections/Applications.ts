@@ -7,7 +7,7 @@ export const Applications: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'job', 'phone', 'status', 'createdAt'],
     group: 'HR',
-    description: 'Job applications submitted from the careers pages.',
+    description: 'Job applications submitted from the careers pages (production, CNC and shop-floor roles).',
   },
   access: {
     create: isAdminOrEditor,

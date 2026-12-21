@@ -19,7 +19,7 @@ export function Section({
   const tones = {
     canvas: 'bg-white text-body',
     sand: 'bg-sand text-body',
-    dark: 'bg-[#4c4c4c] text-white/85',
+    dark: 'bg-[#4a4038] text-white/85',
     white: 'bg-white text-body',
   }
   return (
@@ -29,7 +29,7 @@ export function Section({
   )
 }
 
-/** D'LIFE `.HeadingSec.cntr.linez` — centered heading sitting on a hairline rule. */
+/** D'LIFE `.HeadingSec.cntr.linez` - centered heading sitting on a hairline rule. */
 export function LineHeading({
   children,
   className,
@@ -46,7 +46,7 @@ export function LineHeading({
   return (
     <div
       className={cn('dl-line-heading', wide && 'dl-line-heading-wide', className)}
-      style={{ ['--dl-line-bg' as string]: tone === 'sand' ? '#f8f8f8' : '#fff' }}
+      style={{ ['--dl-line-bg' as string]: tone === 'sand' ? '#f7f2e9' : '#fffdfa' }}
     >
       <Tag className="dl-line-heading-text">{children}</Tag>
     </div>
