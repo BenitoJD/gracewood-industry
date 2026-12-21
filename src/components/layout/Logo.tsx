@@ -16,6 +16,7 @@ export function Logo({
   className,
   href = '/',
   priority = true,
+  sizes,
   tone = 'purple',
   variant = 'mark',
 }: {
@@ -25,6 +26,7 @@ export function Logo({
   className?: string
   href?: string | null
   priority?: boolean
+  sizes?: string
 }) {
   const wordmark = variant === 'wordmark'
   const src = tone === 'white' ? LOGO_WHITE_SRC : LOGO_SRC
@@ -35,6 +37,7 @@ export function Logo({
       alt={href === null ? '' : 'Gracewood Industry'}
       width={512}
       height={512}
+      sizes={sizes}
       priority={priority}
       className={wordmark ? 'mx-auto block h-[58px] w-auto max-w-full object-contain' : 'size-full object-contain'}
     />

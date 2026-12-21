@@ -37,7 +37,7 @@ export default async function SitemapPage() {
       getAllProducts(),
       getServices(),
       getProjects(),
-      getBlogPosts({ limit: 500, page: 1 }),
+      getBlogPosts({ limit: 500, page: 1, mode: 'card' }),
       getBlogCategories(),
       getShowrooms(),
       getJobs(),

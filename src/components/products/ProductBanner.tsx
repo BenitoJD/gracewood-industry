@@ -1,5 +1,5 @@
 import { Container } from '@/components/ui/Section'
-import { SmartImage } from '@/components/ui/SmartImage'
+import { ArtDirectedSmartImage } from '@/components/ui/SmartImage'
 import { one } from '@/lib/data'
 import type { Media } from '@/lib/types'
 import { cn } from '@/lib/format'
@@ -35,24 +35,15 @@ export async function ProductBanner({ variant, strong, light, image, mobileImage
     return (
       <section className={cn('hero-under-header relative isolate w-full overflow-hidden bg-[#14110d]', className)}>
         <div className="relative aspect-[4/3] w-full min-[468px]:aspect-[1366/621] min-[1921px]:aspect-auto min-[1921px]:h-[min(760px,72svh)]">
-          <div className="absolute inset-0 hidden min-[468px]:block">
-            <SmartImage
-              media={desktop}
+          <div className="absolute inset-0">
+            <ArtDirectedSmartImage
+              desktop={desktop}
+              mobile={mobile}
               alt={altText}
               label={seed}
               seed={`sub-banner-${seed}`}
-              sizes="(min-width: 468px) 100vw, 1px"
               priority
-            />
-          </div>
-          <div className="absolute inset-0 min-[468px]:hidden">
-            <SmartImage
-              media={mobile}
-              alt={altText}
-              label={seed}
-              seed={`sub-banner-m-${seed}`}
-              sizes="(max-width: 467px) 100vw, 1px"
-              priority
+              className="object-cover"
             />
           </div>
         </div>
@@ -68,13 +59,16 @@ export async function ProductBanner({ variant, strong, light, image, mobileImage
         className,
       )}
     >
-      {/* Desktop / tablet art-directed photo */}
-      <div className="absolute inset-0 hidden min-[468px]:block">
-        <SmartImage media={desktop} alt="" label={seed} seed={`banner-${seed}`} sizes="(min-width: 468px) 100vw, 1px" priority />
-      </div>
-      {/* Phone portrait photo */}
-      <div className="absolute inset-0 min-[468px]:hidden">
-        <SmartImage media={mobile} alt="" label={seed} seed={`banner-m-${seed}`} sizes="(max-width: 467px) 100vw, 1px" priority />
+      <div className="absolute inset-0">
+        <ArtDirectedSmartImage
+          desktop={desktop}
+          mobile={mobile}
+          alt=""
+          label={seed}
+          seed={`banner-${seed}`}
+          priority
+          className="object-cover"
+        />
       </div>
       <div
         aria-hidden="true"

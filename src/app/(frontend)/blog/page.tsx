@@ -7,10 +7,10 @@ import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
 import { getBlogCategories, getBlogPosts, getGalleryAlbums, getPackages, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { absoluteUrl, breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const posts = await getBlogPosts({ limit: 1, page: 1 })
+  const posts = await getBlogPosts({ limit: 1, page: 1, mode: 'card' })
   return buildMetadata({
     title: 'Trade Guides & Job-Work Notes: CNC Panel Processing',
     description:
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BlogIndexPage() {
   const [posts, categories, packages, albums] = await Promise.all([
-    getBlogPosts({ limit: 200, page: 1 }),
+    getBlogPosts({ limit: 200, page: 1, mode: 'card' }),
     getBlogCategories(),
     getPackages(),
     getGalleryAlbums(),
@@ -44,7 +44,14 @@ export default async function BlogIndexPage() {
         id="blog-schema"
         data={[
           breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Trade Guides', path: '/blog' }]),
-          { '@type': 'Blog', name: 'Gracewood Industry Trade Guides', url: `${process.env.NEXT_PUBLIC_SITE_URL || ''}/blog` },
+          {
+            '@type': 'Blog',
+            '@id': `${absoluteUrl('/blog')}#blog`,
+            name: 'Gracewood Industry Trade Guides',
+            url: absoluteUrl('/blog'),
+            inLanguage: 'en-IN',
+            publisher: { '@id': `${SITE_URL}/#organization` },
+          },
         ]}
       />
       <PageHero

@@ -16,7 +16,7 @@ import { articleSchema, breadcrumbSchema, buildMetadata, faqSchema } from '@/lib
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateStaticParams() {
-  const posts = await getBlogPosts({ limit: 50, page: 1 })
+  const posts = await getBlogPosts({ limit: 50, page: 1, mode: 'sitemap' })
   return posts.docs.map((p) => ({ slug: p.slug }))
 }
 
@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = await getPostBySlug(slug)
   if (!post) return {}
+  const author = one(post.author)
+  const category = one(post.category)
   return buildMetadata({
     title: post.seo?.title || post.title,
     description: post.seo?.description || post.excerpt || undefined,
@@ -31,6 +33,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     image: post.seo?.image || post.heroImage,
     type: 'article',
     noIndex: post.seo?.noIndex,
+    article: {
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt || post.publishedAt,
+      authors: [author?.name],
+      section: category?.name,
+    },
   })
 }
 
@@ -39,7 +47,7 @@ export default async function BlogPostPage({ params }: Props) {
   const [post, site, latest, categories, packages] = await Promise.all([
     getPostBySlug(slug),
     getSiteSettings(),
-    getBlogPosts({ limit: 200, page: 1 }),
+    getBlogPosts({ limit: 12, page: 1, mode: 'card' }),
     getBlogCategories(),
     getPackages(),
   ])

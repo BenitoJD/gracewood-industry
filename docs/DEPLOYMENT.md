@@ -8,7 +8,7 @@ Internet → Caddy (:80/:443, automatic HTTPS, active health checks on /api/read
               └─ app_green (10.88.0.11:3000)  ┘  one live, one idle/standby
                     ├─ postgres (internal network only, Postgres 18.7)
                     └─ minio    (S3-compatible media storage, internal, console on 127.0.0.1:9001)
-Named volumes: pgdata · minio_data · private_files · caddy_data · caddy_config (gates: host files in ./data/gates/<slot>)
+Named volumes: pgdata · minio_data · private_files · opt_images · caddy_data · caddy_config (gates: host files in ./data/gates/<slot>)
 CI/CD: GitHub Actions → checks + Vitest/Playwright → build & push image to GHCR → zero-downtime deploy over SSH
 Backups: daily cron on the server → ./backups/daily (Postgres dump + MinIO/private archive), weekly copies in ./backups/weekly
 ```

@@ -102,7 +102,7 @@ export default async function HomePage() {
     getRooms(),
     getProjects(),
     getTestimonials(),
-    getBlogPosts({ limit: 12 }),
+    getBlogPosts({ limit: 12, mode: 'card' }),
     getGalleryAlbums(),
     getVideos(),
     getHomePage(),

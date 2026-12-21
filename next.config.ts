@@ -11,11 +11,15 @@ const nextConfig: NextConfig = {
   // Caddy already compresses responses (zstd/gzip) at the edge; avoid double compression CPU in Node.
   compress: false,
   images: {
-    // WebP-only: AVIF encoding takes ~30s per image on the 1 vCPU VPS (vs ~0.6s for WebP),
-    // which made Next's optimizer time out and fall back to unoptimized originals.
-    formats: ['image/webp'],
+    // Custom loader backed by /img (src/app/img/route.ts): WebP at effort 1, serialised sharp jobs
+    // and a persistent disk cache. Next's built-in optimizer was CPU-bound on the 1 vCPU VPS and
+    // timed out to raw multi-MB PNGs.
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
     minimumCacheTTL: 2592000,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
+    qualities: [60, 68, 75],
+    // Largest CMS image is 1600w, so 1920 only duplicated encodes on the 1-vCPU VPS.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
     imageSizes: [64, 96, 128, 256, 384],
     localPatterns: [
       // Payload local disk uploads (development)
@@ -53,6 +57,22 @@ const nextConfig: NextConfig = {
       {
         source: '/og/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
+      {
+        source: '/cnc/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+      {
+        source: '/sitemap.xml',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }],
+      },
+      {
+        source: '/robots.txt',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }],
+      },
+      {
+        source: '/manifest.webmanifest',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }],
       },
     ]
   },

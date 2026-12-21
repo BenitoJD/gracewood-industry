@@ -41,6 +41,7 @@ export function MobileBottomNav() {
               href={null}
               size="mark"
               priority={false}
+              sizes="(min-width: 400px) 60px, (min-width: 370px) 56px, 50px"
               className="size-[50px] min-[370px]:size-[56px] min-[400px]:size-[60px]"
             />
           </span>

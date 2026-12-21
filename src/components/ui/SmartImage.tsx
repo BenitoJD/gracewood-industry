@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image, { getImageProps } from 'next/image'
 import { cn, normalizeMediaUrl } from '@/lib/format'
 import { one } from '@/lib/relations'
 import type { Media } from '@/lib/types'
@@ -131,4 +131,74 @@ export function SmartImage({
     )
   }
   return <Placeholder seed={seed ?? label ?? resolvedAlt ?? 'gracewood'} label={label ?? alt} className={className} />
+}
+
+/**
+ * Art-directed banner image: only the variant that matches the current viewport is downloaded.
+ * Rendering two `<Image priority>` elements for desktop + mobile (the old PageHero/ProductBanner
+ * approach) made the browser preload and fetch both images on every visit. When both breakpoints
+ * resolve to the same file, a single `<Image priority>` is rendered so Next emits just one preload.
+ */
+export function ArtDirectedSmartImage({
+  desktop,
+  mobile,
+  alt = '',
+  label,
+  seed,
+  priority = false,
+  className,
+}: {
+  desktop: Media | number | null | undefined
+  mobile?: Media | number | null | undefined
+  alt?: string
+  label?: string
+  seed?: string
+  priority?: boolean
+  className?: string
+}) {
+  const d = one(desktop)
+  const m = one(mobile) ?? d
+  const dUrl = normalizeMediaUrl(d?.url)
+  const mUrl = normalizeMediaUrl(m?.url)
+
+  if (!dUrl || !mUrl || dUrl === mUrl) {
+    const chosen = dUrl ? d : mUrl ? m : null
+    return (
+      <SmartImage
+        media={chosen}
+        alt={alt}
+        label={label}
+        seed={seed}
+        sizes="100vw"
+        priority={priority}
+        className={className}
+      />
+    )
+  }
+
+  const desktopSizes = '(min-width: 468px) 100vw, 1px'
+  const mobileSizes = '(max-width: 467px) 100vw, 1px'
+  const desktopProps = getImageProps({ src: dUrl, alt, width: 1920, height: 1080, sizes: desktopSizes }).props
+  const { srcSet: mobileSrcSet, ...mobileProps } = getImageProps({
+    src: mUrl,
+    alt,
+    width: 750,
+    height: 1400,
+    sizes: mobileSizes,
+  }).props
+
+  return (
+    <picture>
+      <source media="(min-width: 468px)" srcSet={desktopProps.srcSet} sizes={desktopSizes} />
+      <img
+        {...mobileProps}
+        alt={alt}
+        srcSet={mobileSrcSet}
+        sizes={mobileSizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
+        className={cn('absolute inset-0 h-full w-full object-cover', className)}
+      />
+    </picture>
+  )
 }

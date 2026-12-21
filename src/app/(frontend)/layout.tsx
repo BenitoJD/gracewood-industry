@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { getSiteSettings } from '@/lib/data'
 import { waLink } from '@/lib/format'
 import { mediaAlt, mediaOgUrl } from '@/lib/relations'
-import { absoluteUrl, DEFAULT_OG_IMAGE, organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
+import { absoluteUrl, alternateTypes, DEFAULT_OG_IMAGE, organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
 const fraunces = Fraunces({
@@ -40,6 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: site.seo.defaultDescription || site.description,
     applicationName: site.siteName,
     authors: [{ name: site.siteName, url: SITE_URL }],
+    alternates: { types: alternateTypes() },
     openGraph: {
       type: 'website',
       locale: 'en_IN',

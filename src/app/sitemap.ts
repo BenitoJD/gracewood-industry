@@ -41,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllProducts(),
     getServices(),
     getProjects(),
-    getBlogPosts({ limit: 500, page: 1 }),
+    getBlogPosts({ limit: 500, page: 1, mode: 'sitemap' }),
     getBlogCategories(),
     getShowrooms(),
     getJobs(),

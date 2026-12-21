@@ -36,8 +36,8 @@ export default async function BlogCategoryPage({ params }: Props) {
   const cat = categories.find((c) => c.slug === slug)
   if (!cat) notFound()
   const [posts, allPosts] = await Promise.all([
-    getBlogPosts({ limit: 200, page: 1, category: slug }),
-    getBlogPosts({ limit: 200, page: 1 }),
+    getBlogPosts({ limit: 200, page: 1, category: slug, mode: 'card' }),
+    getBlogPosts({ limit: 12, page: 1, mode: 'card' }),
   ])
 
   // Explicit hero art from the factory album so topic banners always show a real machine photo.

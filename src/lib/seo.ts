@@ -22,6 +22,24 @@ export function absoluteUrl(path = '/'): string {
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
 }
 
+/** Machine-readable alternates advertised on every page: RSS feed + llms.txt for AI/retrieval crawlers. */
+export function alternateTypes() {
+  return {
+    'application/rss+xml': [
+      {
+        url: absoluteUrl('/feed.xml'),
+        title: 'Gracewood Industry: Trade Guides & Job-Work Notes',
+      },
+    ],
+    'text/plain': [
+      {
+        url: absoluteUrl('/llms.txt'),
+        title: 'Gracewood Industry LLM context (llms.txt)',
+      },
+    ],
+  }
+}
+
 export function buildMetadata(input: {
   title: string
   description?: string | null
@@ -30,27 +48,27 @@ export function buildMetadata(input: {
   noIndex?: boolean | null
   site?: SiteSettingsView
   type?: 'website' | 'article'
+  article?: {
+    publishedTime?: string | null
+    modifiedTime?: string | null
+    authors?: (string | null | undefined)[]
+    section?: string | null
+  }
 }): Metadata {
-  const { title, description, path, image, noIndex, type = 'website' } = input
+  const { title, description, path, image, noIndex, type = 'website', article } = input
   const desc = description || undefined
   const media = one<Media>(image)
   const img = mediaOgUrl(image) || DEFAULT_OG_IMAGE
   const width = media?.sizes?.og?.url ? media.sizes.og.width || 1200 : media?.width || 1200
   const height = media?.sizes?.og?.url ? media.sizes.og.height || 630 : media?.height || 630
   const canonical = absoluteUrl(path)
+  const articleAuthors = article?.authors?.filter((name): name is string => Boolean(name))
   return {
     title,
     description: desc,
     alternates: {
       canonical,
-      types: {
-        'application/rss+xml': [
-          {
-            url: absoluteUrl('/feed.xml'),
-            title: 'Gracewood Industry: Trade Guides & Job-Work Notes',
-          },
-        ],
-      },
+      types: alternateTypes(),
     },
     robots: noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
@@ -61,6 +79,14 @@ export function buildMetadata(input: {
       locale: 'en_IN',
       type,
       images: [{ url: absoluteUrl(img), width, height, alt: mediaAlt(image) || title }],
+      ...(type === 'article' && article
+        ? {
+            publishedTime: article.publishedTime || undefined,
+            modifiedTime: article.modifiedTime || undefined,
+            authors: articleAuthors?.length ? articleAuthors : undefined,
+            section: article.section || undefined,
+          }
+        : {}),
     },
     twitter: {
       card: 'summary_large_image',

@@ -525,14 +525,50 @@ export const getBlogCategories = cache(async (): Promise<BlogCategory[]> => {
   }
 })
 
+/** Keep only the media fields cards/banners need, so listing payloads stay small. */
+function slimCardMedia(media: BlogPost['heroImage']): BlogPost['heroImage'] {
+  const m = one(media)
+  if (!m) return media ?? null
+  return {
+    id: m.id,
+    url: m.url,
+    alt: m.alt,
+    width: m.width,
+    height: m.height,
+    createdAt: m.createdAt,
+    updatedAt: m.updatedAt,
+  } as Media
+}
+
+const BLOG_CARD_SELECT = {
+  title: true,
+  slug: true,
+  excerpt: true,
+  heroImage: true,
+  publishedAt: true,
+  updatedAt: true,
+  isFeatured: true,
+  category: true,
+  author: true,
+  readTimeMinutes: true,
+} as const
+
+const BLOG_SITEMAP_SELECT = { slug: true, publishedAt: true, updatedAt: true } as const
+
 export const getBlogPosts = cache(
-  async (opts?: { limit?: number; page?: number; category?: string }): Promise<{
+  async (opts?: {
+    limit?: number
+    page?: number
+    category?: string
+    /** card: listing fields only (no Lexical body); sitemap: slug + dates only. */
+    mode?: 'full' | 'card' | 'sitemap'
+  }): Promise<{
     docs: BlogPost[]
     totalDocs: number
     totalPages: number
     page: number
   }> => {
-    const { limit = 9, page = 1, category } = opts ?? {}
+    const { limit = 9, page = 1, category, mode = 'full' } = opts ?? {}
     try {
       const payload = await db()
       const where: Record<string, unknown> = { ...PUBLISHED }
@@ -547,9 +583,18 @@ export const getBlogPosts = cache(
         sort: '-publishedAt',
         limit,
         page,
-        depth: 2,
+        depth: mode === 'sitemap' ? 0 : 2,
+        ...(mode === 'card'
+          ? { select: BLOG_CARD_SELECT }
+          : mode === 'sitemap'
+            ? { select: BLOG_SITEMAP_SELECT }
+            : {}),
       })
-      return { docs: res.docs, totalDocs: res.totalDocs, totalPages: res.totalPages, page: res.page ?? page }
+      const docs =
+        mode === 'card'
+          ? (res.docs as unknown as BlogPost[]).map((post) => ({ ...post, heroImage: slimCardMedia(post.heroImage) }))
+          : (res.docs as unknown as BlogPost[])
+      return { docs, totalDocs: res.totalDocs, totalPages: res.totalPages, page: res.page ?? page }
     } catch {
       return { docs: [], totalDocs: 0, totalPages: 0, page }
     }

@@ -57,8 +57,8 @@ COPY --from=builder --chown=node:node /app/public ./public
 RUN apt-get update \
  && apt-get install -y --no-install-recommends curl \
  && rm -rf /var/lib/apt/lists/* \
- && mkdir -p /app/media /app/private-files \
- && chown -R node:node /app/media /app/private-files
+ && mkdir -p /app/.next/cache/opt-images /app/media /app/private-files \
+ && chown -R node:node /app/.next/cache /app/media /app/private-files
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Breadcrumbs, type Crumb } from '@/components/layout/Breadcrumbs'
 import { Container } from '@/components/ui/Section'
-import { SmartImage } from '@/components/ui/SmartImage'
+import { ArtDirectedSmartImage } from '@/components/ui/SmartImage'
 import { getGalleryAlbums, one } from '@/lib/data'
 import { cn } from '@/lib/format'
 import type { Media } from '@/lib/types'
@@ -99,26 +99,13 @@ export async function PageHero({
 
   return (
     <section className={sectionClass}>
-      {/* Desktop image */}
-      <div className="absolute inset-0 hidden min-[468px]:block">
-        <SmartImage
-          media={banner}
+      <div className="absolute inset-0">
+        <ArtDirectedSmartImage
+          desktop={banner}
+          mobile={bannerMobile}
           alt=""
           label={seed}
           seed={`banner-${seed}`}
-          sizes="(min-width: 468px) 100vw, 1px"
-          priority
-          className="object-cover"
-        />
-      </div>
-      {/* Mobile art-directed image */}
-      <div className="absolute inset-0 min-[468px]:hidden">
-        <SmartImage
-          media={bannerMobile}
-          alt=""
-          label={seed}
-          seed={`banner-m-${seed}`}
-          sizes="(max-width: 467px) 100vw, 1px"
           priority
           className="object-cover"
         />

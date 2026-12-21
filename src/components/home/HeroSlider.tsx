@@ -24,8 +24,27 @@ const FALLBACK_SLIDE: HeroSlide = {
 
 export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; autoplay?: boolean }) {
   const items = slides.length ? slides : [FALLBACK_SLIDE]
-  const [index, setIndex] = useState(0)
+  // Only mount images for slides that are active or being warmed: rendering all slides up-front
+  // made the browser eagerly download every hidden hero image (2+ MB of PNG fallbacks on the old optimizer).
+  const [{ index, mounted }, setSlide] = useState<{ index: number; mounted: number[] }>({ index: 0, mounted: [0] })
   const [reduced, setReduced] = useState(false)
+
+  const goTo = (next: number) =>
+    setSlide((prev) => ({
+      index: next,
+      mounted: prev.mounted.includes(next) ? prev.mounted : [...prev.mounted, next],
+    }))
+
+  // Warm the next slide after the initial paint so autoplay transitions stay smooth without competing with LCP.
+  useEffect(() => {
+    if (items.length < 2) return
+    const next = (index + 1) % items.length
+    if (mounted.includes(next)) return
+    const id = window.setTimeout(() => {
+      setSlide((prev) => (prev.mounted.includes(next) ? prev : { ...prev, mounted: [...prev.mounted, next] }))
+    }, 1800)
+    return () => window.clearTimeout(id)
+  }, [index, items.length, mounted])
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -40,7 +59,15 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
 
   useEffect(() => {
     if (!autoplay || reduced || items.length < 2) return
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % items.length), 2500)
+    const id = window.setInterval(() => {
+      setSlide((prev) => {
+        const next = (prev.index + 1) % items.length
+        return {
+          index: next,
+          mounted: prev.mounted.includes(next) ? prev.mounted : [...prev.mounted, next],
+        }
+      })
+    }, 2500)
     return () => window.clearInterval(id)
   }, [autoplay, reduced, items.length])
 
@@ -63,14 +90,16 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
           aria-hidden={i !== index}
         >
           <div className="absolute inset-0">
-            <SmartImage
-              media={s.image}
-              alt=""
-              seed={`hero-slide-${i}`}
-              sizes="100vw"
-              priority={i === 0}
-              className="object-cover"
-            />
+            {mounted.includes(i) ? (
+              <SmartImage
+                media={s.image}
+                alt=""
+                seed={`hero-slide-${i}`}
+                sizes="100vw"
+                priority={i === 0}
+                className="object-cover"
+              />
+            ) : null}
           </div>
         </div>
       ))}
@@ -112,7 +141,7 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
             <button
               key={i}
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i === index ? 'true' : undefined}
               className={cn(

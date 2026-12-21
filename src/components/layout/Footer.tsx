@@ -212,7 +212,7 @@ export async function Footer() {
                 alt=""
                 width={512}
                 height={512}
-                loading="eager"
+                loading="lazy"
                 unoptimized
                 className="h-[42px] w-auto object-contain min-[1200px]:h-[46px]"
               />

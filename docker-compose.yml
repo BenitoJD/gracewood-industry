@@ -65,6 +65,7 @@ services:
     image: ghcr.io/benitojd/gracewood-industry:${BLUE_TAG:-latest}
     volumes:
       - private_files:/app/private-files
+      - opt_images:/app/.next/cache/opt-images
       - ./data/gates/blue:/app/gate:ro
     networks:
       edge:
@@ -76,6 +77,7 @@ services:
     image: ghcr.io/benitojd/gracewood-industry:${GREEN_TAG:-latest}
     volumes:
       - private_files:/app/private-files
+      - opt_images:/app/.next/cache/opt-images
       - ./data/gates/green:/app/gate:ro
     networks:
       edge:
@@ -172,6 +174,8 @@ volumes:
   pgdata:
   minio_data:
   private_files:
+  # Optimised WebP derivatives (/img route); shared by both blue/green slots and kept across deploys.
+  opt_images:
   caddy_data:
   caddy_config:
   caddy_test_config:

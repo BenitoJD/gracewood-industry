@@ -497,14 +497,16 @@ export function HeaderClient(props: HeaderProps) {
                 tone="purple"
                 variant="mark"
                 href={null}
-                priority
+                priority={false}
+                sizes="(min-width: 576px) 44px, 36px"
                 className="size-[36px] min-[576px]:size-[44px] min-[992px]:hidden"
               />
               <Logo
                 tone="white"
                 variant="mark"
                 href={null}
-                priority
+                priority={false}
+                sizes="(min-width: 1441px) 52px, (min-width: 1200px) 40px, 32px"
                 className="hidden size-[32px] min-[992px]:inline-flex min-[1200px]:size-[40px] min-[1441px]:size-[52px]"
               />
               <span className="flex min-w-0 flex-col items-start justify-center whitespace-nowrap leading-none">

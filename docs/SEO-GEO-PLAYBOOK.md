@@ -25,7 +25,7 @@ This playbook has two halves: what the code already does, and what the team must
 | Visible breadcrumbs and `BreadcrumbList` JSON-LD | `Breadcrumbs` component and page templates |
 | HTML sitemap for users and crawlers | `/sitemap` |
 | Web manifest with correct 192 and 512 px icon sizes | `src/app/manifest.ts` |
-| Image optimisation (AVIF/WebP, responsive sizes, lazy-loading, priority hero) | `SmartImage`, `next.config.ts` |
+| Image optimisation (WebP via custom `/img` loader, responsive sizes, art-directed `<picture>`, lazy-loading, priority hero, persistent derivative cache) | `SmartImage`, `src/app/img/route.ts`, `next.config.ts` |
 | No render-blocking third-party scripts; analytics IDs load only when set | root layout `Analytics` |
 | Helpful 404 page; `noindex` on `/thank-you` and `/search` | `not-found.tsx`, page metadata |
 | Structured data escaping for `<`, U+2028 and U+2029 | `src/components/seo/JsonLd.tsx` |

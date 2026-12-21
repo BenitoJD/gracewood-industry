@@ -24,10 +24,10 @@ export default async function BlogPaginatedPage({ params }: Props) {
   const page = Number(pageParam)
   if (!Number.isInteger(page) || page < 2) notFound()
   const [posts, categories, packages, allPosts] = await Promise.all([
-    getBlogPosts({ limit: 9, page }),
+    getBlogPosts({ limit: 9, page, mode: 'card' }),
     getBlogCategories(),
     getPackages(),
-    getBlogPosts({ limit: 200, page: 1 }),
+    getBlogPosts({ limit: 12, page: 1, mode: 'card' }),
   ])
   if (posts.totalDocs === 0 || page > posts.totalPages) notFound()
 
