@@ -40,7 +40,7 @@ export default function NotFound() {
         </div>
         <nav aria-label="Helpful links" className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
           {[
-            { label: 'Job-work packages', href: '/offers' },
+            { label: 'Price list', href: '/offers' },
             { label: 'What we machine', href: '/products' },
             { label: 'Job-work case studies', href: '/projects' },
             { label: 'Services', href: '/services' },

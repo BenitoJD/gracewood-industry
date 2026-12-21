@@ -29,7 +29,7 @@ export const REFERRAL_FAQS: FaqEntry[] = [
   {
     question: 'Who can participate in the Trade Partner Programme?',
     answer:
-      'This is a trade-only programme. Carpenters, modular kitchen and wardrobe studios, interior designers, architects, builders, furniture makers and fit-out contractors can refer fellow trade contacts or work with us directly. Homeowners are not part of this programme; Gracewood does not design, assemble or install finished interiors.',
+      'This is a trade-only programme. Carpenters, modular kitchen and wardrobe studios, interior designers, architects, builders, furniture makers and fit-out contractors can refer fellow trade contacts or work with us directly. Homeowners are not part of this programme; Gracewood does not design or finish interiors, and offers factory assembling and on-site installation at listed rates.',
   },
   {
     question: 'How many trade partners can I refer?',
@@ -49,4 +49,4 @@ export const REFERRAL_FAQS: FaqEntry[] = [
 ]
 
 export const REFERRAL_DISCLAIMER =
-  '*Partner rewards are subject to the referred trade batch being confirmed and machined. Reward amounts and partner terms are confirmed in writing, with the referred trade partner’s consent. Trade-only: Gracewood machines panels and does not design, assemble or install finished interiors.'
+  '*Partner rewards are subject to the referred trade batch being confirmed and machined. Reward amounts and partner terms are confirmed in writing, with the referred trade partner’s consent. Trade-only: Gracewood machines panels, with factory assembling and on-site installation available at listed rates; design and finishing are not included.'

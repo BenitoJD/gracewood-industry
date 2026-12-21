@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { anyone, isAdminOrEditor } from '../access'
+import { isAdminOrEditor, isStaff } from '../access'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { revalidateAll } from '../lib/revalidate'
@@ -10,10 +10,10 @@ export const Packages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'bhk', 'offerPrice', 'isActive'],
     group: 'Catalog',
-    description: 'Job-work packages (e.g. Cut & Nest, Complete Panel Kit, Production Partner). Powers the offers pages and the estimator.',
+    description: 'Legacy package records. Public pricing now uses the itemised price list on /offers and /estimate.',
   },
   access: {
-    read: anyone,
+    read: isStaff,
     create: isAdminOrEditor,
     update: isAdminOrEditor,
     delete: isAdminOrEditor,

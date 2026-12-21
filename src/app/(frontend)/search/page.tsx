@@ -6,6 +6,7 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section } from '@/components/ui/Section'
 import { getRooms, one, searchSite } from '@/lib/data'
+import { RATE_CATEGORIES, formatRate } from '@/lib/rates'
 import { formatINR } from '@/lib/format'
 import { buildMetadata } from '@/lib/seo'
 
@@ -14,13 +15,13 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: 'Search',
-    description: 'Search Gracewood Industry: CNC job-work packages, machined components, projects, trade guides, services, factory and pickup details.',
+    description: 'Search Gracewood Industry: price list, machined components, projects, trade guides, services, factory and pickup details.',
     path: '/search',
     noIndex: true,
   })
 }
 
-const SUGGESTIONS = ['Cut list', 'CNC nesting', 'Edge banding', 'Side boring', 'Cold press', 'Cut & Nest', 'Nagercoil', 'Complete Panel Kit']
+const SUGGESTIONS = ['Cut list', 'CNC nesting', 'Edge banding', 'Drilling', 'Laminate', 'Assembly', 'Nagercoil', 'Installation']
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> }
 
@@ -47,7 +48,7 @@ export default async function SearchPage({ searchParams }: Props) {
         <Container>
           <div className="mb-8 max-w-2xl">
             <p className="text-[15px] leading-[24px] text-body min-[576px]:text-[16px] min-[576px]:leading-[26px]">
-              Search job-work packages, machined components, projects, trade guides, services, factory and pickup details.
+              Search our price list, machined components, projects, trade guides, services, factory and pickup details.
             </p>
             <form action="/search" method="get" role="search" className="mt-4 flex max-w-xl flex-col gap-2.5 min-[576px]:flex-row">
               <label htmlFor="site-search" className="sr-only">
@@ -80,7 +81,7 @@ export default async function SearchPage({ searchParams }: Props) {
           {!q || q.length < 2 ? (
             <div className="grid gap-4 min-[576px]:grid-cols-2 min-[992px]:grid-cols-4">
               {[
-                { t: 'Job-work packages', d: 'Cut & Nest, Complete Panel Kit and Production Partner', href: '/offers' },
+                { t: 'Price list', d: 'Laminate finishes, cutting, edgeband lipping, drilling, assembly & installation', href: '/offers' },
                 { t: 'Browse components', d: 'Kitchen, wardrobe, furniture, shutters and feature panels', href: '/products' },
                 { t: 'See job-work projects', d: 'Real batches: sheets machined, scope and turnaround', href: '/projects' },
                 { t: 'Read trade guides', d: 'Cut lists, job-work rates, materials and machine quality', href: '/blog' },
@@ -114,10 +115,16 @@ export default async function SearchPage({ searchParams }: Props) {
               <p className="text-sm text-muted">
                 {results.total} result{results.total === 1 ? '' : 's'} for “{results.query}”
               </p>
-              {results.packages.length ? (
-                <Group title="Job-work packages">
-                  {results.packages.map((p) => (
-                    <ResultRow key={p.id} href={`/offers/${p.slug}`} title={p.title} meta={`${p.bhk} · From ${formatINR(p.offerPrice)}`} desc={p.tagline} />
+              {results.rates.length ? (
+                <Group title="Price list">
+                  {results.rates.map((item) => (
+                    <ResultRow
+                      key={item.id}
+                      href={`/offers#${item.id}`}
+                      title={item.label}
+                      meta={formatRate(item)}
+                      desc={`${RATE_CATEGORIES.find((c) => c.id === item.category)?.name || ''} · ${item.note}`}
+                    />
                   ))}
                 </Group>
               ) : null}

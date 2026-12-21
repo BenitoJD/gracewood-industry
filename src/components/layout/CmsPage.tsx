@@ -100,7 +100,7 @@ export async function CmsPage({ slug, legal = false }: { slug: string; legal?: b
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Explore</p>
                   <ul className="mt-3 space-y-2 text-sm">
                     {[
-                      { label: 'Job-work packages', href: '/offers' },
+                      { label: 'Price list', href: '/offers' },
                       { label: 'Our factory & quality', href: '/factory' },
                       { label: 'Job-work case studies', href: '/projects' },
                       { label: 'Machine processes', href: '/services' },

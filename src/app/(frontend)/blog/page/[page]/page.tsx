@@ -5,7 +5,7 @@ import { BlogOfferCta } from '@/components/blog/BlogOfferCta'
 import { BlogSidebar } from '@/components/blog/BlogSidebar'
 import { PageHero } from '@/components/layout/PageHero'
 import { Container } from '@/components/ui/Section'
-import { getBlogCategories, getBlogPosts, getPackages } from '@/lib/data'
+import { getBlogCategories, getBlogPosts } from '@/lib/data'
 import { buildMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ page: string }> }
@@ -23,10 +23,9 @@ export default async function BlogPaginatedPage({ params }: Props) {
   const { page: pageParam } = await params
   const page = Number(pageParam)
   if (!Number.isInteger(page) || page < 2) notFound()
-  const [posts, categories, packages, allPosts] = await Promise.all([
+  const [posts, categories, allPosts] = await Promise.all([
     getBlogPosts({ limit: 9, page, mode: 'card' }),
     getBlogCategories(),
-    getPackages(),
     getBlogPosts({ limit: 12, page: 1, mode: 'card' }),
   ])
   if (posts.totalDocs === 0 || page > posts.totalPages) notFound()
@@ -59,10 +58,10 @@ export default async function BlogPaginatedPage({ params }: Props) {
                   </>
                 }
               />
-              {packages[0] ? <BlogOfferCta pkg={packages[0]} /> : null}
+              <BlogOfferCta />
             </div>
             <aside className="hidden min-[992px]:block min-[992px]:self-start">
-              <BlogSidebar categories={categories} posts={allPosts.docs} pkg={packages[0] ?? null} variant="archive" />
+              <BlogSidebar categories={categories} posts={allPosts.docs} variant="archive" />
             </aside>
           </div>
         </Container>

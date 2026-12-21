@@ -22,6 +22,7 @@
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "seed:home": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/seed-home-page.ts",
+    "rates:update": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/update-rate-card.ts",
     "agent:daily": "cross-env NODE_OPTIONS=--no-deprecation tsx src/scripts/run-agent-daily.ts"
   },
   "dependencies": {

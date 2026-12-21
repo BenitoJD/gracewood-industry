@@ -38,10 +38,11 @@ const ROWS = [
     key: 'machines',
     title: 'Press, Nest, Band & Bore',
     bullets: [
-      'Cold press lamination from ₹350 per sheet per face',
-      'CNC nesting and cutting from ₹450 per 8×4 sheet',
-      'Edge banding 0.8/1/2 mm from ₹35 per running metre',
-      'Side boring on standard 32 mm and hinge patterns from ₹100 per panel',
+      'Laminate finishes: Single Side ₹170, Double Side ₹340',
+      'Cutting Charge ₹350; Acrylic Cutting Charge ₹450',
+      'Edgeband lipping: 0.8MM ₹8/R.ft, 2MM ₹9/R.ft',
+      'Drilling: Holes ₹25, Connector Drill Charge ₹25',
+      'Factory Assembling ₹150/Sq.ft; On-Site Installation ₹450/Sq.ft',
     ],
     ctaLabel: 'Ask for a Job-Work Quote',
     background: 'white' as const,
@@ -218,8 +219,8 @@ export default async function DesignAndBuildPage() {
               <p className="text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:leading-[26px] min-[1200px]:text-base">
                 Gracewood Industry is a trade-only CNC panel job-work partner in Chettikulam, Nagercoil. You bring the
                 blueprint: a cut list, DXF/DWG files or drawings. We check the files, nest them, press, cut, band and bore
-                on our own machines, then return labelled panels. No design service, no assembly and no installation: you
-                keep the client and the finished job; we run the machines. Bring your own boards, laminate and edge tape,
+                on our own machines, then return labelled panels. No design service: you keep the client and the design. Factory
+                assembling (₹150/Sq.ft) and on-site installation (₹450/Sq.ft) are available at listed rates; we run the machines. Bring your own boards, laminate and edge tape,
                 or ask us to quote material separately.
               </p>
             </div>

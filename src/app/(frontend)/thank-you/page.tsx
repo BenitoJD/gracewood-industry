@@ -160,7 +160,7 @@ export default async function ThankYouPage() {
               Send another cut list <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/offers" variant="outline" size="md">
-              Job-work packages
+              Price list
             </ButtonLink>
             <ButtonLink href="/gallery" variant="outline" size="md">
               Machined gallery

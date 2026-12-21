@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 /** Must stay in sync with images.deviceSizes + images.imageSizes in next.config.ts. */
 const ALLOWED_WIDTHS = new Set([64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1600])
 
-const PUBLIC_PREFIXES = ['/logo/', '/cnc/', '/og/']
+const PUBLIC_PREFIXES = ['/logo/', '/cnc/', '/og/', '/rates/']
 const MEDIA_PREFIXES = ['/media/', '/api/media/file/']
 const REMOTE_HOSTS = ['i.ytimg.com']
 

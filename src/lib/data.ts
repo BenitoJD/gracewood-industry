@@ -23,6 +23,7 @@ import type {
   Testimonial,
   Video,
 } from '@/payload-types'
+import { RATE_ITEMS, type RateItem } from './rates'
 import { DEFAULT_WHATSAPP_MESSAGE, SITE_FALLBACK } from './site'
 
 /* ------------------------------------------------------------------ */
@@ -744,7 +745,7 @@ export const getVideos = cache(async (): Promise<Video[]> => {
 export type SearchResults = {
   query: string
   total: number
-  packages: PackageDoc[]
+  rates: RateItem[]
   products: Product[]
   projects: Project[]
   posts: BlogPost[]
@@ -756,13 +757,16 @@ export type SearchResults = {
 /** Lightweight site-wide search across the main content collections (title-level LIKE match). */
 export async function searchSite(query: string): Promise<SearchResults> {
   const q = query.trim().slice(0, 80)
-  const empty: SearchResults = { query: q, total: 0, packages: [], products: [], projects: [], posts: [], services: [], locations: [], pages: [] }
+  const empty: SearchResults = { query: q, total: 0, rates: [], products: [], projects: [], posts: [], services: [], locations: [], pages: [] }
   if (q.length < 2) return empty
   try {
     const payload = await db()
     const like = { like: q }
-    const [packages, products, projects, posts, services, locations, pages] = await Promise.all([
-      payload.find({ collection: 'packages', where: { isActive: { equals: true }, or: [{ title: like }, { tagline: like }, { description: like }] }, limit: 6, depth: 0 }),
+    const lower = q.toLowerCase()
+    const rates = RATE_ITEMS.filter((item) =>
+      `${item.label} ${item.category.replace(/-/g, ' ')} ${item.note}`.toLowerCase().includes(lower),
+    )
+    const [products, projects, posts, services, locations, pages] = await Promise.all([
       payload.find({ collection: 'products', where: { isActive: { equals: true }, or: [{ name: like }, { shortDescription: like }] }, limit: 8, depth: 2 }),
       // Note: `style` is a Postgres enum column: ILIKE is not supported on enums, so only text columns are matched.
       payload.find({ collection: 'projects', where: { isActive: { equals: true }, or: [{ title: like }, { city: like }, { challenge: like }, { outcome: like }] }, limit: 6, depth: 1 }),
@@ -773,8 +777,8 @@ export async function searchSite(query: string): Promise<SearchResults> {
     ])
     const results: SearchResults = {
       query: q,
-      total: packages.totalDocs + products.totalDocs + projects.totalDocs + posts.totalDocs + services.totalDocs + locations.docs.filter((l) => l.isServiceArea !== true).length + pages.totalDocs,
-      packages: packages.docs,
+      total: rates.length + products.totalDocs + projects.totalDocs + posts.totalDocs + services.totalDocs + locations.docs.filter((l) => l.isServiceArea !== true).length + pages.totalDocs,
+      rates,
       products: products.docs,
       projects: projects.docs,
       posts: posts.docs,

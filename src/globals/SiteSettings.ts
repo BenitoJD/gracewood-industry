@@ -28,7 +28,7 @@ export const SiteSettings: GlobalConfig = {
           relationTo: 'media',
           admin: { description: 'Home page hero visual (portrait 4:5 works best). Replace the seeded illustration with a real machine or machined-panel photo when available.' },
         },
-        { name: 'defaultDescription', type: 'textarea', defaultValue: 'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Send your cut list or DXF for CNC nesting and cutting, cold press lamination, edge banding and side boring.' },
+        { name: 'defaultDescription', type: 'textarea', defaultValue: 'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Send your cut list or DXF for CNC cutting, laminate finishes, edgeband lipping, drilling, factory assembling and on-site installation.' },
       ],
     },
     {
@@ -107,7 +107,7 @@ export const SiteSettings: GlobalConfig = {
       fields: [
         { name: 'defaultTitle', type: 'text', defaultValue: 'Gracewood Industry | CNC Job Work & Panel Processing in Nagercoil' },
         { name: 'titleTemplate', type: 'text', defaultValue: '%s | Gracewood Industry' },
-        { name: 'defaultDescription', type: 'textarea', defaultValue: 'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Send your cut list or DXF for CNC nesting and cutting, cold press lamination, edge banding and side boring.' },
+        { name: 'defaultDescription', type: 'textarea', defaultValue: 'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Send your cut list or DXF for CNC cutting, laminate finishes, edgeband lipping, drilling, factory assembling and on-site installation.' },
         { name: 'defaultOgImage', type: 'upload', relationTo: 'media' },
       ],
     },

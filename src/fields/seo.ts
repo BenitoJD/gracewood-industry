@@ -43,5 +43,5 @@ export const seoField: Field = {
 export const seoDefaults = {
   title: 'Gracewood Industry',
   description:
-    'Trade-only CNC job work in Nagercoil: cold press lamination, nesting and cutting, edge banding and side boring. Send your cut list or DXF and get labelled machined panels back.',
+    'Trade-only CNC job work in Nagercoil: laminate finishes, cutting, edgeband lipping, drilling, factory assembling and on-site installation at listed rates. Send your cut list or DXF and get labelled machined panels back.',
 }

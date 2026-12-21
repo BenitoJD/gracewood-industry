@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { RichText } from '@/components/seo/RichText'
 import { Accordion } from '@/components/ui/Accordion'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { getBlogCategories, getBlogPosts, getPackages, getPostBySlug, getSiteSettings, many, one } from '@/lib/data'
+import { getBlogCategories, getBlogPosts, getPostBySlug, getSiteSettings, many, one } from '@/lib/data'
 import { formatDate, initials } from '@/lib/format'
 import { articleSchema, breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
 
@@ -44,12 +44,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
-  const [post, site, latest, categories, packages] = await Promise.all([
+  const [post, site, latest, categories] = await Promise.all([
     getPostBySlug(slug),
     getSiteSettings(),
     getBlogPosts({ limit: 12, page: 1, mode: 'card' }),
     getBlogCategories(),
-    getPackages(),
   ])
   if (!post) notFound()
 
@@ -227,7 +226,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             <aside className="hidden min-[992px]:sticky min-[992px]:top-[85px] min-[992px]:block min-[992px]:self-start">
-              <BlogSidebar categories={categories} posts={latest.docs} pkg={packages[0] ?? null} activeCategory={category?.slug} />
+              <BlogSidebar categories={categories} posts={latest.docs} activeCategory={category?.slug} />
             </aside>
           </div>
         </div>

@@ -8,8 +8,8 @@ import { MosaicGallery } from '@/components/locations/MosaicGallery'
 import { NumberedFaq } from '@/components/locations/NumberedFaq'
 import { DlHeading, MapLink } from '@/components/locations/typography'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { getFAQs, getGalleryAlbums, getLeadSettings, getPackageBySlug, getShowrooms, getSiteSettings, one } from '@/lib/data'
-import { formatINR, waLink } from '@/lib/format'
+import { getFAQs, getGalleryAlbums, getLeadSettings, getShowrooms, getSiteSettings, one } from '@/lib/data'
+import { waLink } from '@/lib/format'
 import type { Media } from '@/lib/types'
 import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
 
@@ -33,15 +33,14 @@ export default async function ContactPage({ searchParams }: Props) {
     getShowrooms(),
     getGalleryAlbums(),
   ])
-  const pkg = sp.package ? await getPackageBySlug(sp.package) : null
   const showroom = showrooms[0]
   const generalFaqs = faqs.slice(0, 6)
-  const interest = pkg
-    ? `${pkg.title} (${pkg.bhk}): From ${formatINR(pkg.offerPrice)}/sheet`
-    : sp.product
-      ? `Product: ${sp.product}`
-      : sp.service
-        ? `Service: ${sp.service}`
+  const interest = sp.product
+    ? `Product: ${sp.product}`
+    : sp.service
+      ? `Service: ${sp.service}`
+      : sp.package
+        ? 'Price list quote'
         : undefined
 
   const interiorAlbum = albums.find((a) => a.albumType !== 'factory') || albums[0]
@@ -51,7 +50,7 @@ export default async function ContactPage({ searchParams }: Props) {
     one(albums.find((a) => a.albumType === 'factory')?.cover) ||
     null
 
-  const introCopy = `Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Bring your cut list, DXF/DWG file or drawings and we run them through CNC cutting and nesting, cold press lamination, edge banding and side boring, then return labelled panels for your team to assemble. We work with carpenters, kitchen and wardrobe studios, interior designers, furniture makers and fit-out contractors across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala). Pickup is at our Chettikulam factory, with delivery or Porter arranged at actuals. Bring your own boards, laminate and edge tape, or ask us to quote material separately. Call or WhatsApp us at ${site.phone}, email ${site.email}, or scroll down for our single factory address, pickup details and job-work FAQ. Walk-ins are welcome at our Nagercoil factory and pickup point during business hours.`
+  const introCopy = `Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Bring your cut list, DXF/DWG file or drawings and we run them through CNC cutting and nesting, cold press lamination, edge banding and side boring, then return labelled panels for your team to assemble, with factory assembling and on-site installation available at listed rates. We work with carpenters, kitchen and wardrobe studios, interior designers, furniture makers and fit-out contractors across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala). Pickup is at our Chettikulam factory, with delivery or Porter arranged at actuals. Bring your own boards, laminate and edge tape, or ask us to quote material separately. Call or WhatsApp us at ${site.phone}, email ${site.email}, or scroll down for our single factory address, pickup details and job-work FAQ. Walk-ins are welcome at our Nagercoil factory and pickup point during business hours.`
 
   return (
     <>
@@ -102,14 +101,12 @@ export default async function ContactPage({ searchParams }: Props) {
             <LeadForm
               id="contact-form"
               className="rounded-[2px] border-[#e4d9cb] shadow-[0_2px_25px_rgba(0,0,0,0.07)]"
-              source={pkg ? 'package_enquiry' : 'free_estimate'}
-              packageInterest={pkg?.id}
+              source="free_estimate"
               interestLabel={interest}
-              defaultBhk={pkg?.bhk}
               defaultCity="Nagercoil"
-              title={pkg ? `Get the ${pkg.title} job-work quote` : 'Send your cut list for a quote'}
+              title="Send your cut list for a quote"
               subtitle="Share your sheet count, materials and timeline so our job-work team can prepare a written quote."
-              submitLabel={pkg ? 'Get my exact quote' : 'Request a job-work quote'}
+              submitLabel="Request a job-work quote"
               slaMinutes={leadSettings.responseSlaMinutes || 5}
               phone={site.phone}
               phoneE164={site.phoneE164}

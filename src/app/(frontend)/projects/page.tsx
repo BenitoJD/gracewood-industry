@@ -142,8 +142,8 @@ export default async function ProjectsPage({ searchParams }: Props) {
             The case studies below show how trade partners such as kitchen studios, interior contractors and furniture
             makers send their cut lists, DXFs and batch details to our Chettikulam, Nagercoil job-work unit and get
             labelled, machined panels back. Each story covers the cut-list brief, processes run, batch size in sheets,
-            finish or workflow and what we checked before packing. We machine only: we do not design, assemble or install
-            finished interiors, so our trade partners keep their clients and their fit-out work. Open a case study to see
+            finish or workflow and what we checked before packing. We do not design or finish interiors, so our trade partners keep their clients and their fit-out work; factory
+            assembling and on-site installation are available at listed rates. Open a case study to see
             the brief, approach and outcome, then send your own cut list for a quote. Images show machined components and
             work in progress; finishes vary with the boards and laminate you supply. You can also filter the showcase by
             finish or workflow, city or batch size to find a job close to your own plan.

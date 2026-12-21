@@ -1,9 +1,9 @@
-import { getPackages, getRooms, getSiteSettings } from '@/lib/data'
+import { getRooms, getSiteSettings } from '@/lib/data'
 import { waLink } from '@/lib/format'
 import { HeaderClient } from './HeaderClient'
 
 export async function Header() {
-  const [site, rooms, packages] = await Promise.all([getSiteSettings(), getRooms(), getPackages()])
+  const [site, rooms] = await Promise.all([getSiteSettings(), getRooms()])
 
   return (
     <HeaderClient
@@ -17,7 +17,6 @@ export async function Header() {
       mapsUrl={site.mapsUrl}
       tickerCities={site.tickerCities || []}
       rooms={rooms.map((r) => ({ name: r.name, slug: r.slug, tagline: r.tagline }))}
-      packages={packages.map((p) => ({ title: p.title, slug: p.slug, bhk: p.bhk, offerPrice: p.offerPrice }))}
     />
   )
 }

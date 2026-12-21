@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { Logo } from './Logo'
 
 /**
- * D'LIFE fixedBottom: shown only below 468px - Company · Packages · raised center logo · Gallery · Menu.
+ * D'LIFE fixedBottom: shown only below 468px - Company · Rates · raised center logo · Gallery · Menu.
  */
 export function MobileBottomNav() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -33,7 +33,7 @@ export function MobileBottomNav() {
         </Link>
         <Link href="/offers" className={itemCls}>
           <Tag className={iconCls} strokeWidth={1.35} aria-hidden="true" />
-          <span>Packages</span>
+          <span>Rates</span>
         </Link>
         <Link href="/" aria-label="Gracewood Industry: Home" className="relative flex items-center justify-center">
           <span className="absolute left-1/2 top-0 grid size-[65px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_0_20px_rgba(0,0,0,0.2)] min-[370px]:size-[72px] min-[400px]:size-[78px]">

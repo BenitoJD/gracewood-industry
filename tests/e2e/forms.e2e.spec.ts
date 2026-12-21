@@ -130,25 +130,23 @@ test.describe('Lead forms & job applications', () => {
     expect(found.docs[0]?.interestLabel).toContain('Pressed Laminate Kitchen Shutter')
   })
 
-  test('/contact?package=complete-panel-kit pre-fills the package context and links the lead to the package', async ({ page }) => {
+  test('/contact?package=complete-panel-kit opens the standard quote form with price-list context', async ({ page }) => {
     const phone = uniquePhone()
     await page.goto('/contact?package=complete-panel-kit', { waitUntil: 'networkidle' })
     const form = page.locator('#contact-form')
-    await expect(form).toContainText('Get the Complete Panel Kit job-work quote')
+    await expect(form).toContainText('Send your cut list for a quote')
     await expect(form.locator('input[name="city"]')).toHaveValue('Nagercoil')
-    await expect(form.getByRole('button', { name: '11–25 sheets', exact: true })).toHaveAttribute('aria-pressed', 'true')
 
     await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window
-    await fillFullLeadForm(form, { name: `${TEST_PREFIX} Package`, phone })
+    await fillFullLeadForm(form, { name: `${TEST_PREFIX} Price`, phone })
     await expect(form.getByText('Thank you, TST-QA!')).toBeVisible({ timeout: 15000 })
     await expect(form).toContainText(/GW-\d{5}/)
 
     const payload = await testPayload()
     const found = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
     const lead = found.docs[0]
-    expect(lead.source).toBe('package_enquiry')
-    expect(lead.interestLabel).toMatch(/^Complete Panel Kit \(10\+ sheets\)/)
-    expect(typeof lead.packageInterest === 'number' || typeof (lead.packageInterest as { id?: number })?.id === 'number').toBe(true)
+    expect(lead.source).toBe('free_estimate')
+    expect(lead.interestLabel).toContain('Price list quote')
   })
 
   test('careers page: application requires consent, accepts a PDF CV and stores it privately', async ({ page }) => {

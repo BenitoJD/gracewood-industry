@@ -1,8 +1,9 @@
 import { Search } from 'lucide-react'
 import Link from 'next/link'
+import { RatePromoCard } from '@/components/rates/RateTable'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { cn, formatDate, formatINR } from '@/lib/format'
-import type { BlogCategory, PackageDoc, Post } from '@/lib/types'
+import { cn, formatDate } from '@/lib/format'
+import type { BlogCategory, Post } from '@/lib/types'
 
 /**
  * D'LIFE `.BlogSecRit` - square white sidebar boxes on the `#f7f2e9` shell:
@@ -11,13 +12,11 @@ import type { BlogCategory, PackageDoc, Post } from '@/lib/types'
 export function BlogSidebar({
   categories,
   posts,
-  pkg,
   activeCategory,
   variant = 'full',
 }: {
   categories: BlogCategory[]
   posts: Post[]
-  pkg?: PackageDoc | null
   activeCategory?: string
   /** full = guide sidebar; index = index sidebar (no Recent/Package duplicates); archive = category/paginated (navigation only). */
   variant?: 'full' | 'index' | 'archive'
@@ -159,52 +158,22 @@ export function BlogSidebar({
         </section>
       ) : null}
 
-      {/* Job-work package */}
-      {variant === 'full' && pkg ? (
+      {/* Price list */}
+      {variant === 'full' ? (
         <section
-          className="bg-white px-[18px] pb-9 pt-[22px] min-[1441px]:px-[30px] min-[1441px]:pb-[70px] min-[1441px]:pt-9"
+          className="bg-white px-[18px] pb-9 pt-[22px] min-[1441px]:px-[30px] min-[1441px]:pb-[55px] min-[1441px]:pt-9"
           aria-labelledby="sidebar-offer"
         >
-          <h2 id="sidebar-offer" className="mb-4 text-center text-[22px] font-medium leading-5 text-[#1b1611] min-[1441px]:mb-[22px]">
-            Job-Work Package
+          <h2 id="sidebar-offer" className="mb-4 text-[22px] font-medium leading-5 text-[#1b1611] min-[1441px]:mb-[22px]">
+            Price List
           </h2>
-          <Link href={`/offers/${pkg.slug}`} className="group block">
-            <div className="relative h-[220px] w-full overflow-hidden bg-[#f0e9de] min-[1441px]:h-[270px] min-[1551px]:h-[320px]">
-              <SmartImage
-                media={pkg.heroImage}
-                label={pkg.title}
-                seed={pkg.slug}
-                sizes="(min-width: 1441px) 369px, 393px"
-                className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
-              />
-              <span className="absolute bottom-0 left-1/2 flex h-[85px] w-[220px] -translate-x-1/2 flex-col items-center justify-center bg-white/65 px-[13px] pb-[10px] pt-[18px] text-center uppercase text-black min-[1441px]:h-[100px] min-[1441px]:w-[265px]">
-                {pkg.eyebrow ? (
-                  <span className="text-[18px] font-normal leading-[22px] min-[1441px]:text-[22px]">{pkg.eyebrow}</span>
-                ) : null}
-                <span className="text-[24px] font-black leading-[29px] min-[1441px]:text-[29px] min-[1441px]:leading-[35px]">
-                  {pkg.title}
-                </span>
-              </span>
-            </div>
+          <RatePromoCard />
+          <Link
+            href="/offers"
+            className="btn-sweep mx-auto mt-4 flex h-[45px] w-fit min-w-[208px] items-center justify-center rounded-lg bg-[#1f3d30] px-5 text-center text-[13px] font-medium leading-[normal] text-white"
+          >
+            View full price list
           </Link>
-          <div className="bg-white px-[15px] pb-[35px] pt-[25px] text-center shadow-[0_3px_25px_rgba(0,0,0,0.1)]">
-            <div className="flex flex-wrap items-center justify-center gap-y-0.5">
-              <span className="mr-[15px] text-[12px] uppercase leading-6 text-[#4a4038] min-[1441px]:text-[14px]">From</span>
-              <span className="text-[22px] font-semibold leading-[27px] text-[#1f3d30] min-[1441px]:text-[27px]">
-                {formatINR(pkg.offerPrice)}*
-              </span>
-            </div>
-            <p className="mt-1.5 text-[13px] uppercase leading-[normal] text-black">{pkg.tagline}</p>
-            <p className="mt-1 text-[12px] leading-[18px] text-[#4a4038]">
-              Per 8×4 sheet, machine work only. Customer-supplied boards; GST extra.
-            </p>
-            <Link
-              href="/contact"
-              className="btn-sweep mx-auto mt-4 flex h-[45px] w-fit min-w-[208px] items-center justify-center rounded-lg bg-[#1f3d30] px-5 text-center text-[13px] font-medium leading-[normal] text-white"
-            >
-              Send your cut list for a quote
-            </Link>
-          </div>
         </section>
       ) : null}
     </div>

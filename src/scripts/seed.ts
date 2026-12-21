@@ -53,7 +53,7 @@ async function main() {
         siteName: 'Gracewood Industry',
         tagline: 'B2B CNC job work & panel processing in Nagercoil.',
         defaultDescription:
-          'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Nagercoil: CNC cutting and nesting, cold press lamination, edge banding and side boring for carpenters, kitchen and wardrobe studios, and interior makers.',
+          'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Nagercoil: CNC cutting and machining, laminate finishes, edgeband lipping, drilling, factory assembling and on-site installation for carpenters, kitchen and wardrobe studios, and interior makers.',
       },
       contact: {
         primaryPhone: '+91 63740 43346',
@@ -138,6 +138,7 @@ async function main() {
           ...pkg,
           heroImage: hero.id,
           gallery: [hero.id, detail.id],
+          isActive: false,
         } as never,
       })
       console.log(`   · package ${pkg.title}`)

@@ -89,7 +89,7 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
 
       if (belowPhone) {
         await expect(bottomNav).toBeVisible()
-        await expect(bottomNav.getByRole('link', { name: /packages/i })).toBeVisible()
+        await expect(bottomNav.getByRole('link', { name: /rates/i })).toBeVisible()
       } else {
         await expect(bottomNav).toBeHidden()
       }
@@ -105,7 +105,7 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
         }
       } else {
         await expect(componentsBtn).toBeVisible()
-        await expect(page.locator('header nav[aria-label="Primary"]').getByRole('link', { name: /^packages$/i })).toBeVisible()
+        await expect(page.locator('header nav[aria-label="Primary"]').getByRole('link', { name: /^price list$/i })).toBeVisible()
         // Search lives inside the menu drawer, not in the desktop top strip
         await expect(page.locator('header a[href="/search"]:visible')).toHaveCount(0)
       }

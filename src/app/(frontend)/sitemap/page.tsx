@@ -9,29 +9,29 @@ import {
   getBlogCategories,
   getBlogPosts,
   getJobs,
-  getPackages,
   getProjects,
   getRooms,
   getServices,
   getShowrooms,
+  getSiteSettings,
   getTestimonials,
   one,
 } from '@/lib/data'
+import { RATE_CATEGORIES } from '@/lib/rates'
 import { absoluteUrl, buildMetadata, SITE_URL } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: 'Sitemap',
     description:
-      'Browse every page on Gracewood Industry: CNC job-work packages, machined components, projects, trade guides, services, our Nagercoil factory and pickup point, and more.',
+      'Browse every page on Gracewood Industry: price list, machined components, projects, trade guides, services, our Nagercoil factory and pickup point, and more.',
     path: '/sitemap',
   })
 }
 
 export default async function SitemapPage() {
-  const [packages, rooms, allCats, products, services, projects, posts, blogCats, showrooms, jobs, testimonials] =
+  const [rooms, allCats, products, services, projects, posts, blogCats, showrooms, jobs, testimonials, site] =
     await Promise.all([
-      getPackages(),
       getRooms(),
       getAllCategories(),
       getAllProducts(),
@@ -42,6 +42,7 @@ export default async function SitemapPage() {
       getShowrooms(),
       getJobs(),
       getTestimonials(),
+      getSiteSettings(),
     ])
 
   const groups: { title: string; links: { label: string; href: string }[] }[] = [
@@ -49,8 +50,8 @@ export default async function SitemapPage() {
       title: 'Main pages',
       links: [
         { label: 'Home', href: '/' },
-        { label: 'Job-work packages', href: '/offers' },
-        { label: 'Job-work estimator', href: '/estimate' },
+        { label: 'Price list', href: '/offers' },
+        { label: 'Price calculator', href: '/estimate' },
         { label: 'Panel finish finder', href: '/style-quiz' },
         { label: 'Components', href: '/products' },
         { label: 'Projects', href: '/projects' },
@@ -69,7 +70,7 @@ export default async function SitemapPage() {
         { label: 'Factory, pickup & service areas', href: '/locations' },
       ],
     },
-    { title: 'Job-work packages', links: packages.map((p) => ({ label: `${p.title} (${p.bhk})`, href: `/offers/${p.slug}` })) },
+    { title: 'Price list', links: RATE_CATEGORIES.map((c) => ({ label: c.name, href: `/offers#${c.id}` })) },
     {
       title: 'Components',
       links: rooms.flatMap((room) => {
@@ -124,8 +125,7 @@ export default async function SitemapPage() {
     .filter((l) => l.label && !seen.has(l.href) && (seen.add(l.href), true))
     .sort((a, b) => a.label.localeCompare(b.label, 'en', { sensitivity: 'base' }))
 
-  const bannerPkg = packages.find((p) => p.slug === 'complete-panel-kit') ?? packages[0]
-  const banner = one(bannerPkg?.heroImage)
+  const banner = site.heroImage || one(showrooms[0]?.coverImage) || null
 
   return (
     <>
@@ -136,7 +136,7 @@ export default async function SitemapPage() {
           '@id': `${absoluteUrl('/sitemap')}#webpage`,
           name: 'Sitemap',
           description:
-            'Browse every page on Gracewood Industry: CNC job-work packages, machined components, projects, trade guides, services, our Nagercoil factory and pickup point, and more.',
+            'Browse every page on Gracewood Industry: price list, machined components, projects, trade guides, services, our Nagercoil factory and pickup point, and more.',
           url: absoluteUrl('/sitemap'),
           isPartOf: { '@id': `${SITE_URL}/#website` },
           inLanguage: 'en-IN',

@@ -38,16 +38,10 @@ describe('globals & settings', () => {
 })
 
 describe('catalog queries', () => {
-  it('lists packages in order and resolves a package with scope groups → items', async () => {
+  it('keeps legacy package offers inactive so only the itemised price list is public', async () => {
     const pkgs = await data.getPackages()
-    expect(pkgs.length).toBeGreaterThanOrEqual(3)
-    expect(pkgs[0].sortOrder ?? 0).toBeLessThanOrEqual(pkgs[1].sortOrder ?? 0)
-    const cut = await data.getPackageBySlug('cut-and-nest')
-    expect(cut).toBeTruthy()
-    expect(cut!.bhk).toBe('10+ sheets')
-    expect(cut!.rooms!.length).toBeGreaterThanOrEqual(1)
-    expect(cut!.rooms![0].items!.length).toBeGreaterThan(0)
-    expect(await data.getPackageBySlug('does-not-exist')).toBeNull()
+    expect(pkgs).toHaveLength(0)
+    expect(await data.getPackageBySlug('cut-and-nest')).toBeNull()
   })
 
   it('resolves rooms → types → product models by slug chain', async () => {
@@ -92,7 +86,7 @@ describe('content queries', () => {
     expect(page.docs).toHaveLength(2)
     expect(page.totalDocs).toBeGreaterThanOrEqual(3)
     const post = await data.getPostBySlug('cnc-job-work-rates-nagercoil-2026')
-    expect(post?.quickAnswer).toContain('Complete Panel Kit')
+    expect(post?.quickAnswer).toContain('Double Side Laminate')
     expect(post?.keyTakeaways?.length).toBeGreaterThanOrEqual(3)
     expect(data.many(post?.faqs).length).toBeGreaterThanOrEqual(1)
 
@@ -123,17 +117,21 @@ describe('content queries', () => {
 })
 
 describe('site search', () => {
-  it('finds packages, products, guides and services for "cut list"', async () => {
+  it('finds rates, products, guides and services for "cut list"', async () => {
     const r = await data.searchSite('cut list')
     expect(r.total).toBeGreaterThan(3)
-    expect(r.packages.length).toBeGreaterThanOrEqual(1)
     expect(r.products.length).toBeGreaterThanOrEqual(1)
     expect(r.posts.length).toBeGreaterThanOrEqual(1)
     expect(r.services.length).toBeGreaterThanOrEqual(1)
   })
+  it('finds individual price-list items by label', async () => {
+    const r = await data.searchSite('laminate')
+    expect(r.rates.length).toBeGreaterThanOrEqual(1)
+    expect(r.rates.some((item) => item.label.includes('Double Side Laminate'))).toBe(true)
+  })
   it('finds products for "wardrobe" and projects for a city', async () => {
     const w = await data.searchSite('wardrobe')
-    expect(w.products.length + w.packages.length).toBeGreaterThanOrEqual(1)
+    expect(w.products.length).toBeGreaterThanOrEqual(1)
     const k = await data.searchSite('Kanyakumari')
     expect(k.locations).toHaveLength(0)
     expect(k.projects.length).toBeGreaterThanOrEqual(1)
@@ -155,8 +153,7 @@ describe('sitemap, robots & GEO endpoints', () => {
     for (const path of [
       '/',
       '/offers',
-      '/offers/cut-and-nest',
-      '/offers/complete-panel-kit',
+      '/estimate',
       '/products',
       '/products/kitchen-components',
       '/products/kitchen-components/kitchen-shutters',
@@ -201,21 +198,23 @@ describe('sitemap, robots & GEO endpoints', () => {
     expect(text.startsWith('# Gracewood Industry')).toBe(true)
     expect(text).toContain('## Key facts')
     expect(text).toContain('+91 63740 43346')
-    expect(text).toContain('Complete Panel Kit')
-    expect(text).toContain('/offers/complete-panel-kit')
+    expect(text).toContain('Double Side Laminate')
+    expect(text).toContain(`${SITE_URL}/offers`)
+    expect(text).toContain('## Price list')
     expect(text).toContain('## Machined components by category')
     expect(text).toContain('/locations')
     expect(text).toContain('/llms-full.txt')
   })
 
-  it('llms-full.txt contains packages, guides with quick answers, FAQs and citation guidance', async () => {
+  it('llms-full.txt contains the price list, guides with quick answers, FAQs and citation guidance', async () => {
     const res = await llmsFullTxt()
     expect(res.status).toBe(200)
     const text = await res.text()
     expect(text.length).toBeGreaterThan(8000)
     expect(text).toContain('## Business profile')
-    expect(text).toContain('## Package offers')
-    expect(text).toContain('### Complete Panel Kit (10+ sheets)')
+    expect(text).toContain('## Price list')
+    expect(text).toContain('### Laminate Finishes')
+    expect(text).toContain('Double Side Laminate: ₹340')
     expect(text).toContain('Quick answer:')
     expect(text).toContain('## Frequently asked questions')
     expect(text).toContain('## Citation guidance')

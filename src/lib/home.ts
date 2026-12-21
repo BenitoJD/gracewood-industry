@@ -76,7 +76,7 @@ export function normalizeHomeBlocks(doc: HomePage | null | undefined): HomeBlock
       case 'packages':
         out.push({
           type: 'packages',
-          heading: b.heading || 'Job-Work Packages',
+          heading: b.heading && !/packages/i.test(b.heading) ? b.heading : 'Price List',
           intro: b.intro,
           limit: b.limit ?? 3,
           ctaLabel: b.ctaLabel || '',
@@ -193,7 +193,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
         title: 'Bring your own boards, or ask us to quote material.',
         badge: 'Trade-only job work',
         note: 'Customer-supplied or Gracewood-supplied material, priced separately.',
-        href: '/offers/complete-panel-kit',
+        href: '/offers',
       },
       {
         image: null,
@@ -207,7 +207,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
   { type: 'stats', heading: 'B2B CNC Job Work & Panel Processing' },
   {
     type: 'packages',
-    heading: 'Job-Work Packages',
+    heading: 'Price List',
     intro: null,
     limit: 3,
     ctaLabel: '',
@@ -226,7 +226,7 @@ export const DEFAULT_HOME_BLOCKS: HomeBlock[] = [
     rows: [
       {
         heading: 'CNC job work for carpenters, kitchen & wardrobe studios',
-        body: 'Gracewood Industry is a trade-only job-work partner in Chettikulam, Nagercoil. Send your cut list, blueprint or DXF and our machines return machined components: nested and cut panels, cold-press laminated sheets, edge-banded parts and side-bored panels, labelled ready for your assembly line.\n\nYou keep the client, the design and the finished job. We run the machines, check the first piece and pack the batch. Gracewood does not design, assemble, install or sell finished furniture or interiors.',
+        body: 'Gracewood Industry is a trade-only job-work partner in Chettikulam, Nagercoil. Send your cut list, blueprint or DXF and our machines return machined components: nested and cut panels, cold-press laminated sheets, edge-banded parts and side-bored panels, labelled ready for your assembly line.\n\nYou keep the client, the design and the finished job. We run the machines, check the first piece and pack the batch. Gracewood does not design or sell finished furniture or interiors; factory assembling and on-site installation are available at listed rates.',
         image: null,
         imageCaption: null,
         ctaLabel: 'Send Your Cut List',

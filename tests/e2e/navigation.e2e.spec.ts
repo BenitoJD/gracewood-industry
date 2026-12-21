@@ -51,9 +51,9 @@ test.describe('Desktop navigation & footer', () => {
   test('primary nav links work and mark the active page', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     const nav = page.locator('header nav[aria-label="Primary"]')
-    await nav.getByRole('link', { name: /^packages$/i }).click()
+    await nav.getByRole('link', { name: /^price list$/i }).click()
     await expect(page).toHaveURL(/\/offers$/)
-    await expect(nav.getByRole('link', { name: /^packages$/i })).toHaveAttribute('aria-current', 'page')
+    await expect(nav.getByRole('link', { name: /^price list$/i })).toHaveAttribute('aria-current', 'page')
 
     await nav.getByRole('link', { name: /^gallery$/i }).click()
     await expect(page).toHaveURL(/\/gallery$/)
@@ -160,7 +160,7 @@ test.describe('Mobile navigation drawer', () => {
     await expect(drawer).toContainText('Company')
     await expect(drawer).toContainText('Job Work')
     await expect(drawer).toContainText('Components')
-    await expect(drawer).toContainText('Packages')
+    await expect(drawer).toContainText('Price List')
     await expect(drawer).toContainText('Gallery')
     await expect(drawer).toContainText('Testimonials')
     await expect(drawer).toContainText('Factory & Pickup Point')
@@ -185,7 +185,7 @@ test.describe('Mobile navigation drawer', () => {
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.getByRole('button', { name: 'Open menu' }).first().click()
     let drawer = page.getByRole('dialog', { name: 'Menu' })
-    await drawer.getByRole('link', { name: /^packages$/i }).click()
+    await drawer.getByRole('link', { name: /^price list$/i }).click()
     await expect(page).toHaveURL(/\/offers$/)
     await expect(drawer).toBeHidden()
 

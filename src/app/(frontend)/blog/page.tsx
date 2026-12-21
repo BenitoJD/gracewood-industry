@@ -6,7 +6,7 @@ import { BlogSidebar } from '@/components/blog/BlogSidebar'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
-import { getBlogCategories, getBlogPosts, getGalleryAlbums, getPackages, one } from '@/lib/data'
+import { getBlogCategories, getBlogPosts, getGalleryAlbums, one } from '@/lib/data'
 import { absoluteUrl, breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,16 +21,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogIndexPage() {
-  const [posts, categories, packages, albums] = await Promise.all([
+  const [posts, categories, albums] = await Promise.all([
     getBlogPosts({ limit: 200, page: 1, mode: 'card' }),
     getBlogCategories(),
-    getPackages(),
     getGalleryAlbums(),
   ])
   if (posts.totalDocs === 0) notFound()
 
   const sidebarPosts = posts.docs
-  const pkg = packages[0] ?? null
 
   // Explicit factory machine hero (CNC nesting) so the banner never falls back to a material swatch.
   const factoryItems = albums.filter((a) => a.albumType === 'factory').flatMap((a) => a.images || [])
@@ -77,10 +75,10 @@ export default async function BlogIndexPage() {
                 mode="index"
                 title="Practical guides for CNC job work"
               />
-              {pkg ? <BlogOfferCta pkg={pkg} /> : null}
+              <BlogOfferCta />
             </div>
             <aside className="hidden min-[992px]:block min-[992px]:self-start">
-              <BlogSidebar categories={categories} posts={sidebarPosts} pkg={pkg} variant="index" />
+              <BlogSidebar categories={categories} posts={sidebarPosts} variant="index" />
             </aside>
           </div>
         </Container>

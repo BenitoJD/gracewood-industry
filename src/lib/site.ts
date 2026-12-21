@@ -6,7 +6,7 @@ export const SITE_FALLBACK = {
   name: 'Gracewood Industry',
   tagline: 'B2B CNC job work & panel processing in Nagercoil.',
   description:
-    'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Send your cut list or DXF for CNC nesting and cutting, cold press lamination, edge banding and side boring. Your cut list in, labelled panels out.',
+    'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Send your cut list or DXF for CNC cutting, laminate finishes, edgeband lipping, drilling, factory assembling and on-site installation at listed rates. Your cut list in, labelled panels out.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   email: 'info.gracewoodindustry@gmail.com',
   phoneDisplay: '+91 63740 43346',

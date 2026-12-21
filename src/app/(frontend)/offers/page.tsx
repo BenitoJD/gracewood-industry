@@ -1,61 +1,42 @@
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Download } from 'lucide-react'
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { BuyDirectBadges } from '@/components/offers/BuyDirectBadges'
-import { OfferAnchorCard } from '@/components/offers/OfferAnchorCard'
 import { OffersBanner } from '@/components/offers/OffersBanner'
-import { PackageShowcase } from '@/components/offers/PackageShowcase'
+import { RateGrid } from '@/components/rates/RateGrid'
+import { RateTable } from '@/components/rates/RateTable'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
 import { ButtonLink } from '@/components/ui/Button'
-import { Reveal } from '@/components/ui/Reveal'
 import { Container, LineHeading, Section } from '@/components/ui/Section'
-import { getFAQs, getGalleryAlbums, getPackages, getSiteSettings, one } from '@/lib/data'
-import { formatINR } from '@/lib/format'
+import { getFAQs, getGalleryAlbums, getSiteSettings, one } from '@/lib/data'
+import { RATE_CATEGORIES, RATE_FOOTNOTE, formatRate } from '@/lib/rates'
 import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema } from '@/lib/seo'
-import type { PackageDoc } from '@/lib/types'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const packages = await getPackages()
   return buildMetadata({
-    title: 'CNC Job-Work Packages for Trade Partners',
+    title: 'Price List: CNC Cutting, Lamination, Edge Banding, Drilling & Assembly',
     description:
-      'Compare Gracewood CNC job-work packages for cutting, pressing, banding and boring. Indicative per-sheet rates, clear scope and a live job-work estimator.',
+      'Gracewood Industry price list: laminate finishes from ₹170, cutting charge from ₹350, edgeband lipping from ₹8/R.ft, holes ₹25, factory assembling ₹150/Sq.ft and on-site installation ₹450/Sq.ft. Indicative, GST extra.',
     path: '/offers',
-    image: packages[0]?.heroImage,
   })
 }
 
-function packageCounts(pkg: PackageDoc) {
-  let included = 0
-  let optional = 0
-  for (const room of pkg.rooms || []) {
-    for (const item of room.items || []) {
-      if (item.inclusionType === 'optional') optional += 1
-      else included += 1
-    }
-  }
-  return { included, optional }
-}
-
 export default async function OffersPage() {
-  const [packages, faqs, site, albums] = await Promise.all([
-    getPackages(),
-    getFAQs('cost'),
-    getSiteSettings(),
-    getGalleryAlbums(),
-  ])
-  const crumbs = [{ name: 'Job-work packages', path: '/offers' }]
+  const [faqs, site, albums] = await Promise.all([getFAQs('cost'), getSiteSettings(), getGalleryAlbums()])
+  const crumbs = [{ name: 'Price list', path: '/offers' }]
   const graph: Record<string, unknown>[] = [
     breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
     itemListSchema(
-      packages.map((p) => ({
-        name: `${p.title}: job-work package (${p.bhk})`,
-        url: `/offers/${p.slug}`,
-        description: `${p.tagline}. From ${formatINR(p.offerPrice)} per 8×4 sheet; indicative, GST extra.`,
-      })),
-      'CNC job-work packages',
+      RATE_CATEGORIES.flatMap((category) =>
+        category.items.map((item) => ({
+          name: `${item.label}: ${formatRate(item)} · ${category.name}`,
+          url: `/offers#${item.id}`,
+          description: item.note,
+        })),
+      ),
+      'Gracewood Industry price list',
     ),
   ]
   if (faqs.length) graph.push(faqSchema(faqs))
@@ -65,12 +46,7 @@ export default async function OffersPage() {
     albums.find((a) => a.albumType === 'factory') ??
     albums.find((a) => a.albumType === 'interior') ??
     albums[0]
-  const banner =
-    site.heroImage ||
-    one(factoryAlbum?.cover) ||
-    one(factoryAlbum?.images?.[0]?.image) ||
-    one(packages[0]?.heroImage) ||
-    null
+  const banner = site.heroImage || one(factoryAlbum?.cover) || one(factoryAlbum?.images?.[0]?.image) || null
 
   return (
     <>
@@ -83,172 +59,123 @@ export default async function OffersPage() {
       >
         <div className="container-page">
           <LineHeading as="h1" wide>
-            Job-Work Packages for Trade Partners
+            Price List
           </LineHeading>
-
-          {/* Mobile-only intro copy (desktop defers this to the trade rates block) */}
-          <p className="mx-auto max-w-[640px] text-justify text-[15px] leading-[22px] text-[#4a4038] min-[992px]:hidden">
-            Each Gracewood job-work package is a starting scope for your cut list: CNC cutting and nesting on its own, or a complete panel kit with pressing, banding, boring and labelling. Bring your own boards or ask us to quote material separately, adjust the operations in the estimator, and confirm the final rate after cut-list review.
+          <p className="mx-auto mt-4 max-w-[760px] text-center text-[15px] leading-[24px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+            Every rate is listed separately, so you can check each item against your cut list. All prices are indicative
+            and GST extra; the final written quote is confirmed after cut-list / site review.
           </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <ButtonLink href="/estimate" variant="primary" size="lg">
+              Build an estimate with these rates <ArrowRight className="size-4" aria-hidden="true" />
+            </ButtonLink>
+            <a
+              href="/rates/gracewood-price-list.png"
+              download="gracewood-price-list.png"
+              className="inline-flex h-[45px] items-center gap-2 rounded-[8px] border border-[#1f3d30] px-5 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
+            >
+              <Download className="size-4" aria-hidden="true" /> Download price list
+            </a>
+          </div>
 
-          {packages.length ? (
-            <>
-              {/* Desktop-only top anchor cards */}
-              <div className="mt-[50px] hidden min-[992px]:block">
-                <div className="-m-2 flex flex-wrap">
-                  {packages.map((pkg, i) => (
-                    <div key={pkg.id} className="w-1/3 p-2">
-                      <Reveal delay={i * 0.08} className="h-full">
-                        <OfferAnchorCard pkg={pkg} href={`#${pkg.slug}`} />
-                      </Reveal>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Full-width package showpieces */}
-              <div className="mt-[35px] min-[992px]:mt-8">
-                {packages.map((pkg, i) => (
-                  <Reveal
-                    key={pkg.id}
-                    delay={i * 0.04}
-                    direction="fade"
-                    className={i < packages.length - 1 ? 'mb-[28px] min-[992px]:mb-[32px]' : undefined}
-                  >
-                    <PackageShowcase pkg={pkg} index={i} mode="listing" priority={i === 0} />
-                  </Reveal>
-                ))}
-              </div>
-
-              <BuyDirectBadges />
-            </>
-          ) : (
-            <p className="mt-8 text-center text-body">
-              Job-work packages aren’t available online right now. Call {site.phone} for current rates.
-            </p>
-          )}
+          <div className="mt-[50px] min-[992px]:mt-[60px]">
+            <RateGrid />
+          </div>
         </div>
       </section>
 
-      {/* Compare table - Gracewood extra, kept below the D'LIFE-parity core */}
-      <Section id="compare" tone="sand">
+      {/* Branded rate-card poster */}
+      <Section id="rate-card" tone="sand">
         <Container>
-          <div className="mb-8 text-center md:mb-11">
-            <h2 className="text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4a4038]">
-              Compare the job-work packages at a glance
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[24px] text-[#4a4038] min-[992px]:text-[16px]">
-              What changes between the three workflows, and what stays the same.
-            </p>
+          <div className="grid gap-10 min-[992px]:grid-cols-[0.85fr_1.15fr] min-[992px]:items-center">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">Shareable rate card</p>
+              <h2 className="mt-2 text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4a4038]">
+                Our full price list on one card
+              </h2>
+              <p className="mt-4 text-[15px] leading-[24px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
+                Download and share the Gracewood rate card with your team. It lists laminate finishes, cutting and machining,
+                edgeband lipping, drilling, factory assembling and on-site installation charges separately.
+              </p>
+              <ul className="mt-6 space-y-2.5 text-[15px] text-[#4a4038]">
+                {[
+                  'Every price listed separately by category',
+                  'Assembly & installation charges included',
+                  'Indicative prices, GST extra, confirmed in writing',
+                ].map((p) => (
+                  <li key={p} className="flex items-center gap-2">
+                    <Check className="size-4 text-[#1f3d30]" aria-hidden="true" /> {p}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="/rates/gracewood-price-list.png"
+                  download="gracewood-price-list.png"
+                  className="inline-flex h-[45px] items-center gap-2 rounded-[8px] bg-[#1f3d30] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#2c5644]"
+                >
+                  <Download className="size-4" aria-hidden="true" /> Download PNG
+                </a>
+                <a
+                  href="/rates/gracewood-price-list.jpg"
+                  download="gracewood-price-list.jpg"
+                  className="inline-flex h-[45px] items-center gap-2 rounded-[8px] border border-[#1f3d30] px-5 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
+                >
+                  <Download className="size-4" aria-hidden="true" /> Download JPG
+                </a>
+              </div>
+            </div>
+            <div className="mx-auto w-full max-w-[520px] overflow-hidden border border-[#e4d9cb] bg-white shadow-[0_10px_36px_rgba(42,30,22,0.14)]">
+              <Image
+                src="/rates/gracewood-price-list.jpg"
+                alt="Gracewood Industry price list: laminate finishes, cutting & machining, edgeband lipping, drilling & assembly, and assembly & installation rates"
+                width={1080}
+                height={1620}
+                sizes="(min-width: 992px) 520px, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
           </div>
-          <div className="overflow-x-auto border border-line bg-white">
-            <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-line bg-[#f4f2ee]">
-                  <th scope="col" className="w-44 px-5 py-4 text-xs font-medium uppercase tracking-[0.08em] text-[#4a4038]">
-                    Feature
-                  </th>
-                  {packages.map((p) => (
-                    <th key={p.id} scope="col" className="px-5 py-4">
-                      <span className="block text-[18px] font-bold uppercase tracking-[0.02em] text-[#1f3d30]">{p.title}</span>
-                      <span className="mt-0.5 block text-xs font-normal text-[#4a4038]">
-                        {p.bhk} · {p.tagline}
-                      </span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b border-line">
-                  <th scope="row" className="px-5 py-4 font-medium text-black">
-                    Indicative from rate
-                  </th>
-                  {packages.map((p) => (
-                    <td key={p.id} className="px-5 py-4">
-                      <span className="text-[18px] font-semibold text-[#1f3d30]">From {formatINR(p.offerPrice)}</span>{' '}
-                      <span className="text-xs text-[#4a4038]">/ 8×4 sheet*</span>
-                    </td>
-                  ))}
-                </tr>
-                <tr className="border-b border-line">
-                  <th scope="row" className="px-5 py-4 font-medium text-black">
-                    Scope groups
-                  </th>
-                  {packages.map((p) => (
-                    <td key={p.id} className="px-5 py-4 text-[#4a4038]">
-                      {p.rooms?.length || 0} scope groups
-                    </td>
-                  ))}
-                </tr>
-                <tr className="border-b border-line">
-                  <th scope="row" className="px-5 py-4 font-medium text-black">
-                    Operations included
-                  </th>
-                  {packages.map((p) => {
-                    const counts = packageCounts(p)
-                    return (
-                      <td key={p.id} className="px-5 py-4 text-[#4a4038]">
-                        {counts.included} included
-                        {counts.optional ? ` + ${counts.optional} optional add-ons` : ''}
-                      </td>
-                    )
-                  })}
-                </tr>
-                <tr className="border-b border-line">
-                  <th scope="row" className="px-5 py-4 font-medium text-black">
-                    Best for
-                  </th>
-                  {packages.map((p) => (
-                    <td key={p.id} className="px-5 py-4 text-[#4a4038]">
-                      {p.people || '-'}
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope="row" className="px-5 py-4 font-medium text-black">
-                    Highlights
-                  </th>
-                  {packages.map((p) => (
-                    <td key={p.id} className="px-5 py-4">
-                      <ul className="space-y-1.5">
-                        {(p.highlights || []).map((h) => (
-                          <li key={h} className="flex items-start gap-1.5 text-[#4a4038]">
-                            <Check className="mt-0.5 size-3.5 shrink-0 text-[#1f3d30]" aria-hidden="true" /> {h}
-                          </li>
-                        ))}
-                      </ul>
-                    </td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 text-xs text-[#4a4038] md:hidden">On mobile, swipe the table sideways to compare all three job-work packages.</p>
-          <p className="mt-3 text-xs leading-[20px] text-[#4a4038]">
-            *Indicative starting rates per 8×4 sheet for customer-supplied boards; GST extra. Final quote confirmed after cut-list review. Material supply available on request and quoted separately.
-          </p>
         </Container>
       </Section>
 
-      {/* How customisation works */}
+      {/* Quick reference table */}
+      <Section tone="white">
+        <Container className="max-w-[920px]">
+          <div className="mb-7 text-center">
+            <h2 className="text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4a4038]">
+              Price list at a glance
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[24px] text-[#4a4038] min-[992px]:text-[16px]">
+              A simple reading view of every rate. All prices are indicative and GST extra.
+            </p>
+          </div>
+          <RateTable />
+          <p className="mt-4 text-xs leading-[20px] text-[#4a4038]">*{RATE_FOOTNOTE}</p>
+        </Container>
+      </Section>
+
+      {/* How quoting works */}
       <Section tone="canvas">
         <Container className="grid gap-10 min-[992px]:grid-cols-[0.9fr_1.1fr] min-[992px]:items-start">
           <div>
             <h2 className="text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4a4038]">
-              Fine-tune the workflow to your cut list
+              How your quote is built
             </h2>
             <p className="mt-4 text-[15px] leading-[24px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
-              Every cut list is different. Treat each package as a starting scope: adjust the operations in the estimator, or send your drawing and we’ll confirm the scope and rate in a written quote. We machine your parts; we do not design, assemble or install.
+              Send your cut list or drawing and we will confirm the processes, quantities and material option in writing.
+              We now also offer factory assembling and on-site installation at the listed rates. Design and finishing remain
+              outside our scope.
             </p>
-            <ButtonLink href="/estimate" variant="primary" size="lg" className="mt-6">
-              Open the job-work estimator <ArrowRight className="size-4" aria-hidden="true" />
+            <ButtonLink href="/contact" variant="primary" size="lg" className="mt-6">
+              Send your cut list <ArrowRight className="size-4" aria-hidden="true" />
             </ButtonLink>
           </div>
           <div className="grid gap-4 min-[576px]:grid-cols-3">
             {[
-              { t: 'Remove', d: 'Don’t need an operation? Remove it for a per-sheet credit; the final scope is confirmed after cut-list review.' },
-              { t: 'Add', d: 'Add optional cold press lamination, edge banding or side boring, or ask us to quote material supply separately.' },
-              { t: 'Upgrade', d: 'Change tape thickness, boring pattern or material supply: priced on enquiry and confirmed in writing.' },
+              { t: 'List', d: 'Each process is priced separately: laminate finish, cutting, edgeband lipping, drilling, assembly or installation.' },
+              { t: 'Confirm', d: 'We review your cut list or site details, confirm quantities and send a written quote with GST extra.' },
+              { t: 'Machine', d: 'Once approved, we machine, check and pack your panels, or schedule factory assembly / on-site installation.' },
             ].map((c, i) => (
               <div key={c.t} className="border border-line bg-white p-5">
                 <span className="text-[13px] font-medium text-[#1f3d30]">0{i + 1}</span>
@@ -265,7 +192,7 @@ export default async function OffersPage() {
           <Container className="grid gap-10 min-[992px]:grid-cols-[0.8fr_1.2fr]">
             <div>
               <h2 className="text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4a4038]">
-                What you should know before choosing a workflow
+                What you should know before ordering
               </h2>
               <p className="mt-4 text-[15px] leading-[24px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
                 Still unsure? Call {site.phone} or send your cut list: we’ll review the drawings and walk you through the rates with no pressure.
@@ -282,7 +209,7 @@ export default async function OffersPage() {
       <CtaBand
         eyebrow="Still comparing?"
         title="Have a cut list ready? Let’s price your job work."
-        points={['Cut-list review before you commit', 'Indicative per-sheet rates, GST extra', 'Customer-supplied or Gracewood-supplied material']}
+        points={['Cut-list review before you commit', 'Every rate listed separately, GST extra', 'Factory assembling & on-site installation available']}
       />
     </>
   )

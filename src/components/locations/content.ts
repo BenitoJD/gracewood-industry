@@ -1,7 +1,7 @@
 import type { FaqItem } from '@/components/locations/NumberedFaq'
 import { DEFAULT_PROCESS_STEPS, type ProcessStep } from '@/components/locations/ProcessStrip'
-import { formatINR } from '@/lib/format'
-import type { Faq, Location, PackageDoc, Service, Showroom } from '@/lib/types'
+import { RATE_ITEMS, formatRate } from '@/lib/rates'
+import type { Faq, Location, Service, Showroom } from '@/lib/types'
 
 export function listJoin(items: string[]): string {
   if (!items.length) return ''
@@ -24,8 +24,8 @@ export function cityIntro(l: Location): string {
     : ''
   const closing =
     l.isServiceArea === false
-      ? `This is our Nagercoil factory and pickup point: bring your cut list or DXF to Chettikulam, or send it on WhatsApp for a free cut-list and nesting review with a written quote. Customer-supplied boards and Gracewood-supplied material are both options; pickup is at Nagercoil and delivery or Porter is quoted at actuals. We machine panels only, and never design, assemble or install finished interiors.`
-      : `Send your cut list, DXF or cutting list from ${city} and we will review nesting, confirm the processes and share an indicative quote before your batch enters the queue. Pickup is at our Nagercoil unit, or we arrange delivery or Porter at actuals. We are a trade-only job-work partner: we do not design, assemble or install finished interiors.`
+      ? `This is our Nagercoil factory and pickup point: bring your cut list or DXF to Chettikulam, or send it on WhatsApp for a free cut-list and nesting review with a written quote. Customer-supplied boards and Gracewood-supplied material are both options; pickup is at Nagercoil and delivery or Porter is quoted at actuals. We machine panels, band edges, drill holes and can also handle factory assembling and on-site installation at our listed rates; we never design or finish interiors.`
+      : `Send your cut list, DXF or cutting list from ${city} and we will review nesting, confirm the processes and share an indicative quote before your batch enters the queue. Pickup is at our Nagercoil unit, or we arrange delivery or Porter at actuals. We are a trade-only job-work partner: we do not design or finish interiors, and factory assembling and on-site installation are available at listed rates.`
   return [base, areasSentence, closing].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
 }
 
@@ -63,7 +63,7 @@ export function awardHeading(l: Location): string {
 
 export function awardCopy(l: Location): string {
   const city = l.city
-  return `Gracewood Industry runs a trade-only CNC panel-processing unit in Chettikulam, Nagercoil, machining components for trade partners across ${city}. Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors send their blueprints, cut lists, DXF/DWG files or Excel sheets; we run them through cold press lamination, CNC cutting and nesting, edge banding and side boring, then check and label every panel. We do not design, assemble, polish or install finished interiors, so you keep your client and your margins. Bring your own boards, laminate and edge tape, or ask us to quote material separately. Rates are indicative, GST extra and confirmed after cut-list review; pickup is at Nagercoil, with delivery or Porter arranged at actuals.`
+  return `Gracewood Industry runs a trade-only CNC panel-processing unit in Chettikulam, Nagercoil, machining components for trade partners across ${city}. Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors send their blueprints, cut lists, DXF/DWG files or Excel sheets; we run them through cold press lamination, CNC cutting and nesting, edge banding and side boring, then check and label every panel. We do not design, finish or sell finished interiors, so you keep your client and your margins; factory assembling and on-site installation are available at listed rates. Bring your own boards, laminate and edge tape, or ask us to quote material separately. Rates are indicative, GST extra and confirmed after cut-list review; pickup is at Nagercoil, with delivery or Porter arranged at actuals.`
 }
 
 export function editorialRowsFor(l: Location): {
@@ -80,7 +80,7 @@ export function editorialRowsFor(l: Location): {
     },
     {
       title: 'From Cut List to Labelled Panels, Checked at Every Stage',
-      body: `Every ${city} batch starts with a free cut-list and nesting review and a written quote, so sheet count, edge-tape allowances and boring patterns are agreed before cutting. Cold press lamination, CNC nesting, edge banding and side boring run in-house at Chettikulam, Nagercoil. We check the first piece against your approved cut list, label parts, pack by batch and hand over for pickup at Nagercoil; delivery and Porter are arranged at actuals. We do not offer design, assembly or installation.`,
+      body: `Every ${city} batch starts with a free cut-list and nesting review and a written quote, so sheet count, edge-tape allowances and boring patterns are agreed before cutting. Cold press lamination, CNC nesting, edge banding and side boring run in-house at Chettikulam, Nagercoil. We check the first piece against your approved cut list, label parts, pack by batch and hand over for pickup at Nagercoil; delivery and Porter are arranged at actuals. We do not offer design or finishing; factory assembling and on-site installation are available at our listed rates.`,
       ctaLabel: 'Send Your Cut List',
       ctaHref: '/contact#enquiry',
     },
@@ -98,12 +98,10 @@ export function processParagraphFor(l: Location): string {
 export function cityFaqs({
   location,
   dbFaqs = [],
-  packages = [],
   phone,
 }: {
   location: Location
   dbFaqs?: Faq[]
-  packages?: PackageDoc[]
   phone: string
 }): FaqItem[] {
   const city = location.city
@@ -113,30 +111,23 @@ export function cityFaqs({
     location.state === 'Kerala' ||
     /kanyakumari|thiruvananthapuram|nagercoil|colachel|padmanabhapuram/i.test(city)
 
-  const priceList = packages
-    .slice(0, 3)
-    .map((p) => `${p.title} from ${formatINR(p.offerPrice)} per 8×4 sheet${p.bhk ? ` (${p.bhk})` : ''}`)
-    .join(', ')
+  const priceList = RATE_ITEMS.map((item) => `${item.label}: ${formatRate(item)}`).join(', ')
 
   const generated: FaqItem[] = [
     {
       id: 'gen-city-services',
       question: `What CNC job-work services does Gracewood offer in ${city}?`,
-      answer: `We machine panels for trade partners in ${city}: CNC cutting and nesting, cold press lamination, edge banding, side boring, complete panel processing and quality control with packing. We are trade-only and do not design, assemble, polish or install finished interiors.`,
+      answer: `We machine panels for trade partners in ${city}: CNC cutting and machining, laminate finishes, edgeband lipping, drilling and assembly, plus factory assembling and on-site installation at listed rates. We are trade-only and do not design or finish interiors.`,
     },
     {
       id: 'gen-city-visit',
       question: `Do you offer site visits, measurements or design consultation in ${city}?`,
-      answer: `No. We do not visit sites, take measurements, prepare designs or install anything. Send your cut list, DXF/DWG, PDF or Excel file on WhatsApp or email, and we reply with a nesting review and written quote. Pickup is at Nagercoil, or we arrange delivery or Porter across ${areaText} at actuals.`,
+      answer: `We do not offer design consultation or site measurement. Send your cut list, DXF/DWG, PDF or Excel file on WhatsApp or email, and we reply with a nesting review and written quote. On-site installation is available at the listed rate, and pickup is at Nagercoil, or we arrange delivery or Porter across ${areaText} at actuals.`,
     },
     {
       id: 'gen-city-cost',
       question: `How much does CNC job work cost in ${city}?`,
-      answer: `${
-        priceList
-          ? `Our indicative starting rates per 8×4 sheet for customer-supplied boards are ${priceList}. `
-          : 'Our indicative starting rates are quoted per 8×4 sheet for customer-supplied boards, with edge banding per running metre and side boring per panel. '
-      }GST is extra and the final quote is confirmed after cut-list review. Material supply is available on request and quoted separately.`,
+      answer: `Our published rates are ${priceList}. All prices are indicative, GST extra and confirmed in a written quote after cut-list / site review. Material supply is available on request and quoted separately.`,
     },
     {
       id: 'gen-city-timeline',
@@ -169,7 +160,7 @@ export function cityFaqs({
     {
       id: 'gen-city-install',
       question: `Do you design, assemble or install in ${city}?`,
-      answer: `No. Gracewood is a panels-only job-work partner. We do not offer design services, assembly, finishing or installation, and we never approach your client. You design it and we machine it; your team handles fit-out and finishing. Call or WhatsApp ${phone} to discuss your cut list.`,
+      answer: `We do not offer design or finishing services. Factory assembling (₹150/Sq.ft) and on-site installation (₹450/Sq.ft) are available at our listed rates, and we never approach your client. Call or WhatsApp ${phone} to discuss your cut list.`,
     },
   ]
 
@@ -197,7 +188,7 @@ export function serviceIntro(service: Service, location: Location): string {
     .join(' ')
   const local = `For trade partners in ${city}, we run ${softLower(service.name)} batches from our Chettikulam, Nagercoil job-work unit${
     areas.length ? `, serving ${listJoin(areas.slice(0, 5))} and nearby areas` : ''
-  }. Send your cut list, DXF/DWG, PDF or Excel file; we check the drawings, confirm scope and quote, then machine, first-piece check, label and pack. Pickup is at Nagercoil; delivery and Porter are arranged at actuals. We do not design, assemble or install finished interiors.`
+  }. Send your cut list, DXF/DWG, PDF or Excel file; we check the drawings, confirm scope and quote, then machine, first-piece check, label and pack. Pickup is at Nagercoil; delivery and Porter are arranged at actuals. We do not design or finish interiors; factory assembling and on-site installation are available at listed rates.`
   return [desc, local].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
 }
 
@@ -245,7 +236,7 @@ export function serviceFaqs({
     {
       id: 'gen-service-cost',
       question: `How much does ${service.name} cost in ${city}?`,
-      answer: `Rates are indicative, GST extra and confirmed after cut-list review. ${service.name} is quoted per 8×4 sheet, running metre or panel as applicable, with machine work only for customer-supplied boards or material supply quoted separately. Send your cut list for a written quote.`,
+      answer: `Rates are listed separately on our price list and are indicative, GST extra and confirmed after cut-list / site review. ${service.name} is quoted per item (laminate finishes, cutting, edgeband lipping, drilling, factory assembling or on-site installation as applicable), with customer-supplied boards or material supply quoted separately. Send your cut list for a written quote.`,
     },
     {
       id: 'gen-service-time',
@@ -337,7 +328,7 @@ export function showroomFaqs(showroom: Showroom, _location?: Location | null): F
     {
       id: 'showroom-faq-2',
       question: 'What can I do at the Nagercoil unit?',
-      answer: `You can hand over boards and a cut list, review nesting and a written quote with our team, watch cold press lamination, CNC nesting, edge banding and side boring run, check a first-article piece and collect a finished batch. We do not offer design services or finished furniture: we machine panels only.`,
+      answer: `You can hand over boards and a cut list, review nesting and a written quote with our team, watch cold press lamination, CNC nesting, edge banding and side boring run, check a first-article piece and collect a finished batch. We do not offer design services or finished furniture; we machine panels and offer factory assembling and on-site installation at listed rates.`,
     },
     {
       id: 'showroom-faq-3',
@@ -373,7 +364,7 @@ export function branchFaqs({
     {
       id: 'branch-faq-1',
       question: 'Is Gracewood a furniture showroom or a factory?',
-      answer: `Neither a retail showroom nor a design studio: Gracewood is a trade-only CNC job-work factory and pickup point at ${showroom.address}${landmarkText ? ` (${landmarkText})` : ''}. We machine panels from your cut list or DXF and do not design, assemble, finish or install finished interiors.`,
+      answer: `Neither a retail showroom nor a design studio: Gracewood is a trade-only CNC job-work factory and pickup point at ${showroom.address}${landmarkText ? ` (${landmarkText})` : ''}. We machine panels from your cut list or DXF and also offer factory assembling and on-site installation at listed rates; we do not design or finish interiors.`,
     },
     {
       id: 'branch-faq-2',
@@ -410,7 +401,7 @@ export function branchFaqs({
       id: 'branch-faq-8',
       question: 'Do you design, assemble or install furniture?',
       answer:
-        'No. We are a panels-only job-work partner. We never approach your client, and we do not offer design, assembly, finishing or installation. You keep the design, the client relationship and the fit-out; we machine and label the parts for your team.',
+        'We do not offer design or finishing services. Factory assembling (₹150/Sq.ft) and on-site installation (₹450/Sq.ft) are available at our listed rates. We never approach your client, and you keep the design and the client relationship.',
     },
   ]
   const dbItems: FaqItem[] = dbFaqs.map((f) => ({

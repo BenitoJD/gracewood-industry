@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const WELCOME_FALLBACK = [
   'Gracewood Industry is a trade-only CNC panel-processing and job-work partner in Chettikulam, Nagercoil. Carpenters, modular kitchen and wardrobe studios, interior designers, architects, furniture makers and fit-out contractors bring us their blueprints, cut lists and DXF or DWG files, and we return machined components: pressed, nested, edge-banded, bored, labelled and packed.',
-  'We do not design, assemble, finish or install finished furniture or interiors. You keep your client, your drawings and your margin. We run cold press lamination, CNC nesting and cutting, edge banding and side boring on our own machines, with the option of bringing your own boards, laminate and edge tape, or asking us to quote material separately.',
+  'We do not design or finish furniture or interiors. You keep your client, your drawings and your margin. We run cold press lamination, CNC nesting and cutting, edge banding and side boring on our own machines, with factory assembling and on-site installation available at listed rates, and the option of bringing your own boards, laminate and edge tape, or asking us to quote material separately.',
 ]
 
 const COMPANY_STEPS: CompanyStep[] = [
@@ -41,7 +41,7 @@ const COMPANY_STEPS: CompanyStep[] = [
   },
   {
     label: 'Written Quote',
-    text: 'We prepare a nesting layout and a written quote with machine-work rates for cutting, pressing, banding, boring and packing listed separately, GST extra. Nothing is cut until you approve the scope and the material option.',
+    text: 'We prepare a nesting layout and a written quote with each rate listed separately: laminate finishes, cutting, edgeband lipping, drilling, factory assembling or on-site installation, GST extra. Nothing is cut until you approve the scope and the material option.',
   },
   {
     label: 'Machining',
@@ -216,9 +216,7 @@ export default async function AboutPage() {
                 Gracewood Industry is a job-work partner for the trade in Chettikulam, Nagercoil. Our customers are
                 carpenters, modular kitchen and wardrobe studios, interior designers and architects, furniture makers and
                 fit-out contractors who bring their own cut lists and drawings. We run their parts through cold press
-                lamination, CNC nesting and cutting, edge banding and side boring, and hand back labelled panels. Because
-                we stick to machine work, we never take your client, never redesign your job and never promise assembly or
-                installation. Bring your own boards, laminate and edge tape, or ask us to quote material separately.
+                lamination, CNC nesting and cutting, edge banding and side boring, and hand back labelled panels. Because we stick to machining and listed assembly/installation services, we never take your client or redesign your job. Bring your own boards, laminate and edge tape, or ask us to quote material separately.
               </p>
               <div className="mt-[25px] flex justify-center min-[468px]:mt-[35px] min-[992px]:mt-[55px] min-[992px]:justify-start">
                 <EnquiryButton
@@ -251,8 +249,8 @@ export default async function AboutPage() {
             It is not only about a good cut list or a well-equipped factory. It is about one accountable team that checks
             your files, nests the parts, runs the press, bands the edges, bores the holes and checks the panels before you
             collect them. Because all four machine processes stay under one roof, nothing is lost between a designer, a
-            contractor and a carpenter. Our work stops at machined, labelled panels: the assembly, finishing and
-            installation stay with you.
+            contractor and a carpenter. We machine and label the panels, and can also handle factory assembling and on-site installation at listed rates;
+            design and finishing stay with you.
           </p>
         </Container>
       </section>
@@ -395,8 +393,8 @@ export default async function AboutPage() {
                   </span>
                 </div>
                 <p className="ml-10 mt-2 text-[11px] leading-[16px] text-[#6e665c]">
-                  Illustrative comparison only, not a quotation. Indicative rates are per 8×4 sheet, GST extra, and depend
-                  on sheet count, material option and scope.
+                  Illustrative comparison only, not a quotation. Indicative prices are listed separately on our price list, GST extra,
+                  and depend on material option, quantities and scope.
                 </p>
               </div>
             </Reveal>

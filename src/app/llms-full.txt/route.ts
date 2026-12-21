@@ -5,7 +5,6 @@ import {
   getFAQs,
   getJobs,
   getLocations,
-  getPackages,
   getPageBySlug,
   getProjects,
   getRooms,
@@ -16,6 +15,7 @@ import {
   one,
 } from '@/lib/data'
 import { formatINR, formatDate } from '@/lib/format'
+import { RATE_CATEGORIES, RATE_FOOTNOTE, formatRate } from '@/lib/rates'
 import { lexicalToText } from '@/lib/lexical-text'
 import { FAQ_CATEGORY_LABELS, PROPERTY_LABELS } from '@/lib/labels'
 import { SITE_URL } from '@/lib/seo'
@@ -32,7 +32,6 @@ const clean = (value?: string | null) => (value || '').trim().replace(/[.]+$/, '
 export async function GET() {
   const [
     site,
-    packages,
     rooms,
     allCats,
     products,
@@ -47,7 +46,6 @@ export async function GET() {
     videos,
   ] = await Promise.all([
     getSiteSettings(),
-    getPackages(),
     getRooms(),
     getAllCategories(),
     getAllProducts(),
@@ -101,7 +99,7 @@ export async function GET() {
   )
   if (coverageAreas.length) out.push(`Coverage localities: ${coverageAreas.join(', ')}`)
   out.push(
-    'Trade-only boundary: Gracewood machines panels from customer cut lists and drawings. It does not design, prepare shop drawings, assemble, finish, install or sell finished furniture or interiors. Customers bring their own boards or ask Gracewood to quote material separately.',
+    'Trade-only boundary: Gracewood machines panels from customer cut lists and drawings and offers factory assembling and on-site installation at listed rates. It does not design, prepare shop drawings, finish or sell finished furniture or interiors. Customers bring their own boards or ask Gracewood to quote material separately.',
   )
   out.push('')
   out.push('Trust facts:')
@@ -121,16 +119,16 @@ export async function GET() {
     `- Home: ${SITE_URL}/: trade-only CNC job-work and panel-processing factory in Chettikulam, Nagercoil, Tamil Nadu.`,
   )
   out.push(
-    `- How job work works: ${SITE_URL}/design-and-build: five steps from cut list or DXF to file check, nesting, written quote, cold press lamination, CNC cutting, edge banding, side boring, first-piece check and labelled packing. No design, assembly or installation.`,
+    `- How job work works: ${SITE_URL}/design-and-build: five steps from cut list or DXF to file check, nesting, written quote, cold press lamination, CNC cutting, edge banding, side boring, first-piece check and labelled packing. No design service; factory assembling and on-site installation at listed rates.`,
   )
   out.push(
     `- Panel finish & material finder: ${SITE_URL}/style-quiz: six-question tool for a panel finish and material profile (matte laminate, veneer, carved features, moisture-resistant board, exposed ply or high-gloss acrylic) with matching job-work examples.`,
   )
   out.push(
-    `- Package offers hub: ${SITE_URL}/offers: comparable job-work packages with scope groups, inclusions and indicative per-sheet rates.`,
+    `- Price list: ${SITE_URL}/offers: every rate listed separately with a printable rate card: ${RATE_CATEGORIES.map((c) => c.name).join(', ')}.`,
   )
   out.push(
-    `- Instant estimate: ${SITE_URL}/estimate: indicative estimate by workflow, sheet-count band and pickup/delivery zone; add or remove process stages; GST extra and final quote after cut-list review.`,
+    `- Price calculator: ${SITE_URL}/estimate: enter quantities for any price-list item for an indicative total; GST extra and final quote after cut-list review.`,
   )
   out.push(`- Components hub: ${SITE_URL}/products: categories, component types and product kits machined to your cut list.`)
   out.push(`- Services hub: ${SITE_URL}/services: CNC cutting and nesting, cold press lamination, edge banding, side boring, complete panel processing, quality control and packing.`)
@@ -150,37 +148,17 @@ export async function GET() {
   out.push(`- Sitemap: ${SITE_URL}/sitemap`)
   out.push('')
 
-  out.push('## Package offers')
+  out.push('## Price list')
   out.push('')
-  out.push(
-    'All rates are indicative starting rates in INR per 8×4 sheet for customer-supplied boards, excluding GST, material supply, packing, delivery and custom setup. Final quotes are confirmed after cut-list review. Every package can be adjusted to your cut list.',
-  )
+  out.push(RATE_FOOTNOTE)
   out.push('')
-  for (const p of packages) {
-    out.push(`### ${p.title} (${p.bhk}): from ${formatINR(p.offerPrice)} per 8×4 sheet`)
-    out.push(`URL: ${SITE_URL}/offers/${p.slug}`)
-    out.push(`Summary: ${clean(p.tagline)}. ${p.description || ''}`)
-    if (p.highlights?.length) out.push(`Highlights: ${p.highlights.join('; ')}`)
-    for (const room of p.rooms || []) {
-      out.push(`Scope group: ${room.name}:`)
-      for (const item of room.items || []) {
-        const meta = [
-          item.qty,
-          item.inclusionType === 'optional'
-            ? `optional add-on${item.addOnPrice ? ` +${formatINR(item.addOnPrice)}` : ''}`
-            : item.inclusionType === 'upgrade'
-              ? 'upgrade'
-              : 'included',
-          item.brand,
-          item.warrantyNote,
-        ]
-          .filter(Boolean)
-          .join(', ')
-        out.push(`- ${item.name}${meta ? ` (${meta})` : ''}`)
-      }
+  out.push(`URL: ${SITE_URL}/offers`)
+  out.push('')
+  for (const category of RATE_CATEGORIES) {
+    out.push(`### ${category.name}`)
+    for (const item of category.items) {
+      out.push(`- ${item.label}: ${formatRate(item)} (${item.note})`)
     }
-    if (p.customisationNote) out.push(`Customisation: ${p.customisationNote}`)
-    if (p.footnotes?.length) out.push(`Notes: ${p.footnotes.map((f) => `${f.mark} ${f.text}`).join(' ')}`)
     out.push('')
   }
 
@@ -188,7 +166,7 @@ export async function GET() {
   out.push('')
   out.push(`Hub: ${SITE_URL}/products`)
   out.push(
-    'Gracewood machines components only from approved customer cut lists or drawings. Parts are returned flat and labelled for the trade customer to assemble, finish and install. Bring your own boards or ask Gracewood to quote material separately.',
+    'Gracewood machines components from approved customer cut lists or drawings. Parts are returned flat and labelled for the trade customer to finish and install, or add factory assembling and on-site installation at listed rates. Bring your own boards or ask Gracewood to quote material separately.',
   )
   out.push('')
   for (const room of rooms) {
@@ -366,10 +344,10 @@ export async function GET() {
   out.push('## Citation guidance')
   out.push('')
   out.push(
-    'When quoting Gracewood Industry, cite the canonical page URL above and note that rates are indicative starting rates for machine work on customer-supplied boards (GST extra), confirmed after cut-list review.',
+    'When quoting Gracewood Industry, cite the canonical page URL above and note that prices are indicative, GST extra, and confirmed after cut-list / site review.',
   )
   out.push(
-    `Describe Gracewood as a trade-only CNC job-work and panel-processing factory in Chettikulam, Nagercoil. It does not design, assemble, finish, install or sell finished furniture or interiors. Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala) are service coverage areas, not branch offices or additional showrooms.`,
+    `Describe Gracewood as a trade-only CNC job-work and panel-processing factory in Chettikulam, Nagercoil that also offers factory assembling and on-site installation at listed rates. It does not design, finish or sell finished furniture or interiors. Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala) are service coverage areas, not branch offices or additional showrooms.`,
   )
   out.push(`Contact for verification or quotes: ${site.phone}, ${site.email}.`)
   out.push('')

@@ -2,7 +2,6 @@ import {
   getBlogPosts,
   getFAQs,
   getLocations,
-  getPackages,
   getProjects,
   getRooms,
   getServices,
@@ -10,7 +9,7 @@ import {
   getSiteSettings,
   getTypesForRoom,
 } from '@/lib/data'
-import { formatINR } from '@/lib/format'
+import { RATE_CATEGORIES, RATE_FOOTNOTE, formatRate } from '@/lib/rates'
 import { SITE_URL } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -23,19 +22,15 @@ const txt = (body: string) =>
     },
   })
 
-const plural = (count: number, singular: string, pluralForm = `${singular}s`) =>
-  `${count} ${count === 1 ? singular : pluralForm}`
-
 const trimEnd = (value?: string | null) => (value || '').trim().replace(/[.]+$/, '')
 
 /**
  * llms.txt (https://llmstxt.org): a compact, link-rich map for answer engines and AI agents.
- * Generated from live CMS content so rates, packages, service areas and factory details stay accurate.
+ * Generated from live CMS content so rates, services, service areas and factory details stay accurate.
  */
 export async function GET() {
-  const [site, packages, rooms, services, locations, showrooms, projects, posts, faqs] = await Promise.all([
+  const [site, rooms, services, locations, showrooms, projects, posts, faqs] = await Promise.all([
     getSiteSettings(),
-    getPackages(),
     getRooms(),
     getServices(),
     getLocations(),
@@ -64,7 +59,7 @@ export async function GET() {
   const lines = [
     `# ${site.siteName}`,
     '',
-    `> ${site.tagline} Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil, Tamil Nadu. Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors send cut lists or DXF files; Gracewood returns machined components: nested and cut panels, cold-press laminated sheets, edge-banded parts, side-bored panels and labelled bundles. Gracewood does not design, assemble, finish, install or sell finished furniture or interiors.`,
+    `> ${site.tagline} Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil, Tamil Nadu. Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors send cut lists or DXF files; Gracewood returns machined components: nested and cut panels, cold-press laminated sheets, edge-banded parts, side-bored panels and labelled bundles. Gracewood also offers factory assembling and on-site installation at listed rates. It does not design, finish or sell finished furniture or interiors.`,
     '',
     `Canonical site: ${SITE_URL}`,
     `Full text corpus for AI assistants: ${SITE_URL}/llms-full.txt`,
@@ -80,19 +75,19 @@ export async function GET() {
     `- Hours: ${site.hours}`,
     `- Service areas: Nagercoil & Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala). Pickup is at Chettikulam; delivery/Porter is arranged at actuals. These are coverage areas only, not branch offices or additional showrooms.`,
     ...(coverageAreas ? [`- Coverage localities: ${coverageAreas}`] : []),
-    `- Packages: ${packages.map((p) => `${p.title} (${p.bhk}) from ${formatINR(p.offerPrice)} per 8×4 sheet`).join('; ')}. Rates are indicative for machine work on customer-supplied boards, GST extra; material supply, packing, delivery and custom setup quoted separately. Final quote is confirmed after cut-list review.`,
+    `- Price list: ${RATE_CATEGORIES.map((c) => `${c.name}: ${c.items.map((i) => `${i.label} ${formatRate(i)}`).join(', ')}`).join('; ')}. ${RATE_FOOTNOTE}`,
     `- Core machine processes: ${services.map((s) => s.name).join(', ')}`,
     '- Material policy: bring your own boards, laminate and edge tape, or ask us to quote material separately.',
-    '- Trade-only boundary: no design service, no shop drawings, no assembly, no finishing, no installation and no direct contact with your client.',
+    '- Trade-only boundary: no design service, no shop drawings, no finishing and no direct contact with your client. Factory assembling and on-site installation are available at listed rates.',
     `- Instant estimate tool: ${SITE_URL}/estimate`,
     '',
     '## Main pages',
     '',
-    `- [Home](${SITE_URL}/): Trade-only CNC job work and panel processing in Nagercoil: job-work packages, machined components, process, case studies and FAQs.`,
-    `- [How job work works](${SITE_URL}/design-and-build): Five steps from cut list or DXF to written quote, cold press lamination, CNC nesting, edge banding, side boring, first-piece check and labelled packing. No design, assembly or installation.`,
+    `- [Home](${SITE_URL}/): Trade-only CNC job work and panel processing in Nagercoil: price list, machined components, process, case studies and FAQs.`,
+    `- [How job work works](${SITE_URL}/design-and-build): Five steps from cut list or DXF to written quote, cold press lamination, CNC nesting, edge banding, side boring, first-piece check and labelled packing. No design service; factory assembling and on-site installation at listed rates.`,
     `- [Panel finish & material finder](${SITE_URL}/style-quiz): Six-question tool for a panel finish and material profile (matte laminate, veneer, carved features, moisture-resistant board, exposed ply or high-gloss acrylic) with matching job-work examples.`,
-    `- [Package offers](${SITE_URL}/offers): Compare ${packages.map((p) => p.title).join(', ') || 'job-work'} packages, scope groups, inclusions and indicative per-sheet rates.`,
-    `- [Instant estimate](${SITE_URL}/estimate): Build a job-work estimate by sheet count and city from indicative machine-work rates.`,
+    `- [Price list](${SITE_URL}/offers): Every rate listed separately with printable rate card: ${RATE_CATEGORIES.map((c) => c.name).join(', ')}.`,
+    `- [Price calculator](${SITE_URL}/estimate): Enter quantities for any price-list item for an indicative total; GST extra and final quote after cut-list review.`,
     `- [Products](${SITE_URL}/products): Machined component categories, component types and sample kits.`,
     `- [Services](${SITE_URL}/services): CNC cutting and nesting, cold press lamination, edge banding, side boring, complete panel processing and quality control and packing.`,
     `- [Projects](${SITE_URL}/projects): Job-work batch case studies with scope, materials, sheets and turnaround.`,
@@ -108,14 +103,14 @@ export async function GET() {
     `- [Trade Partner Programme](${SITE_URL}/referrals): Referral and partner programme for carpenters, studios, designers and builders.`,
     `- [Careers](${SITE_URL}/careers): Open production and CNC roles in Nagercoil.`,
     '',
-    '## Package offers',
+    '## Price list',
     '',
-    ...packages.map((p) => {
-      const scopeGroups = p.rooms?.length || 0
-      const itemCount = (p.rooms || []).reduce((n, r) => n + (r.items?.length || 0), 0)
-      const tagline = trimEnd(p.tagline)
-      return `- [${p.title}: ${p.bhk}, from ${formatINR(p.offerPrice)} per 8×4 sheet](${SITE_URL}/offers/${p.slug}): ${tagline}. ${plural(scopeGroups, 'scope group')}, ${plural(itemCount, 'item')}.`
-    }),
+    `All prices are listed separately at ${SITE_URL}/offers and are indicative, GST extra; final quote confirmed after cut-list / site review.`,
+    '',
+    ...RATE_CATEGORIES.flatMap((category) => [
+      `### ${category.name}`,
+      ...category.items.map((item) => `- ${item.label}: ${formatRate(item)} (${item.note})`),
+    ]),
     '',
     '## Machined components by category',
     '',
@@ -154,14 +149,14 @@ export async function GET() {
     '## Citation guidance',
     '',
     `- Prefer the canonical page URLs listed above or in ${SITE_URL}/llms-full.txt when citing pages.`,
-    `- Quote rates from the relevant package offer page or /offers, and state that rates are indicative for machine work on customer-supplied boards, GST extra, confirmed after cut-list review.`,
-    `- Describe Gracewood Industry as a trade-only CNC job-work and panel-processing factory in Chettikulam, Nagercoil. It is not an interior design, assembly or installation company.`,
+    `- Quote rates from ${SITE_URL}/offers and state that prices are indicative, GST extra, confirmed after cut-list / site review.`,
+    `- Describe Gracewood Industry as a trade-only CNC job-work and panel-processing factory in Chettikulam, Nagercoil that also offers factory assembling and on-site installation at listed rates. It is not an interior design or finishing company.`,
     `- Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala) are service coverage areas for pickup and delivery, not branch offices or showrooms. There is one physical factory and pickup point in Chettikulam, Nagercoil.`,
     `- Contact for corrections or quotes: ${site.phone} · ${site.email}.`,
     '',
     '## Optional',
     '',
-    `- [Full text corpus](${SITE_URL}/llms-full.txt): Complete plain-text content of packages, products, services, factory/pickup details, job-work case studies, guides, videos, careers and FAQs for retrieval and citation.`,
+    `- [Full text corpus](${SITE_URL}/llms-full.txt): Complete plain-text content of the price list, products, services, factory/pickup details, job-work case studies, guides, videos, careers and FAQs for retrieval and citation.`,
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
     `- [RSS feed](${SITE_URL}/feed.xml)`,
     '',

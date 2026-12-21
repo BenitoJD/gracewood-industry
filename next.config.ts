@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
       { pathname: '/logo/**' },
       // Factory & machine photography in /public/cnc
       { pathname: '/cnc/**' },
+      // Rate-card photography and price-list artwork in /public/rates
+      { pathname: '/rates/**' },
     ],
     remotePatterns: [
       // YouTube thumbnails for the video gallery
@@ -60,6 +62,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/cnc/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+      {
+        source: '/rates/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
       },
       {

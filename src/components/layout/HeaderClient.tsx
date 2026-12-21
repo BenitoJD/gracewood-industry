@@ -8,7 +8,6 @@ import { cn } from '@/lib/format'
 import { Logo } from './Logo'
 
 export type HeaderRoom = { name: string; slug: string; tagline?: string | null }
-export type HeaderPackage = { title: string; slug: string; bhk: string; offerPrice: number }
 export type HeaderProps = {
   siteName: string
   phone: string
@@ -20,7 +19,6 @@ export type HeaderProps = {
   tickerCities: string[]
   mapsUrl: string
   rooms: HeaderRoom[]
-  packages: HeaderPackage[]
 }
 
 const WHAT_WE_DO_LINKS = [
@@ -708,7 +706,7 @@ export function HeaderClient(props: HeaderProps) {
                 aria-current={isActive('/offers') ? 'page' : undefined}
                 className={cn(triggerWrapCls, triggerItemCls, navText)}
               >
-                Packages
+                Price List
                 <span className="dl-nav-underline" data-active={isActive('/offers') ? 'true' : 'false'} aria-hidden="true" />
               </Link>
 
@@ -851,7 +849,7 @@ export function HeaderClient(props: HeaderProps) {
                 links={orderedRooms.map((r) => ({ label: r.name, href: `/products/${r.slug}` }))}
               />
               <MobileLink href="/offers" onNavigate={closeDrawer}>
-                Packages
+                Price List
               </MobileLink>
               <MobileLink href="/gallery" onNavigate={closeDrawer}>
                 Gallery

@@ -6,7 +6,7 @@ import { BlogSidebar } from '@/components/blog/BlogSidebar'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
-import { getBlogCategories, getBlogPosts, getGalleryAlbums, getPackages, one } from '@/lib/data'
+import { getBlogCategories, getBlogPosts, getGalleryAlbums, one } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 import type { Media } from '@/lib/types'
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogCategoryPage({ params }: Props) {
   const { slug } = await params
-  const [categories, packages, albums] = await Promise.all([getBlogCategories(), getPackages(), getGalleryAlbums()])
+  const [categories, albums] = await Promise.all([getBlogCategories(), getGalleryAlbums()])
   const cat = categories.find((c) => c.slug === slug)
   if (!cat) notFound()
   const [posts, allPosts] = await Promise.all([
@@ -89,10 +89,10 @@ export default async function BlogCategoryPage({ params }: Props) {
                   </>
                 }
               />
-              {packages[0] ? <BlogOfferCta pkg={packages[0]} /> : null}
+              <BlogOfferCta />
             </div>
             <aside className="hidden min-[992px]:block min-[992px]:self-start">
-              <BlogSidebar categories={categories} posts={allPosts.docs} pkg={packages[0] ?? null} activeCategory={cat.slug} variant="archive" />
+              <BlogSidebar categories={categories} posts={allPosts.docs} activeCategory={cat.slug} variant="archive" />
             </aside>
           </div>
         </Container>

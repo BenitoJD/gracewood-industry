@@ -578,7 +578,7 @@ export interface Project {
   createdAt: string;
 }
 /**
- * Job-work packages (e.g. Cut & Nest, Complete Panel Kit, Production Partner). Powers the offers pages and the estimator.
+ * Legacy package records. Public pricing now uses the itemised price list on /offers and /estimate.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "packages".
@@ -1054,7 +1054,7 @@ export interface Service {
   description?: string | null;
   heroImage?: (number | null) | Media;
   /**
-   * What we machine and return to the customer: bullet list. No design, assembly or installation claims.
+   * What we machine and return to the customer: bullet list. No design or finishing claims; factory assembling and on-site installation are allowed at listed rates.
    */
   features?: string[] | null;
   sortOrder?: number | null;
@@ -2425,7 +2425,7 @@ export interface HomePage {
                   image?: (number | null) | Media;
                   title: string;
                   /**
-                   * Leave blank to hide the yellow call-to-action button. Use {lowestPrice} to insert the current lowest package price.
+                   * Leave blank to hide the yellow call-to-action button. Use {lowestPrice} to insert the current lowest published rate.
                    */
                   badge?: string | null;
                   note?: string | null;

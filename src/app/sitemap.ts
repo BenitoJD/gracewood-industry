@@ -5,7 +5,6 @@ import {
   getBlogCategories,
   getBlogPosts,
   getJobs,
-  getPackages,
   getProjects,
   getRooms,
   getServices,
@@ -34,8 +33,7 @@ function latest(...values: DateInput[]): Date | undefined {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [packages, rooms, allCats, products, services, projects, posts, categories, showrooms, jobs, testimonials] = await Promise.all([
-    getPackages(),
+  const [rooms, allCats, products, services, projects, posts, categories, showrooms, jobs, testimonials] = await Promise.all([
     getRooms(),
     getAllCategories(),
     getAllProducts(),
@@ -64,7 +62,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push(entry)
   }
 
-  const packagesUpdated = latest(...packages.map((p) => p.updatedAt))
   const productsUpdated = latest(
     ...rooms.map((room) => room.updatedAt),
     ...allCats.map((category) => category.updatedAt),
@@ -77,7 +74,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const testimonialsUpdated = latest(...testimonials.map((testimonial) => testimonial.updatedAt))
   const jobsUpdated = latest(...jobs.map((job) => job.updatedAt || job.postedAt))
   const siteUpdated = latest(
-    packagesUpdated,
     productsUpdated,
     postsUpdated,
     projectsUpdated,
@@ -89,8 +85,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Static pages. Hubs inherit the latest CMS update where a relevant collection exists.
   add('/', { lastmod: siteUpdated, priority: 1.0, changeFrequency: 'daily' })
-  add('/offers', { lastmod: packagesUpdated, priority: 0.9 })
-  add('/estimate', { lastmod: packagesUpdated, priority: 0.9 })
+  add('/offers', { lastmod: siteUpdated, priority: 0.9 })
+  add('/estimate', { lastmod: siteUpdated, priority: 0.9 })
   add('/products', { lastmod: productsUpdated, priority: 0.8 })
   add('/projects', { lastmod: projectsUpdated, priority: 0.7 })
   add('/gallery', { priority: 0.6 })
@@ -109,7 +105,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add('/referrals', { priority: 0.4 })
 
   // Catalog
-  packages.forEach((p) => add(`/offers/${p.slug}`, { lastmod: p.updatedAt, priority: 0.9 }))
   services.forEach((s) => add(`/services/${s.slug}`, { lastmod: s.updatedAt, priority: 0.6 }))
 
   // Products

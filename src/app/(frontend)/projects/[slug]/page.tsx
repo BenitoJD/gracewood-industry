@@ -204,10 +204,10 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {project.handoverDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch completed</dt><dd className="text-right font-medium text-ink">{formatDate(project.handoverDate)}</dd></div> : null}
                 {pkg ? (
                   <div className="flex justify-between gap-3">
-                    <dt className="text-muted">Package</dt>
+                    <dt className="text-muted">Price list</dt>
                     <dd className="text-right font-medium text-evergreen">
-                      <Link href={`/offers/${pkg.slug}`} className="text-[#1f3d30] transition-colors hover:text-[#d9a441]">
-                        {pkg.title}
+                      <Link href="/offers" className="text-[#1f3d30] transition-colors hover:text-[#d9a441]">
+                        View price list
                       </Link>
                     </dd>
                   </div>

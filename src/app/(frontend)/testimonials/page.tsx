@@ -5,7 +5,7 @@ import { sourceLabelFor, type TestimonialView } from '@/components/testimonials/
 import { TestimonialsListing } from '@/components/testimonials/TestimonialsListing'
 import { VideoTestimonials, type VideoShowcaseItem } from '@/components/testimonials/VideoTestimonials'
 import { Container, LineHeading } from '@/components/ui/Section'
-import { getPackages, getSiteSettings, getTestimonials, getVideos, one } from '@/lib/data'
+import { getGalleryAlbums, getSiteSettings, getTestimonials, getVideos, one } from '@/lib/data'
 import { normalizeMediaUrl, waLink } from '@/lib/format'
 import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
 import { youtubeId, youtubeThumb } from '@/lib/video'
@@ -20,10 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TestimonialsPage() {
-  const [testimonials, videos, packages, site] = await Promise.all([
+  const [testimonials, videos, albums, site] = await Promise.all([
     getTestimonials(),
     getVideos(),
-    getPackages(),
+    getGalleryAlbums(),
     getSiteSettings(),
   ])
 
@@ -70,8 +70,8 @@ export default async function TestimonialsPage() {
     })
   }
 
-  const bannerPkg = packages.find((p) => p.slug === 'complete-panel-kit') ?? packages[0]
-  const banner = one(bannerPkg?.heroImage)
+  const factoryAlbum = albums.find((a) => a.albumType === 'factory') ?? albums[0]
+  const banner = site.heroImage || one(factoryAlbum?.cover) || one(factoryAlbum?.images?.[0]?.image)
 
   return (
     <>

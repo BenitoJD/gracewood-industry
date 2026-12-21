@@ -1,82 +1,11 @@
-import { ArrowUpRight, Check, MapPin, Quote, ShieldCheck, Star } from 'lucide-react'
+import { ArrowUpRight, MapPin, Quote, ShieldCheck, Star } from 'lucide-react'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/Badge'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { one, many } from '@/lib/data'
 import { cn, formatDate, formatINR, initials } from '@/lib/format'
 import { BUDGET_LABELS, PROPERTY_LABELS } from '@/lib/labels'
-import type { Location, PackageDoc, Post, Product, ProductCategory, Project, Service, Testimonial } from '@/lib/types'
-
-/* ------------------------------ Package ------------------------------ */
-
-export function PackageCard({ pkg, featured = false }: { pkg: PackageDoc; featured?: boolean }) {
-  const itemCount = (pkg.rooms || []).reduce((sum, r) => sum + (r.items?.length || 0), 0)
-  return (
-    <article
-      className={cn(
-        'group relative flex h-full flex-col bg-white shadow-[0_3px_25px_rgba(0,0,0,0.1)] transition-shadow duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.16)]',
-        featured && 'ring-1 ring-brass/50',
-      )}
-    >
-      <Link href={`/offers/${pkg.slug}`} className="pack-shine relative block aspect-[536/358] overflow-hidden bg-[#2a1e16]" aria-label={`View ${pkg.title} package`}>
-        <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
-          <SmartImage
-            media={pkg.heroImage}
-            label={pkg.title}
-            seed={pkg.slug}
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          />
-        </span>
-        <span className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" aria-hidden="true" />
-        <span className="absolute left-4 top-4 z-10 flex flex-wrap gap-2">
-          {pkg.badge ? <Badge tone="evergreen">{pkg.badge}</Badge> : null}
-        </span>
-        <span className="absolute inset-x-0 bottom-0 z-10 mx-auto flex min-h-[84px] w-fit min-w-[210px] max-w-[84%] flex-col items-center justify-center bg-white/70 px-5 py-2.5 text-center uppercase text-black">
-          {pkg.eyebrow ? <span className="text-[13px] font-light leading-snug sm:text-[15px]">{pkg.eyebrow}</span> : null}
-          <h3 className="mt-0.5 text-[23px] font-medium leading-tight tracking-[0.01em] text-black sm:text-[27px]">{pkg.title}</h3>
-        </span>
-      </Link>
-      <div className="flex flex-1 flex-col px-5 pb-6 pt-5 text-center">
-        <div className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1">
-          <span className="text-[13px] uppercase tracking-[0.04em] text-[#4a4038]">From</span>
-          <span className="text-[22px] font-semibold text-[#1f3d30]">{formatINR(pkg.offerPrice)}</span>
-          <span className="text-[13px] text-[#4a4038]">/sheet*</span>
-        </div>
-        <p className="mt-2 text-[13.5px] leading-relaxed text-[#4a4038]">{pkg.tagline}</p>
-        <p className="mt-1 text-[12px] text-[#6e665c]">
-          {pkg.bhk}
-          {pkg.people ? ` · ${pkg.people}` : ''} · {itemCount} items across {pkg.rooms?.length || 0} scope groups
-        </p>
-
-        {pkg.highlights?.length ? (
-          <ul className="mx-auto mt-4 space-y-1.5 text-left text-[13px] text-[#4a4038]">
-            {pkg.highlights.slice(0, 3).map((h) => (
-              <li key={h} className="flex items-start gap-2">
-                <Check className="mt-0.5 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
-                <span>{h}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        <div className="mt-auto flex flex-wrap items-center justify-center gap-3 pt-6">
-          <Link
-            href={`/offers/${pkg.slug}`}
-            className="inline-flex min-h-10 items-center justify-center border border-[#1f3d30] px-5 py-2 text-[13px] font-medium text-[#1f3d30] transition-colors duration-300 hover:bg-[#1f3d30] hover:text-white"
-          >
-            View details
-          </Link>
-          <Link
-            href={`/contact?package=${pkg.slug}#enquiry`}
-            className="btn-sweep inline-flex min-h-10 items-center justify-center bg-[#1f3d30] px-5 py-2 text-[13px] font-medium text-white [--sweep-color:#3b6350]"
-          >
-            Get quote
-          </Link>
-        </div>
-      </div>
-    </article>
-  )
-}
+import type { Location, Post, Product, ProductCategory, Project, Service, Testimonial } from '@/lib/types'
 
 /* ------------------------------- Room -------------------------------- */
 

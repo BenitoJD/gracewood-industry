@@ -799,31 +799,31 @@ export const SERVICES = [
   {
     name: 'CNC Cutting & Nesting',
     slug: 'cnc-cutting',
-    tagline: 'CNC nesting and panel cutting from your approved cut list or DXF, with part labels, from ₹450 per 8×4 sheet for customer-supplied boards.',
+    tagline: 'CNC nesting and panel cutting from your approved cut list or DXF: Cutting Charge ₹350 and Acrylic Cutting Charge ₹450, GST extra.',
     icon: 'cnc',
     sortOrder: 1,
     description:
-      'Send your cut list, drawing or DXF/DWG file and we run it through nesting software and our CNC router. Panels are cut to your sizes and labelled to match the cut list, ready for your own assembly line. Machine work only: bring your own boards or ask us to quote material separately.',
+      'Send your cut list, drawing or DXF/DWG file and we run it through nesting software and our CNC router. Panels are cut to your sizes and labelled to match the cut list, ready for your own assembly line or factory assembling. Bring your own boards or ask us to quote material separately.',
     features: [
       'CNC positioning accuracy of 0.1 mm on programmed cuts',
       'Nesting layout planned to make the most of each 8×4 sheet',
       'Part labels matched to your cut list',
       'DXF, DWG, PDF and Excel cut lists accepted',
       'Customer-supplied boards or material quoted separately',
-      'Indicative rate from ₹450 per 8×4 sheet, GST extra',
+      'Cutting Charge ₹350 and Acrylic Cutting Charge ₹450, GST extra',
     ],
   },
   {
     name: 'Cold Press Lamination',
     slug: 'cold-press-lamination',
-    tagline: 'Cold press lamination of your panels with standard laminate and PVA adhesive, from ₹350 per sheet per face.',
+    tagline: 'Cold press lamination in four finishes: Single Side Laminate ₹170, Double Side Laminate ₹340, Acrylic – Single Side Laminated ₹500 and Multiwood – Laminated ₹700.',
     icon: 'panel',
     sortOrder: 2,
     description:
       'We bond laminate to your boards on a cold press with PVA adhesive and even pressure, then return flat pressed panels ready for cutting or edge banding. Standard laminate and glue are included; customer-supplied laminate is accepted after inspection. Bring your own boards or ask us to quote material separately.',
     features: [
-      'Single-face lamination from ₹350 per sheet per face, glue included',
-      'Second-face balancing lamination available per sheet',
+      'Single Side Laminate ₹170 · Double Side Laminate ₹340',
+      'Acrylic – Single Side Laminated ₹500 · Multiwood – Laminated ₹700',
       'PVA adhesive and even cold press pressure',
       'Customer-supplied laminate accepted after inspection',
       'Pressed panels ready for nesting and edge banding',
@@ -833,15 +833,15 @@ export const SERVICES = [
   {
     name: 'Edge Banding',
     slug: 'edge-banding',
-    tagline: 'PVC edge banding with EVA glue from ₹35 per running metre in 0.8 mm and 1 mm tapes; 2 mm, ABS and PUR on enquiry.',
+    tagline: 'Edgeband lipping with EVA glue: 0.8MM Edgeband Lipping ₹8/R.ft and 2MM Edgeband Lipping ₹9/R.ft.',
     icon: 'furniture',
     sortOrder: 3,
     description:
-      'We band the edges of your machined panels with standard PVC tape and EVA glue, trimming each edge cleanly. Choose 0.8 mm or 1 mm tape for standard work, or ask us to quote 2 mm PVC, ABS or PUR tape. Remember that banding adds 0.8–2 mm per edge, so confirm cut versus finished size before cutting.',
+      'We band the edges of your machined panels with PVC tape and EVA glue, trimming each edge cleanly. Edgeband lipping is listed separately for 0.8 mm and 2 mm tapes. Remember that banding adds 0.8–2 mm per edge, so confirm cut versus finished size before cutting.',
     features: [
-      'Indicative rate from ₹35 per running metre, GST extra',
-      'Standard 0.8 mm and 1 mm PVC tape with EVA glue',
-      '2 mm PVC, ABS and PUR quoted on enquiry',
+      '0.8MM Edgeband Lipping ₹8/R.ft, GST extra',
+      '2MM Edgeband Lipping ₹9/R.ft, GST extra',
+      'PVC tape with EVA glue',
       'Edges trimmed flush after banding',
       'Banding adds 0.8–2 mm per edge; confirm cut versus finished size',
       'Customer-supplied edge tape accepted on request',
@@ -850,35 +850,35 @@ export const SERVICES = [
   {
     name: 'Side Boring',
     slug: 'side-boring',
-    tagline: 'Side boring to standard 32 mm shelf-pin rows and hinge patterns: ₹100 per panel, or the per-sheet equivalent in packages.',
+    tagline: 'Drilling and boring for panels: Holes ₹25 and Connector Drill Charge ₹25.',
     icon: 'kitchen',
     sortOrder: 4,
     description:
-      'We drill shelf-pin rows, hinge cups and hardware holes on our side boring machine using the pattern in your drawing or standard 32 mm system. Standard shelf-pin rows and hinge patterns are quoted from ₹100 per panel; custom hardware templates are quoted separately. Send your hardware drawing or template with the cut list so the boring matches the fittings you plan to use.',
+      'We drill shelf-pin rows, hinge cups and hardware holes on our side boring machine using the pattern in your drawing or standard 32 mm system. Drilling is charged as Holes ₹25 and Connector Drill Charge ₹25; send your hardware drawing or template with the cut list so the boring matches the fittings you plan to use.',
     features: [
       'Standard 32 mm shelf-pin rows and hinge patterns',
-      'Indicative rate from ₹100 per panel',
-      'Per sheet equivalent from ₹100 in the Complete Panel Kit',
-      'Custom hardware templates quoted separately',
+      'Holes ₹25, Connector Drill Charge ₹25',
+      'Custom hardware templates quoted on request',
       'Boring checked against your drawing or template',
       'Carcass sides, shelves and shutters bored in the same batch',
+      'Factory assembling available after drilling at ₹150/Sq.ft',
     ],
   },
   {
     name: 'Complete Panel Processing',
     slug: 'panel-processing',
-    tagline: 'Press, nesting, edge banding, side boring and part labelling handled as one batch from ₹1,250 per 8×4 sheet for 10+ sheets.',
+    tagline: 'Laminate finishes, cutting, edgeband lipping, drilling and assembly handled in one batch, priced item by item from our price list.',
     icon: 'panel',
     sortOrder: 5,
     description:
-      'One batch, one sequence: we cold press your laminate, nest and cut the panels, band the edges, bore the sides and label every part against your approved cut list. This is the Complete Panel Kit for kitchen and wardrobe studios that want machined components ready for their own assembly line. Bring your own boards, laminate and edge tape, or ask us to quote material separately.',
+      'One batch, one sequence: we cold press your laminate, nest and cut the panels, band the edges, bore the sides and label every part against your approved cut list. Bring your own boards, laminate and edge tape, or ask us to quote material separately. Factory assembling and on-site installation are available at listed rates.',
     features: [
-      'Cold press lamination, CNC nesting, edge banding and side boring',
-      'Indicative rate from ₹1,250 per 8×4 sheet for 10+ sheets',
+      'Cold press lamination, CNC cutting, edgeband lipping and drilling',
+      'Every rate listed separately on our price list',
       'Part labels matched to your cut list',
       'First-piece check before the rest of the batch',
       'Labelled packs for pickup at Nagercoil or delivery at actuals',
-      'Customer-supplied or Gracewood-supplied material, priced separately',
+      'Factory Assembling ₹150/Sq.ft and On-Site Installation ₹450/Sq.ft',
     ],
   },
   {
@@ -888,7 +888,7 @@ export const SERVICES = [
     icon: 'quality',
     sortOrder: 6,
     description:
-      'Every batch gets a first-article check against your approved cut list before full production, followed by dimension, edge and boring checks before packing. Parts are labelled to match your cut list and packed in labelled bundles so your team can sort them easily. No design, assembly or installation is included; we hand over machined components.',
+      'Every batch gets a first-article check against your approved cut list before full production, followed by dimension, edge and boring checks before packing. Parts are labelled to match your cut list and packed in labelled bundles so your team can sort them easily. Design and finishing are not included; factory assembling and on-site installation are available at listed rates.',
     features: [
       'First-piece check before the full batch runs',
       'Dimensions checked against the approved cut list',
@@ -1330,7 +1330,7 @@ export const TESTIMONIALS = [
     homeType: 'Furniture maker · Storage unit batches',
     rating: 5,
     quote:
-      'Our storage unit orders come in batches of 15 to 20 sheets and we needed a processing partner that would not chase our customers. Gracewood was clear from the start that they do machining only, with no design, assembly or installation included, and that suits us. They quote material on a separate line when asked, review the cut list, then pack every shelf and side in labelled bundles. Three repeat batches have all arrived within the promised window.',
+      'Our storage unit orders come in batches of 15 to 20 sheets and we needed a processing partner that would not chase our customers. Gracewood was clear from the start about what is included and what is quoted separately, and that suits us. They quote material on a separate line when asked, review the cut list, then pack every shelf and side in labelled bundles. Three repeat batches have all arrived within the promised window.',
     source: 'direct',
     verified: false,
     isFeatured: true,
@@ -1473,7 +1473,7 @@ export const TESTIMONIALS = [
     homeType: 'Wardrobe studio · Villa project batches',
     rating: 5,
     quote:
-      'Villa wardrobe projects come to us through architects, and confidentiality is non-negotiable. Gracewood works strictly to our approved cut list, never contacts the client, and leaves design, assembly and installation to us. Their packing is excellent: labelled bundles wrapped for each room, so nothing gets mixed on site. On a 30-sheet batch the nesting was tight and cold press lamination stayed flat on every shutter.',
+      'Villa wardrobe projects come to us through architects, and confidentiality is non-negotiable. Gracewood works strictly to our approved cut list, never contacts the client, and leaves design, finishing and our own site work to us. Their packing is excellent: labelled bundles wrapped for each room, so nothing gets mixed on site. On a 30-sheet batch the nesting was tight and cold press lamination stayed flat on every shutter.',
     source: 'direct',
     verified: false,
     isFeatured: true,
@@ -1538,7 +1538,7 @@ export const TESTIMONIALS = [
     homeType: 'Interior fit-out contractor · Office storage units',
     rating: 5,
     quote:
-      'Office storage units are plain boxes, but finish on exposed edges matters. Gracewood nested the 18 mm sheets efficiently, banded fronts with 2 mm tape, and bored shelves for adjustable pins. I was told clearly that assembly and installation were my scope, and that is how we work anyway. Their quote after cut-list review was accurate, apart from a small rush charge we agreed upfront.',
+      'Office storage units are plain boxes, but finish on exposed edges matters. Gracewood nested the 18 mm sheets efficiently, banded fronts with 2 mm tape, and bored shelves for adjustable pins. I was told clearly what was included and what was quoted separately, and that is how we work anyway. Their quote after cut-list review was accurate, apart from a small rush charge we agreed upfront.',
     source: 'direct',
     verified: false,
     isFeatured: false,
@@ -1580,7 +1580,7 @@ export const FAQS = [
   {
     question: 'What does Gracewood Industry do?',
     answer:
-      'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. We run CNC cutting and nesting, cold press lamination, edge banding and side boring on your boards or on material we quote separately, then check, label and pack the machined components. We do not design, assemble, finish, install or sell finished furniture or interiors: you design it, we machine it.',
+      'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. We run CNC cutting and machining, laminate finishes, edgeband lipping, drilling and assembly on your boards or on material we quote separately, then check, label and pack the machined components. Factory assembling (₹150/Sq.ft) and on-site installation (₹450/Sq.ft) are available at listed rates. We do not design, finish or sell finished furniture or interiors: you design it, we machine it.',
     category: 'general',
     sortOrder: 1,
   },
@@ -1601,7 +1601,7 @@ export const FAQS = [
   {
     question: 'How do your CNC job-work rates work?',
     answer:
-      'Indicative rates are from ₹450 per 8×4 sheet for CNC cutting and nesting (machine work only, customer boards, part labels included), ₹350 per sheet per face for cold press lamination, ₹35 per running metre for edge banding and ₹100 per panel for side boring (per sheet equivalent from ₹100 in packages). The Complete Panel Kit is from ₹1,250 per 8×4 sheet for 10+ sheets and Production Partner is from ₹1,100 per 8×4 sheet for 100+ sheets a month. All rates are indicative, GST extra and confirmed after cut-list review; setup or minimum billing, rush slots and delivery/Porter are quoted as applicable.',
+      'Our itemised price list is: Laminate Finishes — Double Side Laminate ₹340, Single Side Laminate ₹170, Acrylic – Single Side Laminated ₹500, Multiwood – Laminated ₹700; Cutting & Machining — Cutting Charge ₹350, Acrylic Cutting Charge ₹450; Edgeband Lipping — 2MM Edgeband Lipping ₹9/R.ft, 0.8MM Edgeband Lipping ₹8/R.ft; Drilling & Assembly — Holes ₹25, Connector Drill Charge ₹25; Assembly & Installation — Factory Assembling ₹150/Sq.ft, Installation Charge - On Site ₹450/Sq.ft. All prices are indicative, GST extra and confirmed after cut-list / site review; setup or minimum billing, rush slots and delivery/Porter are quoted as applicable.',
     category: 'cost',
     sortOrder: 4,
   },
@@ -1622,21 +1622,21 @@ export const FAQS = [
   {
     question: 'What edge tape thicknesses and glue do you use?',
     answer:
-      'Standard edge banding uses 0.8 mm or 1 mm PVC tape with EVA glue, included from ₹35 per running metre. 2 mm PVC, ABS and PUR tape are quoted on enquiry and priced separately. If you prefer to supply your own edge tape, tell us at quote stage so we can check it suits our edge banding machine.',
+      'Edgeband lipping is listed separately: 0.8MM Edgeband Lipping ₹8/R.ft and 2MM Edgeband Lipping ₹9/R.ft, with PVC tape and EVA glue. If you prefer to supply your own edge tape, tell us at quote stage so we can check it suits our edge banding machine.',
     category: 'products',
     sortOrder: 7,
   },
   {
     question: 'Can you machine boring patterns from hardware drawings?',
     answer:
-      'Yes. Side boring covers standard 32 mm system shelf-pin rows and hinge patterns from ₹100 per panel. For custom hardware, send the hardware drawing, template or hole positions with your cut list; custom templates are quoted separately. Boring is checked against the approved drawing on the first piece before the batch runs.',
+      'Yes. Drilling is charged as Holes ₹25 and Connector Drill Charge ₹25. For custom hardware, send the hardware drawing, template or hole positions with your cut list; custom templates are quoted separately. Boring is checked against the approved drawing on the first piece before the batch runs.',
     category: 'products',
     sortOrder: 8,
   },
   {
     question: 'Do you design, assemble or install furniture?',
     answer:
-      'No. Gracewood Industry is a trade-only CNC job-work shop: we do not offer a design service, shop drawings, assembly, finishing, polishing, installation or site work. We machine and return flat, labelled components to your approved cut list. You keep the design, the client and the assembled and finished job.',
+      'We do not offer a design service, shop drawings, finishing or polishing. Factory assembling (₹150/Sq.ft) and on-site installation (₹450/Sq.ft) are available at our listed rates. We machine and return labelled components to your approved cut list, and you keep the design and the client.',
     category: 'general',
     sortOrder: 9,
   },
@@ -1689,13 +1689,13 @@ export const BLOG_POSTS = [
     excerpt:
       'What CNC job work costs in Nagercoil in 2026: indicative per-sheet, per-metre and per-panel rates for cutting, cold press lamination, edge banding and side boring, plus what is extra.',
     quickAnswer:
-      'In 2026, Gracewood’s indicative trade rates are ₹450 per 8×4 sheet for CNC cutting and nesting, ₹350 per sheet per face for cold press lamination, ₹35 per running metre for edge banding, ₹100 per panel for side boring, ₹1,250 per 8×4 sheet for the Complete Panel Kit (10+ sheets) and ₹1,100 per 8×4 sheet for Production Partner volume (100+ sheets/month). Rates are machine work only, GST extra and confirmed after cut-list review.',
+      'In 2026, Gracewood’s itemised trade prices are: Double Side Laminate ₹340, Single Side Laminate ₹170, Acrylic – Single Side Laminated ₹500, Multiwood – Laminated ₹700; Cutting Charge ₹350, Acrylic Cutting Charge ₹450; 2MM Edgeband Lipping ₹9/R.ft, 0.8MM Edgeband Lipping ₹8/R.ft; Holes ₹25, Connector Drill Charge ₹25; Factory Assembling ₹150/Sq.ft, Installation Charge - On Site ₹450/Sq.ft. Prices are indicative, GST extra and confirmed after cut-list / site review.',
     keyTakeaways: [
-      'CNC cutting and nesting: from ₹450 per 8×4 sheet, machine work only, part labels included',
-      'Cold press lamination: from ₹350 per sheet per face; edge banding: from ₹35 per running metre',
-      'Side boring: from ₹100 per panel; Complete Panel Kit: from ₹1,250 per 8×4 sheet for 10+ sheets',
-      'All rates are indicative, GST extra, and confirmed after we review your cut list',
-      'Customer-supplied boards and material supply are priced separately',
+      'Laminate Finishes: Double Side ₹340, Single Side ₹170, Acrylic Single Side ₹500, Multiwood ₹700',
+      'Cutting & Machining: Cutting Charge ₹350, Acrylic Cutting Charge ₹450',
+      'Edgeband Lipping: 2MM ₹9/R.ft, 0.8MM ₹8/R.ft; Drilling: Holes ₹25, Connector Drill Charge ₹25',
+      'Assembly & Installation: Factory Assembling ₹150/Sq.ft, On-Site Installation ₹450/Sq.ft',
+      'All prices are indicative, GST extra, and confirmed after we review your cut list',
     ],
     faqQuestions: [
       'How do your CNC job-work rates work?',
@@ -1710,22 +1710,21 @@ export const BLOG_POSTS = [
       { p: 'Rates below are starting rates for customer-supplied boards. They are indicative, GST extra, and the final quote is confirmed after we review your cut list and nesting layout.' },
       {
         ul: [
-          'CNC cutting and nesting: from ₹450 per 8×4 sheet, machine work only, with part labels included.',
-          'Cold press lamination: from ₹350 per sheet per face, standard laminate and glue included.',
-          'Edge banding: from ₹35 per running metre, standard 0.8 mm or 1 mm PVC tape and EVA glue included.',
-          'Side boring: from ₹100 per panel for standard 32 mm shelf-pin rows and hinge patterns.',
-          'Complete Panel Kit (press, nest, band, bore and label): from ₹1,250 per 8×4 sheet for 10+ sheets.',
-          'Production Partner (volume, 100+ sheets a month): from ₹1,100 per 8×4 sheet.',
+          'Laminate Finishes: Double Side Laminate ₹340, Single Side Laminate ₹170, Acrylic – Single Side Laminated ₹500, Multiwood – Laminated ₹700.',
+          'Cutting & Machining: Cutting Charge ₹350, Acrylic Cutting Charge ₹450.',
+          'Edgeband Lipping: 2MM ₹9/R.ft, 0.8MM ₹8/R.ft.',
+          'Drilling & Assembly: Holes ₹25, Connector Drill Charge ₹25.',
+          'Assembly & Installation: Factory Assembling ₹150/Sq.ft, Installation Charge - On Site ₹450/Sq.ft.',
         ],
       },
-      { h: 2, text: 'Per sheet, per running metre or per panel?' },
-      { p: 'Each process is priced in the unit that matches the work, so your quote is easy to check against your cut list.' },
+      { h: 2, text: 'How the price list is organised' },
+      { p: 'Every price is listed separately so your quote is easy to check against your cut list.' },
       {
         ul: [
-          'Cutting and nesting is per 8×4 sheet, because the machine time and nesting layout depend on the number of sheets.',
-          'Cold press lamination is per sheet per face. If a panel needs laminate on both sides, the second face is priced as a balancing lamination.',
-          'Edge banding is per running metre of tape applied. As a planning guide, a typical sheet of panels uses roughly 8–9 running metres of edge banding, but the exact quantity comes from your cut list.',
-          'Side boring is per panel, and package rates use a per sheet equivalent so the estimate stays simple.',
+          'Laminate finishes are listed by finish: Double Side, Single Side, Acrylic Single Side and Multiwood.',
+          'Cutting and machining covers the standard Cutting Charge and the Acrylic Cutting Charge.',
+          'Edgeband lipping is per running foot (R.ft) for 2 mm and 0.8 mm tape.',
+          'Drilling is charged as Holes and Connector Drill Charge; factory assembling and on-site installation are per Sq.ft.',
         ],
       },
       { h: 2, text: 'Machine work versus material' },
@@ -1872,7 +1871,7 @@ export const BLOG_POSTS = [
       'Cold press lamination bonds laminate to a board with PVA adhesive under sustained pressure at room temperature. It suits flat panels, shutters and carcass parts that will then be nested, edge banded and bored. Send clean boards, laminate, quantities and whether you want single-face or balancing lamination; we check the pressed panels before the next process.',
     keyTakeaways: [
       'Cold press uses PVA adhesive and sustained pressure at room temperature',
-      'Single-face lamination starts from ₹350 per sheet per face, with standard laminate and glue included',
+      'Laminate finishes: Single Side ₹170, Double Side ₹340, Acrylic – Single Side ₹500, Multiwood – Laminated ₹700',
       'Second-face balancing lamination helps keep single-sided panels flatter',
       'Clean boards, flat laminate and even pressure matter more than rushing the press',
       'We check pressed panels for glue lines, bubbles, scratches and flatness before machining',
@@ -1922,7 +1921,7 @@ export const BLOG_POSTS = [
         ],
       },
       { h: 2, text: 'Rates, QC and handover' },
-      { p: 'Cold press lamination is indicative from ₹350 per sheet per face, with standard laminate and glue included, GST extra. Pressed panels are checked before the next process, labelled to your cut list and packed for pickup at Nagercoil or delivery/Porter at actuals. We do not design, assemble, finish or install; our scope is machining the panels to your approved cut list.' },
+      { p: 'Cold press lamination is priced from our itemised price list: Single Side Laminate ₹170, Double Side Laminate ₹340, Acrylic – Single Side Laminated ₹500 and Multiwood – Laminated ₹700, GST extra. Pressed panels are checked before the next process, labelled to your cut list and packed for pickup at Nagercoil or delivery/Porter at actuals. We do not design, finish or sell finished interiors; factory assembling and on-site installation are available at listed rates.' },
     ]),
   },
   {
@@ -1938,7 +1937,7 @@ export const BLOG_POSTS = [
       'Four core machines: cold press, nesting router, edge bander and side boring machine',
       'First-piece checks happen before the full batch runs',
       'Parts are labelled to match your cut list and packed in labelled bundles',
-      'Pickup at Nagercoil or delivery/Porter at actuals; no design, assembly or installation',
+      'Pickup at Nagercoil or delivery/Porter at actuals; factory assembling and on-site installation at listed rates',
     ],
     faqQuestions: [
       'Do you design, assemble or install furniture?',
@@ -1961,13 +1960,13 @@ export const BLOG_POSTS = [
           'Cold press lamination: presses your laminate onto boards at room temperature with PVA adhesive and even pressure.',
           'CNC nesting and cutting: lays out parts to reduce waste and cuts them with 0.1 mm machine positioning accuracy, adding part labels.',
           'Edge banding: applies 0.8 mm or 1 mm PVC tape with EVA glue, or 2 mm PVC/ABS on enquiry, and trims edges flush.',
-          'Side boring: drills 32 mm system shelf-pin rows and hinge patterns from your drawing, with custom hardware templates quoted separately.',
+          'Side boring: drills 32 mm system shelf-pin rows and hinge patterns from your drawing, with Holes ₹25 and Connector Drill Charge ₹25.',
         ],
       },
       { h: 2, text: '5. QC, part labels and packing' },
       { p: 'Finished parts are checked against the approved cut list for size, edges, boring and count. Every part carries the label from your cut list, and bundles are packed by unit or sequence with counts written on the pack so your team can sort quickly. That labelling is included in our rates, not charged as an extra.' },
       { h: 2, text: '6. Dispatch and handover' },
-      { p: 'Collect your labelled packs at the Nagercoil factory Monday to Saturday, 9 AM to 7 PM, or we can arrange delivery/Porter at actuals. Once handed over, your team assembles, finishes and installs the components. Gracewood does not design, assemble, finish, install or sell finished furniture, and we never contact your client.' },
+      { p: 'Collect your labelled packs at the Nagercoil factory Monday to Saturday, 9 AM to 7 PM, or we can arrange delivery/Porter at actuals. Your team can assemble, finish and install the components, or add factory assembling (₹150/Sq.ft) and on-site installation (₹450/Sq.ft) at our listed rates. Gracewood does not design, finish or sell finished furniture, and we never contact your client.' },
       { h: 2, text: 'Visit the shop' },
       { p: 'You are welcome to visit our factory at 26J, Rajjakamangalam Road, Chettikulam, Nagercoil, Tamil Nadu, to see the machines and first-article check. Call or WhatsApp +91 63740 43346 before you come.' },
     ]),
@@ -2047,7 +2046,7 @@ export const PAGES = [
       'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors send cut lists or DXF/DWG files; we return machined, labelled panels.',
     content: lexicalDoc([
       { p: 'Gracewood Industry began with a practical gap in the trade: carpenters, modular kitchen studios and furniture makers needed reliable machine capacity without buying a cold press, nesting router, edge bander and side boring machine themselves. So we built a job-work shop around those four machines and kept it trade-only.' },
-      { p: 'Today we process panels for trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram. You send the cut list or drawing; we run the machines and hand back flat, labelled components for your own assembly and finishing line.' },
+      { p: 'Today we process panels for trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram. You send the cut list or drawing; we run the machines and hand back flat, labelled components, with factory assembling and on-site installation available at listed rates.' },
       { h: 2, text: 'Our four core machine processes' },
       {
         ul: [
@@ -2060,11 +2059,11 @@ export const PAGES = [
         ],
       },
       { h: 2, text: 'Trade-only, by design' },
-      { p: 'We do not design, prepare shop drawings, assemble, finish or polish, install, or sell finished furniture and interiors. That boundary is deliberate: you keep the client, the design and the finished job, and we stick to machining components to your approved cut list. We never approach your client or take your relationship.' },
+      { p: 'We do not design, prepare shop drawings, finish or polish, or sell finished furniture and interiors. That boundary is deliberate: you keep the client and the design. Factory assembling and on-site installation are available at listed rates, and we never approach your client or take your relationship.' },
       { h: 2, text: 'Customer-supplied or Gracewood-supplied material' },
       { p: 'Bring your own boards, laminate and edge tape for pure job work, or ask us to quote material separately. Customer-supplied material is used at customer risk after our incoming inspection. Both options are set out clearly on your quote, with GST extra and rates confirmed after cut-list review.' },
       { h: 2, text: 'Indicative rates and clear quotes' },
-      { p: 'Our indicative rates start from ₹450 per 8×4 sheet for CNC cutting and nesting, ₹350 per sheet per face for cold press lamination, ₹35 per running metre for edge banding, ₹100 per panel for side boring, ₹1,250 per 8×4 sheet for the Complete Panel Kit and ₹1,100 per 8×4 sheet for Production Partner volume. Every rate is indicative, GST extra and confirmed after cut-list review.' },
+      { p: 'Our price list: Single Side Laminate ₹170, Double Side Laminate ₹340, Acrylic – Single Side Laminated ₹500, Multiwood – Laminated ₹700; Cutting Charge ₹350, Acrylic Cutting Charge ₹450; 2MM Edgeband Lipping ₹9/R.ft, 0.8MM Edgeband Lipping ₹8/R.ft; Holes ₹25, Connector Drill Charge ₹25; Factory Assembling ₹150/Sq.ft, Installation Charge - On Site ₹450/Sq.ft. Every price is indicative, GST extra and confirmed after cut-list / site review.' },
       { h: 2, text: 'Where we work' },
       { p: 'Trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram send work to our factory. Pickup is at Nagercoil, or delivery/Porter can be arranged at actuals. Our hours are Monday to Saturday, 9 AM to 7 PM.' },
       { h: 2, text: 'Visit the factory' },
@@ -2115,9 +2114,9 @@ export const PAGES = [
     heroHeading: 'Job-Work Terms',
     heroSubheading: 'The terms that apply when you send a cut list, drawing or material to Gracewood Industry for CNC job work.',
     content: lexicalDoc([
-      { p: 'By using this website or engaging Gracewood Industry for job work, you agree to the following terms. These terms cover machining services only; we do not design, assemble, finish, install or sell finished furniture or interiors.' },
+      { p: 'By using this website or engaging Gracewood Industry for job work, you agree to the following terms. These terms cover machining, factory assembling and on-site installation services; we do not design, finish or sell finished furniture or interiors.' },
       { h: 2, text: 'Indicative rates and quotes' },
-      { p: 'Rates shown on this website, including package offers and the estimator, are indicative only and do not constitute a binding offer. Final pricing is confirmed in a written quotation after cut-list review, material selection and scope confirmation. GST, material supply, setup or minimum billing, rush slots, packing and delivery/Porter charges are extra unless stated otherwise. Written quotes are valid for the period stated on the quote.' },
+      { p: 'Prices shown on this website, including the price list and calculator, are indicative only and do not constitute a binding offer. Final pricing is confirmed in a written quotation after cut-list / site review, material selection and scope confirmation. GST, material supply, setup or minimum billing, rush slots, packing and delivery/Porter charges are extra unless stated otherwise. Written quotes are valid for the period stated on the quote.' },
       { h: 2, text: 'Cut-list approval and revisions' },
       { p: 'You are responsible for the accuracy of the cut list, drawings and boring notes you supply. We review files and flag missing allowances, but cutting starts only after you approve the cut list and quotation in writing. Revisions must be confirmed in writing before cutting; changes requested after cutting has started may need new material and are charged separately.' },
       { h: 2, text: 'Customer-supplied material' },
@@ -2125,7 +2124,7 @@ export const PAGES = [
       { h: 2, text: 'Tolerances and banding allowances' },
       { p: 'CNC positioning accuracy is 0.1 mm as a machine specification, not a guarantee of finished-part tolerance. Edge banding adds 0.8–2 mm per edge depending on tape, so cut versus finished sizes must be confirmed on the approved cut list. Natural variation in board, laminate and veneer, and minor tooling marks that fall within trade norms, are not treated as defects.' },
       { h: 2, text: 'Rework policy' },
-      { p: 'If a machined part does not match the approved cut list, notify us promptly with the labelled part and photos, before assembling or finishing it. Verified machining errors are re-machined at our cost. We are not liable for defects caused by customer-supplied material, an incorrect approved cut list, storage or handling after pickup/delivery, or later assembly, finishing and installation by others.' },
+      { p: 'If a machined part does not match the approved cut list, notify us promptly with the labelled part and photos, before assembling or finishing it. Verified machining errors are re-machined at our cost. We are not liable for defects caused by customer-supplied material, an incorrect approved cut list, storage or handling after pickup/delivery, or finishing and installation work by others.' },
       { h: 2, text: 'Payment and GST' },
       { p: 'Payment follows the schedule set out in your quotation, and GST is charged as applicable. Production begins after cut-list approval and receipt of any agreed advance. Goods remain the property of Gracewood Industry until fully paid. Production Partner customers may be invoiced monthly as agreed in writing.' },
       { h: 2, text: 'Intellectual property and confidentiality' },
@@ -2133,7 +2132,7 @@ export const PAGES = [
       { h: 2, text: 'Pickup, delivery and risk' },
       { p: 'Finished components are collected at our Nagercoil factory or dispatched through a carrier/Porter arranged at actuals. Risk passes on handover at the factory or to the carrier. Please check labelled pack counts and visible condition at handover and report any transit issue promptly.' },
       { h: 2, text: 'Limits of scope' },
-      { p: 'Our scope is machine work and labelled packing of flat components to your approved cut list. Design, shop drawings, assembly, finishing, polishing, installation and site work are not included.' },
+      { p: 'Our scope covers machining, labelled packing of flat components, factory assembling and on-site installation as confirmed in your written quote. Design, shop drawings, finishing and polishing are not included.' },
       { h: 2, text: 'Contact' },
       { p: 'Questions about these terms? Write to info.gracewoodindustry@gmail.com or call +91 63740 43346.' },
     ]),
@@ -2168,7 +2167,7 @@ export const PAGES = [
       { h: 2, text: 'Working together' },
       {
         ul: [
-          'Regular trade rates and Production Partner volume pricing for 100+ sheets a month.',
+          'Itemised trade rates for laminate finishes, cutting, edgeband lipping, drilling, factory assembling and on-site installation.',
           'Material can be customer-supplied or quoted separately, whichever suits your studio.',
           'Pickup at Nagercoil or delivery/Porter at actuals across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
           'Your cut lists, drawings and client details stay confidential; we never approach your client.',

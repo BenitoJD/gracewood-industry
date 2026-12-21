@@ -38,7 +38,7 @@ export async function Footer() {
     { label: 'Company', href: '/about' },
     { label: 'How Job Work Works', href: '/design-and-build' },
     { label: 'Components', href: '/products' },
-    { label: 'Job-Work Packages', href: '/offers' },
+    { label: 'Price List', href: '/offers' },
     { label: 'Job-Work Case Studies', href: '/projects' },
     { label: 'Machined Components', href: '/gallery' },
     { label: 'Testimonials', href: '/testimonials' },

@@ -60,7 +60,7 @@ test.describe('Public site smoke tests', () => {
     await expect(page.locator('h1').first()).toContainText('You design it. We machine it.')
     for (const heading of [
       /B2B CNC job work & panel processing/i,
-      /Job-work packages/i,
+      /Price list/i,
       /What we machine/i,
       /500\+ jobs machined/i,
       /Inside our nagercoil job-work factory/i,
@@ -68,29 +68,45 @@ test.describe('Public site smoke tests', () => {
     ]) {
       await expect(page.getByRole('heading', { name: heading }).first(), `home heading ${heading}`).toBeVisible()
     }
-    for (const pkg of ['Cut & Nest', 'Complete Panel Kit', 'Production Partner']) {
-      await expect(page.getByText(pkg, { exact: true }).first(), `home package ${pkg}`).toBeVisible()
+    for (const label of [
+      'Double Side Laminate',
+      'Single Side Laminate',
+      'Acrylic – Single Side Laminated',
+      'Multiwood – Laminated',
+      'Cutting Charge',
+      'Acrylic Cutting Charge',
+      '2MM Edgeband Lipping',
+      '0.8MM Edgeband Lipping',
+      'Holes',
+      'Connector Drill Charge',
+      'Factory Assembling',
+      'Installation Charge - On Site',
+    ]) {
+      await expect(page.getByText(label, { exact: true }).first(), `home rate ${label}`).toBeVisible()
     }
   })
 
-  test('offers page lists all three job-work packages with prices and comparison table', async ({ page }) => {
+  test('offers page lists every price separately with the rate-card poster and table', async ({ page }) => {
     await page.goto('/offers', { waitUntil: 'networkidle' })
-    for (const pkg of ['Cut & Nest', 'Complete Panel Kit', 'Production Partner']) {
-      await expect(page.getByRole('heading', { name: new RegExp(pkg.replace('&', '&'), 'i') }).first(), `offers ${pkg}`).toBeVisible()
+    await expect(page.locator('h1')).toContainText('Price List')
+    for (const label of ['Double Side Laminate', 'Single Side Laminate', 'Acrylic Cutting Charge', '2MM Edgeband Lipping', 'Installation Charge - On Site']) {
+      await expect(page.getByText(label, { exact: true }).first(), `offers ${label}`).toBeVisible()
     }
-    await expect(page.locator('main')).toContainText('₹450')
-    await expect(page.locator('main')).toContainText('₹1,250')
-    await expect(page.locator('main')).toContainText('₹1,100')
-    await expect(page.getByRole('heading', { name: 'Compare the job-work packages at a glance' })).toBeVisible()
+    for (const amount of ['₹340', '₹170', '₹500', '₹700', '₹350', '₹450', '₹9', '₹8', '₹25', '₹150']) {
+      await expect(page.locator('main')).toContainText(amount)
+    }
+    await expect(page.getByRole('heading', { name: 'Price list at a glance' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Our full price list on one card' })).toBeVisible()
+    await expect(page.locator('a[href="/rates/gracewood-price-list.png"][download]').first()).toBeVisible()
   })
 
-  test('package detail shows scope inclusions, sticky price card and enquiry form', async ({ page }) => {
+  test('legacy package detail URLs redirect to the price list', async ({ page, request }) => {
+    const res = await request.get('/offers/complete-panel-kit', { maxRedirects: 0 })
+    expect(res.status()).toBe(308)
+    expect(res.headers()['location']).toBe('/offers')
     await page.goto('/offers/complete-panel-kit', { waitUntil: 'networkidle' })
-    await expect(page.locator('h1')).toContainText('Complete Panel Kit')
-    await expect(page.locator('main')).toContainText('₹1,250')
-    await expect(page.getByRole('heading', { name: 'CNC Cutting & Nesting' })).toBeVisible()
-    await expect(page.getByText('Cold press lamination, single face').first()).toBeVisible()
-    await expect(page.locator('#enquiry form')).toBeVisible()
+    await expect(page).toHaveURL(/\/offers$/)
+    await expect(page.locator('h1')).toContainText('Price List')
   })
 
   test('product model page shows description, rate and opens the enquiry modal', async ({ page }) => {
@@ -107,7 +123,7 @@ test.describe('Public site smoke tests', () => {
 
   test('estimate page renders the job-work estimator', async ({ page }) => {
     await page.goto('/estimate', { waitUntil: 'networkidle' })
-    await expect(page.locator('body')).toContainText('Which job-work workflow fits your job?')
+    await expect(page.locator('body')).toContainText('Enter quantities for anything on our price list')
   })
 
   test('GEO endpoints: llms.txt, llms-full.txt and robots.txt expose AI crawler policy', async ({ request }) => {
@@ -117,7 +133,7 @@ test.describe('Public site smoke tests', () => {
 
     const full = await request.get('/llms-full.txt')
     expect(full.ok()).toBeTruthy()
-    expect(await full.text()).toContain('## Package offers')
+    expect(await full.text()).toContain('## Price list')
 
     const robots = await request.get('/robots.txt')
     const robotsTxt = await robots.text()
@@ -145,7 +161,7 @@ test.describe('Public site smoke tests', () => {
   test('D’LIFE-parity pages: search, testimonials detail, how job work works, videos & referrals', async ({ page }) => {
     await page.goto('/search?q=kitchen', { waitUntil: 'networkidle' })
     await expect(page.locator('body')).toContainText('results for')
-    await expect(page.locator('body')).toContainText('Complete Panel Kit')
+    await expect(page.locator('body')).toContainText('Kitchen')
 
     await page.goto('/testimonials/arun-kitchen-studio', { waitUntil: 'networkidle' })
     await expect(page.locator('h1').first()).toContainText('TRADE PARTNER TESTIMONIALS')

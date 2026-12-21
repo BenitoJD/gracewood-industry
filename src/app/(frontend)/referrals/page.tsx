@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { ReferralLanding } from '@/components/referrals/ReferralLanding'
 import { REFERRAL_FAQS } from '@/components/referrals/content'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { getGalleryAlbums, getPackages, getPageBySlug, getSiteSettings, one } from '@/lib/data'
+import { getGalleryAlbums, getPageBySlug, getSiteSettings, one } from '@/lib/data'
 import { breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
 import type { Media } from '@/lib/types'
 
@@ -30,14 +30,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReferralsPage() {
-  const [site, packages, albums] = await Promise.all([getSiteSettings(), getPackages(), getGalleryAlbums()])
+  const [site, albums] = await Promise.all([getSiteSettings(), getGalleryAlbums()])
 
   const interiors = albums
     .filter((a) => a.albumType !== 'factory')
     .flatMap((a) => (a.images || []).map((i) => one(i.image)))
     .filter((m): m is Media => Boolean(m))
 
-  const heroImage = one((packages.find((p) => p.slug === 'complete-panel-kit') ?? packages[0])?.heroImage)
+  const heroImage = site.heroImage ?? one(albums[0]?.cover) ?? interiors[0] ?? null
   const whyImage =
     site.heroImage ??
     interiors.find((m) => m.filename?.includes('recent-work-1')) ??

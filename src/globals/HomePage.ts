@@ -27,7 +27,7 @@ const heroBlock: Block = {
       fields: [
         { name: 'image', type: 'upload', relationTo: 'media', label: 'Background photo (landscape)' },
         text('title', 'Headline', { required: true }),
-        text('badge', 'Button label', { admin: { description: 'Leave blank to hide the yellow call-to-action button. Use {lowestPrice} to insert the current lowest package price.' } }),
+        text('badge', 'Button label', { admin: { description: 'Leave blank to hide the yellow call-to-action button. Use {lowestPrice} to insert the current lowest published rate.' } }),
         text('note', 'Small note under button'),
         text('href', 'Button link', { defaultValue: '/offers' }),
       ],
@@ -46,9 +46,9 @@ const statsBlock: Block = {
 
 const packagesBlock: Block = {
   slug: 'packages',
-  labels: { singular: 'Package offers', plural: 'Package offers' },
+  labels: { singular: 'Price list / rate cards', plural: 'Price lists / rate cards' },
   fields: [
-    text('heading', 'Heading', { defaultValue: 'Job-Work Packages', required: true }),
+    text('heading', 'Heading', { defaultValue: 'Price List', required: true }),
     text('intro', 'Optional intro line (legacy, not shown on the homepage)'),
     { name: 'limit', type: 'number', label: 'Number of packages to show', defaultValue: 3, min: 1, max: 6 },
     text('ctaLabel', 'Button label (legacy, not shown on the homepage)', { defaultValue: '' }),

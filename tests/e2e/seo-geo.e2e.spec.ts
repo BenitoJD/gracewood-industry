@@ -28,7 +28,8 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(locs.every((u) => u.startsWith(SITE))).toBe(true)
     for (const path of [
       '/',
-      '/offers/cut-and-nest',
+      '/offers',
+      '/estimate',
       '/products/kitchen-components/kitchen-shutters',
       '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter',
       '/projects/kitchen-batch-nagercoil',
@@ -59,8 +60,9 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     const llmsText = await llms.text()
     expect(llmsText).toMatch(/^# Gracewood Industry/)
     expect(llmsText).toContain(`Canonical site: ${SITE}`)
-    expect(llmsText).toContain('## Package offers')
-    expect(llmsText).toContain(`${SITE}/offers/complete-panel-kit`)
+    expect(llmsText).toContain('## Price list')
+    expect(llmsText).toContain(`${SITE}/offers`)
+    expect(llmsText).toContain('Double Side Laminate')
     expect(llmsText).toContain(`${SITE}/locations`)
     expect(llmsText).not.toContain('/locations/Nagercoil')
     expect(llmsText).toContain('## Frequently asked questions')
@@ -69,7 +71,8 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     expect(full.status()).toBe(200)
     const fullText = await full.text()
     expect(fullText.length).toBeGreaterThan(8000)
-    expect(fullText).toContain('### Complete Panel Kit (10+ sheets)')
+    expect(fullText).toContain('### Laminate Finishes')
+    expect(fullText).toContain('Double Side Laminate: ₹340')
     expect(fullText).toContain('Quick answer:')
     expect(fullText).toContain('## Job-work case studies')
     expect(fullText).toContain('## Citation guidance')
@@ -94,7 +97,6 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
     const templates: [string, string[]][] = [
       ['/', ['Organization', 'WebSite', 'ItemList']],
       ['/offers', ['BreadcrumbList', 'ItemList', 'FAQPage']],
-      ['/offers/complete-panel-kit', ['Product', 'BreadcrumbList', 'FAQPage']],
       ['/products', ['BreadcrumbList', 'ItemList']],
       ['/products/kitchen-components', ['BreadcrumbList', 'CollectionPage']],
       ['/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', ['Product', 'BreadcrumbList']],
@@ -127,7 +129,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
 
   test('meta tags: canonical, Open Graph, one H1, en-IN and noindex where required', async ({ request }) => {
     test.setTimeout(120000)
-    const pages = ['/', '/offers', '/offers/complete-panel-kit', '/products', '/projects', '/gallery', '/blog', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/showrooms/nagercoil', '/contact', '/faq', '/estimate', '/design-and-build', '/videos', '/referrals', '/careers/cnc-machine-operator']
+    const pages = ['/', '/offers', '/products', '/projects', '/gallery', '/blog', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/showrooms/nagercoil', '/contact', '/faq', '/estimate', '/design-and-build', '/videos', '/referrals', '/careers/cnc-machine-operator']
     for (const path of pages) {
       const html = await (await request.get(path)).text()
       // Next.js normalises the root canonical to the bare origin (no trailing slash)
@@ -139,7 +141,7 @@ test.describe('SEO & GEO endpoints over HTTP', () => {
       expect((html.match(/<h1[\s>]/g) || []).length, `${path} single h1`).toBe(1)
     }
     // pages with hero media must expose an OG image
-    for (const path of ['/offers/complete-panel-kit', '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/showrooms/nagercoil']) {
+    for (const path of ['/offers', '/products/kitchen-components/kitchen-shutters/pressed-kitchen-shutter', '/blog/cnc-job-work-rates-nagercoil-2026', '/locations', '/showrooms/nagercoil']) {
       const html = await (await request.get(path)).text()
       expect(html, `${path} og:image`).toContain('property="og:image"')
     }

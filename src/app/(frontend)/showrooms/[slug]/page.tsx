@@ -126,7 +126,7 @@ export default async function ShowroomPage({ params }: Props) {
           <p className="mx-auto mb-[24px] max-w-[1320px] text-justify font-display text-[15px] leading-[22px] text-[#4a4038] min-[992px]:mb-[32px] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
             This is the Chettikulam floor where your boards are pressed, nested, banded and bored, and the counter where
             you hand over the cut list and collect labelled panels. It is a working CNC unit and pickup point, not a
-            furniture display. We machine components only: no design, assembly, finishing or installation.
+            furniture display. We machine components and offer factory assembling and on-site installation at listed rates; design and finishing are not included.
           </p>
 
           {mediaList.length === 1 ? (

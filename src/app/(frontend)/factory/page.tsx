@@ -59,7 +59,7 @@ const MACHINE_ROWS: {
     points: [
       'PVA cold press lamination for even, warp-free bonding under sustained pressure.',
       'Customer-supplied or Gracewood-supplied laminate; glue included in machine work.',
-      'Indicative rate from ₹350 per sheet per face for standard laminate, GST extra.',
+      'Laminate finishes: Single Side ₹170, Double Side ₹340, Acrylic – Single Side Laminated ₹500, Multiwood – Laminated ₹700, GST extra.',
       'Second-face balancing lamination on request; sheets returned pressed and labelled.',
     ],
     cta: {
@@ -81,7 +81,7 @@ const MACHINE_ROWS: {
       'Cut lists, DXF, DWG or PDF files imported and nested to your approved parts.',
       'CNC positioning accuracy of 0.1 mm on panels cut from 8×4 sheets.',
       'Plywood, MDF, particle board, HDHMR, WPC and laminate-pressed panels.',
-      'Indicative rate from ₹450 per 8×4 sheet for machine work; part labels included.',
+      'Cutting Charge ₹350; Acrylic Cutting Charge ₹450, GST extra.',
     ],
     cta: {
       label: 'Book a Factory Visit',
@@ -100,7 +100,7 @@ const MACHINE_ROWS: {
     reverse: false,
     points: [
       'Standard 0.8/1 mm PVC tape with EVA glue; 2 mm PVC, ABS and PUR tape on enquiry.',
-      'Indicative rate from ₹35 per running metre, GST extra.',
+      'Edgeband lipping: 0.8MM ₹8/R.ft, 2MM ₹9/R.ft, GST extra.',
       'Banding adds 0.8–2 mm per edge; finished size confirmed against your cut list.',
       'Edges returned trimmed, scraped and ready for your assembly team.',
     ],
@@ -122,7 +122,7 @@ const MACHINE_ROWS: {
     points: [
       'Standard 32 mm shelf-pin rows and hinge patterns drilled by machine.',
       'Custom hardware templates, drawer slides and dowel patterns quoted separately.',
-      'Indicative rate from ₹100 per panel, GST extra.',
+      'Drilling: Holes ₹25, Connector Drill Charge ₹25, GST extra.',
       'Holes checked against your approved drilling drawing before packing.',
     ],
     cta: {
@@ -145,7 +145,7 @@ const QUALITY_POINTS = [
 ]
 
 const FACTORY_STORY =
-  'Every Gracewood batch is checked, machined and packed under one roof in Chettikulam, Nagercoil. Our CNC cutting holds 0.1 mm positioning accuracy, our four core machines handle cold press lamination, CNC nesting and cutting, edge banding and side boring, and every batch gets a first-piece check before packing. Trade partners send cut lists, DXF or DWG files, and either bring their own boards, laminate and edge tape or ask us to quote material separately. A typical standard batch takes 3–6 working days after cut-list approval, with trial or first-article runs in 2–3 working days, subject to the production queue. Because nothing is outsourced, we control the nesting, the pressing, the banding, the boring and the labelling from the first cut to the packed bundle. We do not design, assemble or install finished interiors. Visit the floor to see the machines running and review sample components before you commit a batch.'
+  'Every Gracewood batch is checked, machined and packed under one roof in Chettikulam, Nagercoil. Our CNC cutting holds 0.1 mm positioning accuracy, our four core machines handle cold press lamination, CNC nesting and cutting, edge banding and side boring, and every batch gets a first-piece check before packing. Trade partners send cut lists, DXF or DWG files, and either bring their own boards, laminate and edge tape or ask us to quote material separately. A typical standard batch takes 3–6 working days after cut-list approval, with trial or first-article runs in 2–3 working days, subject to the production queue. Because nothing is outsourced, we control the nesting, the pressing, the banding, the boring and the labelling from the first cut to the packed bundle. We do not design or finish interiors; factory assembling (₹150/Sq.ft) and on-site installation (₹450/Sq.ft) are available at our listed rates. Visit the floor to see the machines running and review sample components before you commit a batch.'
 
 export default async function FactoryPage() {
   const [site, services, albums] = await Promise.all([getSiteSettings(), getServices(), getGalleryAlbums()])

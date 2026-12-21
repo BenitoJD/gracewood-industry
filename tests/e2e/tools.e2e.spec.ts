@@ -9,92 +9,34 @@ test.describe('Conversion tools: estimator, finish finder, gallery, filters, sea
     await cleanupE2EData()
   })
 
-  test('estimator: deep link restores state, live customisation updates totals, share link & quote lead work', async ({ page }) => {
-    test.setTimeout(90000)
+  test('price calculator: quantities update the indicative total, WhatsApp text and reset', async ({ page }) => {
     const errors = trackErrors(page)
-    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-
-    // Deep link: Complete Panel Kit × 11–25 sheets (20×) × Tirunelveli (1.06×) → 1250 × 20 × 1.06 = ₹26,500
-    await page.goto('/estimate?pkg=complete-panel-kit&bhk=2&city=2', { waitUntil: 'networkidle' })
+    await page.goto('/estimate', { waitUntil: 'networkidle' })
     const aside = page.locator('main aside')
-    await expect(aside).toContainText('Complete Panel Kit · 11–25 sheets')
-    await expect(aside).toContainText('₹26,500')
-    await expect(aside).toContainText('Tirunelveli')
+    await expect(aside).toContainText('₹0')
 
-    // Remove first removable stage: CNC nesting & panel cutting (450 × 20 × 1.06 = 9,540) → ₹16,960
-    await page.getByRole('button', { name: /^Remove/ }).first().click()
-    await expect(aside).toContainText('₹16,960')
+    await page.getByLabel('Double Side Laminate', { exact: true }).fill('2') // 2 × 340 = 680
+    await page.getByLabel('Cutting Charge', { exact: true }).fill('1') // + 350 = 1030
+    await page.getByLabel('2MM Edgeband Lipping', { exact: true }).fill('10') // + 90 = 1120
+    await expect(aside).toContainText('₹1,120')
+    await expect(aside).toContainText('Double Side Laminate × 2')
 
-    // Add first optional add-on: second-face balancing lamination (350 × 20 × 1.06 = 7,420) → ₹24,380
-    await page.getByRole('button', { name: /^Add \+/ }).first().click()
-    await expect(aside).toContainText('₹24,380')
+    const waHref = await aside.getByRole('link', { name: /Send estimate on WhatsApp/ }).getAttribute('href')
+    expect(decodeURIComponent(waHref || '')).toContain('₹1,120')
 
-    // Copy share link → encodes package, sheet band, city, removed and added keys
-    await aside.getByRole('button', { name: /Copy estimate link/ }).click()
-    await expect(aside.getByRole('button', { name: /Link copied!/ })).toBeVisible()
-    const clip = await page.evaluate(() => navigator.clipboard.readText())
-    const share = new URL(clip)
-    expect(share.pathname).toBe('/estimate')
-    expect(share.searchParams.get('pkg')).toBe('complete-panel-kit')
-    expect(share.searchParams.get('bhk')).toBe('2')
-    expect(share.searchParams.get('city')).toBe('2')
-    expect(share.searchParams.get('removed')).toBe('0:0')
-    expect(share.searchParams.get('added')).toBe('1:1')
-
-    // WhatsApp message carries the live total
-    const waHref = await aside.getByRole('link', { name: /WhatsApp this estimate/ }).getAttribute('href')
-    expect(decodeURIComponent(waHref || '')).toContain('₹24,380')
-
-    // Opening the shared link restores the exact customised state
-    await page.goto(`${share.pathname}${share.search}`, { waitUntil: 'networkidle' })
-    const aside2 = page.locator('main aside')
-    await expect(aside2).toContainText('₹24,380')
-    await expect(page.getByRole('button', { name: /Add back/ }).first()).toContainText('₹9,540')
-
-    // Request an exact quote → lead form → DB record with estimate snapshot
-    const phone = uniquePhone()
-    await aside2.getByRole('button', { name: 'Get my exact quote' }).click()
-    const form = page.locator('#estimate-lead-form form')
-    await expect(form).toBeVisible()
-    await expect(form.locator('input[name="city"]')).toHaveValue('Tirunelveli')
-    await page.waitForTimeout(1300) // respect the 1.2s anti-bot timing window (form mounts on click)
-    await fillFullLeadForm(form, { name: `${TEST_PREFIX} Estimate`, phone })
-    await expect(page.locator('#estimate-lead-form').getByText('Thank you, TST-QA!')).toBeVisible({ timeout: 15000 })
-
-    const payload = await testPayload()
-    const leads = await payload.find({ collection: 'leads', where: { phone: { equals: `+91${phone}` } }, limit: 1, depth: 0 })
-    const lead = leads.docs[0]
-    expect(lead.source).toBe('estimate')
-    expect(lead.priority).toBe('high')
-    expect(lead.interestLabel).toContain('Estimate: Complete Panel Kit')
-    expect(lead.interestLabel).toContain('₹24,380')
-    expect((lead.estimateSnapshot as { total?: number })?.total).toBe(24380)
-    expect((lead.estimateSnapshot as { packageSlug?: string })?.packageSlug).toBe('complete-panel-kit')
-    expect((lead.estimateSnapshot as { bhk?: string })?.bhk).toBe('11–25 sheets')
-    expect((lead.estimateSnapshot as { city?: string })?.city).toBe('Tirunelveli')
-
+    await aside.getByRole('button', { name: /Reset quantities/ }).click()
+    await expect(aside).toContainText('₹0')
     expect(errors).toEqual([])
   })
 
-  test('estimator: fresh flow computes Cut & Nest × 11–25 sheets × Tirunelveli with zone factor', async ({ page }) => {
+  test('price calculator: per-Sq.ft assembly and laminate rates compute correctly', async ({ page }) => {
     await page.goto('/estimate', { waitUntil: 'networkidle' })
-    await expect(page.getByRole('heading', { name: 'Which job-work workflow fits your job?' })).toBeVisible()
-    await page.getByRole('button', { name: /^Continue/ }).click()
-    await expect(page.getByRole('heading', { name: 'Tell us about the job' })).toBeVisible()
-    await page.getByRole('button', { name: '11–25 sheets', exact: true }).click()
-    await page.getByRole('button', { name: 'Tirunelveli', exact: true }).click()
-    await page.getByRole('button', { name: /^Continue/ }).click()
-    await expect(page.getByRole('heading', { name: 'Fine-tune the scope' })).toBeVisible()
-
     const aside = page.locator('main aside')
-    // 450 × 20 sheets × 1.06 (Tirunelveli zone factor) = ₹9,540
-    await expect(aside).toContainText('₹9,540')
-    await expect(aside).toContainText('Cut & Nest · 11–25 sheets')
-
-    // Back navigation returns to step 2 with selections intact
-    await page.getByRole('button', { name: /^Back/ }).click()
-    await expect(page.getByRole('heading', { name: 'Tell us about the job' })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Tirunelveli', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await page.getByLabel('Single Side Laminate', { exact: true }).fill('3') // 510
+    await page.getByLabel('Factory Assembling', { exact: true }).fill('100') // 15,000
+    await expect(aside).toContainText('₹15,510')
+    await expect(aside).toContainText('Single Side Laminate × 3')
+    await expect(aside).toContainText('Factory Assembling × 100')
   })
 
   test('finish finder: moisture-safe answers produce Coastal, result CTA creates a quiz lead, retake resets', async ({ page }) => {
@@ -204,14 +146,14 @@ test.describe('Conversion tools: estimator, finish finder, gallery, filters, sea
     await expect(page).toHaveURL(/\/search/)
     await expect(page.getByRole('heading', { name: 'What do you need machined?' })).toBeVisible()
 
-    await page.locator('#site-search').fill('kitchen')
+    await page.locator('#site-search').fill('laminate')
     await page.getByRole('button', { name: 'Search', exact: true }).click()
-    await expect(page).toHaveURL(/\/search\?q=kitchen/)
+    await expect(page).toHaveURL(/\/search\?q=laminate/)
     await expect(page.locator('main')).toContainText(/results? for/i)
-    await expect(page.getByRole('heading', { name: 'Job-work packages' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Components' })).toBeVisible()
-    await page.locator('main a[href="/offers/complete-panel-kit"]').first().click()
-    await expect(page).toHaveURL(/\/offers\/complete-panel-kit$/)
+    await expect(page.getByRole('heading', { name: 'Price list' })).toBeVisible()
+    await expect(page.getByText('Double Side Laminate', { exact: true }).first()).toBeVisible()
+    await page.locator('main a[href="/offers#double-side-laminate"]').first().click()
+    await expect(page).toHaveURL(/\/offers#double-side-laminate$/)
 
     // No-result state with recovery suggestions
     await page.goto('/search?q=zzqqxx', { waitUntil: 'networkidle' })
@@ -235,6 +177,6 @@ test.describe('Conversion tools: estimator, finish finder, gallery, filters, sea
     const faq = page.locator('details', { hasText: 'How do your CNC job-work rates work?' }).first()
     await faq.locator('summary').click()
     await expect(faq.locator('p')).toBeVisible()
-    await expect(faq.locator('p')).toContainText('₹450 per 8×4 sheet')
+    await expect(faq.locator('p')).toContainText('Double Side Laminate ₹340')
   })
 })

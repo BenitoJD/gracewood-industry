@@ -12,11 +12,11 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { SmartImage } from '@/components/ui/SmartImage'
+import { RateGrid } from '@/components/rates/RateGrid'
 import {
   getBlogPosts,
   getGalleryAlbums,
   getHomePage,
-  getPackages,
   getProjects,
   getRooms,
   getSiteSettings,
@@ -24,8 +24,9 @@ import {
   getVideos,
   one,
 } from '@/lib/data'
-import { cn, formatINR, initials, normalizeMediaUrl } from '@/lib/format'
+import { cn, initials, normalizeMediaUrl } from '@/lib/format'
 import { DEFAULT_HOME_BLOCKS, normalizeHomeBlocks, type HomeBlock } from '@/lib/home'
+import { RATE_CATEGORIES, formatRate } from '@/lib/rates'
 import { buildMetadata, itemListSchema } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -96,9 +97,8 @@ function CenterHead({
 }
 
 export default async function HomePage() {
-  const [site, packages, rooms, projects, testimonials, blog, albums, videos, homeDoc] = await Promise.all([
+  const [site, rooms, projects, testimonials, blog, albums, videos, homeDoc] = await Promise.all([
     getSiteSettings(),
-    getPackages(),
     getRooms(),
     getProjects(),
     getTestimonials(),
@@ -125,9 +125,7 @@ export default async function HomePage() {
   const machinedImage = machinedImages[0] ?? one(projects[0]?.heroImage) ?? site.heroImage
   const editorialFactoryImage = factoryImages[0] ?? machinedImages[0] ?? site.heroImage
 
-  const cheapest = [...packages].sort((a, b) => a.offerPrice - b.offerPrice)[0]
-  const lowestLabel = `${formatINR(cheapest?.offerPrice ?? 450)}/sheet`
-  const applyTokens = (value?: string | null) => (value ? value.replace(/\{lowestPrice\}/g, lowestLabel) : value)
+  const applyTokens = (value?: string | null) => value
 
   const projectFact = site.trustStats.find((s) => /job|project/i.test(s.label))
   const projectsStat = projectFact?.value || '500+'
@@ -174,7 +172,7 @@ export default async function HomePage() {
       title: 'Bring your own boards, or ask us to quote material.',
       badge: 'Trade-only job work',
       note: 'Customer-supplied or Gracewood-supplied material, priced separately.',
-      href: '/offers/complete-panel-kit',
+      href: '/offers',
     },
     {
       image: heroFallbackImages[3],
@@ -316,8 +314,14 @@ export default async function HomePage() {
 
   const homeGraph: Record<string, unknown>[] = [
     itemListSchema(
-      packages.slice(0, 3).map((p) => ({ name: `${p.title}: ${p.bhk} job-work package`, url: `/offers/${p.slug}`, description: p.tagline })),
-      'Gracewood Industry CNC job-work packages',
+      RATE_CATEGORIES.flatMap((category) =>
+        category.items.map((item) => ({
+          name: `${item.label}: ${formatRate(item)}`,
+          url: '/offers',
+          description: `${category.name} — ${item.note}`,
+        })),
+      ),
+      'Gracewood Industry price list',
     ),
   ]
 
@@ -346,72 +350,19 @@ export default async function HomePage() {
         )
 
       case 'packages': {
-        if (!packages.length) return null
+        const rateHeading = !block.heading || /packages/i.test(block.heading) ? 'Price List' : block.heading
         return (
-          <section key={`packages-${index}`} id="offers" aria-labelledby="offers-heading" className="bg-white pb-[15px] pt-[14px] min-[576px]:pb-10 min-[576px]:pt-[35px]">
+          <section
+            key={`packages-${index}`}
+            id="offers"
+            aria-labelledby="offers-heading"
+            className="bg-white pb-[25px] pt-[24px] min-[576px]:pb-[45px] min-[576px]:pt-[45px] min-[992px]:pb-[75px]"
+          >
             <CenterHead id="offers-heading" className="mb-5 min-[768px]:mb-[45px]">
-              {block.heading}
+              {rateHeading}
             </CenterHead>
             <div className="container-page">
-              <div className="grid grid-cols-1 min-[992px]:grid-cols-3 min-[992px]:gap-3">
-                {packages.slice(0, block.limit).map((pkg, i) => (
-                  <Reveal
-                    key={pkg.id}
-                    direction="up"
-                    delay={i * 0.12}
-                    distance={70}
-                    duration={0.65}
-                    className="h-full py-[10px] min-[992px]:p-0"
-                  >
-                    <Link
-                      href={`/offers/${pkg.slug}`}
-                      className="group flex h-full flex-col bg-white text-center text-black"
-                    >
-                      <div className="pack-shine relative h-[258px] overflow-hidden bg-[#2a1e16] after:bg-[linear-gradient(to_right,rgba(255,255,255,0)_0%,rgba(255,255,255,0.5)_100%)] min-[576px]:h-[266px] min-[992px]:h-[280px] min-[1441px]:h-[335px] min-[1600px]:h-[355px]">
-                        <SmartImage
-                          media={pkg.heroImage}
-                          label={pkg.title}
-                          seed={pkg.slug}
-                          sizes="(min-width: 992px) 33vw, (min-width: 769px) 50vw, 100vw"
-                        />
-                        <div className="absolute inset-x-0 bottom-0 z-10 mx-auto flex min-h-[80px] w-fit min-w-[192px] max-w-[92%] items-center justify-center bg-white/65 px-[13px] pb-[10px] pt-[18px] text-center uppercase text-black min-[576px]:min-h-[100px] min-[576px]:min-w-[235px] min-[992px]:min-h-[110px] min-[992px]:min-w-[265px]">
-                          <div className="flex flex-col items-center py-1">
-                            {pkg.eyebrow ? (
-                              <div className="text-[17px] font-normal leading-[normal] min-[576px]:text-[20px] min-[992px]:text-[23px] min-[1200px]:text-[26px]">
-                                {pkg.eyebrow}
-                              </div>
-                            ) : null}
-                            <h3 className="text-[23px] font-black leading-[normal] text-black min-[576px]:text-[26px] min-[992px]:text-[30px] min-[1200px]:text-[35px]">
-                              {pkg.title}
-                            </h3>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="relative px-[15px] pb-[28px] pt-[22px] text-center before:pointer-events-none before:absolute before:inset-x-0 before:bottom-0 before:h-[225px] before:shadow-[0_3px_25px_rgba(0,0,0,0.1)] before:content-[''] min-[992px]:pb-[35px] min-[992px]:pt-[25px]">
-                        <div className="relative mb-[5px] flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5">
-                          <span className="text-[14px] uppercase leading-[normal] text-[#4a4038] min-[576px]:text-[17px] min-[1200px]:text-[15px] min-[1441px]:text-[17px]">
-                            From
-                          </span>
-                          <span className="text-[21px] font-semibold leading-[normal] text-[#1f3d30] min-[576px]:text-[24px] min-[992px]:text-[27px] min-[1200px]:text-[25px] min-[1441px]:text-[31px]">
-                            {formatINR(pkg.offerPrice)}
-                            <span className="ml-2 text-[14px] font-normal min-[576px]:text-[16px] min-[992px]:text-[19px] min-[1200px]:text-[21px]">
-                              /sheet*
-                            </span>
-                          </span>
-                        </div>
-                        {pkg.tagline ? (
-                          <p className="m-0 text-[12px] uppercase leading-[normal] text-black min-[576px]:text-[13px] min-[992px]:text-[14px] min-[1441px]:text-[16px]">
-                            {pkg.tagline}
-                          </p>
-                        ) : null}
-                      </div>
-                    </Link>
-                  </Reveal>
-                ))}
-              </div>
-              <p className="mx-auto mt-[2px] max-w-[760px] px-1 text-center text-[11px] leading-[16px] text-[#6e665c] min-[576px]:mt-[6px] min-[576px]:text-[12px] min-[576px]:leading-[18px] min-[992px]:mt-[14px]">
-                *Indicative starting rates per 8×4 sheet for customer-supplied boards; GST extra. Final quote confirmed after cut-list review. Material supply available on request and quoted separately.
-              </p>
+              <RateGrid />
             </div>
           </section>
         )

@@ -116,7 +116,7 @@ export function ExperienceCentreCards({
                 <p className="mt-3 text-[15px] leading-[24px] text-[#4a4038]/85 min-[992px]:text-[16px]">
                   {city} is a service area: send your cut list or DXF and we confirm nesting and a written quote before
                   machining. Pickup is at our Nagercoil unit, or we arrange delivery or Porter at actuals. We do not
-                  design, assemble or install.
+                  design or finish interiors; factory assembling and on-site installation are available at listed rates.
                 </p>
                 <Link href={visitHref} className="dl-btn-main btn-sweep mx-0 mt-[22px]">
                   Send Your Cut List

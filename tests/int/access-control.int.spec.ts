@@ -48,7 +48,7 @@ afterAll(async () => {
 
 describe('anonymous access (overrideAccess: false)', () => {
   it('can read public catalog, content and locations', async () => {
-    expect((await payload.find({ collection: 'packages', overrideAccess: false, limit: 1 })).totalDocs).toBeGreaterThan(0)
+    await expect(payload.find({ collection: 'packages', overrideAccess: false, limit: 1 })).rejects.toThrow()
     expect((await payload.find({ collection: 'products', overrideAccess: false, limit: 1 })).totalDocs).toBeGreaterThan(0)
     expect((await payload.find({ collection: 'locations', overrideAccess: false, limit: 1 })).totalDocs).toBeGreaterThan(0)
     expect((await payload.find({ collection: 'blog-posts', overrideAccess: false, limit: 1 })).totalDocs).toBeGreaterThan(0)

@@ -32,7 +32,7 @@ const WHY_POINTS = [
   'Both material options: bring your own boards, laminate and edge tape, or ask us to quote material separately.',
   'Every panel pressed, cut, banded and bored on our own machines in Chettikulam, Nagercoil.',
   '0.1 mm CNC positioning accuracy, with edge-band allowances confirmed on your cut list.',
-  'Indicative rates per 8×4 sheet, running metre or panel, GST extra, confirmed after cut-list review.',
+  'Every rate listed separately on our price list: laminate finishes, cutting, edgeband lipping, drilling, factory assembling and on-site installation. GST extra, confirmed after cut-list review.',
   'First-piece check, part labelling and bundle-wise packing before dispatch.',
   'Standard 32 mm shelf-pin rows and hinge patterns, with custom hardware templates quoted separately.',
   'Pickup at Nagercoil or delivery and Porter at actuals across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
@@ -40,7 +40,7 @@ const WHY_POINTS = [
 ]
 
 const PERSONAL_TOUCH_COPY =
-  'From the first cut-list review to the labelled bundle at pickup, our production team works only on the machine side of your job. You send the drawings, sizes and edge details; we check finished versus cut sizes, plan the nesting, press the laminate, band the edges, bore the holes and pack the parts by batch. Bring your own boards and tape, or ask us to quote material separately. Because our CNC, cold press, edge banding and side boring floor sits in Chettikulam, Nagercoil, trial cuts and repeat batches are quick to schedule, and every panel comes back marked for your assembly team. No design service, no assembly, no installation, and no middlemen between your studio and the machines.'
+  'From the first cut-list review to the labelled bundle at pickup, our production team works only on the machine side of your job. You send the drawings, sizes and edge details; we check finished versus cut sizes, plan the nesting, press the laminate, band the edges, bore the holes and pack the parts by batch. Bring your own boards and tape, or ask us to quote material separately. Because our CNC, cold press, edge banding and side boring floor sits in Chettikulam, Nagercoil, trial cuts and repeat batches are quick to schedule, and every panel comes back marked for your assembly team. No design service and no middlemen between your studio and the machines; factory assembling and on-site installation are available at our listed rates.'
 
 export default async function ServicesPage() {
   const [services, albums] = await Promise.all([getServices(), getGalleryAlbums()])

@@ -72,7 +72,7 @@ export function createMockServices(): AgentServices {
       },
       {
         type: 'paragraph',
-        text: 'DXF, DWG, PDF and Excel are all workable when they agree with each other. Ask for a nesting layout and first-article check on the trial panel before the full batch goes through cold press lamination, edge banding and side boring. Gracewood machines customer-supplied boards or quotes material separately; design, assembly and installation stay with your team.',
+        text: 'DXF, DWG, PDF and Excel are all workable when they agree with each other. Ask for a nesting layout and first-article check on the trial panel before the full batch goes through cold press lamination, edge banding and side boring. Gracewood machines customer-supplied boards or quotes material separately; factory assembling and on-site installation are available at listed rates, while design and finishing stay with your team.',
       },
       {
         type: 'ctaBanner',
