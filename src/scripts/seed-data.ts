@@ -1734,9 +1734,10 @@ export const BLOG_POSTS = [
       {
         ul: [
           'The clarity of your cut list: finished sizes, cut sizes, edge-banding sides, grain direction and boring notes.',
-          'Sheet count: Complete Panel Kit rates start at 10+ sheets, and Production Partner rates start at 100+ sheets a month.',
-          'Edge tape choice: 2 mm PVC, ABS and PUR cost more than standard 0.8 mm or 1 mm tape.',
-          'Boring complexity: standard 32 mm rows and hinge patterns are included; custom hardware templates are quoted separately.',
+          'Quantities: rates are itemised, so the quote depends on the sheets, running feet, holes or Sq.ft you need.',
+          'Edge tape choice: 0.8MM Edgeband Lipping is ₹8/R.ft and 2MM Edgeband Lipping is ₹9/R.ft; confirm cut versus finished size.',
+          'Drilling complexity: Holes ₹25 and Connector Drill Charge ₹25 are listed separately; custom hardware templates are quoted separately.',
+          'Assembly & installation: Factory Assembling ₹150/Sq.ft and On-Site Installation ₹450/Sq.ft are listed separately.',
           'Add-ons such as setup or minimum billing, rush slots, trial cuts and delivery or Porter at actuals.',
         ],
       },
@@ -2126,7 +2127,7 @@ export const PAGES = [
       { h: 2, text: 'Rework policy' },
       { p: 'If a machined part does not match the approved cut list, notify us promptly with the labelled part and photos, before assembling or finishing it. Verified machining errors are re-machined at our cost. We are not liable for defects caused by customer-supplied material, an incorrect approved cut list, storage or handling after pickup/delivery, or finishing and installation work by others.' },
       { h: 2, text: 'Payment and GST' },
-      { p: 'Payment follows the schedule set out in your quotation, and GST is charged as applicable. Production begins after cut-list approval and receipt of any agreed advance. Goods remain the property of Gracewood Industry until fully paid. Production Partner customers may be invoiced monthly as agreed in writing.' },
+      { p: 'Payment follows the schedule set out in your quotation, and GST is charged as applicable. Production begins after cut-list approval and receipt of any agreed advance. Goods remain the property of Gracewood Industry until fully paid. Volume customers may be invoiced monthly as agreed in writing.' },
       { h: 2, text: 'Intellectual property and confidentiality' },
       { p: 'Cut lists and drawings you supply remain your property and are kept confidential, used only to quote and machine your job. We do not contact your client or take over your customer relationship. Content on this website, including text and images, belongs to Gracewood Industry and may not be reproduced without permission.' },
       { h: 2, text: 'Pickup, delivery and risk' },
