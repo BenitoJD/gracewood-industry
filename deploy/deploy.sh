@@ -117,7 +117,7 @@ for _ in $(seq 1 30); do
       const base = 'http://127.0.0.1:3000'
       const h = await fetch(base + '/api/health', { signal: AbortSignal.timeout(8000) })
       if (!h.ok) process.exit(1)
-      const pages = [['/', 'Gracewood'], ['/offers', 'Job-Work Packages'], ['/products', 'Gracewood'], ['/admin/login', 'Gracewood']]
+      const pages = [['/', 'Gracewood'], ['/offers', 'Price List'], ['/products', 'Gracewood'], ['/admin/login', 'Gracewood']]
       for (const [path, needle] of pages) {
         const r = await fetch(base + path, { signal: AbortSignal.timeout(20000) })
         if (!r.ok) process.exit(1)
