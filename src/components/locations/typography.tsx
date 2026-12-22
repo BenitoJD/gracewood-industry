@@ -62,7 +62,7 @@ export function MapLink({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        'inline-flex items-center gap-2 text-[16px] font-medium leading-none text-[#1f3d30] transition-colors hover:text-[#4b3929] min-[992px]:text-[17px]',
+        'inline-flex items-center gap-2 text-[16px] font-medium leading-none text-[#5a3522] transition-colors hover:text-[#4b3929] min-[992px]:text-[17px]',
         className,
       )}
     >

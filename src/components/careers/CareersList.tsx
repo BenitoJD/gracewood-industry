@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useState } from 'react'
 import { JobApplyModal, type JobOption } from '@/components/forms/JobApplyModal'
 import type { Job } from '@/lib/types'
@@ -28,7 +28,7 @@ export function CareersList({
               <article className="flex h-full w-full flex-wrap rounded-[5px] bg-white px-[30px] pb-[38px] pt-[30px] shadow-[0_2px_6px_rgba(0,0,0,0.16)] min-[576px]:px-[33px] min-[576px]:pb-[42px] min-[576px]:pl-9 min-[576px]:pt-[35px] min-[992px]:px-9 min-[992px]:pb-[46px] min-[992px]:pl-[42px] min-[992px]:pt-10 min-[1441px]:px-[38px] min-[1441px]:pb-[50px] min-[1441px]:pl-[50px] min-[1441px]:pt-[45px]">
                 <div className="w-full pb-[22px] min-[1200px]:w-[calc(100%-130px)] min-[1200px]:pb-0 min-[1200px]:pr-5">
                   <h2 className="mb-[15px] text-[18px] font-medium leading-[20.5px] text-black min-[468px]:leading-[24px] min-[576px]:mb-[22px] min-[576px]:text-[19px] min-[1200px]:leading-[28.8px] min-[1441px]:mb-[30px] min-[1441px]:text-[20px]">
-                    <Link href={`/careers/${job.slug}`} className="transition-colors hover:text-[#1f3d30]">
+                    <Link href={`/careers/${job.slug}`} className="transition-colors hover:text-[#5a3522]">
                       {job.title}
                     </Link>
                   </h2>
@@ -43,7 +43,7 @@ export function CareersList({
                     type="button"
                     onClick={() => setSelectedJobId(job.id)}
                     aria-haspopup="dialog"
-                    className="btn-sweep mx-auto flex h-[44px] items-center justify-center rounded-[5px] border border-[#1f3d30] bg-[#1f3d30] px-4 text-[15px] font-normal text-white min-[576px]:rounded-lg min-[576px]:text-[16px] min-[1200px]:text-[17px]"
+                    className="btn-sweep mx-auto flex h-[44px] items-center justify-center rounded-[5px] border border-[#5a3522] bg-[#5a3522] px-4 text-[15px] font-normal text-white min-[576px]:rounded-lg min-[576px]:text-[16px] min-[1200px]:text-[17px]"
                   >
                     Apply Now
                   </button>

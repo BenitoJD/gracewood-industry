@@ -1,7 +1,7 @@
 'use client'
 
 import { ChevronDown, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '@/lib/format'
 
@@ -32,7 +32,7 @@ function PhoneOrCall({ branch, compact = false }: { branch: BranchCardEntry; com
     : 'text-[16px] leading-[26px]'
   return (
     <p className={cn('text-[#4a4038]', label)}>
-      <a href={`tel:${branch.phoneE164}`} className="transition-colors hover:text-[#1f3d30]">
+      <a href={`tel:${branch.phoneE164}`} className="transition-colors hover:text-[#5a3522]">
         Call: {branch.phone}
       </a>
     </p>
@@ -44,7 +44,7 @@ function BranchCardBody({ branch, mobile = false }: { branch: BranchCardEntry; m
     <>
       <p
         className={cn(
-          'font-medium uppercase tracking-[0.12em] text-[#1f3d30]',
+          'font-medium uppercase tracking-[0.12em] text-[#5a3522]',
           mobile ? 'mb-1.5 text-[10px] leading-[14px]' : 'mb-2 text-[11px] leading-[15px]',
         )}
       >
@@ -56,7 +56,7 @@ function BranchCardBody({ branch, mobile = false }: { branch: BranchCardEntry; m
           mobile ? 'mb-2 text-[20px] leading-[20.5px]' : 'mb-[18px] text-[24px] leading-[28.8px]',
         )}
       >
-        <Link href={branch.href} className="transition-colors hover:text-[#1f3d30]">
+        <Link href={branch.href} className="transition-colors hover:text-[#5a3522]">
           {branch.name}
         </Link>
       </h4>
@@ -96,7 +96,7 @@ function BranchCardBody({ branch, mobile = false }: { branch: BranchCardEntry; m
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'inline-flex items-center gap-2 font-medium leading-none text-[#1f3d30] transition-colors hover:text-[#4b3929]',
+            'inline-flex items-center gap-2 font-medium leading-none text-[#5a3522] transition-colors hover:text-[#4b3929]',
             mobile ? 'text-[16px]' : 'text-[17px]',
           )}
         >
@@ -106,7 +106,7 @@ function BranchCardBody({ branch, mobile = false }: { branch: BranchCardEntry; m
         <Link
           href={branch.href}
           className={cn(
-            'font-medium text-[#1f3d30] transition-colors hover:text-[#4b3929]',
+            'font-medium text-[#5a3522] transition-colors hover:text-[#4b3929]',
             mobile ? 'text-[14px]' : 'text-[15px]',
           )}
         >
@@ -209,12 +209,12 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                       }}
                       className={cn(
                         'relative w-[244px] shrink-0 whitespace-nowrap px-6 py-5 text-left text-[24px] font-bold uppercase leading-[normal] transition-colors',
-                        selected ? 'text-[#1f3d30]' : 'text-[#4a4038]/50 hover:text-[#4a4038]/80',
+                        selected ? 'text-[#5a3522]' : 'text-[#4a4038]/50 hover:text-[#4a4038]/80',
                       )}
                     >
                       {group.state}
                       {selected ? (
-                        <span className="absolute inset-x-0 bottom-0 h-px bg-[#1f3d30]" aria-hidden="true" />
+                        <span className="absolute inset-x-0 bottom-0 h-px bg-[#5a3522]" aria-hidden="true" />
                       ) : null}
                     </button>
                   )
@@ -226,7 +226,7 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                   type="button"
                   aria-label="Previous states"
                   onClick={() => scrollTabs(-1)}
-                  className="absolute -left-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#4a4038] shadow-sm transition-colors hover:text-[#1f3d30]"
+                  className="absolute -left-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#4a4038] shadow-sm transition-colors hover:text-[#5a3522]"
                 >
                   <ChevronLeft className="size-6" strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -236,7 +236,7 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                   type="button"
                   aria-label="More states"
                   onClick={() => scrollTabs(1)}
-                  className="absolute -right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#4a4038] shadow-sm transition-colors hover:text-[#1f3d30]"
+                  className="absolute -right-2 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#4a4038] shadow-sm transition-colors hover:text-[#5a3522]"
                 >
                   <ChevronRight className="size-6" strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -295,7 +295,7 @@ export function BranchDirectory({ branches }: { branches: BranchCardEntry[] }) {
                   onClick={() => setOpenState(open ? '' : group.state)}
                   className={cn(
                     'flex w-full items-center justify-between gap-3 rounded-[5px] px-4 py-4 text-left text-[20px] font-medium leading-[28.8px] transition-colors',
-                    open ? 'rounded-b-none bg-[#58705c] text-white' : 'bg-[#f3ede3] text-black',
+                    open ? 'rounded-b-none bg-[#7a5235] text-white' : 'bg-[#f3ede3] text-black',
                   )}
                 >
                   <span>{group.state}</span>

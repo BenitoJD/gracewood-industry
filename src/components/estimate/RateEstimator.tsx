@@ -155,11 +155,11 @@ export function RateEstimator({ whatsappNumber, phone, phoneE164 }: Props) {
                           value={raw}
                           onChange={(event) => setQuantities((prev) => ({ ...prev, [item.id]: event.target.value }))}
                           placeholder="0"
-                          className="h-[42px] w-[92px] rounded-[8px] border border-[#cbbda9] bg-white px-3 text-right text-[15px] text-black focus:border-[#1f3d30] focus:outline-none focus:ring-2 focus:ring-[#1f3d30]/15"
+                          className="h-[42px] w-[92px] rounded-[8px] border border-[#cbbda9] bg-white px-3 text-right text-[15px] text-black focus:border-[#5a3522] focus:outline-none focus:ring-2 focus:ring-[#5a3522]/15"
                         />
                         <span className="w-[70px] text-[12px] leading-[16px] text-[#6e665c]">{qtyLabel(item)}</span>
                       </div>
-                      <span className="w-[92px] text-right text-[15px] font-semibold text-[#1f3d30] min-[576px]:w-[104px]">
+                      <span className="w-[92px] text-right text-[15px] font-semibold text-[#5a3522] min-[576px]:w-[104px]">
                         {line && line.qty > 0 ? formatRupees(line.total) : rateAmount(item)}
                       </span>
                     </div>
@@ -172,8 +172,8 @@ export function RateEstimator({ whatsappNumber, phone, phoneE164 }: Props) {
       </div>
 
       <aside className="sticky top-[96px] rounded-card border border-line bg-white p-5 shadow-[0_6px_24px_rgba(42,30,22,0.08)] min-[992px]:top-[110px]">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1f3d30]">Indicative total</p>
-        <p className="mt-2 text-[34px] font-semibold leading-none text-[#1f3d30]">{formatRupees(total)}</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#5a3522]">Indicative total</p>
+        <p className="mt-2 text-[34px] font-semibold leading-none text-[#5a3522]">{formatRupees(total)}</p>
         <p className="mt-2 text-[12px] leading-[18px] text-[#6e665c]">*GST extra. Final quote confirmed after cut-list / site review.</p>
 
         {activeLines.length ? (
@@ -204,7 +204,7 @@ export function RateEstimator({ whatsappNumber, phone, phoneE164 }: Props) {
           </a>
           <a
             href={`tel:${phoneE164}`}
-            className="inline-flex h-[45px] items-center justify-center gap-2 rounded-[8px] border border-[#1f3d30] px-4 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
+            className="inline-flex h-[45px] items-center justify-center gap-2 rounded-[8px] border border-[#5a3522] px-4 text-[13px] font-medium text-[#5a3522] transition-colors hover:bg-[#5a3522] hover:text-white"
           >
             <Phone className="size-4" aria-hidden="true" /> Call {phone}
           </a>
@@ -212,7 +212,7 @@ export function RateEstimator({ whatsappNumber, phone, phoneE164 }: Props) {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex h-[40px] items-center justify-center gap-2 text-[12px] font-medium text-[#6e665c] transition-colors hover:text-[#1f3d30]"
+              className="inline-flex h-[40px] items-center justify-center gap-2 text-[12px] font-medium text-[#6e665c] transition-colors hover:text-[#5a3522]"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" /> Reset quantities
             </button>

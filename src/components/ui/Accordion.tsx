@@ -42,7 +42,7 @@ export function Accordion({
           <details key={item.id ?? item.question} name={name} open={defaultFirst && i === 0} className="group border border-[#d9cdbc] bg-white">
             <summary className="relative flex cursor-pointer list-none items-start bg-[#f0e9de] py-[15px] pl-[10px] pr-10 text-left text-[16px] font-normal leading-[22px] text-black transition-colors group-open:bg-transparent min-[576px]:py-[19px] min-[576px]:pl-[25px] min-[576px]:pr-[70px] min-[576px]:text-[17px] min-[992px]:text-[18px] min-[1200px]:text-[19px] min-[1441px]:text-[20px]">
               {numbered ? (
-                <span className="shrink-0 pr-[6px] font-medium text-[#1f3d30] min-[576px]:pr-3 min-[992px]:pr-[18px] min-[1200px]:pr-[22px]">
+                <span className="shrink-0 pr-[6px] font-medium text-[#5a3522] min-[576px]:pr-3 min-[992px]:pr-[18px] min-[1200px]:pr-[22px]">
                   {i + 1}.
                 </span>
               ) : null}
@@ -55,7 +55,7 @@ export function Accordion({
                 <span className="hidden group-open:inline">−</span>
               </span>
             </summary>
-            <div className="px-[25px] pb-5 pt-0 text-left text-[14px] leading-5 text-[#4a4038] [&_a]:text-[#1f3d30] [&_a]:underline [&_a]:underline-offset-2 min-[576px]:pt-2.5 min-[576px]:text-[16px] min-[576px]:leading-[26px] min-[992px]:text-justify">
+            <div className="px-[25px] pb-5 pt-0 text-left text-[14px] leading-5 text-[#4a4038] [&_a]:text-[#5a3522] [&_a]:underline [&_a]:underline-offset-2 min-[576px]:pt-2.5 min-[576px]:text-[16px] min-[576px]:leading-[26px] min-[992px]:text-justify">
               {typeof item.answer === 'string' ? <p>{item.answer}</p> : item.answer}
             </div>
           </details>

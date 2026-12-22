@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { RatePromoCard } from '@/components/rates/RateTable'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { cn, formatDate } from '@/lib/format'
@@ -45,12 +45,12 @@ export function BlogSidebar({
             name="q"
             type="search"
             placeholder="Search cut lists, rates…"
-            className="h-12 w-full rounded-none border border-[#6e665c] bg-white py-2.5 pl-5 pr-14 text-[14px] text-[#4a4038] placeholder:text-[#6e665c] focus:border-[#1f3d30] focus:outline-none min-[1200px]:h-[53px] min-[1200px]:pl-[25px] min-[1200px]:text-[15px] min-[1551px]:h-[58px] min-[1551px]:pl-[30px]"
+            className="h-12 w-full rounded-none border border-[#6e665c] bg-white py-2.5 pl-5 pr-14 text-[14px] text-[#4a4038] placeholder:text-[#6e665c] focus:border-[#5a3522] focus:outline-none min-[1200px]:h-[53px] min-[1200px]:pl-[25px] min-[1200px]:text-[15px] min-[1551px]:h-[58px] min-[1551px]:pl-[30px]"
           />
           <button
             type="submit"
             aria-label="Search guides"
-            className="absolute right-0 top-0 flex h-full w-[50px] items-center justify-center text-[#b1b1b1] transition-colors hover:text-[#1f3d30] min-[1200px]:w-[56px] min-[1551px]:w-[65px]"
+            className="absolute right-0 top-0 flex h-full w-[50px] items-center justify-center text-[#b1b1b1] transition-colors hover:text-[#5a3522] min-[1200px]:w-[56px] min-[1551px]:w-[65px]"
           >
             <Search className="size-[18px] min-[1200px]:size-[21px] min-[1551px]:size-[25px]" aria-hidden="true" />
           </button>
@@ -70,8 +70,8 @@ export function BlogSidebar({
             <Link
               href="/blog"
               className={cn(
-                'flex py-3 pb-[14px] text-[15px] leading-[normal] text-[#4a4038] transition-colors duration-300 hover:text-[#1f3d30] min-[1200px]:py-[13px] min-[1200px]:pb-[15px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1551px]:py-[14px] min-[1551px]:pb-4 min-[1551px]:text-[18px]',
-                !activeCategory && 'font-medium text-[#1f3d30]',
+                'flex py-3 pb-[14px] text-[15px] leading-[normal] text-[#4a4038] transition-colors duration-300 hover:text-[#5a3522] min-[1200px]:py-[13px] min-[1200px]:pb-[15px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1551px]:py-[14px] min-[1551px]:pb-4 min-[1551px]:text-[18px]',
+                !activeCategory && 'font-medium text-[#5a3522]',
               )}
             >
               All guides
@@ -82,8 +82,8 @@ export function BlogSidebar({
               <Link
                 href={`/blog/category/${c.slug}`}
                 className={cn(
-                  'flex py-3 pb-[14px] text-[15px] leading-[normal] text-[#4a4038] transition-colors duration-300 hover:text-[#1f3d30] min-[1200px]:py-[13px] min-[1200px]:pb-[15px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1551px]:py-[14px] min-[1551px]:pb-4 min-[1551px]:text-[18px]',
-                  activeCategory === c.slug && 'font-medium text-[#1f3d30]',
+                  'flex py-3 pb-[14px] text-[15px] leading-[normal] text-[#4a4038] transition-colors duration-300 hover:text-[#5a3522] min-[1200px]:py-[13px] min-[1200px]:pb-[15px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1551px]:py-[14px] min-[1551px]:pb-4 min-[1551px]:text-[18px]',
+                  activeCategory === c.slug && 'font-medium text-[#5a3522]',
                 )}
               >
                 {c.name}
@@ -116,13 +116,13 @@ export function BlogSidebar({
                     />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col items-start pl-[18px] min-[1551px]:pl-[28px]">
-                    <span className="mb-1.5 line-clamp-3 text-[15px] font-normal leading-[21px] text-black transition-colors group-hover:text-[#1f3d30] min-[1200px]:mb-3">
+                    <span className="mb-1.5 line-clamp-3 text-[15px] font-normal leading-[21px] text-black transition-colors group-hover:text-[#5a3522] min-[1200px]:mb-3">
                       {post.title}
                     </span>
                     <span className="mb-[15px] text-[14px] leading-[normal] text-[#4a4038] min-[1200px]:mb-5 min-[1551px]:mb-[26px]">
                       {formatDate(post.publishedAt)}
                     </span>
-                    <span className="btn-sweep mt-auto inline-flex h-7 min-w-[86px] items-center justify-center bg-[#1f3d30] px-2 text-[12px] leading-none text-white [--sweep-color:#3b6350]">
+                    <span className="btn-sweep mt-auto inline-flex h-7 min-w-[86px] items-center justify-center bg-[#5a3522] px-2 text-[12px] leading-none text-white [--sweep-color:#7a5235]">
                       Read Guide
                     </span>
                   </span>
@@ -145,10 +145,10 @@ export function BlogSidebar({
           <ul className="mt-[25px] min-[1551px]:mt-[38px]">
             {recent.map((post) => (
               <li key={post.id} className="relative mb-2 pl-5 last:mb-0 min-[1551px]:mb-2.5 min-[1551px]:pl-[22px]">
-                <span className="absolute left-0 top-[11px] size-[7px] rounded-full bg-[#1f3d30]" aria-hidden="true" />
+                <span className="absolute left-0 top-[11px] size-[7px] rounded-full bg-[#5a3522]" aria-hidden="true" />
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="text-[14px] leading-[26px] text-black transition-colors hover:text-[#1f3d30] min-[1551px]:text-[15px] min-[1551px]:leading-[30px]"
+                  className="text-[14px] leading-[26px] text-black transition-colors hover:text-[#5a3522] min-[1551px]:text-[15px] min-[1551px]:leading-[30px]"
                 >
                   {post.title}
                 </Link>
@@ -170,7 +170,7 @@ export function BlogSidebar({
           <RatePromoCard />
           <Link
             href="/offers"
-            className="btn-sweep mx-auto mt-4 flex h-[45px] w-fit min-w-[208px] items-center justify-center rounded-lg bg-[#1f3d30] px-5 text-center text-[13px] font-medium leading-[normal] text-white"
+            className="btn-sweep mx-auto mt-4 flex h-[45px] w-fit min-w-[208px] items-center justify-center rounded-lg bg-[#5a3522] px-5 text-center text-[13px] font-medium leading-[normal] text-white"
           >
             View full price list
           </Link>

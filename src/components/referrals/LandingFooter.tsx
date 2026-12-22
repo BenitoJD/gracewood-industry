@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { FooterSocialIcon, type FooterSocialName } from '@/components/layout/footer/SocialIcon'
 import { waLink } from '@/lib/format'
 import { LandingLogo } from './LandingLogo'

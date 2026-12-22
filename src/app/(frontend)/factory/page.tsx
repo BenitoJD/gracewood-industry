@@ -250,7 +250,7 @@ export default async function FactoryPage() {
               <div className="grid grid-cols-2 gap-x-8 gap-y-8 min-[992px]:pt-2">
                 {FACTORY_STATS.map((stat) => (
                   <div key={stat.label} className="border-t border-[#e4d9cb] pt-5">
-                    <p className="font-display text-[28px] font-normal leading-none text-[#1f3d30] min-[1200px]:text-[34px]">{stat.value}</p>
+                    <p className="font-display text-[28px] font-normal leading-none text-[#5a3522] min-[1200px]:text-[34px]">{stat.value}</p>
                     <p className="mt-2 text-[14px] leading-[22px] text-[#4a4038]">{stat.label}</p>
                   </div>
                 ))}

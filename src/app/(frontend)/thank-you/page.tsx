@@ -69,7 +69,7 @@ export default async function ThankYouPage() {
               <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
                 <path
                   d="M2.5 12.5 12.5 22 33.5 2.5"
-                  stroke="#1f3d30"
+                  stroke="#5a3522"
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -94,7 +94,7 @@ export default async function ThankYouPage() {
                 <br />
                 <a
                   href={`tel:${site.phoneE164}`}
-                  className="whitespace-nowrap text-[#1f3d30] underline underline-offset-2 transition-colors duration-300 hover:text-[#d9a441]"
+                  className="whitespace-nowrap text-[#5a3522] underline underline-offset-2 transition-colors duration-300 hover:text-[#d9a441]"
                 >
                   {site.phone}
                 </a>{' '}
@@ -103,7 +103,7 @@ export default async function ThankYouPage() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#1f3d30] transition-colors duration-300 hover:text-[#d9a441]"
+                  className="text-[#5a3522] transition-colors duration-300 hover:text-[#d9a441]"
                 >
                   WhatsApp us
                 </a>
@@ -113,7 +113,7 @@ export default async function ThankYouPage() {
 
             {/* Availability block */}
             <div className="mt-8 min-[576px]:mt-[32px] min-[992px]:mt-[28px]">
-              <h3 className="mb-[15px] text-center text-[20px] font-medium uppercase leading-[24px] text-[#1f3d30] min-[992px]:mb-5 min-[992px]:text-[22px] min-[992px]:leading-[33.6px] min-[1441px]:text-[24px]">
+              <h3 className="mb-[15px] text-center text-[20px] font-medium uppercase leading-[24px] text-[#5a3522] min-[992px]:mb-5 min-[992px]:text-[22px] min-[992px]:leading-[33.6px] min-[1441px]:text-[24px]">
                 We are available from
               </h3>
               <ul className="space-y-1 text-center text-[16px] font-medium leading-[normal] text-[#4a4038] min-[576px]:text-[17px] min-[992px]:text-[18px]">
@@ -126,7 +126,7 @@ export default async function ThankYouPage() {
 
           {/* What happens next */}
           <div className="mx-auto mt-8 w-full max-w-[960px] min-[576px]:mt-10">
-            <h2 className="mb-[18px] text-center text-[20px] font-medium uppercase leading-[24px] text-[#1f3d30] min-[992px]:mb-5 min-[992px]:text-[22px] min-[992px]:leading-[33.6px] min-[1441px]:text-[24px]">
+            <h2 className="mb-[18px] text-center text-[20px] font-medium uppercase leading-[24px] text-[#5a3522] min-[992px]:mb-5 min-[992px]:text-[22px] min-[992px]:leading-[33.6px] min-[1441px]:text-[24px]">
               What happens next
             </h2>
             <ol className="grid gap-3 min-[768px]:grid-cols-3 min-[768px]:gap-4">
@@ -137,12 +137,12 @@ export default async function ThankYouPage() {
                 >
                   <div className="flex items-center gap-3">
                     <span
-                      className="grid size-9 shrink-0 place-items-center rounded-full border border-[#1f3d30]/25 font-display text-[18px] leading-none text-[#1f3d30]"
+                      className="grid size-9 shrink-0 place-items-center rounded-full border border-[#5a3522]/25 font-display text-[18px] leading-none text-[#5a3522]"
                       aria-hidden="true"
                     >
                       {index + 1}
                     </span>
-                    <h3 className="text-[16px] font-medium leading-[22px] text-[#1f3d30] min-[992px]:text-[17px]">
+                    <h3 className="text-[16px] font-medium leading-[22px] text-[#5a3522] min-[992px]:text-[17px]">
                       {step.title}
                     </h3>
                   </div>

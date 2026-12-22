@@ -1,6 +1,6 @@
 import { ArrowRight, ClipboardList, Factory, Images, MessageCircle, Play } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
@@ -198,7 +198,7 @@ export default async function VideosPage() {
                       href={href}
                       className="group flex items-start gap-3 px-5 py-4 transition-colors duration-300 hover:bg-[#efe6d8] min-[992px]:px-6 min-[992px]:py-5"
                     >
-                      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-[#1f3d30] text-white transition-colors duration-300 group-hover:bg-[#3b6350]">
+                      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-[#5a3522] text-white transition-colors duration-300 group-hover:bg-[#7a5235]">
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -218,7 +218,7 @@ export default async function VideosPage() {
             </>
           ) : (
             <div className="mx-auto max-w-2xl rounded-panel border border-dashed border-line bg-card p-8 text-center md:p-12">
-              <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#efe6d8] text-[#1f3d30]">
+              <span className="mx-auto grid size-16 place-items-center rounded-full bg-[#efe6d8] text-[#5a3522]">
                 <Play className="ml-1 size-7 fill-current" aria-hidden="true" />
               </span>
               <h2 className="mt-5 font-display text-3xl text-ink">See the shop floor in motion</h2>

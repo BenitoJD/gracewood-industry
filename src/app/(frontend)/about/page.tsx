@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { CompanyStepSlider, type CompanyStep } from '@/components/dl/CompanyStepSlider'
 import { EnquiryButton } from '@/components/dl/EnquiryButton'
 import { FactoryPhotoGrid } from '@/components/services/FactoryPhotoGrid'
@@ -161,7 +161,7 @@ export default async function AboutPage() {
             <h1 className="mb-[12px] text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:font-light min-[992px]:leading-[38px] min-[992px]:text-[#4a4038] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
               WELCOME TO <span className="font-bold">GRACEWOOD INDUSTRY</span>
             </h1>
-            <p className="mb-4 text-[18px] font-medium leading-[1.2] text-[#1f3d30] min-[576px]:mb-[18px] min-[576px]:text-[20px] min-[992px]:mb-[22px] min-[992px]:text-[22px] min-[1200px]:mb-[26px] min-[1200px]:text-[24px] min-[1441px]:mb-[28px] min-[1441px]:text-[26px]">
+            <p className="mb-4 text-[18px] font-medium leading-[1.2] text-[#5a3522] min-[576px]:mb-[18px] min-[576px]:text-[20px] min-[992px]:mb-[22px] min-[992px]:text-[22px] min-[1200px]:mb-[26px] min-[1200px]:text-[24px] min-[1441px]:mb-[28px] min-[1441px]:text-[26px]">
               #BuiltOnPrecision
             </p>
             <div className="space-y-[10px]">
@@ -304,7 +304,7 @@ export default async function AboutPage() {
                   </p>
                   <p className="mt-1 text-[clamp(1.5rem,8.9vw,2.35rem)] uppercase leading-[0.9] text-black min-[576px]:text-[38px] min-[768px]:text-[42px] min-[992px]:text-[40px] min-[1441px]:text-[41px]">Gracewood</p>
                   <p className="text-[clamp(1.45rem,8.2vw,2.3rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[62px] min-[992px]:text-[58px] min-[1441px]:text-[60px]">Factory</p>
-                  <div className="mt-3 w-fit bg-[#1f3d30] px-3 py-2">
+                  <div className="mt-3 w-fit bg-[#5a3522] px-3 py-2">
                     <span className="block text-[clamp(1.4rem,7.8vw,2.2rem)] uppercase leading-[0.9] text-white min-[576px]:text-[38px] min-[992px]:text-[40px] min-[1441px]:text-[42px]">Trade Only</span>
                   </div>
                   <p className="mt-1 text-[clamp(1.4rem,8vw,2.25rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[60px] min-[992px]:text-[56px] min-[1441px]:text-[60px]">Partner</p>
@@ -317,7 +317,7 @@ export default async function AboutPage() {
                     </p>
                   </div>
                   <div className="mt-auto border-t border-[#e9e0d3] pt-3" style={{ fontFamily: 'var(--font-roboto), Roboto, sans-serif' }}>
-                    <p className="text-[11px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-[#1f3d30]">
+                    <p className="text-[11px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-[#5a3522]">
                       Gracewood Industry · Nagercoil
                     </p>
                     <p className="mt-1 text-[12px] leading-[1.45] text-[#4a4038]">
@@ -330,7 +330,7 @@ export default async function AboutPage() {
 
             <Reveal delay={0.08} className="flex w-full flex-1 items-center justify-center pl-0 min-[992px]:pl-[95px] min-[1441px]:pl-[144px]">
               <div className="w-full max-w-[500px] min-[576px]:max-w-[610px] min-[992px]:max-w-[640px] min-[1441px]:max-w-[768px]">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">Job-work direct, explained</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5a3522]">Job-work direct, explained</p>
                 <p className="mt-2 text-[20px] font-normal leading-[1.25] text-black min-[576px]:text-[24px] min-[992px]:text-[26px]">
                   What you pay for: middleman route vs Gracewood job work
                 </p>
@@ -365,7 +365,7 @@ export default async function AboutPage() {
                       </div>
                       {/* Gracewood job work */}
                       <div className="flex h-[58%] w-[42%] max-w-[120px] flex-col overflow-hidden" title="Gracewood job work (illustrative)">
-                        <div className="h-[24%] w-full bg-[#1f3d30]" />
+                        <div className="h-[24%] w-full bg-[#5a3522]" />
                         <div className="h-[76%] w-full border-t border-white bg-[#4a4038]" />
                       </div>
                     </div>
@@ -394,7 +394,7 @@ export default async function AboutPage() {
                     <span className="size-2.5 bg-[#4a4038]" aria-hidden="true" /> Machine work
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="size-2.5 bg-[#1f3d30]" aria-hidden="true" /> Gracewood in-house work
+                    <span className="size-2.5 bg-[#5a3522]" aria-hidden="true" /> Gracewood in-house work
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <span className="size-2.5 bg-[#b9ad9c]" aria-hidden="true" /> Middle layers

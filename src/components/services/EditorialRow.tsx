@@ -65,7 +65,7 @@ export function EditorialRow({
               {points.map((point) => (
                 <li
                   key={point}
-                  className="relative pl-5 text-[15px] leading-[26px] text-[#4a4038] before:absolute before:left-0 before:top-[10px] before:size-1.5 before:rounded-full before:bg-[#1f3d30] min-[768px]:text-[17px] min-[768px]:leading-[28px] min-[992px]:text-lg min-[992px]:leading-[30px] min-[992px]:before:top-[12px] min-[1200px]:text-[19px] min-[1200px]:leading-8 min-[1200px]:before:top-[14px]"
+                  className="relative pl-5 text-[15px] leading-[26px] text-[#4a4038] before:absolute before:left-0 before:top-[10px] before:size-1.5 before:rounded-full before:bg-[#5a3522] min-[768px]:text-[17px] min-[768px]:leading-[28px] min-[992px]:text-lg min-[992px]:leading-[30px] min-[992px]:before:top-[12px] min-[1200px]:text-[19px] min-[1200px]:leading-8 min-[1200px]:before:top-[14px]"
                 >
                   {point}
                 </li>

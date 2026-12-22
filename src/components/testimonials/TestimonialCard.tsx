@@ -1,5 +1,5 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { cn } from '@/lib/format'
 import type { Media } from '@/lib/types'
 import { RatingStars } from './RatingStars'
@@ -93,14 +93,14 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
         >
           <h3
             className={cn(
-              'mb-0 text-[18px] font-medium leading-[24px] text-[#1f3d30] min-[768px]:pr-5 min-[768px]:text-[20px]',
+              'mb-0 text-[18px] font-medium leading-[24px] text-[#5a3522] min-[768px]:pr-5 min-[768px]:text-[20px]',
               detail ? 'min-[992px]:leading-[33.6px]' : 'min-[768px]:mb-1',
             )}
           >
             {t.authorName}
             {t.verified === true ? (
               <span
-                className="ml-1.5 inline-flex translate-y-[-1px] items-center align-middle text-[#1f3d30]"
+                className="ml-1.5 inline-flex translate-y-[-1px] items-center align-middle text-[#5a3522]"
                 title="Verified trade partner"
               >
                 <ShieldCheck className="size-[15px]" aria-hidden="true" />
@@ -131,7 +131,7 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
           )}
         >
           <p className="m-0 min-w-0 max-w-full whitespace-normal break-words text-balance">
-            Source: <span className="text-[#1f3d30]">{source}</span>
+            Source: <span className="text-[#5a3522]">{source}</span>
             {meta ? (
               <>
                 {' · '}
@@ -145,7 +145,7 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
                 href={t.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="relative inline-flex shrink-0 items-center text-[#1f3d30] transition-colors duration-300 after:absolute after:-inset-x-2 after:-inset-y-[12px] after:content-[''] hover:text-[#d9a441]"
+                className="relative inline-flex shrink-0 items-center text-[#5a3522] transition-colors duration-300 after:absolute after:-inset-x-2 after:-inset-y-[12px] after:content-[''] hover:text-[#d9a441]"
               >
                 View original review
               </a>
@@ -153,7 +153,7 @@ export function TestimonialCard({ t, detail = false }: { t: TestimonialView; det
           ) : (
             <Link
               href={`/testimonials/${t.slug}`}
-              className="relative inline-flex shrink-0 items-center text-[13px] font-medium text-[#6e665c] transition-colors duration-300 after:absolute after:-inset-x-2 after:-inset-y-[12px] after:content-[''] hover:text-[#1f3d30]"
+              className="relative inline-flex shrink-0 items-center text-[13px] font-medium text-[#6e665c] transition-colors duration-300 after:absolute after:-inset-x-2 after:-inset-y-[12px] after:content-[''] hover:text-[#5a3522]"
               aria-label={`Read the full review from ${t.authorName}`}
             >
               Read more
@@ -179,7 +179,7 @@ export function CompactTestimonialCard({ t }: { t: TestimonialView }) {
             badgeClassName="size-[24px]"
           />
           <div className="min-w-0">
-            <h3 className="truncate text-[18px] font-medium leading-[24px] text-[#1f3d30] transition-colors group-hover:text-[#8c5e1f]">
+            <h3 className="truncate text-[18px] font-medium leading-[24px] text-[#5a3522] transition-colors group-hover:text-[#8c5e1f]">
               {t.authorName}
             </h3>
             <RatingStars rating={t.rating} className="mt-1" />
@@ -189,7 +189,7 @@ export function CompactTestimonialCard({ t }: { t: TestimonialView }) {
         <blockquote className="mt-4 line-clamp-5 min-w-0 flex-1 break-words text-[15px] leading-[24px] text-[#4a4038]">
           {t.quote}
         </blockquote>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30]">
+        <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#5a3522]">
           Read review
           <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
         </span>

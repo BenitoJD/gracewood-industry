@@ -13,6 +13,7 @@ import {
   DL_MODAL_SUBMIT_CLASS,
 } from './formTokens'
 import type { EnquiryContact } from './shared'
+import { LocalizedLink } from '@/components/i18n/LocalizedLink'
 
 const INITIAL_VALUES = { name: '', phone: '', email: '', city: '', consent: false }
 
@@ -308,16 +309,16 @@ export function EnquiryModal({
               name="consent"
               checked={values.consent}
               onChange={(e) => set('consent', e.target.checked)}
-              className="mt-0.5 size-4 shrink-0 accent-[#1f3d30]"
+              className="mt-0.5 size-4 shrink-0 accent-[#5a3522]"
               required
               aria-invalid={invalid('consent')}
               aria-describedby={describedBy('consent')}
             />
             <span>
               I agree to be contacted by Gracewood Industry about my enquiry by call, WhatsApp or email, and I accept the{' '}
-              <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#1f3d30] underline underline-offset-2">
+              <LocalizedLink href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[#5a3522] underline underline-offset-2">
                 privacy policy
-              </a>
+              </LocalizedLink>
               . *
             </span>
           </label>

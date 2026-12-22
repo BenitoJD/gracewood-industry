@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/format'
 import type { Post } from '@/lib/types'
@@ -34,7 +34,7 @@ export function BlogList({
         <div className="py-12 text-center">
           <p className="text-[22px] leading-[28px] text-[#241c16]">No trade guides in this category yet</p>
           <p className="mt-2 text-[15px] text-[#4a4038]">Browse all trade guides for cut-list, material and job-work notes.</p>
-          <Link href="/blog" className="mt-4 inline-flex text-[14px] font-medium text-[#1f3d30] underline underline-offset-2">
+          <Link href="/blog" className="mt-4 inline-flex text-[14px] font-medium text-[#5a3522] underline underline-offset-2">
             View all trade guides
           </Link>
         </div>
@@ -115,7 +115,7 @@ export function BlogList({
 function BlogHelpCard() {
   return (
     <article className="flex h-full flex-col justify-center border border-[#e4d9cb] bg-[#f7f2e9] p-5">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">Need a hand?</p>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5a3522]">Need a hand?</p>
       <h3 className="mt-2 font-display text-[19px] font-medium leading-[24px] text-black">
         Not sure what your cut list needs?
       </h3>
@@ -123,7 +123,7 @@ function BlogHelpCard() {
         Send your sheet count, board grade, laminate and edge-tape details for a free nesting review and written quote from
         our Chettikulam job-work team.
       </p>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium text-[#1f3d30]">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium text-[#5a3522]">
         <Link href="/contact#enquiry" className="hover:underline">
           Send your cut list →
         </Link>

@@ -1,7 +1,7 @@
 import { ArrowRight, Check, Download } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { OffersBanner } from '@/components/offers/OffersBanner'
 import { RateGrid } from '@/components/rates/RateGrid'
 import { RateTable } from '@/components/rates/RateTable'
@@ -72,7 +72,7 @@ export default async function OffersPage() {
             <a
               href="/rates/gracewood-price-list.png"
               download="gracewood-price-list.png"
-              className="inline-flex h-[45px] items-center gap-2 rounded-[8px] border border-[#1f3d30] px-5 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
+              className="inline-flex h-[45px] items-center gap-2 rounded-[8px] border border-[#5a3522] px-5 text-[13px] font-medium text-[#5a3522] transition-colors hover:bg-[#5a3522] hover:text-white"
             >
               <Download className="size-4" aria-hidden="true" /> Download price list
             </a>
@@ -89,7 +89,7 @@ export default async function OffersPage() {
         <Container>
           <div className="grid gap-10 min-[992px]:grid-cols-[0.85fr_1.15fr] min-[992px]:items-center">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">Shareable rate card</p>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#5a3522]">Shareable rate card</p>
               <h2 className="mt-2 text-[22px] font-bold leading-[28px] text-black min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px] min-[992px]:text-[#4a4038]">
                 Our full price list on one card
               </h2>
@@ -104,7 +104,7 @@ export default async function OffersPage() {
                   'Indicative prices, GST extra, confirmed in writing',
                 ].map((p) => (
                   <li key={p} className="flex items-center gap-2">
-                    <Check className="size-4 text-[#1f3d30]" aria-hidden="true" /> {p}
+                    <Check className="size-4 text-[#5a3522]" aria-hidden="true" /> {p}
                   </li>
                 ))}
               </ul>
@@ -112,14 +112,14 @@ export default async function OffersPage() {
                 <a
                   href="/rates/gracewood-price-list.png"
                   download="gracewood-price-list.png"
-                  className="inline-flex h-[45px] items-center gap-2 rounded-[8px] bg-[#1f3d30] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#2c5644]"
+                  className="inline-flex h-[45px] items-center gap-2 rounded-[8px] bg-[#5a3522] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#6d4428]"
                 >
                   <Download className="size-4" aria-hidden="true" /> Download PNG
                 </a>
                 <a
                   href="/rates/gracewood-price-list.jpg"
                   download="gracewood-price-list.jpg"
-                  className="inline-flex h-[45px] items-center gap-2 rounded-[8px] border border-[#1f3d30] px-5 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
+                  className="inline-flex h-[45px] items-center gap-2 rounded-[8px] border border-[#5a3522] px-5 text-[13px] font-medium text-[#5a3522] transition-colors hover:bg-[#5a3522] hover:text-white"
                 >
                   <Download className="size-4" aria-hidden="true" /> Download JPG
                 </a>
@@ -178,7 +178,7 @@ export default async function OffersPage() {
               { t: 'Machine', d: 'Once approved, we machine, check and pack your panels, or schedule factory assembly / on-site installation.' },
             ].map((c, i) => (
               <div key={c.t} className="border border-line bg-white p-5">
-                <span className="text-[13px] font-medium text-[#1f3d30]">0{i + 1}</span>
+                <span className="text-[13px] font-medium text-[#5a3522]">0{i + 1}</span>
                 <h3 className="mt-2 text-[20px] font-medium text-black">{c.t}</h3>
                 <p className="mt-1.5 text-[15px] leading-[24px] text-[#4a4038]">{c.d}</p>
               </div>
@@ -197,11 +197,11 @@ export default async function OffersPage() {
               <p className="mt-4 text-[15px] leading-[24px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[26px]">
                 Still unsure? Call {site.phone} or send your cut list: we’ll review the drawings and walk you through the rates with no pressure.
               </p>
-              <Link href="/faq" className="mt-5 inline-flex text-sm font-semibold text-[#1f3d30] link-underline">
+              <Link href="/faq" className="mt-5 inline-flex text-sm font-semibold text-[#5a3522] link-underline">
                 Read all FAQs
               </Link>
               <div className="mt-7 rounded-[8px] border border-[#e4d9cb] bg-white/70 p-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5a3522]">
                   What to send for a quote
                 </p>
                 <ul className="mt-3 space-y-2 text-[14px] leading-[21px] text-[#4a4038]">
@@ -211,12 +211,12 @@ export default async function OffersPage() {
                     'Sheet count, boring notes and batch reference',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span className="mt-[8px] size-[5px] shrink-0 rounded-full bg-[#1f3d30]" aria-hidden="true" />
+                      <span className="mt-[8px] size-[5px] shrink-0 rounded-full bg-[#5a3522]" aria-hidden="true" />
                       {item}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium text-[#1f3d30]">
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium text-[#5a3522]">
                   <a href={`tel:${site.phoneE164}`} className="hover:underline">
                     Call {site.phone}
                   </a>

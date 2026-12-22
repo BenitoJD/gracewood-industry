@@ -17,7 +17,7 @@ export function RateTable() {
                   <th scope="row" className="px-5 py-3.5 text-[14px] font-normal leading-[1.4] text-black min-[576px]:px-7 min-[576px]:text-[15px]">
                     {item.label}
                   </th>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-right text-[15px] font-semibold leading-[1.4] text-[#1f3d30] min-[576px]:px-7 min-[576px]:text-[16px]">
+                  <td className="whitespace-nowrap px-5 py-3.5 text-right text-[15px] font-semibold leading-[1.4] text-[#5a3522] min-[576px]:px-7 min-[576px]:text-[16px]">
                     {rateAmount(item)}
                     {item.unit ? <span className="ml-1 text-[12px] font-normal text-[#4a4038] min-[576px]:text-[13px]">{item.unit}</span> : null}
                   </td>
@@ -41,13 +41,13 @@ export function RatePromoCard({ className, titleId }: { className?: string; titl
   ]
   return (
     <div className={className}>
-      <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#1f3d30]">Price list</p>
+      <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#5a3522]">Price list</p>
       <h3 id={titleId} className="mt-1 font-display text-[22px] font-medium leading-[28px] text-black">Transparent job-work rates</h3>
       <ul className="mt-3 space-y-2 text-[14px] leading-[22px] text-[#4a4038]">
         {picks.map((item) => (
           <li key={item.id} className="flex items-baseline justify-between gap-3 border-b border-[#e4d9cb] pb-2 last:border-b-0">
             <span>{item.label}</span>
-            <span className="whitespace-nowrap font-semibold text-[#1f3d30]">{formatRate(item)}</span>
+            <span className="whitespace-nowrap font-semibold text-[#5a3522]">{formatRate(item)}</span>
           </li>
         ))}
       </ul>

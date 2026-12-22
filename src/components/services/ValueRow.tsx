@@ -86,7 +86,7 @@ export function ValueRow({
                 {body.items.map((item) => (
                   <li
                     key={item}
-                    className="relative pl-5 text-[15px] leading-[30px] text-[#4a4038] before:absolute before:left-0 before:top-[11px] before:size-[7px] before:rounded-full before:bg-[#1f3d30] min-[576px]:text-base min-[576px]:before:top-2 min-[992px]:text-lg min-[1441px]:text-xl"
+                    className="relative pl-5 text-[15px] leading-[30px] text-[#4a4038] before:absolute before:left-0 before:top-[11px] before:size-[7px] before:rounded-full before:bg-[#5a3522] min-[576px]:text-base min-[576px]:before:top-2 min-[992px]:text-lg min-[1441px]:text-xl"
                   >
                     {item}
                   </li>

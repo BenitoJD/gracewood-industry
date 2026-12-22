@@ -46,7 +46,7 @@ export function ReadMoreText({
         onClick={() => setExpanded((value) => !value)}
         aria-expanded={expanded}
         className={cn(
-          'relative text-left text-[15px] leading-[normal] text-[#1f3d30] transition-[letter-spacing] duration-[400ms] after:absolute after:inset-x-0 after:-inset-y-[10px] after:content-[""] hover:tracking-[1px]',
+          'relative text-left text-[15px] leading-[normal] text-[#5a3522] transition-[letter-spacing] duration-[400ms] after:absolute after:inset-x-0 after:-inset-y-[10px] after:content-[""] hover:tracking-[1px]',
           buttonClassName,
         )}
       >

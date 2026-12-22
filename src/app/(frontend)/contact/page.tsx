@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { PageHero } from '@/components/layout/PageHero'
 import { VisitFacts } from '@/components/locations/SingleBranchSections'
@@ -119,10 +119,10 @@ export default async function ContactPage({ searchParams }: Props) {
                 <h3 className="font-display text-[22px] font-medium leading-[1.1] text-[#241c16]">Reach us directly</h3>
                 <ul className="mt-5 space-y-4 text-[15px] leading-[24px] text-[#4a4038]">
                   <li className="flex items-start gap-3">
-                    <Phone className="mt-0.5 size-5 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                    <Phone className="mt-0.5 size-5 shrink-0 text-[#5a3522]" aria-hidden="true" />
                     <div>
                       <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6e665c]">Call</p>
-                      <a href={`tel:${site.phoneE164}`} className="font-medium text-[#241c16] hover:text-[#1f3d30]">
+                      <a href={`tel:${site.phoneE164}`} className="font-medium text-[#241c16] hover:text-[#5a3522]">
                         {site.phone}
                       </a>
                     </div>
@@ -135,23 +135,23 @@ export default async function ContactPage({ searchParams }: Props) {
                         href={waLink(site.whatsappNumber, site.whatsappMessage)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-[#241c16] hover:text-[#1f3d30]"
+                        className="font-medium text-[#241c16] hover:text-[#5a3522]"
                       >
                         WhatsApp your cut list →
                       </a>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Mail className="mt-0.5 size-5 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                    <Mail className="mt-0.5 size-5 shrink-0 text-[#5a3522]" aria-hidden="true" />
                     <div>
                       <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6e665c]">Email</p>
-                      <a href={`mailto:${site.email}`} className="break-all font-medium text-[#241c16] hover:text-[#1f3d30]">
+                      <a href={`mailto:${site.email}`} className="break-all font-medium text-[#241c16] hover:text-[#5a3522]">
                         {site.email}
                       </a>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <Clock className="mt-0.5 size-5 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                    <Clock className="mt-0.5 size-5 shrink-0 text-[#5a3522]" aria-hidden="true" />
                     <div>
                       <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#6e665c]">Hours</p>
                       <p className="text-[#241c16]">{site.hours}</p>
@@ -162,12 +162,12 @@ export default async function ContactPage({ searchParams }: Props) {
 
               {showroom ? (
                 <div className="border border-[#e4d9cb] bg-[#f7f2e9] p-6 min-[992px]:p-7">
-                  <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#1f3d30]">Visit the factory &amp; pickup point</p>
+                  <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5a3522]">Visit the factory &amp; pickup point</p>
                   <h3 className="text-[20px] font-medium leading-[24px] text-[#241c16]">{showroom.name}</h3>
                   <p className="mt-2 text-[15px] leading-[25px] text-[#4a4038]">{showroom.address}</p>
                   <p className="mt-2 text-[15px] leading-[25px] text-[#4a4038]">
                     Call:{' '}
-                    <a href={`tel:${(showroom.phones?.[0] || site.phone).replace(/[^\d+]/g, '')}`} className="hover:text-[#1f3d30]">
+                    <a href={`tel:${(showroom.phones?.[0] || site.phone).replace(/[^\d+]/g, '')}`} className="hover:text-[#5a3522]">
                       {showroom.phones?.[0] || site.phone}
                     </a>
                   </p>
@@ -178,7 +178,7 @@ export default async function ContactPage({ searchParams }: Props) {
                     <MapLink href={showroom.mapsUrl || site.mapsUrl} />
                     <Link
                       href={`/showrooms/${showroom.slug}`}
-                      className="text-[15px] font-medium text-[#1f3d30] hover:underline"
+                      className="text-[15px] font-medium text-[#5a3522] hover:underline"
                     >
                       Factory &amp; pickup details →
                     </Link>
@@ -201,7 +201,7 @@ export default async function ContactPage({ searchParams }: Props) {
             />
             <p className="mx-auto mt-6 max-w-[1235px] text-[14px] leading-[22px] text-[#4a4038] min-[992px]:text-[15px]">
               Can’t find what you need? Call {site.phone} and a real person will answer during business hours, or{' '}
-              <Link href="/faq" className="font-medium text-[#1f3d30] hover:underline">
+              <Link href="/faq" className="font-medium text-[#5a3522] hover:underline">
                 read the full FAQ
               </Link>
               .

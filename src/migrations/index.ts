@@ -12,6 +12,7 @@ import * as migration_20261221_120000_horizontal_cnc_cutting_video from './20261
 import * as migration_20261221_150000_add_visitor_tracking from './20261221_150000_add_visitor_tracking';
 import * as migration_20261222_120000_remove_thiruvananthapuram_coverage from './20261222_120000_remove_thiruvananthapuram_coverage';
 import * as migration_20261222_180000_remove_public_photo_credits from './20261222_180000_remove_public_photo_credits';
+import * as migration_20261222_190000_add_translations from './20261222_190000_add_translations';
 
 export const migrations = [
   {
@@ -83,5 +84,10 @@ export const migrations = [
     up: migration_20261222_180000_remove_public_photo_credits.up,
     down: migration_20261222_180000_remove_public_photo_credits.down,
     name: '20261222_180000_remove_public_photo_credits',
+  },
+  {
+    up: migration_20261222_190000_add_translations.up,
+    down: migration_20261222_190000_add_translations.down,
+    name: '20261222_190000_add_translations',
   },
 ];

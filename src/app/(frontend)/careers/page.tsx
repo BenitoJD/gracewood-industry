@@ -107,7 +107,7 @@ export default async function CareersPage() {
               <p className="text-[22px] leading-7 text-black">No open positions right now</p>
               <p className="mx-auto mt-2 max-w-md text-[15px] leading-6 text-[#4a4038]">
                 We’re always happy to meet CNC operators, edge banding and side boring hands, and production helpers. Email your CV to{' '}
-                <a href={`mailto:${site.email}`} className="font-medium text-[#1f3d30] underline">
+                <a href={`mailto:${site.email}`} className="font-medium text-[#5a3522] underline">
                   {site.email}
                 </a>
                 .
@@ -134,7 +134,7 @@ export default async function CareersPage() {
                 key={item.title}
                 className="flex h-full flex-col rounded-[10px] bg-white p-6 shadow-[0_2px_6px_rgba(0,0,0,0.16)] min-[992px]:p-7"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#efe6d8] text-[#1f3d30]">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#efe6d8] text-[#5a3522]">
                   <item.icon className="size-6" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-[18px] font-medium leading-[24px] text-black min-[576px]:text-[19px]">{item.title}</h3>
@@ -194,7 +194,7 @@ export default async function CareersPage() {
                 key={step.title}
                 className="flex h-full flex-col rounded-[10px] bg-white p-6 shadow-[0_2px_6px_rgba(0,0,0,0.16)] min-[576px]:p-7"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1f3d30] font-display text-lg leading-none text-white">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#5a3522] font-display text-lg leading-none text-white">
                   {i + 1}
                 </span>
                 <h3 className="mt-5 text-[18px] font-medium leading-[24px] text-black min-[576px]:text-[19px]">{step.title}</h3>

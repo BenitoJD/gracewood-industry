@@ -46,7 +46,7 @@ export function NumberedFaq({
             className="group mb-3 border border-[#d9cdbc] bg-white last:mb-0"
           >
             <summary className="relative flex cursor-pointer list-none items-start py-[15px] pl-[10px] pr-[40px] text-left font-display text-[16px] font-normal leading-[22px] text-black min-[992px]:py-[19px] min-[992px]:pl-[25px] min-[992px]:pr-[70px] min-[992px]:text-[19px] min-[992px]:leading-[22px]">
-              <span className="w-[26px] shrink-0 text-[16px] font-medium text-[#1f3d30] min-[992px]:w-[38px] min-[992px]:text-[19px]">
+              <span className="w-[26px] shrink-0 text-[16px] font-medium text-[#5a3522] min-[992px]:w-[38px] min-[992px]:text-[19px]">
                 {i + 1}.
               </span>
               <span className="flex-1 pr-2">{item.question}</span>

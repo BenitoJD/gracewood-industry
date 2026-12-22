@@ -121,10 +121,10 @@ function FeedbackCtaCard({ href }: { href: string }) {
       aria-label="Share your feedback on WhatsApp"
       className="flex h-full flex-col items-center justify-center bg-white p-[32px_25px] text-center shadow-[0_2px_6px_rgba(0,0,0,0.16)] min-[1200px]:p-[32px_28px] min-[1441px]:p-[38px_40px]"
     >
-      <span className="grid size-[64px] shrink-0 place-items-center rounded-full bg-[#1f3d30] text-white">
+      <span className="grid size-[64px] shrink-0 place-items-center rounded-full bg-[#5a3522] text-white">
         <MessageCircle className="size-7" aria-hidden="true" />
       </span>
-      <h3 className="mt-4 font-display text-[21px] font-medium leading-[27px] text-[#1f3d30]">
+      <h3 className="mt-4 font-display text-[21px] font-medium leading-[27px] text-[#5a3522]">
         Share your feedback on WhatsApp
       </h3>
       <p className="mt-2 max-w-[36ch] text-[14px] leading-[22px] text-[#4a4038]">
@@ -134,7 +134,7 @@ function FeedbackCtaCard({ href }: { href: string }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-sweep mt-5 inline-flex h-[45px] items-center justify-center gap-2 rounded-lg bg-[#1f3d30] px-5 text-[13px] font-medium leading-[normal] text-white [--sweep-color:#3b6350]"
+        className="btn-sweep mt-5 inline-flex h-[45px] items-center justify-center gap-2 rounded-lg bg-[#5a3522] px-5 text-[13px] font-medium leading-[normal] text-white [--sweep-color:#7a5235]"
       >
         <MessageCircle className="size-4" aria-hidden="true" /> Message us on WhatsApp
       </a>
@@ -155,7 +155,7 @@ function FeedbackNote({ href, className }: { href: string; className?: string })
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 font-medium text-[#1f3d30] transition-colors duration-300 hover:text-[#d9a441]"
+        className="inline-flex items-center gap-1.5 font-medium text-[#5a3522] transition-colors duration-300 hover:text-[#d9a441]"
       >
         <MessageCircle className="size-4" aria-hidden="true" /> Share your feedback on WhatsApp
       </a>
@@ -169,7 +169,7 @@ function LoadMoreButton({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-controls="testimonials-listing"
-      className="group inline-flex min-h-[44px] items-center justify-center gap-[7px] bg-transparent px-3 text-[15px] leading-none text-[#1f3d30] transition-colors duration-300 hover:text-[#d9a441] min-[992px]:text-[16px] min-[1200px]:text-[18px] min-[1441px]:text-[20px]"
+      className="group inline-flex min-h-[44px] items-center justify-center gap-[7px] bg-transparent px-3 text-[15px] leading-none text-[#5a3522] transition-colors duration-300 hover:text-[#d9a441] min-[992px]:text-[16px] min-[1200px]:text-[18px] min-[1441px]:text-[20px]"
     >
       <span>Load More</span>
       <svg

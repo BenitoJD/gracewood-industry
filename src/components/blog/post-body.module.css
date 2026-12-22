@@ -55,7 +55,7 @@
 }
 
 .body :global(.prose-gracewood) a {
-  color: #1f3d30;
+  color: #5a3522;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -79,9 +79,9 @@
 
 .body :global(.prose-gracewood) blockquote {
   margin: 0 0 28px;
-  border-left: 3px solid #1f3d30;
+  border-left: 3px solid #5a3522;
   padding-left: 1rem;
-  color: #1f3d30;
+  color: #5a3522;
   font-size: 1rem;
   line-height: 26px;
   text-align: left;

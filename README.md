@@ -4,6 +4,10 @@ Trade-only CNC job work and panel processing in Nagercoil, Tamil Nadu: cold pres
 
 > **Status:** CNC job-work repositioning implemented: full public website, Payload CMS admin, lead CRM, job-work estimator, finish finder, SEO (schema, sitemaps, redirects), machine photography, shop-floor videos and Docker/VPS deployment files.
 
+## Languages
+
+- **English (default, unprefixed URLs), Tamil (`/ta`), Hindi (`/hi`)** — every public page, CMS record, blog post and form label is translated automatically in the browser with bundled dictionaries in `public/i18n/`. Bundled strings are generated once with `npm run i18n:build` (requires the local dev server and the configured AI Agent LLM) and new strings fall back to the cached `/api/translate` endpoint (LLM + `translations` collection). New AI-published blog posts are pre-warmed in both languages.
+
 ## What's inside
 
 - **Public website**: home, package offers + room-by-room detail pages, 3-level product catalog (rooms → types → models), projects with before/after case studies, faceted gallery, **video gallery (YouTube, lazy player)**, testimonials listing + **detail pages**, blog with categories + **site-wide search**, single **Nagercoil factory & pickup point** hub + visit page (pickup/delivery service-area coverage, no duplicate city branch pages), **Design ’N’ Build** page, factory/quality page, services, about, **referral & partner programme**, careers with CV applications, contact, FAQ, HTML sitemap, RSS feed: all fully responsive from 360 px phones to wide desktops

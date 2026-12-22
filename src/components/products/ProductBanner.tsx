@@ -72,7 +72,7 @@ export async function ProductBanner({ variant, strong, light, image, mobileImage
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#0b1410]/80 via-[#0b1410]/25 to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#140d08]/80 via-[#140d08]/25 to-transparent"
       />
       {strong ? (
         <div className="absolute inset-0 z-10 flex -translate-y-[45%] items-end min-[468px]:-translate-y-[5%] min-[576px]:-translate-y-[25px] min-[768px]:-translate-y-[40px] min-[992px]:-translate-y-[70px] min-[1441px]:-translate-y-[125px]">

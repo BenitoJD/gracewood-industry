@@ -48,13 +48,13 @@ export function StatCircles({ stats }: { stats: Stat[] }) {
             <div
               className={cn(
                 'flex size-[74px] shrink-0 flex-col items-center justify-center rounded-full border border-[#e4d9cb] p-1.5 text-center transition-colors duration-300 min-[320px]:size-[86px] min-[360px]:size-[96px] min-[390px]:size-[106px] min-[576px]:size-[124px] min-[768px]:size-[116px] min-[992px]:size-[134px] min-[1390px]:size-[138px]',
-                isActive ? 'bg-[#1f3d30]' : 'bg-white',
+                isActive ? 'bg-[#5a3522]' : 'bg-white',
               )}
             >
               <span
                 className={cn(
                   'mb-[4px] text-[12px] font-medium leading-[normal] transition-colors duration-300 min-[320px]:text-[13px] min-[360px]:text-[14px] min-[390px]:text-[15px] min-[576px]:text-[17px] min-[1390px]:text-[18px]',
-                  isActive ? 'text-white' : 'text-[#1f3d30]',
+                  isActive ? 'text-white' : 'text-[#5a3522]',
                 )}
               >
                 {stat.value}

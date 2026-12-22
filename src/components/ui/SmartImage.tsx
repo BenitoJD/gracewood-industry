@@ -5,7 +5,7 @@ import type { Media } from '@/lib/types'
 
 const PALETTES: [string, string, string][] = [
   ['#2a1e16', '#5a3b22', '#d9a441'],
-  ['#1f3d30', '#3b6350', '#e8c892'],
+  ['#5a3522', '#7a5235', '#e8c892'],
   ['#3f2c1c', '#7a5734', '#e2b877'],
   ['#36261b', '#6b4d31', '#d9a441'],
   ['#4a3523', '#8a6338', '#f0d19b'],

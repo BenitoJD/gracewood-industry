@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { Fragment, type ReactNode } from 'react'
 import { BlogCarousel } from '@/components/home/BlogCarousel'
 import { CompletionSteps } from '@/components/home/CompletionSteps'
@@ -263,7 +263,7 @@ export default async function HomePage() {
         </span>
         <span
           className={cn(
-            'pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center transition-colors duration-500 group-hover:text-[#1f3d30]',
+            'pointer-events-none absolute inset-0 flex items-center justify-center px-2 text-center transition-colors duration-500 group-hover:text-[#5a3522]',
             tile.titleCls,
           )}
         >
@@ -411,7 +411,7 @@ export default async function HomePage() {
             >
               {block.headingPrefix}{' '}
               {block.headingAccent ? (
-                <span className="block font-semibold text-[#1f3d30] min-[576px]:inline-block min-[576px]:font-normal">
+                <span className="block font-semibold text-[#5a3522] min-[576px]:inline-block min-[576px]:font-normal">
                   {block.headingAccent.replace(/\*$/, '')}
                   {/\*$/.test(block.headingAccent) ? (
                     <>
@@ -545,7 +545,7 @@ export default async function HomePage() {
                 id="customers-heading"
                 className="mb-[25px] text-center text-[22px] font-normal uppercase leading-[28px] text-black [text-wrap:wrap] min-[468px]:text-[25px] min-[468px]:leading-[normal] min-[575px]:text-[28px] min-[768px]:mb-[35px] min-[768px]:text-[32px] min-[992px]:text-[36px] min-[1200px]:text-[40px]"
               >
-                <span className="block font-normal text-[#1f3d30] min-[576px]:inline">{customerPrefix}</span>{' '}
+                <span className="block font-normal text-[#5a3522] min-[576px]:inline">{customerPrefix}</span>{' '}
                 {customerTitle}
               </h2>
               <TestimonialCarousel items={items} />
@@ -590,7 +590,7 @@ export default async function HomePage() {
                   href="/videos"
                   className="group/play absolute inset-0 z-10 flex flex-col items-center justify-center px-5 text-center"
                 >
-                  <span className="gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#1f3d30] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]">
+                  <span className="gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#5a3522] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]">
                     <svg
                       viewBox="0 0 24 24"
                       aria-hidden="true"
@@ -599,7 +599,7 @@ export default async function HomePage() {
                       <path d="M6 3.5v17l14-8.5-14-8.5Z" />
                     </svg>
                   </span>
-                  <span className="relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#1f3d30] group-hover/play:after:bg-[#1f3d30] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]">
+                  <span className="relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#5a3522] group-hover/play:after:bg-[#5a3522] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]">
                     See the machines at work
                   </span>
                 </Link>
@@ -698,7 +698,7 @@ export default async function HomePage() {
                 {post.title}
               </h3>
               <div className="flex items-center justify-between border-t border-[#e9e0d3] pt-2 min-[768px]:pt-2.5 min-[1200px]:pt-[15px] min-[1441px]:pt-5">
-                <span className="text-[13px] leading-[normal] text-[#1f3d30] min-[768px]:text-[14px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1681px]:text-[18px]">
+                <span className="text-[13px] leading-[normal] text-[#5a3522] min-[768px]:text-[14px] min-[1200px]:text-[16px] min-[1441px]:text-[17px] min-[1681px]:text-[18px]">
                   {formatBlogDate(post.publishedAt)}
                 </span>
               </div>
@@ -725,7 +725,7 @@ export default async function HomePage() {
                   <Reveal direction="up" distance={40} duration={0.65}>
                     <Link
                       href={block.buttonHref || '/blog'}
-                      className="btn-sweep inline-flex h-[30px] min-w-[104px] items-center justify-center border-2 border-[#bbb] bg-transparent px-3 text-[12px] leading-none text-black transition-colors duration-300 [--sweep-color:#f3e7f3] hover:border-[#1f3d30] hover:text-[#1f3d30] min-[575px]:h-[44px] min-[575px]:min-w-[128px] min-[575px]:px-4 min-[575px]:text-[14px] min-[992px]:h-[45px] min-[992px]:min-w-[148px] min-[992px]:px-5 min-[992px]:text-[16px]"
+                      className="btn-sweep inline-flex h-[30px] min-w-[104px] items-center justify-center border-2 border-[#bbb] bg-transparent px-3 text-[12px] leading-none text-black transition-colors duration-300 [--sweep-color:#f3e7f3] hover:border-[#5a3522] hover:text-[#5a3522] min-[575px]:h-[44px] min-[575px]:min-w-[128px] min-[575px]:px-4 min-[575px]:text-[14px] min-[992px]:h-[45px] min-[992px]:min-w-[148px] min-[992px]:px-5 min-[992px]:text-[16px]"
                     >
                       {block.buttonLabel}
                     </Link>

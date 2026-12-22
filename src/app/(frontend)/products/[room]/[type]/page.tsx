@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, FileUp, PackageCheck, ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { BreadcrumbBar } from '@/components/layout/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -233,20 +233,20 @@ export default async function TypePage({ params }: Props) {
                               {featureSpecs.map((spec) => (
                                 <li
                                   key={`${spec.label}-${spec.value}`}
-                                  className="inline-flex items-center gap-1.5 rounded-full border border-[#1f3d30]/15 bg-[#1f3d30]/[0.06] px-2.5 py-1 text-[12px] leading-[1.35]"
+                                  className="inline-flex items-center gap-1.5 rounded-full border border-[#5a3522]/15 bg-[#5a3522]/[0.06] px-2.5 py-1 text-[12px] leading-[1.35]"
                                 >
                                   <span className="text-[#5d6f64]">{spec.label}</span>
-                                  <span className="font-medium text-[#1f3d30]">{spec.value}</span>
+                                  <span className="font-medium text-[#5a3522]">{spec.value}</span>
                                 </li>
                               ))}
                               {single.leadTimeDays ? (
-                                <li className="inline-flex items-center gap-1.5 rounded-full border border-[#1f3d30]/15 bg-[#1f3d30]/[0.06] px-2.5 py-1 text-[12px] font-medium leading-[1.35] text-[#1f3d30]">
+                                <li className="inline-flex items-center gap-1.5 rounded-full border border-[#5a3522]/15 bg-[#5a3522]/[0.06] px-2.5 py-1 text-[12px] font-medium leading-[1.35] text-[#5a3522]">
                                   <Clock className="size-3.5 shrink-0" aria-hidden="true" />
                                   Lead time: {single.leadTimeDays} working days after cut-list approval
                                 </li>
                               ) : null}
                               {single.warranty ? (
-                                <li className="inline-flex items-center gap-1.5 rounded-full border border-[#1f3d30]/15 bg-[#1f3d30]/[0.06] px-2.5 py-1 text-[12px] leading-[1.35] text-[#1f3d30]">
+                                <li className="inline-flex items-center gap-1.5 rounded-full border border-[#5a3522]/15 bg-[#5a3522]/[0.06] px-2.5 py-1 text-[12px] leading-[1.35] text-[#5a3522]">
                                   <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
                                   {single.warranty}
                                 </li>
@@ -282,7 +282,7 @@ export default async function TypePage({ params }: Props) {
                     </h2>
                     <Link
                       href={`/products/${room.slug}`}
-                      className="group inline-flex w-fit items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] transition-colors duration-300 hover:text-[#3b6350]"
+                      className="group inline-flex w-fit items-center gap-1.5 text-[14px] font-medium text-[#5a3522] transition-colors duration-300 hover:text-[#7a5235]"
                     >
                       View all {room.name}
                       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -302,7 +302,7 @@ export default async function TypePage({ params }: Props) {
                       <Link
                         key={item.id}
                         href={item.href}
-                        className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1f3d30]"
+                        className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5a3522]"
                       >
                         <div className="relative aspect-square w-full overflow-hidden bg-[#14110d] ring-1 ring-[#2a1e16]/10">
                           <SmartImage
@@ -315,7 +315,7 @@ export default async function TypePage({ params }: Props) {
                           />
                         </div>
                         <div className="mt-2.5 flex items-start justify-between gap-1.5">
-                          <span className="line-clamp-4 font-display text-[12px] font-medium leading-snug text-[#241c16] transition-colors duration-300 group-hover:text-[#1f3d30] min-[576px]:line-clamp-2 min-[576px]:text-[15px] min-[992px]:text-[17px] min-[1200px]:text-[19px]">
+                          <span className="line-clamp-4 font-display text-[12px] font-medium leading-snug text-[#241c16] transition-colors duration-300 group-hover:text-[#5a3522] min-[576px]:line-clamp-2 min-[576px]:text-[15px] min-[992px]:text-[17px] min-[1200px]:text-[19px]">
                             {item.name}
                           </span>
                           <ArrowUpRight
@@ -369,7 +369,7 @@ export default async function TypePage({ params }: Props) {
               },
             ].map((item) => (
               <div key={item.title} className="flex flex-col">
-                <span className="mb-3 grid size-10 place-items-center rounded-full bg-[#efe6d8] text-[#1f3d30]">
+                <span className="mb-3 grid size-10 place-items-center rounded-full bg-[#efe6d8] text-[#5a3522]">
                   <item.icon className="size-[18px]" aria-hidden="true" />
                 </span>
                 <h2 className="mb-2 font-display text-[21px] font-medium leading-tight text-[#241c16] min-[992px]:text-[23px]">{item.title}</h2>

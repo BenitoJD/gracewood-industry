@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { CutoutHeading } from '@/components/locations/typography'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { cn } from '@/lib/format'
@@ -27,7 +27,7 @@ function Tile({ item, className, sizes, big }: { item: MosaicRoom; className: st
       </span>
       <span
         className={cn(
-          'absolute inset-0 z-10 grid place-items-center px-3 text-center font-display font-bold uppercase leading-[1.05] tracking-normal text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.3)] transition-colors duration-500 group-hover:text-[#1f3d30] group-focus-visible:text-[#1f3d30]',
+          'absolute inset-0 z-10 grid place-items-center px-3 text-center font-display font-bold uppercase leading-[1.05] tracking-normal text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.3)] transition-colors duration-500 group-hover:text-[#5a3522] group-focus-visible:text-[#5a3522]',
           big
             ? 'text-[32px] min-[992px]:text-[48px] min-[1200px]:text-[56px] min-[1440px]:text-[64px]'
             : 'text-[24px] min-[992px]:text-[34px] min-[1200px]:text-[38px] min-[1440px]:text-[42px]',

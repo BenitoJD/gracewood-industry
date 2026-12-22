@@ -109,7 +109,7 @@ export function GalleryGrid({ images, initial }: Props) {
               onClick={() => setFiltersOpen((v) => !v)}
               aria-expanded={filtersOpen}
               aria-controls="gallery-filters"
-              className="inline-flex h-11 items-center gap-1.5 rounded-[3px] border border-[#1f3d30] bg-white px-3 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#efe6d8] min-[1200px]:hidden"
+              className="inline-flex h-11 items-center gap-1.5 rounded-[3px] border border-[#5a3522] bg-white px-3 text-[13px] font-medium text-[#5a3522] transition-colors hover:bg-[#efe6d8] min-[1200px]:hidden"
             >
               Filters{activeFilterCount ? ` (${activeFilterCount})` : ''}
               <ChevronDown
@@ -151,7 +151,7 @@ export function GalleryGrid({ images, initial }: Props) {
               setCity('')
               resetLimits()
             }}
-            className="mt-3 text-sm font-semibold text-[#1f3d30] transition-colors hover:text-[#d9a441]"
+            className="mt-3 text-sm font-semibold text-[#5a3522] transition-colors hover:text-[#d9a441]"
           >
             Clear all filters
           </button>
@@ -217,7 +217,7 @@ export function GalleryGrid({ images, initial }: Props) {
           <button
             type="button"
             onClick={loadMore}
-            className="dl-load-btn btn-sweep [--sweep-color:#3b6350] hover:text-white"
+            className="dl-load-btn btn-sweep [--sweep-color:#7a5235] hover:text-white"
           >
             <span>Load More</span>
             <ChevronDown className="size-[13px] shrink-0 min-[1200px]:size-4" aria-hidden="true" />
@@ -258,8 +258,8 @@ function FilterRow({
         className={cn(
           'h-11 rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
           !value
-            ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
-            : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
+            ? 'border-[#5a3522] bg-[#5a3522] text-white'
+            : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#5a3522]/40 hover:bg-[#efe6d8] hover:text-[#5a3522]',
         )}
       >
         All
@@ -273,8 +273,8 @@ function FilterRow({
           className={cn(
             'h-11 rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
             value === opt
-              ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
-              : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
+              ? 'border-[#5a3522] bg-[#5a3522] text-white'
+              : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#5a3522]/40 hover:bg-[#efe6d8] hover:text-[#5a3522]',
           )}
         >
           {opt}

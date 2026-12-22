@@ -1,7 +1,7 @@
 'use client'
 
 import { Building2, Images, Menu, Tag } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useEffect, useState } from 'react'
 import { Logo } from './Logo'
 
@@ -21,7 +21,7 @@ export function MobileBottomNav() {
   }, [])
 
   const itemCls =
-    'flex h-full flex-col items-center justify-center gap-[6px] text-[11px] font-normal uppercase leading-none tracking-[0.01em] text-[#000] transition-colors duration-500 min-[370px]:gap-[10px] min-[400px]:text-[12px] hover:text-[#1f3d30]'
+    'flex h-full flex-col items-center justify-center gap-[6px] text-[11px] font-normal uppercase leading-none tracking-[0.01em] text-[#000] transition-colors duration-500 min-[370px]:gap-[10px] min-[400px]:text-[12px] hover:text-[#5a3522]'
   const iconCls = 'size-[23px] text-current transition-colors duration-500 min-[370px]:size-[26px]'
 
   return (

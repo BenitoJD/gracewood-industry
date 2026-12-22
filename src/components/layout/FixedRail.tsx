@@ -1,7 +1,7 @@
 'use client'
 
 import { Mail, Phone } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/format'
 
@@ -70,7 +70,7 @@ export function FixedRail({
               </span>
             </a>
             <a href={`mailto:${email}`} className="group flex flex-col items-center" aria-label={`Send an email to ${email}`}>
-              <span className="grid size-9 place-items-center rounded-full bg-white text-[#1f3d30] transition-transform group-hover:scale-105 min-[1441px]:size-10">
+              <span className="grid size-9 place-items-center rounded-full bg-white text-[#5a3522] transition-transform group-hover:scale-105 min-[1441px]:size-10">
                 <Mail className="size-[19px]" aria-hidden="true" />
               </span>
               <span className="mt-2.5 block whitespace-nowrap text-[10px] leading-[normal] text-white min-[1441px]:text-[11px]">
@@ -81,7 +81,7 @@ export function FixedRail({
           {/* Compact vertical tab: stays inside the right gutter so it never overlaps page content. */}
           <Link
             href="/estimate"
-            className="pointer-events-auto mt-[18px] flex h-[132px] w-[57px] items-center justify-center rounded-[8px] bg-[#1f3d30] px-2 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[1441px]:mt-[21px] min-[1441px]:h-[142px] min-[1441px]:w-[69px] min-[1441px]:text-[15px]"
+            className="pointer-events-auto mt-[18px] flex h-[132px] w-[57px] items-center justify-center rounded-[8px] bg-[#5a3522] px-2 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[1441px]:mt-[21px] min-[1441px]:h-[142px] min-[1441px]:w-[69px] min-[1441px]:text-[15px]"
           >
             Send Cut List
           </Link>
@@ -93,7 +93,7 @@ export function FixedRail({
         <Link
           href="/estimate"
           data-rail="mobile-tab"
-          className="pointer-events-auto block w-[39px] rounded-[8px] bg-[#1f3d30] px-[9px] py-3 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[468px]:w-[45px] min-[468px]:px-[11px] min-[468px]:py-[15px] min-[468px]:text-[14px] min-[768px]:w-[54px] min-[768px]:p-[18px] min-[768px]:text-[15px] [@media(max-height:520px)]:hidden"
+          className="pointer-events-auto block w-[39px] rounded-[8px] bg-[#5a3522] px-[9px] py-3 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[468px]:w-[45px] min-[468px]:px-[11px] min-[468px]:py-[15px] min-[468px]:text-[14px] min-[768px]:w-[54px] min-[768px]:p-[18px] min-[768px]:text-[15px] [@media(max-height:520px)]:hidden"
         >
           Send Cut List
         </Link>
@@ -107,7 +107,7 @@ export function FixedRail({
           <a
             href={`tel:${phoneE164}`}
             aria-label={`Call Gracewood at ${phone}`}
-            className="grid size-[30px] place-items-center rounded-full bg-white text-[#1f3d30] transition-transform active:scale-95 min-[468px]:size-[34px]"
+            className="grid size-[30px] place-items-center rounded-full bg-white text-[#5a3522] transition-transform active:scale-95 min-[468px]:size-[34px]"
           >
             <Phone className="size-[18px]" aria-hidden="true" />
           </a>
@@ -123,7 +123,7 @@ export function FixedRail({
           <a
             href={`mailto:${email}`}
             aria-label={`Send an email to ${email}`}
-            className="hidden size-[34px] place-items-center rounded-full bg-white text-[#1f3d30] transition-transform active:scale-95 min-[576px]:grid"
+            className="hidden size-[34px] place-items-center rounded-full bg-white text-[#5a3522] transition-transform active:scale-95 min-[576px]:grid"
           >
             <Mail className="size-[19px]" aria-hidden="true" />
           </a>

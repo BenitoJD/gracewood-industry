@@ -1,6 +1,6 @@
 import { ArrowUpRight, Search, X } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { PageHero } from '@/components/layout/PageHero'
 import { CtaBand } from '@/components/sections/CtaBand'
 import { ButtonLink } from '@/components/ui/Button'
@@ -62,7 +62,7 @@ export default async function SearchPage({ searchParams }: Props) {
                   type="search"
                   defaultValue={q}
                   placeholder="Try “Cut list”, “CNC nesting”, “Nagercoil”…"
-                  className="h-[45px] w-full rounded-[8px] border border-[#6e665c] bg-white pl-11 pr-4 text-[15px] text-ink placeholder:text-[#6e665c] focus:border-[#1f3d30] focus:outline-none focus:ring-2 focus:ring-[#1f3d30]/15"
+                  className="h-[45px] w-full rounded-[8px] border border-[#6e665c] bg-white pl-11 pr-4 text-[15px] text-ink placeholder:text-[#6e665c] focus:border-[#5a3522] focus:outline-none focus:ring-2 focus:ring-[#5a3522]/15"
                 />
               </div>
               <button type="submit" className="dl-btn-main btn-sweep shrink-0">
@@ -89,7 +89,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 <Link key={c.href} href={c.href} className="group rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-evergreen/50 hover:shadow-soft">
                   <p className="font-display text-xl text-ink group-hover:text-evergreen">{c.t}</p>
                   <p className="mt-1 text-sm text-body">{c.d}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#1f3d30]">
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#5a3522]">
                     Open <ArrowUpRight className="size-4" aria-hidden="true" />
                   </span>
                 </Link>
@@ -206,7 +206,7 @@ function ResultRow({ href, title, meta, desc }: { href: string; title: string; m
   return (
     <li>
       <Link href={href} className="group flex h-full flex-col rounded-card border border-line bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-evergreen/50 hover:shadow-soft">
-        {meta ? <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#1f3d30]">{meta}</span> : null}
+        {meta ? <span className="text-xs font-medium uppercase tracking-[0.08em] text-[#5a3522]">{meta}</span> : null}
         <span className="mt-1 flex items-start justify-between gap-3">
           <span className="font-display text-lg leading-snug text-ink group-hover:text-evergreen">{title}</span>
           <ArrowUpRight className="mt-1 size-4 shrink-0 text-evergreen transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

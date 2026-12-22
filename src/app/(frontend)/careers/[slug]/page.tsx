@@ -1,6 +1,6 @@
 import { ArrowLeft, Briefcase, Factory, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { jobQualification, jobSpecialization } from '@/components/careers/jobDisplay'
 import { ApplyForm } from '@/components/forms/ApplyForm'
@@ -163,7 +163,7 @@ export default async function JobDetailPage({ params }: Props) {
       <section className="bg-white py-[46px] pb-[50px] min-[576px]:pb-[65px] min-[576px]:pt-[50px] min-[992px]:pb-[95px] min-[992px]:pt-[68px] min-[1441px]:pb-[125px] min-[1441px]:pt-20">
         <Container>
           <div className="rounded-[10px] bg-[#f7f2e9] p-5 min-[576px]:p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">At a glance</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5a3522]">At a glance</p>
             <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-4">
               {glanceFacts.map((fact) => (
                 <div key={fact.label}>
@@ -179,13 +179,13 @@ export default async function JobDetailPage({ params }: Props) {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <Link
                   href="/careers"
-                  className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] transition-colors hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#5a3522] transition-colors hover:underline"
                 >
                   <ArrowLeft className="size-4" aria-hidden="true" /> All open roles
                 </Link>
                 <a
                   href="#apply"
-                  className="btn-sweep inline-flex h-[44px] items-center justify-center rounded-lg border border-[#1f3d30] bg-[#1f3d30] px-4 text-[15px] font-normal text-white min-[576px]:text-[16px]"
+                  className="btn-sweep inline-flex h-[44px] items-center justify-center rounded-lg border border-[#5a3522] bg-[#5a3522] px-4 text-[15px] font-normal text-white min-[576px]:text-[16px]"
                 >
                   Apply Now
                 </a>

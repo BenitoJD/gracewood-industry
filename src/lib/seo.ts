@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { localizePath } from '@/i18n/config'
 import { mediaAlt, mediaOgUrl, mediaUrl, one } from './relations'
 import type { SiteSettingsView } from './data'
 import type { Faq, GalleryAlbum, Location, Media, Post, Product, Project, Service, Showroom } from './types'
@@ -68,6 +69,11 @@ export function buildMetadata(input: {
     alternates: {
       canonical,
       types: alternateTypes(),
+      languages: {
+        'en-IN': absoluteUrl(localizePath(path, 'en')),
+        'ta-IN': absoluteUrl(localizePath(path, 'ta')),
+        'hi-IN': absoluteUrl(localizePath(path, 'hi')),
+      },
     },
     robots: noIndex ? { index: false, follow: false } : undefined,
     openGraph: {

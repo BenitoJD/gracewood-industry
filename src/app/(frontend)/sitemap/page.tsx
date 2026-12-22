@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
@@ -166,11 +166,11 @@ export default async function SitemapPage() {
             {links.map((l) => (
               <li
                 key={l.href}
-                className="relative mb-5 break-inside-avoid pl-10 before:absolute before:left-0 before:top-[8px] before:size-1.5 before:rounded-full before:bg-[#1f3d30] before:content-[''] min-[576px]:pr-10 min-[576px]:before:top-[9px] min-[1441px]:before:top-[10px]"
+                className="relative mb-5 break-inside-avoid pl-10 before:absolute before:left-0 before:top-[8px] before:size-1.5 before:rounded-full before:bg-[#5a3522] before:content-[''] min-[576px]:pr-10 min-[576px]:before:top-[9px] min-[1441px]:before:top-[10px]"
               >
                 <Link
                   href={l.href}
-                  className="text-[18px] font-medium leading-[1.4] text-[#4a4038] transition-colors duration-500 hover:text-[#1f3d30] min-[576px]:text-[19px] min-[1441px]:text-[20px]"
+                  className="text-[18px] font-medium leading-[1.4] text-[#4a4038] transition-colors duration-500 hover:text-[#5a3522] min-[576px]:text-[19px] min-[1441px]:text-[20px]"
                 >
                   {l.label}
                 </Link>

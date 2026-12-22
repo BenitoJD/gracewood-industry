@@ -141,7 +141,7 @@ export interface ResearchService {
   collect(input: { existingTitles: string[] }): Promise<ResearchResult>
 }
 
-export type LlmStep = 'plan' | 'write'
+export type LlmStep = 'plan' | 'write' | 'translate'
 
 export type LlmRequest = {
   step: LlmStep

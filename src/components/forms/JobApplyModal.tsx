@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom'
 export type JobOption = { id: number; title: string }
 
 const inputCls =
-  'h-[50px] w-full rounded-[5px] border border-[#6e665c] bg-white px-5 text-[15px] text-[#263948] placeholder:text-[#6e665c] focus:border-[#1f3d30] focus:outline-none focus:ring-2 focus:ring-[#1f3d30]/15'
+  'h-[50px] w-full rounded-[5px] border border-[#6e665c] bg-white px-5 text-[15px] text-[#263948] placeholder:text-[#6e665c] focus:border-[#5a3522] focus:outline-none focus:ring-2 focus:ring-[#5a3522]/15'
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -192,7 +192,7 @@ export function JobApplyModal({
             type="button"
             onClick={close}
             aria-label="Close"
-            className="shrink-0 text-black transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d30]"
+            className="shrink-0 text-black transition-opacity hover:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a3522]"
           >
             <X
               className="size-[18px] min-[576px]:size-[22px] min-[992px]:size-[27px] min-[1200px]:size-5 min-[1551px]:size-[27px]"
@@ -206,7 +206,7 @@ export function JobApplyModal({
           {done ? (
             <div className="py-6 text-center" role="status" aria-live="polite">
               <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#efe6d8]">
-                <CheckCircle2 className="size-8 text-[#1f3d30]" aria-hidden="true" />
+                <CheckCircle2 className="size-8 text-[#5a3522]" aria-hidden="true" />
               </span>
               <h3 ref={successHeadingRef} tabIndex={-1} className="mt-4 text-[22px] font-medium leading-7 text-black focus:outline-none">
                 Application received
@@ -218,7 +218,7 @@ export function JobApplyModal({
               <button
                 type="button"
                 onClick={close}
-                className="btn-sweep mt-6 flex h-[45px] w-full items-center justify-center rounded-lg border border-[#1f3d30] bg-[#1f3d30] text-[15px] font-medium text-white"
+                className="btn-sweep mt-6 flex h-[45px] w-full items-center justify-center rounded-lg border border-[#5a3522] bg-[#5a3522] text-[15px] font-medium text-white"
               >
                 Close
               </button>
@@ -250,7 +250,7 @@ export function JobApplyModal({
                 <label htmlFor="job-modal-phone" className="sr-only">
                   Contact Number
                 </label>
-                <div className="flex h-[50px] w-full overflow-hidden rounded-[5px] border border-[#6e665c] bg-white focus-within:border-[#1f3d30] focus-within:ring-2 focus-within:ring-[#1f3d30]/15">
+                <div className="flex h-[50px] w-full overflow-hidden rounded-[5px] border border-[#6e665c] bg-white focus-within:border-[#5a3522] focus-within:ring-2 focus-within:ring-[#5a3522]/15">
                   <span className="flex shrink-0 items-center border-r border-[#e4d9cb] px-4 text-[15px] text-[#263948]" aria-hidden="true">
                     +91
                   </span>
@@ -290,7 +290,7 @@ export function JobApplyModal({
                   id="job-modal-job"
                   name="jobId"
                   defaultValue={selectedJobId}
-                  className="h-[50px] w-full appearance-none rounded-[5px] border border-[#6e665c] bg-white px-5 pr-11 text-[15px] text-[#263948] focus:border-[#1f3d30] focus:outline-none focus:ring-2 focus:ring-[#1f3d30]/15"
+                  className="h-[50px] w-full appearance-none rounded-[5px] border border-[#6e665c] bg-white px-5 pr-11 text-[15px] text-[#263948] focus:border-[#5a3522] focus:outline-none focus:ring-2 focus:ring-[#5a3522]/15"
                 >
                   {jobs.map((job) => (
                     <option key={job.id} value={job.id}>
@@ -317,7 +317,7 @@ export function JobApplyModal({
                   type="file"
                   required
                   accept=".pdf,application/pdf"
-                  className="w-[170px] max-w-full text-[13px] text-[#6e665c] file:mr-2 file:cursor-pointer file:border-0 file:bg-transparent file:p-0 file:text-[13px] file:text-[#4a4038] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d30] min-[992px]:text-[15px] min-[1200px]:text-[13px] min-[1551px]:w-[240px] min-[1551px]:text-[15px]"
+                  className="w-[170px] max-w-full text-[13px] text-[#6e665c] file:mr-2 file:cursor-pointer file:border-0 file:bg-transparent file:p-0 file:text-[13px] file:text-[#4a4038] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a3522] min-[992px]:text-[15px] min-[1200px]:text-[13px] min-[1551px]:w-[240px] min-[1551px]:text-[15px]"
                 />
               </div>
               <p className="text-[11px] leading-4 text-[#6e665c]">PDF, up to 5 MB. By submitting, you consent to Gracewood Industry storing your application and CV for recruitment.</p>
@@ -331,7 +331,7 @@ export function JobApplyModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-sweep mt-5 flex h-[45px] w-full items-center justify-center gap-2 rounded-lg border border-[#1f3d30] bg-[#1f3d30] text-[15px] font-medium text-white disabled:cursor-wait disabled:opacity-70 min-[576px]:mt-7 min-[992px]:mt-[35px] min-[1200px]:mt-3 min-[1551px]:mt-[35px]"
+                className="btn-sweep mt-5 flex h-[45px] w-full items-center justify-center gap-2 rounded-lg border border-[#5a3522] bg-[#5a3522] text-[15px] font-medium text-white disabled:cursor-wait disabled:opacity-70 min-[576px]:mt-7 min-[992px]:mt-[35px] min-[1200px]:mt-3 min-[1551px]:mt-[35px]"
               >
                 {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
                 {submitting ? 'Submitting…' : 'Submit'}
@@ -341,13 +341,13 @@ export function JobApplyModal({
                 <p className="mb-[6px] min-[576px]:mb-2 min-[992px]:mb-2.5 min-[1200px]:mb-1">If you have any further questions, please contact us.</p>
                 <div className="flex flex-col items-center justify-center gap-x-4 gap-y-1 min-[992px]:flex-row min-[992px]:flex-wrap">
                   <span>
-                    <span className="text-[#1f3d30]">Email:</span>{' '}
+                    <span className="text-[#5a3522]">Email:</span>{' '}
                     <a href={`mailto:${contact.email}`} className="break-all font-bold text-black">
                       {contact.email}
                     </a>
                   </span>
                   <span className="whitespace-nowrap">
-                    <span className="text-[#1f3d30]">Tel:</span>{' '}
+                    <span className="text-[#5a3522]">Tel:</span>{' '}
                     <a href={`tel:${contact.phoneE164}`} className="font-bold text-black">
                       {contact.phone}
                     </a>

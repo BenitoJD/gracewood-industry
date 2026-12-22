@@ -1,7 +1,7 @@
 'use client'
 
 import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/format'
 import { youtubeEmbed } from '@/lib/video'
@@ -59,7 +59,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
             <h2 className="text-[22px] font-bold leading-[28px] text-black min-[576px]:text-[28px] min-[576px]:font-normal min-[576px]:leading-[34px] min-[992px]:text-[34px] min-[992px]:leading-[38px] min-[1441px]:text-[40px] min-[1441px]:leading-[45px]">
               <span className="min-[576px]:font-bold">FACTORY REELS &amp; SHOP-FLOOR CLIPS |</span> Gracewood in Motion
             </h2>
-            <p className="mt-[5px] text-center text-[16px] leading-[normal] text-[#1f3d30] min-[992px]:mt-[8px] min-[992px]:text-[18px]">
+            <p className="mt-[5px] text-center text-[16px] leading-[normal] text-[#5a3522] min-[992px]:mt-[8px] min-[992px]:text-[18px]">
               {count === 1
                 ? '(1 video · factory reels & shop-floor clips)'
                 : `(${count} videos · factory reels & shop-floor clips)`}
@@ -82,10 +82,10 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
                   className="absolute inset-0 size-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.03]"
                 />
               ) : (
-                <span className="absolute inset-0 bg-gradient-to-br from-[#3b203c] via-[#1f3d30] to-[#2a1e16]" aria-hidden="true" />
+                <span className="absolute inset-0 bg-gradient-to-br from-[#3b203c] via-[#5a3522] to-[#2a1e16]" aria-hidden="true" />
               )}
               <span
-                className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#1f3d30] shadow-[0_8px_28px_rgba(0,0,0,0.35)] opacity-0 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100 md:size-[64px]"
+                className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#5a3522] shadow-[0_8px_28px_rgba(0,0,0,0.35)] opacity-0 transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100 md:size-[64px]"
                 aria-hidden="true"
               >
                 <Play className="ml-1 size-5 fill-current md:size-6" />
@@ -97,7 +97,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
                   type="button"
                   onClick={() => step(-1)}
                   aria-label="Previous video"
-                  className="absolute left-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#1f3d30] shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#1f3d30] hover:text-white md:left-5 md:size-12"
+                  className="absolute left-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#5a3522] shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#5a3522] hover:text-white md:left-5 md:size-12"
                 >
                   <ChevronLeft className="size-5" aria-hidden="true" />
                 </button>
@@ -105,7 +105,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
                   type="button"
                   onClick={() => step(1)}
                   aria-label="Next video"
-                  className="absolute right-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#1f3d30] shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#1f3d30] hover:text-white md:right-5 md:size-12"
+                  className="absolute right-3 top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#5a3522] shadow-[0_6px_20px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#5a3522] hover:text-white md:right-5 md:size-12"
                 >
                   <ChevronRight className="size-5" aria-hidden="true" />
                 </button>
@@ -161,7 +161,7 @@ export function VideoTestimonials({ videos }: { videos: VideoShowcaseItem[] }) {
           <div className="mt-[22px] flex justify-center min-[992px]:mt-11">
             <Link
               href="/videos"
-              className="inline-flex items-center gap-2 pr-4 text-[15px] leading-none text-[#1f3d30] transition-colors duration-300 hover:text-[#d9a441] min-[992px]:text-[18px]"
+              className="inline-flex items-center gap-2 pr-4 text-[15px] leading-none text-[#5a3522] transition-colors duration-300 hover:text-[#d9a441] min-[992px]:text-[18px]"
             >
               <span>View More Videos</span>
               <ChevronRight className="size-[13px] shrink-0" aria-hidden="true" strokeWidth={2} />

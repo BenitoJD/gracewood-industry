@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
@@ -68,7 +68,7 @@ export default async function FAQPage() {
           ) : (
             <p className="text-body">
               No FAQs are available online right now. Please call{' '}
-              <a href={`tel:${site.phoneE164}`} className="text-[#1f3d30] underline">
+              <a href={`tel:${site.phoneE164}`} className="text-[#5a3522] underline">
                 {site.phone}
               </a>{' '}
               for any questions.

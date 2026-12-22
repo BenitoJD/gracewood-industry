@@ -107,7 +107,7 @@ export function ModelGrid({
             type="button"
             onClick={loadMore}
             aria-controls={gridId}
-            className="dl-load-btn btn-sweep h-11 min-h-0 min-w-[112px] rounded-none px-2 text-[14px] [--sweep-color:#3b6350] hover:text-white min-[576px]:h-11 min-[576px]:min-w-[128px] min-[576px]:px-3 min-[576px]:text-[15px] min-[992px]:h-11 min-[992px]:min-w-[144px] min-[992px]:text-[16px] min-[1200px]:h-11 min-[1200px]:min-w-[165px] min-[1200px]:text-[18px] min-[1441px]:h-[45px] min-[1441px]:min-w-[185px] min-[1441px]:text-[20px]"
+            className="dl-load-btn btn-sweep h-11 min-h-0 min-w-[112px] rounded-none px-2 text-[14px] [--sweep-color:#7a5235] hover:text-white min-[576px]:h-11 min-[576px]:min-w-[128px] min-[576px]:px-3 min-[576px]:text-[15px] min-[992px]:h-11 min-[992px]:min-w-[144px] min-[992px]:text-[16px] min-[1200px]:h-11 min-[1200px]:min-w-[165px] min-[1200px]:text-[18px] min-[1441px]:h-[45px] min-[1441px]:min-w-[185px] min-[1441px]:text-[20px]"
           >
             <span className="pr-2 min-[576px]:pr-4 min-[992px]:pr-5 min-[1200px]:pr-[25px]">Load More</span>
             <ChevronDown className="size-[9px] shrink-0 min-[576px]:size-[11px] min-[992px]:size-[13px]" aria-hidden="true" />

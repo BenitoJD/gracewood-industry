@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Clock, Mail, MapPin, MessageCircle, PackageOpen, Phone, Truck } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { extraLandmark } from '@/components/locations/content'
 import { DlHeading } from '@/components/locations/typography'
 import { FACTORY_STATS, MACHINE_TILES, SERVICE_ZONES } from '@/components/locations/coverage'
@@ -32,29 +32,29 @@ export function VisitFacts({ showroom, site }: { showroom: Showroom; site: SiteS
     <div className="grid border-y border-[#e4d9cb] min-[576px]:grid-cols-2 min-[992px]:grid-cols-4">
       <div className="border-b border-[#e4d9cb] py-5 min-[576px]:pr-5 min-[992px]:border-b-0 min-[992px]:border-r min-[992px]:px-5 min-[992px]:pl-0">
         <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">
-          <MapPin className="size-4 text-[#1f3d30]" aria-hidden="true" /> Factory &amp; pickup point
+          <MapPin className="size-4 text-[#5a3522]" aria-hidden="true" /> Factory &amp; pickup point
         </p>
         <p className="mt-2 text-[14px] leading-[21px] text-[#241c16]">{showroom.address}</p>
       </div>
       <div className="border-b border-[#e4d9cb] py-5 min-[576px]:pl-5 min-[992px]:border-b-0 min-[992px]:border-r min-[992px]:px-5 min-[576px]:max-[991px]:border-l">
         <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">
-          <Clock className="size-4 text-[#1f3d30]" aria-hidden="true" /> Open at the factory
+          <Clock className="size-4 text-[#5a3522]" aria-hidden="true" /> Open at the factory
         </p>
         <p className="mt-2 text-[14px] leading-[21px] text-[#241c16]">{hours}</p>
       </div>
       <div className="border-b border-[#e4d9cb] py-5 min-[576px]:border-b-0 min-[992px]:border-r min-[992px]:px-5">
         <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">
-          <Phone className="size-4 text-[#1f3d30]" aria-hidden="true" /> Call or WhatsApp
+          <Phone className="size-4 text-[#5a3522]" aria-hidden="true" /> Call or WhatsApp
         </p>
         <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] leading-[21px]">
-          <a href={`tel:${telDigits(showroom, site)}`} className="font-medium text-[#241c16] hover:text-[#1f3d30]">
+          <a href={`tel:${telDigits(showroom, site)}`} className="font-medium text-[#241c16] hover:text-[#5a3522]">
             {phone}
           </a>
           <a
             href={waLink(showroom.whatsapp || site.whatsappNumber, site.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-[#1f3d30] hover:underline"
+            className="inline-flex items-center gap-1 font-medium text-[#5a3522] hover:underline"
           >
             <MessageCircle className="size-3.5" aria-hidden="true" /> WhatsApp
           </a>
@@ -62,7 +62,7 @@ export function VisitFacts({ showroom, site }: { showroom: Showroom; site: SiteS
       </div>
       <div className="py-5 min-[576px]:max-[991px]:border-l min-[576px]:max-[991px]:border-[#e4d9cb] min-[992px]:px-5">
         <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">
-          <PackageOpen className="size-4 text-[#1f3d30]" aria-hidden="true" /> Pickup &amp; drop-off
+          <PackageOpen className="size-4 text-[#5a3522]" aria-hidden="true" /> Pickup &amp; drop-off
         </p>
         <p className="mt-2 text-[14px] leading-[21px] text-[#241c16]">
           Hand over boards and a cut list at the counter, or collect labelled panel bundles.
@@ -90,7 +90,7 @@ export function CoverageRouteBoard({ showroom, site }: { showroom: Showroom; sit
         </div>
 
         <div className="grid gap-[18px] min-[992px]:grid-cols-[0.84fr_1.16fr] min-[992px]:gap-[22px]">
-          <article className="flex min-w-0 flex-col overflow-hidden bg-[#1f3d30] text-white">
+          <article className="flex min-w-0 flex-col overflow-hidden bg-[#5a3522] text-white">
             <div className="relative aspect-[16/10] w-full">
               <Image
                 src="/cnc/real-photos/factory-floor-wide.jpg"
@@ -99,7 +99,7 @@ export function CoverageRouteBoard({ showroom, site }: { showroom: Showroom; sit
                 sizes="(min-width: 992px) 40vw, 100vw"
                 className="object-cover"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-[#1f3d30]/70 via-transparent to-black/10" aria-hidden="true" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#5a3522]/70 via-transparent to-black/10" aria-hidden="true" />
             </div>
             <div className="flex flex-1 flex-col p-6 min-[992px]:p-7">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">The only pickup point</p>
@@ -139,7 +139,7 @@ export function CoverageRouteBoard({ showroom, site }: { showroom: Showroom; sit
             <div className="flex flex-col divide-y divide-[#d9cdbc] border-y border-[#d9cdbc]">
               {SERVICE_ZONES.map((zone) => (
                 <article key={zone.id} className="grid gap-2 py-5 min-[576px]:grid-cols-[64px_1fr] min-[576px]:gap-x-4 min-[576px]:gap-y-1">
-                  <span className="font-display text-[30px] font-normal leading-none text-[#1f3d30]" aria-hidden="true">
+                  <span className="font-display text-[30px] font-normal leading-none text-[#5a3522]" aria-hidden="true">
                     {zone.number}
                   </span>
                   <div className="min-w-0">
@@ -158,10 +158,10 @@ export function CoverageRouteBoard({ showroom, site }: { showroom: Showroom; sit
                     </div>
                     <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] leading-[20px] text-[#4a4038]">
                       <span className="inline-flex items-center gap-1.5">
-                        <Check className="size-3.5 text-[#1f3d30]" aria-hidden="true" /> Pickup: Chettikulam factory
+                        <Check className="size-3.5 text-[#5a3522]" aria-hidden="true" /> Pickup: Chettikulam factory
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Check className="size-3.5 text-[#1f3d30]" aria-hidden="true" /> Delivery / Porter: arranged at actuals
+                        <Check className="size-3.5 text-[#5a3522]" aria-hidden="true" /> Delivery / Porter: arranged at actuals
                       </span>
                     </div>
                   </div>
@@ -171,7 +171,7 @@ export function CoverageRouteBoard({ showroom, site }: { showroom: Showroom; sit
 
             <div className="mt-5 flex flex-col gap-3 rounded-[8px] border border-[#d9cdbc] bg-white/75 p-4 min-[576px]:flex-row min-[576px]:items-center min-[576px]:justify-between">
               <div className="flex items-start gap-3">
-                <Truck className="mt-0.5 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                <Truck className="mt-0.5 size-4 shrink-0 text-[#5a3522]" aria-hidden="true" />
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">
                     Outside these two districts?
@@ -189,7 +189,7 @@ export function CoverageRouteBoard({ showroom, site }: { showroom: Showroom; sit
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[8px] border border-[#1f3d30] px-4 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
+                className="inline-flex h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[8px] border border-[#5a3522] px-4 text-[13px] font-medium text-[#5a3522] transition-colors hover:bg-[#5a3522] hover:text-white"
               >
                 <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp us
               </a>
@@ -234,7 +234,7 @@ export function OnSiteSplit({ showroom }: { showroom: Showroom }) {
             <ul className="mt-5 space-y-2.5">
               {points.map((p) => (
                 <li key={p} className="flex items-start gap-3 text-[15px] leading-[23px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[25px]">
-                  <span className="mt-[8px] size-[6px] shrink-0 rounded-full bg-[#1f3d30]" aria-hidden="true" />
+                  <span className="mt-[8px] size-[6px] shrink-0 rounded-full bg-[#5a3522]" aria-hidden="true" />
                   <span>{p}</span>
                 </li>
               ))}
@@ -253,7 +253,7 @@ export function OnSiteSplit({ showroom }: { showroom: Showroom }) {
               <Link href={`/showrooms/${showroom.slug}#visit`} className="dl-btn-main btn-sweep mx-0">
                 Plan a factory visit
               </Link>
-              <Link href={`/showrooms/${showroom.slug}`} className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] hover:underline min-[992px]:text-[15px]">
+              <Link href={`/showrooms/${showroom.slug}`} className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#5a3522] hover:underline min-[992px]:text-[15px]">
                 Factory photos &amp; visit guide <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
@@ -296,39 +296,39 @@ export function DirectionsPanel({
             />
           </div>
           <div className="flex flex-col justify-center border border-[#e4d9cb] bg-[#f7f2e9] p-6 min-[992px]:p-8">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">Factory &amp; pickup point</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5a3522]">Factory &amp; pickup point</p>
             <h3 className="mt-2 font-display text-[24px] font-medium leading-[29px] text-[#241c16]">{showroom.name}</h3>
             <div className="mt-5 space-y-3 text-[14px] leading-[23px] text-[#4a4038] min-[992px]:text-[15px] min-[992px]:leading-[25px]">
               <p className="flex items-start gap-3">
-                <MapPin className="mt-1 size-[18px] shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                <MapPin className="mt-1 size-[18px] shrink-0 text-[#5a3522]" aria-hidden="true" />
                 <span>
                   {showroom.address}
                   {landmark ? <span className="block text-[#4a4038]/75">Landmark: {landmark}</span> : null}
                 </span>
               </p>
               <p className="flex items-start gap-3">
-                <Clock className="mt-1 size-[18px] shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                <Clock className="mt-1 size-[18px] shrink-0 text-[#5a3522]" aria-hidden="true" />
                 <span className="whitespace-pre-line">{hours}</span>
               </p>
               <p className="flex items-start gap-3">
-                <Phone className="mt-1 size-[18px] shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                <Phone className="mt-1 size-[18px] shrink-0 text-[#5a3522]" aria-hidden="true" />
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <a href={phoneHref} className="font-medium text-[#241c16] hover:text-[#1f3d30]">
+                  <a href={phoneHref} className="font-medium text-[#241c16] hover:text-[#5a3522]">
                     {phone}
                   </a>
                   <a
                     href={waLink(showroom.whatsapp || site.whatsappNumber, site.whatsappMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-[#1f3d30] hover:underline"
+                    className="inline-flex items-center gap-1 font-medium text-[#5a3522] hover:underline"
                   >
                     <MessageCircle className="size-3.5" aria-hidden="true" /> WhatsApp
                   </a>
                 </span>
               </p>
               <p className="flex items-start gap-3">
-                <Mail className="mt-1 size-[18px] shrink-0 text-[#1f3d30]" aria-hidden="true" />
-                <a href={`mailto:${showroom.email || site.email}`} className="break-all font-medium text-[#1f3d30] hover:underline">
+                <Mail className="mt-1 size-[18px] shrink-0 text-[#5a3522]" aria-hidden="true" />
+                <a href={`mailto:${showroom.email || site.email}`} className="break-all font-medium text-[#5a3522] hover:underline">
                   {showroom.email || site.email}
                 </a>
               </p>
@@ -339,7 +339,7 @@ export function DirectionsPanel({
               </a>
               <a
                 href={phoneHref}
-                className="dl-btn-main btn-sweep mx-0 border border-[#1f3d30] bg-white text-[#1f3d30] [--sweep-color:#1f3d30] hover:border-[#1f3d30] hover:text-white"
+                className="dl-btn-main btn-sweep mx-0 border border-[#5a3522] bg-white text-[#5a3522] [--sweep-color:#5a3522] hover:border-[#5a3522] hover:text-white"
               >
                 <Phone className="size-4" aria-hidden="true" /> Call {phone}
               </a>
@@ -373,7 +373,7 @@ export function FactorySnapshot() {
             <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5">
               {FACTORY_STATS.map((stat) => (
                 <div key={stat.label} className="border-t border-[#d9cdbc] pt-4">
-                  <p className="font-display text-[27px] font-normal leading-none text-[#1f3d30] min-[1200px]:text-[32px]">{stat.value}</p>
+                  <p className="font-display text-[27px] font-normal leading-none text-[#5a3522] min-[1200px]:text-[32px]">{stat.value}</p>
                   <p className="mt-2 text-[13px] leading-[20px] text-[#4a4038]">{stat.label}</p>
                 </div>
               ))}
@@ -383,7 +383,7 @@ export function FactorySnapshot() {
             </p>
             <Link
               href="/factory"
-              className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] hover:underline min-[992px]:text-[15px]"
+              className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#5a3522] hover:underline min-[992px]:text-[15px]"
             >
               Full factory &amp; quality guide <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -393,7 +393,7 @@ export function FactorySnapshot() {
               <Link
                 key={tile.title}
                 href={tile.href}
-                className="group flex min-w-0 flex-col overflow-hidden border border-[#d9cdbc] bg-white transition-colors hover:border-[#1f3d30]"
+                className="group flex min-w-0 flex-col overflow-hidden border border-[#d9cdbc] bg-white transition-colors hover:border-[#5a3522]"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ece2d6]">
                   <Image
@@ -407,7 +407,7 @@ export function FactorySnapshot() {
                 <div className="flex flex-1 flex-col p-4 min-[992px]:p-5">
                   <h3 className="font-display text-[19px] font-medium leading-[23px] text-[#241c16]">{tile.title}</h3>
                   <p className="mt-1.5 text-[13px] leading-[20px] text-[#4a4038]">{tile.spec}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1f3d30]">
+                  <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#5a3522]">
                     See process <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useEffect, useState } from 'react'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { cn } from '@/lib/format'
@@ -165,7 +165,7 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
               aria-current={i === index ? 'true' : undefined}
               className={cn(
                 'relative size-[10px] rounded-full border-0 p-0 transition-colors duration-300 after:absolute after:-inset-[7px] after:content-[""]',
-                i === index ? 'bg-[#1f3d30]' : 'bg-white hover:bg-white/80',
+                i === index ? 'bg-[#5a3522]' : 'bg-white hover:bg-white/80',
               )}
             />
           ))}

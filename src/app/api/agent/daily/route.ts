@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { AgentConfigError, runDailyAgent, type DailyAgentResult } from '@/agent'
+import { prewarmBlogPostTranslations } from '@/lib/translate-server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -57,6 +58,11 @@ export async function POST(req: Request) {
   inFlight = run
   try {
     const result = await run
+    // Warm Tamil/Hindi translations in the background for newly published posts. Skipped in
+    // tests/development; the client translator's on-demand API still covers anything missing.
+    if (result.status === 'created' && result.postId && process.env.NODE_ENV === 'production' && process.env.AGENT_MOCK !== 'true') {
+      void prewarmBlogPostTranslations(result.postId)
+    }
     return NextResponse.json(result, { status: result.status === 'created' ? 201 : 200 })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Daily agent run failed'

@@ -1,5 +1,5 @@
 import { ArrowUpRight, MapPin, Quote, ShieldCheck, Star } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { Badge } from '@/components/ui/Badge'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { one, many } from '@/lib/data'

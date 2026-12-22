@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { PageHero } from '@/components/layout/PageHero'
 import { LegalBanner } from '@/components/legal/LegalBanner'
@@ -27,7 +27,7 @@ const LEGAL_PROSE = [
   '[&_h3]:m-0! [&_h3]:p-[10px_0_15px]! [&_h3]:text-[24px]! [&_h3]:font-medium! [&_h3]:leading-[1.2]! [&_h3]:normal-case! [&_h3]:text-black!',
   '[&_h4]:m-0! [&_h4]:p-[10px_0_15px]! [&_h4]:text-[24px]! [&_h4]:font-medium! [&_h4]:leading-[1.2]! [&_h4]:normal-case! [&_h4]:text-black!',
   'min-[576px]:[&_h2]:p-[10px_0_22px]! min-[576px]:[&_h3]:p-[10px_0_22px]! min-[576px]:[&_h4]:p-[10px_0_22px]!',
-  '[&_a]:text-[#1f3d30]! [&_a]:font-normal! [&_a]:no-underline! [&_a]:transition-colors [&_a]:duration-[400ms] [&_a:hover]:text-[#d9a441]!',
+  '[&_a]:text-[#5a3522]! [&_a]:font-normal! [&_a]:no-underline! [&_a]:transition-colors [&_a]:duration-[400ms] [&_a:hover]:text-[#d9a441]!',
   '[&_p_a]:text-[16px]! [&_p_a]:font-normal!',
   '[&_a.legal-standalone]:text-[24px]! [&_a.legal-standalone]:font-medium! [&_a.legal-standalone]:leading-[1.4]! [&_a.legal-standalone]:no-underline!',
   '[&_ul]:mb-[25px]! [&_ul]:list-disc! [&_ul]:pl-6! [&_ol]:mb-[25px]! [&_ol]:list-decimal! [&_ol]:pl-6!',

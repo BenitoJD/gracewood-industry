@@ -134,7 +134,7 @@ export default async function ModelPage({ params }: Props) {
                         <ul className="grid gap-1.5 text-[14px] leading-[22px] text-[#4a4038] min-[576px]:text-[15px]">
                           {product.finishes.map((f) => (
                             <li key={f} className="flex items-start gap-2">
-                              <span className="mt-[8px] size-[5px] shrink-0 rounded-full bg-[#3b6350]" aria-hidden="true" />
+                              <span className="mt-[8px] size-[5px] shrink-0 rounded-full bg-[#7a5235]" aria-hidden="true" />
                               <span>{f}</span>
                             </li>
                           ))}
@@ -170,7 +170,7 @@ export default async function ModelPage({ params }: Props) {
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#1f3d30]">
+                    <p className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#5a3522]">
                       <ShieldCheck className="size-4 text-[#d9a441]" aria-hidden="true" /> Process reference
                     </p>
                     <h2 className="font-display text-[24px] font-medium leading-tight text-[#241c16] min-[992px]:text-[28px]">
@@ -188,7 +188,7 @@ export default async function ModelPage({ params }: Props) {
                         'Parts labelled by batch, room and unit code for easy sorting',
                       ].map((item) => (
                         <li key={item} className="flex items-start gap-2.5 text-[14.5px] leading-[22px] text-[#4a4038]">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#5a3522]" aria-hidden="true" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -206,7 +206,7 @@ export default async function ModelPage({ params }: Props) {
                 <div className="flex flex-col items-center justify-center gap-x-7 gap-y-4 text-center min-[768px]:flex-row min-[768px]:flex-wrap">
                   <div>
                     <p className="text-[12px] uppercase tracking-[0.08em] text-[#6e665c]">Indicative job-work rate</p>
-                    <p className="text-[22px] font-medium leading-tight text-[#1f3d30]">
+                    <p className="text-[22px] font-medium leading-tight text-[#5a3522]">
                       {product.startingPrice ? `From ${formatINR(product.startingPrice)}` : 'On request'}
                     </p>
                   </div>

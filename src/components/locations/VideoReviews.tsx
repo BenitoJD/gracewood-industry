@@ -1,5 +1,5 @@
 import { ChevronRight, Play, Quote, Star } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { DlHeading } from '@/components/locations/typography'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { cn, initials, normalizeMediaUrl } from '@/lib/format'
@@ -89,7 +89,7 @@ export function VideoReviews({
                 <div className="mt-[14px] text-center min-[992px]:mt-[30px] min-[992px]:text-left">
                   <Link
                     href="/videos"
-                    className="inline-flex items-center gap-1 text-[16px] font-medium leading-none text-[#1f3d30] transition-colors hover:text-[#4b3929] min-[992px]:text-[18px]"
+                    className="inline-flex items-center gap-1 text-[16px] font-medium leading-none text-[#5a3522] transition-colors hover:text-[#4b3929] min-[992px]:text-[18px]"
                   >
                     View More <ChevronRight className="size-5" aria-hidden="true" />
                   </Link>
@@ -121,19 +121,19 @@ export function VideoReviews({
                                 <SmartImage media={t.photo} alt={t.authorName || 'Trade partner'} label={t.authorName || 'Trade partner'} seed={t.slug || 'review'} sizes="110px" />
                               </span>
                             ) : (
-                              <span className="grid h-full w-full place-items-center rounded-full bg-[#f3ede3] text-[26px] font-medium text-[#1f3d30] min-[992px]:text-[30px]">
+                              <span className="grid h-full w-full place-items-center rounded-full bg-[#f3ede3] text-[26px] font-medium text-[#5a3522] min-[992px]:text-[30px]">
                                 {initials((t.authorName || 'Trade Partner').replace(/&/g, ' ').replace(/\s+/g, ' ').trim())}
                               </span>
                             )}
                           </div>
-                          <span className="absolute -bottom-0.5 -right-0.5 grid size-[28px] place-items-center rounded-full bg-[#1f3d30] text-white ring-2 ring-white">
+                          <span className="absolute -bottom-0.5 -right-0.5 grid size-[28px] place-items-center rounded-full bg-[#5a3522] text-white ring-2 ring-white">
                             <Quote className="size-[14px]" strokeWidth={2} aria-hidden="true" />
                           </span>
                         </div>
 
                         <div className="w-full min-w-0 min-[992px]:flex-1">
                           <div className="flex flex-col items-center gap-1 min-[992px]:flex-row min-[992px]:flex-wrap min-[992px]:items-start min-[992px]:justify-between min-[992px]:gap-x-3 min-[992px]:gap-y-1">
-                            <h4 className="text-[18px] font-medium leading-[24px] text-[#1f3d30]">
+                            <h4 className="text-[18px] font-medium leading-[24px] text-[#5a3522]">
                               {t.authorName}
                             </h4>
                             <span className="inline-flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
@@ -148,7 +148,7 @@ export function VideoReviews({
                           <div className="mt-2.5 flex w-full items-center justify-between gap-3 text-[13px] text-[#b3a797] min-[992px]:text-[15px]">
                             <span>Source: {source}</span>
                             {t.slug ? (
-                              <Link href={`/testimonials/${t.slug}`} className="font-medium text-[#b3a797] transition-colors hover:text-[#1f3d30]">
+                              <Link href={`/testimonials/${t.slug}`} className="font-medium text-[#b3a797] transition-colors hover:text-[#5a3522]">
                                 Read more
                               </Link>
                             ) : null}
@@ -162,7 +162,7 @@ export function VideoReviews({
                 <div className="mt-[12px] text-center min-[992px]:mt-[20px] min-[992px]:text-right">
                   <Link
                     href="/testimonials"
-                    className="inline-flex items-center gap-1 text-[16px] font-medium leading-none text-[#1f3d30] transition-colors hover:text-[#4b3929] min-[992px]:text-[18px]"
+                    className="inline-flex items-center gap-1 text-[16px] font-medium leading-none text-[#5a3522] transition-colors hover:text-[#4b3929] min-[992px]:text-[18px]"
                   >
                     View More <ChevronRight className="size-5" aria-hidden="true" />
                   </Link>

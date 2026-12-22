@@ -91,6 +91,7 @@ export interface Config {
     jobs: Job;
     applications: Application;
     'private-files': PrivateFile;
+    translations: Translation;
     redirects: Redirect;
     users: User;
     'payload-kv': PayloadKv;
@@ -124,6 +125,7 @@ export interface Config {
     jobs: JobsSelect<false> | JobsSelect<true>;
     applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
     'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
+    translations: TranslationsSelect<false> | TranslationsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -1614,6 +1616,30 @@ export interface PrivateFile {
   focalY?: number | null;
 }
 /**
+ * Cached Tamil and Hindi translations for website text. Managed automatically by the translation service.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "translations".
+ */
+export interface Translation {
+  id: number;
+  /**
+   * sha256(`${locale}:${source}`) cache key.
+   */
+  key: string;
+  locale: 'ta' | 'hi';
+  /**
+   * Original English text.
+   */
+  source?: string | null;
+  /**
+   * Translated text in the selected locale.
+   */
+  translated?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * 301/302 redirects, e.g. legacy Firebase URLs like /cnc_cutting.html.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1753,6 +1779,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'private-files';
         value: number | PrivateFile;
+      } | null)
+    | ({
+        relationTo: 'translations';
+        value: number | Translation;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -2533,6 +2563,18 @@ export interface PrivateFilesSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "translations_select".
+ */
+export interface TranslationsSelect<T extends boolean = true> {
+  key?: T;
+  locale?: T;
+  source?: T;
+  translated?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

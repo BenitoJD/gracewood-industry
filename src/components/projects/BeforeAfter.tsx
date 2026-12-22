@@ -34,8 +34,8 @@ export function BeforeAfter({
         ref={frameRef}
         className={
           dragging
-            ? 'relative aspect-[16/10] cursor-grabbing touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#1f3d30] focus-visible:ring-offset-2'
-            : 'relative aspect-[16/10] cursor-ew-resize touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#1f3d30] focus-visible:ring-offset-2'
+            ? 'relative aspect-[16/10] cursor-grabbing touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#5a3522] focus-visible:ring-offset-2'
+            : 'relative aspect-[16/10] cursor-ew-resize touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#5a3522] focus-visible:ring-offset-2'
         }
         role="slider"
         tabIndex={0}
@@ -85,7 +85,7 @@ export function BeforeAfter({
           {afterLabel}
         </span>
         <div className="pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.15)]" style={{ left: `${pos}%` }}>
-          <span className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-white text-[#1f3d30] shadow-[0_4px_18px_rgba(0,0,0,0.3)]">
+          <span className="absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full bg-white text-[#5a3522] shadow-[0_4px_18px_rgba(0,0,0,0.3)]">
             <ArrowLeftRight className="size-[18px]" aria-hidden="true" />
           </span>
         </div>

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { Container } from '@/components/ui/Section'
 import { SmartImage } from '@/components/ui/SmartImage'
 import type { Product, ProductCategory } from '@/lib/types'
@@ -16,8 +16,8 @@ export type TypeShowcaseRow = {
  * D'LIFE category template rows:
  * - ≥992px: alternating full-bleed #f7f2e9 / white rows; left copy + square purple View More,
  *   right 2-up preview tiles of the first two components (no labels).
- * - <992px: collapsible #f3ede3 accordion (open header #58705c) with copy, all components in a
- *   3-col grid of 126px photo tiles (name visible), and a centered #58705c View More.
+ * - <992px: collapsible #f3ede3 accordion (open header #7a5235) with copy, all components in a
+ *   3-col grid of 126px photo tiles (name visible), and a centered #7a5235 View More.
  * Types with zero products keep copy + View More and hide the empty preview grid.
  */
 export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: TypeShowcaseRow[] }) {
@@ -79,7 +79,7 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
 
                   <Link
                     href={href}
-                    className="btn-sweep relative mx-auto flex h-[44px] w-[120px] items-center justify-center overflow-hidden rounded-[5px] bg-[#58705c] text-[17px] font-normal leading-none text-white [--sweep-color:#3b6350] hover:text-white"
+                    className="btn-sweep relative mx-auto flex h-[44px] w-[120px] items-center justify-center overflow-hidden rounded-[5px] bg-[#7a5235] text-[17px] font-normal leading-none text-white [--sweep-color:#7a5235] hover:text-white"
                   >
                     <span className="relative z-[1]">View More</span>
                   </Link>
@@ -92,7 +92,7 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
                     <p className="mb-[30px] text-justify text-[16px] leading-[26px] text-[#4a4038]">{intro}</p>
                     <Link
                       href={href}
-                      className="btn-sweep relative inline-flex h-[44px] w-[120px] items-center justify-center overflow-hidden rounded-none bg-evergreen text-[17px] font-normal leading-none text-white [--sweep-color:#3b6350] hover:text-white"
+                      className="btn-sweep relative inline-flex h-[44px] w-[120px] items-center justify-center overflow-hidden rounded-none bg-evergreen text-[17px] font-normal leading-none text-white [--sweep-color:#7a5235] hover:text-white"
                     >
                       <span className="relative z-[1]">View More</span>
                     </Link>

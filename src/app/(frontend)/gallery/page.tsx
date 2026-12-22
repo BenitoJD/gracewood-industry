@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { GalleryGrid, type GalleryImage } from '@/components/gallery/GalleryGrid'
 import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -190,7 +190,7 @@ export default async function GalleryPage({ searchParams }: Props) {
                     >
                       {card.copy}
                     </p>
-                    <span className="btn-sweep mx-auto mt-auto inline-flex h-11 min-w-[60px] items-center justify-center rounded-[5px] bg-[#1f3d30] px-[15px] text-[13px] font-normal text-white [--sweep-color:#3b6350] min-[576px]:h-[44px] min-[576px]:min-w-[79px] min-[576px]:rounded-[8px] min-[576px]:px-5 min-[576px]:text-[17px]">
+                    <span className="btn-sweep mx-auto mt-auto inline-flex h-11 min-w-[60px] items-center justify-center rounded-[5px] bg-[#5a3522] px-[15px] text-[13px] font-normal text-white [--sweep-color:#7a5235] min-[576px]:h-[44px] min-[576px]:min-w-[79px] min-[576px]:rounded-[8px] min-[576px]:px-5 min-[576px]:text-[17px]">
                       View
                     </span>
                   </div>

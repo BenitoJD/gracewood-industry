@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowLeft, ArrowUpRight, Check, MessageCircle, RotateCcw } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { Button } from '@/components/ui/Button'

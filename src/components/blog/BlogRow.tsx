@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { formatDate } from '@/lib/format'
 import type { Post } from '@/lib/types'
@@ -25,7 +25,7 @@ export function BlogRow({ post }: { post: Post }) {
         {post.excerpt ? (
           <p className="mb-3 line-clamp-3 text-justify text-[14px] leading-5 text-[#4a4038]">{post.excerpt}</p>
         ) : null}
-        <span className="btn-sweep mt-auto inline-flex h-7 min-w-[86px] items-center justify-center bg-[#1f3d30] px-2 text-[12px] leading-none text-white [--sweep-color:#3b6350]">
+        <span className="btn-sweep mt-auto inline-flex h-7 min-w-[86px] items-center justify-center bg-[#5a3522] px-2 text-[12px] leading-none text-white [--sweep-color:#7a5235]">
           Read Guide
         </span>
       </div>

@@ -11,6 +11,7 @@ import {
 } from '@/components/dl/formTokens'
 import { cn } from '@/lib/format'
 import { SITE_FALLBACK } from '@/lib/site'
+import { LocalizedLink } from '@/components/i18n/LocalizedLink'
 
 export type ProductCtaChannels = {
   phone: string
@@ -317,7 +318,7 @@ export function ProductEnquiryForm({
           name="consent"
           checked={values.consent}
           onChange={(e) => set('consent', e.target.checked)}
-          className="mt-0.5 size-4 shrink-0 accent-[#1f3d30]"
+          className="mt-0.5 size-4 shrink-0 accent-[#5a3522]"
           required
           aria-required="true"
           aria-invalid={invalid('consent')}
@@ -325,9 +326,9 @@ export function ProductEnquiryForm({
         />
         <span>
           I agree to be contacted by Gracewood Industry about this quote request by call, WhatsApp or email, and I accept the{' '}
-          <a href="/privacy-policy" className="text-[#1f3d30] underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+          <LocalizedLink href="/privacy-policy" className="text-[#5a3522] underline underline-offset-2" target="_blank" rel="noopener noreferrer">
             privacy policy
-          </a>
+          </LocalizedLink>
           . *
         </span>
       </label>

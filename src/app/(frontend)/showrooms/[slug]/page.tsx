@@ -1,6 +1,6 @@
 import { ArrowRight, Clock, MessageCircle, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { PageHero } from '@/components/layout/PageHero'
@@ -203,7 +203,7 @@ export default async function ShowroomPage({ params }: Props) {
               <ul className="mt-5 space-y-2.5">
                 {VISIT_POINTS.map((point) => (
                   <li key={point} className="flex items-start gap-3 text-[15px] leading-[22px] text-[#4a4038] min-[992px]:text-[16px] min-[992px]:leading-[25px]">
-                    <span className="mt-[8px] size-[6px] shrink-0 rounded-full bg-[#1f3d30]" aria-hidden="true" />
+                    <span className="mt-[8px] size-[6px] shrink-0 rounded-full bg-[#5a3522]" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -222,7 +222,7 @@ export default async function ShowroomPage({ params }: Props) {
                 <Link href="#visit" className="dl-btn-main btn-sweep mx-0">
                   Plan a factory visit
                 </Link>
-                <Link href="/gallery" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] hover:underline min-[992px]:text-[15px]">
+                <Link href="/gallery" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#5a3522] hover:underline min-[992px]:text-[15px]">
                   View machined gallery <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -244,10 +244,10 @@ export default async function ShowroomPage({ params }: Props) {
               WhatsApp you to confirm the slot.
             </p>
             <p className="mt-4 flex items-start gap-2 text-[14px] leading-[24px] text-[#4a4038]/85 min-[992px]:text-[15px]">
-              <Clock className="mt-1 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+              <Clock className="mt-1 size-4 shrink-0 text-[#5a3522]" aria-hidden="true" />
               <span className="whitespace-pre-line">{hours}</span>
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium text-[#1f3d30] min-[992px]:text-[15px]">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium text-[#5a3522] min-[992px]:text-[15px]">
               <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="inline-flex items-center gap-1.5 hover:underline">
                 <Phone className="size-4" aria-hidden="true" /> Call {phone}
               </a>
@@ -295,7 +295,7 @@ export default async function ShowroomPage({ params }: Props) {
             </p>
             <Link
               href="/locations#service-areas"
-              className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] hover:underline min-[992px]:text-[15px]"
+              className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-medium text-[#5a3522] hover:underline min-[992px]:text-[15px]"
             >
               See pickup &amp; service areas <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -317,7 +317,7 @@ export default async function ShowroomPage({ params }: Props) {
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href="/contact#enquiry"
-              className="inline-flex h-[45px] items-center justify-center rounded-[8px] bg-white px-5 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#f7f2e9]"
+              className="inline-flex h-[45px] items-center justify-center rounded-[8px] bg-white px-5 text-[13px] font-medium text-[#5a3522] transition-colors hover:bg-[#f7f2e9]"
             >
               Send your cut list
             </Link>

@@ -1,5 +1,5 @@
 import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { cn } from '@/lib/format'
 
 export type Crumb = { name: string; path: string }
@@ -61,11 +61,11 @@ export function BreadcrumbBar({
                         {item.name}
                       </span>
                     ) : (
-                      <Link href={item.path} className="text-[#1f3d30] transition-colors hover:text-[#3b6350]">
+                      <Link href={item.path} className="text-[#5a3522] transition-colors hover:text-[#7a5235]">
                         {item.name}
                       </Link>
                     )}
-                    {!last ? <ChevronRight className="size-3 text-[#1f3d30]/80" aria-hidden="true" /> : null}
+                    {!last ? <ChevronRight className="size-3 text-[#5a3522]/80" aria-hidden="true" /> : null}
                   </li>
                 )
               })}

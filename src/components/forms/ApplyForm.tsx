@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/format'
 
 const inputCls =
-  'h-[50px] w-full rounded-[5px] border border-[#6e665c] bg-white px-5 text-[15px] text-[#263948] placeholder:text-[#6e665c] transition-colors focus:border-[#1f3d30] focus:outline-none focus:ring-2 focus:ring-[#1f3d30]/15'
+  'h-[50px] w-full rounded-[5px] border border-[#6e665c] bg-white px-5 text-[15px] text-[#263948] placeholder:text-[#6e665c] transition-colors focus:border-[#5a3522] focus:outline-none focus:ring-2 focus:ring-[#5a3522]/15'
 const labelCls = 'mb-1 block text-[13px] font-medium leading-5 text-[#4a4038]'
 
 export function ApplyForm({ jobId, jobTitle }: { jobId: number; jobTitle: string }) {
@@ -57,7 +57,7 @@ export function ApplyForm({ jobId, jobTitle }: { jobId: number; jobTitle: string
     return (
       <div className="rounded-[10px] bg-white p-6 text-center shadow-[0_2px_6px_rgba(0,0,0,0.16)] min-[768px]:p-8" role="status" aria-live="polite">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#efe6d8]">
-          <CheckCircle2 className="size-8 text-[#1f3d30]" aria-hidden="true" />
+          <CheckCircle2 className="size-8 text-[#5a3522]" aria-hidden="true" />
         </span>
         <h3 ref={successHeadingRef} tabIndex={-1} className="mt-4 text-[22px] font-medium leading-7 text-black focus:outline-none">Application received</h3>
         <p className="mx-auto mt-2 max-w-sm text-[15px] leading-6 text-[#4a4038]">
@@ -112,7 +112,7 @@ export function ApplyForm({ jobId, jobTitle }: { jobId: number; jobTitle: string
             type="file"
             required
             accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            className="block w-full rounded-[5px] border border-[#6e665c] bg-white px-4 py-3 text-[13px] text-[#4a4038] file:mr-3 file:cursor-pointer file:rounded-[5px] file:border-0 file:bg-[#1f3d30] file:px-3.5 file:py-1.5 file:text-[12px] file:font-medium file:text-white"
+            className="block w-full rounded-[5px] border border-[#6e665c] bg-white px-4 py-3 text-[13px] text-[#4a4038] file:mr-3 file:cursor-pointer file:rounded-[5px] file:border-0 file:bg-[#5a3522] file:px-3.5 file:py-1.5 file:text-[12px] file:font-medium file:text-white"
           />
         </label>
         <label className="block">
@@ -132,7 +132,7 @@ export function ApplyForm({ jobId, jobTitle }: { jobId: number; jobTitle: string
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 size-4 shrink-0 rounded border-[#6e665c] accent-[#1f3d30]"
+          className="mt-0.5 size-4 shrink-0 rounded border-[#6e665c] accent-[#5a3522]"
         />
         <span>I agree that Gracewood Industry may store and process my application and CV for recruitment purposes.</span>
       </label>
@@ -146,7 +146,7 @@ export function ApplyForm({ jobId, jobTitle }: { jobId: number; jobTitle: string
       <button
         type="submit"
         disabled={submitting}
-        className="btn-sweep mt-5 flex h-[45px] w-full items-center justify-center gap-2 rounded-lg border border-[#1f3d30] bg-[#1f3d30] text-[15px] font-medium text-white disabled:cursor-wait disabled:opacity-70"
+        className="btn-sweep mt-5 flex h-[45px] w-full items-center justify-center gap-2 rounded-lg border border-[#5a3522] bg-[#5a3522] text-[15px] font-medium text-white disabled:cursor-wait disabled:opacity-70"
       >
         {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
         {submitting ? 'Submitting…' : 'Submit application'}

@@ -1,6 +1,6 @@
 import { Check, ShieldCheck } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { RateEstimator } from '@/components/estimate/RateEstimator'
 import { PageHero } from '@/components/layout/PageHero'
 import { CtaBand } from '@/components/sections/CtaBand'

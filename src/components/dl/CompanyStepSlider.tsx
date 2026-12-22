@@ -66,7 +66,7 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
                   aria-hidden="true"
                   className={cn(
                     'pointer-events-none absolute bottom-full left-1/2 h-[56px] w-px -translate-x-1/2 min-[576px]:h-[66px] min-[768px]:h-[76px] min-[992px]:h-[86px] min-[1200px]:h-[96px] min-[1441px]:h-[106px]',
-                    isActive ? 'bg-[#1f3d30]' : 'bg-[#e4d9cb]',
+                    isActive ? 'bg-[#5a3522]' : 'bg-[#e4d9cb]',
                   )}
                 />
                 <div className="relative flex flex-col items-center pb-[24px]">
@@ -77,8 +77,8 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
                     className={cn(
                       'flex size-[100px] shrink-0 items-center justify-center rounded-full border px-2 text-center text-[11px] leading-[1.25] transition-all duration-300 min-[468px]:size-[125px] min-[576px]:size-[145px] min-[576px]:text-[14px] min-[768px]:size-[165px] min-[768px]:text-[16px] min-[992px]:size-[150px] min-[992px]:text-[17px] min-[1200px]:size-[185px] min-[1200px]:text-[18px] min-[1441px]:size-[205px] min-[1441px]:text-[20px] min-[1551px]:size-[235px] min-[1551px]:text-[23px]',
                       isActive
-                        ? 'border-[#e4d9cb] bg-[#1f3d30] text-white'
-                        : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30] hover:text-[#1f3d30]',
+                        ? 'border-[#e4d9cb] bg-[#5a3522] text-white'
+                        : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#5a3522] hover:text-[#5a3522]',
                     )}
                   >
                     {step.label}
@@ -88,7 +88,7 @@ export function CompanyStepSlider({ steps, interval = 2500 }: { steps: CompanySt
                     viewBox="0 0 26 24"
                     fill="none"
                     className={cn(
-                      'pointer-events-none absolute left-1/2 top-full mt-[2px] h-[22px] w-[24px] -translate-x-1/2 text-[#1f3d30] transition-opacity duration-300',
+                      'pointer-events-none absolute left-1/2 top-full mt-[2px] h-[22px] w-[24px] -translate-x-1/2 text-[#5a3522] transition-opacity duration-300',
                       isActive ? 'opacity-100' : 'opacity-0',
                     )}
                   >

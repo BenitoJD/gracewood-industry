@@ -3,21 +3,21 @@
 @source not "../../../tests";
 
 @theme {
-  /* Palette: Warm Modernist - deep forest, honey brass and espresso on warm wood-toned papers */
-  --color-evergreen: #1f3d30;
-  --color-evergreen-soft: #3b6350;
+  /* Palette: Wood theme - walnut, honey oak, teak and warm cream papers */
+  --color-evergreen: #5a3522;
+  --color-evergreen-soft: #7a5235;
   --color-evergreen-deep: #2a1e16;
-  --color-brass: #d9a441;
+  --color-brass: #d2a04a;
   --color-brass-dark: #8c5e1f;
-  --color-brass-light: #e8c892;
+  --color-brass-light: #ecd2a2;
   --color-ink: #241c16;
-  --color-body: #4a4038;
-  --color-muted: #6e665c;
-  --color-line: #e4d9cb;
-  --color-canvas: #fdfbf7;
-  --color-sand: #f5efe6;
-  --color-card: #fffdfa;
-  --color-dark: #3a2e25;
+  --color-body: #4a3b30;
+  --color-muted: #746455;
+  --color-line: #e2d2bd;
+  --color-canvas: #fbf5eb;
+  --color-sand: #f3e8d7;
+  --color-card: #fffdf8;
+  --color-dark: #3a2a1e;
   --color-success: #2e7d4f;
   --color-warning: #b45309;
   --color-error: #dc3545;
@@ -51,7 +51,7 @@
   /* Extra right-edge clearance for the fixed rail on phones/tablets where the gutter is narrower than the rail. */
   --rail-safe: 24px;
   --header-h: 84px;
-  --dl-purple: #1f3d30;
+  --dl-purple: #5a3522;
   --dl-purple-dark: #2a1e16;
   --dl-yellow: #d9a441;
 }
@@ -171,7 +171,7 @@
     background-color: var(--color-canvas);
     background-image:
       radial-gradient(120% 90% at 12% 0%, rgba(217, 164, 65, 0.06) 0%, transparent 55%),
-      radial-gradient(100% 80% at 100% 100%, rgba(31, 61, 48, 0.05) 0%, transparent 60%);
+      radial-gradient(100% 80% at 100% 100%, rgba(90, 53, 34, 0.05) 0%, transparent 60%);
     color: var(--color-body);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -459,7 +459,7 @@
   }
 
   .dl-rail-glass.is-scrolled {
-    background: rgba(31, 61, 48, 0.8);
+    background: rgba(90, 53, 34, 0.8);
   }
 
   /* D'LIFE .hoveranim: background sweeps in from left over 0.6s ease */
@@ -474,7 +474,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--sweep-color, #3b6350);
+    background: var(--sweep-color, #7a5235);
     transform: scaleX(0);
     transform-origin: right center;
     transition: transform 0.6s ease;
@@ -778,9 +778,9 @@
     margin-inline: auto;
     height: 44px;
     padding: 9px 15px;
-    border: 1px solid #1f3d30;
+    border: 1px solid #5a3522;
     border-radius: 5px;
-    background-color: #1f3d30;
+    background-color: #5a3522;
     color: #fff;
     font-family: var(--font-display);
     font-size: 12px;
@@ -830,7 +830,7 @@
     border: 0;
     border-radius: 3px;
     background-color: #efe6d8;
-    color: #1f3d30;
+    color: #5a3522;
     font-family: var(--font-display);
     font-size: 15px;
     font-weight: 400;
@@ -1278,4 +1278,92 @@
   header .gw-header-burger-strip button > span {
     width: 20px !important;
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Locale typography: Tamil (/ta) and Hindi (/hi) use Noto script fonts       */
+/* -------------------------------------------------------------------------- */
+
+html[lang='ta-IN'] {
+  --font-display: var(--font-noto-tamil), 'Noto Sans Tamil', sans-serif;
+  --font-sans: var(--font-noto-tamil), 'Noto Sans Tamil', sans-serif;
+}
+
+html[lang='hi-IN'] {
+  --font-display: var(--font-noto-devanagari), 'Noto Sans Devanagari', sans-serif;
+  --font-sans: var(--font-noto-devanagari), 'Noto Sans Devanagari', sans-serif;
+}
+
+html[lang='ta-IN'] body,
+html[lang='ta-IN'] h1,
+html[lang='ta-IN'] h2,
+html[lang='ta-IN'] h3,
+html[lang='ta-IN'] h4,
+html[lang='ta-IN'] h5,
+html[lang='ta-IN'] .font-display,
+html[lang='ta-IN'] .font-sans {
+  font-family: var(--font-noto-tamil), 'Noto Sans Tamil', sans-serif;
+}
+
+html[lang='hi-IN'] body,
+html[lang='hi-IN'] h1,
+html[lang='hi-IN'] h2,
+html[lang='hi-IN'] h3,
+html[lang='hi-IN'] h4,
+html[lang='hi-IN'] h5,
+html[lang='hi-IN'] .font-display,
+html[lang='hi-IN'] .font-sans {
+  font-family: var(--font-noto-devanagari), 'Noto Sans Devanagari', sans-serif;
+}
+
+/* Tamil/Hindi labels are longer than English: keep the desktop primary nav on one row. */
+html[lang='ta-IN'] .gw-primary-nav,
+html[lang='hi-IN'] .gw-primary-nav {
+  font-size: 13px;
+}
+html[lang='ta-IN'] .gw-primary-nav > a,
+html[lang='ta-IN'] .gw-primary-nav > div > button,
+html[lang='hi-IN'] .gw-primary-nav > a,
+html[lang='hi-IN'] .gw-primary-nav > div > button {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+@media (min-width: 1200px) {
+  html[lang='ta-IN'] .gw-primary-nav > a,
+  html[lang='ta-IN'] .gw-primary-nav > div > button,
+  html[lang='hi-IN'] .gw-primary-nav > a,
+  html[lang='hi-IN'] .gw-primary-nav > div > button {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+}
+@media (min-width: 1551px) {
+  html[lang='ta-IN'] .gw-primary-nav,
+  html[lang='hi-IN'] .gw-primary-nav {
+    font-size: 15px;
+  }
+  html[lang='ta-IN'] .gw-primary-nav > a,
+  html[lang='ta-IN'] .gw-primary-nav > div > button,
+  html[lang='hi-IN'] .gw-primary-nav > a,
+  html[lang='hi-IN'] .gw-primary-nav > div > button {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media (min-width: 1760px) {
+  html[lang='ta-IN'] .gw-primary-nav,
+  html[lang='hi-IN'] .gw-primary-nav {
+    font-size: 17px;
+  }
+}
+
+/* Keep each language switcher label in its own script's font. */
+a[hreflang='en-IN'] {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+}
+a[hreflang='ta-IN'] {
+  font-family: var(--font-noto-tamil), 'Noto Sans Tamil', sans-serif;
+}
+a[hreflang='hi-IN'] {
+  font-family: var(--font-noto-devanagari), 'Noto Sans Devanagari', sans-serif;
 }

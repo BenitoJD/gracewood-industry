@@ -172,3 +172,11 @@ The workflow is independent of the deploy pipeline; it just calls the endpoint w
 - **Images:** `src/agent/images.ts` (free internet-first Openverse + Wikimedia Commons, Gracewood photo library fallback; swap provider behind the `ImageService` interface).
 - **Storage fields:** `src/agent/store.ts` + `src/collections/BlogPosts.ts` / `AgentRuns.ts` / `Media.ts`.
 - **New LLM providers:** add a preset to `src/agent/providers.ts` (base URL, default model, optional session header); the admin dropdown, resolver and encrypted key settings update automatically.
+
+## Trilingual content (English / Tamil / Hindi)
+
+Public URLs are served in English (unprefixed), Tamil (`/ta`) and Hindi (`/hi`). The client-side `AutoTranslate` component translates every visible string/label/attribute, using the bundled dictionaries at `public/i18n/ta.json` and `public/i18n/hi.json` first, then persistent cached translations in the Payload `translations` collection, then the configured LLM via `POST /api/translate`.
+
+- Rebuild the bundled dictionaries after adding or editing pages: start the local dev server and run `npm run i18n:build` (set `RECRAWL=1` to re-crawl pages; otherwise the cached crawl at `/tmp/gw-i18n-cache/strings.json` is reused).
+- New AI-published posts are automatically pre-warmed into Tamil and Hindi in the background by `/api/agent/daily` so `/ta/blog/...` and `/hi/blog/...` render immediately.
+- Credits, licences and provenance remain admin-only; translated posts never show photo credits.

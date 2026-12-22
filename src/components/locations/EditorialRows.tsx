@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { cn } from '@/lib/format'
 import type { Media } from '@/lib/types'

@@ -29,7 +29,7 @@ export function ProductCtaButton({ label, interestLabel, snapshot, channels, cla
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={cn('dl-btn-main btn-sweep relative z-[1] [--sweep-color:#3b6350] hover:text-white', className)}
+        className={cn('dl-btn-main btn-sweep relative z-[1] [--sweep-color:#7a5235] hover:text-white', className)}
       >
         <span className="relative z-[1]">{label}</span>
       </button>

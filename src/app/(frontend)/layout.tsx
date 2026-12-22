@@ -1,17 +1,33 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
+import { headers } from 'next/headers'
+import { Fraunces, Noto_Sans_Devanagari, Noto_Sans_Tamil, Plus_Jakarta_Sans } from 'next/font/google'
 import React from 'react'
 import { VisitorTracker } from '@/components/analytics/VisitorTracker'
+import { AutoTranslate } from '@/components/i18n/AutoTranslate'
 import { FixedRail } from '@/components/layout/FixedRail'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { isLocale, LOCALE_META, localizePath, type Locale } from '@/i18n/config'
+import { LocaleProvider } from '@/i18n/LocaleProvider'
 import { getSiteSettings } from '@/lib/data'
 import { waLink } from '@/lib/format'
 import { mediaAlt, mediaOgUrl } from '@/lib/relations'
 import { absoluteUrl, alternateTypes, DEFAULT_OG_IMAGE, organizationSchema, SITE_URL, websiteSchema } from '@/lib/seo'
 import './globals.css'
+
+const OG_LOCALE: Record<Locale, string> = {
+  en: 'en_IN',
+  ta: 'ta_IN',
+  hi: 'hi_IN',
+}
+
+async function getRequestLocale(): Promise<Locale> {
+  const requestHeaders = await headers()
+  const value = requestHeaders.get('x-gw-locale')
+  return value && isLocale(value) ? value : 'en'
+}
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -28,8 +44,25 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
 })
 
+// Loaded for /ta and /hi only through CSS (preload: false avoids downloading them on English pages).
+const notoTamil = Noto_Sans_Tamil({
+  subsets: ['tamil', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-noto-tamil',
+  preload: false,
+})
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ['devanagari', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-noto-devanagari',
+  preload: false,
+})
+
 export async function generateMetadata(): Promise<Metadata> {
-  const site = await getSiteSettings()
+  const [site, locale] = await Promise.all([getSiteSettings(), getRequestLocale()])
   const defaultOg = mediaOgUrl(site.seo.defaultOgImage) || DEFAULT_OG_IMAGE
   const defaultOgAlt = mediaAlt(site.seo.defaultOgImage) || site.siteName
   return {
@@ -41,10 +74,17 @@ export async function generateMetadata(): Promise<Metadata> {
     description: site.seo.defaultDescription || site.description,
     applicationName: site.siteName,
     authors: [{ name: site.siteName, url: SITE_URL }],
-    alternates: { types: alternateTypes() },
+    alternates: {
+      types: alternateTypes(),
+      languages: {
+        'en-IN': absoluteUrl(localizePath('/', 'en')),
+        'ta-IN': absoluteUrl(localizePath('/', 'ta')),
+        'hi-IN': absoluteUrl(localizePath('/', 'hi')),
+      },
+    },
     openGraph: {
       type: 'website',
-      locale: 'en_IN',
+      locale: OG_LOCALE[locale],
       siteName: site.siteName,
       url: SITE_URL,
       title: site.seo.defaultTitle || site.siteName,
@@ -56,37 +96,43 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#1f3d30',
+  themeColor: '#5a3522',
   width: 'device-width',
   initialScale: 1,
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const site = await getSiteSettings()
+  const [site, locale] = await Promise.all([getSiteSettings(), getRequestLocale()])
   const graph = [organizationSchema(site), websiteSchema(site)]
 
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html
+      lang={LOCALE_META[locale].htmlLang}
+      className={`${fraunces.variable} ${jakarta.variable} ${notoTamil.variable} ${notoDevanagari.variable}`}
+    >
       <body className="bg-canvas text-body antialiased">
-        <JsonLd id="site-schema" data={graph} />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-control focus:bg-evergreen focus:px-4 focus:py-2 focus:text-white"
-        >
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <MobileBottomNav />
-        <FixedRail
-          whatsappHref={waLink(site.whatsappNumber, site.whatsappMessage)}
-          email={site.email}
-          phone={site.phone}
-          phoneE164={site.phoneE164}
-        />
-        <Analytics site={site} />
-        <VisitorTracker />
+        <LocaleProvider locale={locale}>
+          <JsonLd id="site-schema" data={graph} />
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-control focus:bg-evergreen focus:px-4 focus:py-2 focus:text-white"
+          >
+            Skip to content
+          </a>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <MobileBottomNav />
+          <FixedRail
+            whatsappHref={waLink(site.whatsappNumber, site.whatsappMessage)}
+            email={site.email}
+            phone={site.phone}
+            phoneE164={site.phoneE164}
+          />
+          <Analytics site={site} />
+          <VisitorTracker />
+          <AutoTranslate />
+        </LocaleProvider>
       </body>
     </html>
   )

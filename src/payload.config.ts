@@ -30,6 +30,7 @@ import { Services } from './collections/Services'
 import { Showrooms } from './collections/Showrooms'
 import { Testimonials } from './collections/Testimonials'
 import { TrackingEvents } from './collections/TrackingEvents'
+import { Translations } from './collections/Translations'
 import { Users } from './collections/Users'
 import { VisitorSessions } from './collections/VisitorSessions'
 import { Videos } from './collections/Videos'
@@ -140,6 +141,7 @@ export default buildConfig({
     Applications,
     PrivateFiles,
     // Settings
+    Translations,
     Redirects,
     Users,
   ],

@@ -14,7 +14,7 @@ const STEP_ICONS: Record<HomeStepIcon, { src: string; width: number; height: num
 }
 
 const CIRCLE_CLASS =
-  'relative z-10 grid size-[84px] shrink-0 place-items-center rounded-full border border-[#6e665c] transition-colors duration-300 group-hover/step:bg-[#1f3d30] min-[468px]:size-[94px] min-[992px]:size-[150px] min-[1200px]:size-[100px] min-[1441px]:size-[165px] mb-[15px] min-[468px]:mb-[18px] min-[768px]:mb-[25px] min-[992px]:mb-[35px] min-[1200px]:mb-[25px] min-[1441px]:mb-[35px]'
+  'relative z-10 grid size-[84px] shrink-0 place-items-center rounded-full border border-[#6e665c] transition-colors duration-300 group-hover/step:bg-[#5a3522] min-[468px]:size-[94px] min-[992px]:size-[150px] min-[1200px]:size-[100px] min-[1441px]:size-[165px] mb-[15px] min-[468px]:mb-[18px] min-[768px]:mb-[25px] min-[992px]:mb-[35px] min-[1200px]:mb-[25px] min-[1441px]:mb-[35px]'
 
 const ICON_CLASS =
   'h-auto w-auto max-w-[36px] object-contain transition-[filter] duration-300 min-[468px]:max-w-[40px] min-[577px]:max-w-[50px] min-[1441px]:max-w-[75px]'
@@ -95,14 +95,14 @@ export function CompletionSteps({ steps = DEFAULT_PROCESS_STEPS }: { steps?: { t
     <span aria-hidden="true" className={CONNECTOR_CLASS}>
       <span
         className={cn(
-          'absolute inset-y-0 left-0 w-full origin-left bg-[#1f3d30] transition-transform duration-[3000ms] ease-linear',
+          'absolute inset-y-0 left-0 w-full origin-left bg-[#5a3522] transition-transform duration-[3000ms] ease-linear',
           isActive ? 'scale-x-100' : 'scale-x-0',
         )}
       />
       <span
         className={cn(
           ARROW_CLASS,
-          isActive ? 'border-[#1f3d30] delay-[3000ms]' : 'border-black delay-0',
+          isActive ? 'border-[#5a3522] delay-[3000ms]' : 'border-black delay-0',
         )}
       />
     </span>
@@ -121,7 +121,7 @@ export function CompletionSteps({ steps = DEFAULT_PROCESS_STEPS }: { steps?: { t
               <li key={`${step.title}-${i}`} className="group/step relative flex flex-1 flex-col items-center text-center">
                 {!isLast ? connector(isActive) : null}
 
-                <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#1f3d30]' : 'bg-white')}>
+                <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#5a3522]' : 'bg-white')}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={icon.src}
@@ -155,7 +155,7 @@ export function CompletionSteps({ steps = DEFAULT_PROCESS_STEPS }: { steps?: { t
                 className="group/step relative flex w-1/3 shrink-0 flex-col items-center text-center"
               >
                 {!isLast ? connector(isActive) : null}
-                <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#1f3d30]' : 'bg-white')}>
+                <div className={cn(CIRCLE_CLASS, isActive ? 'bg-[#5a3522]' : 'bg-white')}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={icon.src}

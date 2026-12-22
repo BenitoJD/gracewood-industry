@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { cn } from '@/lib/format'
 import type { Media } from '@/lib/types'
@@ -15,7 +15,7 @@ export type MosaicTileItem = {
 }
 
 const TITLE_CLASS =
-  'pointer-events-none absolute left-1/2 top-1/2 z-10 w-full -translate-x-1/2 -translate-y-1/2 px-2 text-center font-display font-bold uppercase leading-[1.08] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.28)] transition-colors duration-500 ease-out group-hover:text-[#1f3d30] group-focus-visible:text-[#1f3d30] motion-reduce:transition-none break-words max-[991px]:[text-wrap:balance] min-[576px]:px-3'
+  'pointer-events-none absolute left-1/2 top-1/2 z-10 w-full -translate-x-1/2 -translate-y-1/2 px-2 text-center font-display font-bold uppercase leading-[1.08] text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.28)] transition-colors duration-500 ease-out group-hover:text-[#5a3522] group-focus-visible:text-[#5a3522] motion-reduce:transition-none break-words max-[991px]:[text-wrap:balance] min-[576px]:px-3'
 
 function Tile({
   item,

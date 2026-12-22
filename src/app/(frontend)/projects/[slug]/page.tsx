@@ -1,6 +1,6 @@
 import { ArrowRight, Calendar, Check, MapPin, Quote, Wallet } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { ProjectCard, Stars } from '@/components/cards/Cards'
 import { PageHero } from '@/components/layout/PageHero'
@@ -88,7 +88,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               {facts.map((f) => (
                 <div key={f.label} className="border-[#e9e0d3] px-2 py-4 max-md:last:col-span-2 max-md:last:border-t max-md:last:text-center md:border-l md:px-6 md:py-5 md:first:border-l-0">
                   <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#6e665c]">
-                    <f.icon className="size-3.5 text-[#1f3d30]" aria-hidden="true" /> {f.label}
+                    <f.icon className="size-3.5 text-[#5a3522]" aria-hidden="true" /> {f.label}
                   </dt>
                   <dd className="mt-1 text-[17px] font-medium text-[#241c16] md:text-[19px]">{f.value}</dd>
                 </div>
@@ -120,7 +120,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </div>
               ) : null}
               {project.outcome ? (
-                <div className="rounded-card border-l-4 border-[#1f3d30] bg-sand/70 p-6">
+                <div className="rounded-card border-l-4 border-[#5a3522] bg-sand/70 p-6">
                   <h2 className="mb-2 font-display text-[20px] font-medium leading-[1.2] text-ink">The outcome</h2>
                   <p className="text-[1.0625rem] leading-relaxed text-ink">{project.outcome}</p>
                 </div>
@@ -180,12 +180,12 @@ export default async function ProjectDetailPage({ params }: Props) {
               <figure className="mt-10 rounded-card border border-line bg-card p-6 md:p-8">
                 <div className="flex items-center justify-between">
                   <Stars rating={testimonial.rating} />
-                  <Quote className="size-6 text-[#1f3d30]/40" aria-hidden="true" />
+                  <Quote className="size-6 text-[#5a3522]/40" aria-hidden="true" />
                 </div>
                 <blockquote className="mt-4 font-display text-xl leading-relaxed text-ink md:text-2xl">“{testimonial.quote}”</blockquote>
                 <figcaption className="mt-4 text-sm text-muted">
                   <span className="font-semibold text-ink">{testimonial.authorName}</span> · {[testimonial.homeType, testimonial.city].filter(Boolean).join(', ')}
-                  {testimonial.verified ? <span className="ml-2 rounded-full bg-[#efe6d8] px-2 py-0.5 text-xs font-medium text-[#1f3d30]">Trade partner</span> : null}
+                  {testimonial.verified ? <span className="ml-2 rounded-full bg-[#efe6d8] px-2 py-0.5 text-xs font-medium text-[#5a3522]">Trade partner</span> : null}
                 </figcaption>
               </figure>
             ) : null}
@@ -206,7 +206,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   <div className="flex justify-between gap-3">
                     <dt className="text-muted">Price list</dt>
                     <dd className="text-right font-medium text-evergreen">
-                      <Link href="/offers" className="text-[#1f3d30] transition-colors hover:text-[#d9a441]">
+                      <Link href="/offers" className="text-[#5a3522] transition-colors hover:text-[#d9a441]">
                         View price list
                       </Link>
                     </dd>
@@ -254,7 +254,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               action={
                 <Link
                   href="/projects"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#1f3d30] transition-colors hover:text-[#d9a441]"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#5a3522] transition-colors hover:text-[#d9a441]"
                 >
                   All case studies <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>

@@ -3,7 +3,7 @@
 import { ArrowUpRight, X } from 'lucide-react'
 import { InstagramIcon } from '@/components/ui/InstagramIcon'
 import Image from 'next/image'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useEffect, useState } from 'react'
 
 const PULSE_CSS = `
@@ -16,13 +16,13 @@ const FRAME_CLASS =
   'relative isolate h-[285px] w-full overflow-hidden bg-[#2a1e16] text-white min-[575px]:h-[350px] min-[768px]:h-[450px] min-[992px]:h-[550px] min-[1200px]:h-[650px] min-[1390px]:h-[750px]'
 
 const PLAY_CIRCLE_CLASS =
-  'gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#1f3d30] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]'
+  'gw-video-pulse grid size-[34px] place-items-center rounded-full bg-white text-[#5a3522] shadow-[0_0_6px_rgba(0,0,0,0.2)] min-[575px]:size-[44px] min-[992px]:size-[55px] min-[1200px]:size-[66px] min-[1390px]:size-[77px] min-[1681px]:size-[88px]'
 
 const PLAY_TRIANGLE_CLASS =
   'ml-[2px] h-auto w-[11px] fill-current min-[575px]:w-[12px] min-[992px]:w-[14px] min-[1200px]:w-[16px] min-[1390px]:w-[19px] min-[1681px]:w-[22px]'
 
 const WATCH_LABEL_CLASS =
-  "relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#1f3d30] group-hover/play:after:bg-[#1f3d30] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]"
+  "relative mt-4 text-[12px] font-light leading-none text-white after:absolute after:inset-x-0 after:-bottom-[10px] after:h-[2px] after:bg-white after:content-[''] after:transition-colors after:duration-300 group-hover/play:text-[#5a3522] group-hover/play:after:bg-[#5a3522] min-[575px]:mt-5 min-[575px]:text-[15px] min-[992px]:text-[18px] min-[1200px]:text-[22px] min-[1390px]:mt-6 min-[1390px]:text-[24px]"
 
 /**
  * Homepage video band powered by the latest featured reel from @gracewood_industry.
@@ -95,7 +95,7 @@ export function HomeVideoBand({
                 <Image src={posterUrl} alt={`${title || 'Gracewood Industry shop-floor video'} poster`} fill sizes="(min-width: 1390px) 1320px, 100vw" className="object-cover" />
               )
             ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-[#2a1e16] via-[#3b6350] to-[#1b1611]" aria-hidden="true" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2a1e16] via-[#7a5235] to-[#1b1611]" aria-hidden="true" />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/25" aria-hidden="true" />
 

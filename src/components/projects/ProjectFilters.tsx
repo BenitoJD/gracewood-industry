@@ -1,7 +1,7 @@
 'use client'
 
 import { ChevronDown } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useState } from 'react'
 import { cn } from '@/lib/format'
 
@@ -16,8 +16,8 @@ const pill = (selected: boolean) =>
   cn(
     'inline-flex h-11 items-center rounded-[3px] border px-3 text-[12px] font-medium transition-colors duration-300 min-[992px]:px-4 min-[992px]:text-[13px]',
     selected
-      ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
-      : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
+      ? 'border-[#5a3522] bg-[#5a3522] text-white'
+      : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#5a3522]/40 hover:bg-[#efe6d8] hover:text-[#5a3522]',
   )
 
 /**
@@ -41,7 +41,7 @@ export function ProjectFilters({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="project-filters"
-        className="inline-flex h-11 items-center gap-1.5 rounded-[3px] border border-[#1f3d30] bg-white px-3 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#efe6d8] min-[992px]:hidden"
+        className="inline-flex h-11 items-center gap-1.5 rounded-[3px] border border-[#5a3522] bg-white px-3 text-[13px] font-medium text-[#5a3522] transition-colors hover:bg-[#efe6d8] min-[992px]:hidden"
       >
         Filters{activeCount ? ` (${activeCount})` : ''}
         <ChevronDown

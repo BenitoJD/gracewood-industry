@@ -1,13 +1,14 @@
 import { MessageCircle, Phone } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
+import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher'
 import { getRooms, getServices, getShowrooms, getSiteSettings } from '@/lib/data'
 import { cn, waLink } from '@/lib/format'
 import { FooterAccordion, FooterAccordionGroup } from './FooterAccordion'
 import { FooterSocialIcon, type FooterSocialName } from './footer/SocialIcon'
 
 const listLinkCls =
-  'flex w-full text-[13px] leading-[normal] text-[#4a4038] transition-all duration-300 hover:text-[#1f3d30] min-[768px]:text-[14px] min-[1200px]:text-[15px] min-[1441px]:text-[16px]'
+  'flex w-full text-[13px] leading-[normal] text-[#4a4038] transition-all duration-300 hover:text-[#5a3522] min-[768px]:text-[14px] min-[1200px]:text-[15px] min-[1441px]:text-[16px]'
 
 const listItemSpacingCls = 'mb-[5px] min-[768px]:mb-[8px] min-[1200px]:mb-[10px] min-[1441px]:mb-[12px]'
 
@@ -89,7 +90,7 @@ export async function Footer() {
                 <div className="min-w-0">
                   <Link
                     href={factoryHref}
-                    className="block text-[13px] font-medium uppercase leading-[normal] text-[#4a4038] transition-colors hover:text-[#1f3d30] min-[390px]:text-[14px] min-[576px]:text-[15px] min-[1200px]:text-[16px]"
+                    className="block text-[13px] font-medium uppercase leading-[normal] text-[#4a4038] transition-colors hover:text-[#5a3522] min-[390px]:text-[14px] min-[576px]:text-[15px] min-[1200px]:text-[16px]"
                   >
                     {showroom?.name || 'Gracewood Factory & Pickup Point'}
                   </Link>
@@ -98,7 +99,7 @@ export async function Footer() {
                   </p>
                   <p className="mt-2 text-[11px] leading-[18px] text-[#4a4038] min-[469px]:text-[12px] min-[768px]:text-[13px] min-[1200px]:text-[14px]">
                     Call:{' '}
-                    <a href={`tel:${site.phoneE164}`} className="whitespace-nowrap transition-colors hover:text-[#1f3d30]">
+                    <a href={`tel:${site.phoneE164}`} className="whitespace-nowrap transition-colors hover:text-[#5a3522]">
                       {factoryPhone}
                     </a>
                   </p>
@@ -107,7 +108,7 @@ export async function Footer() {
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#1f3d30]">Visit &amp; pickup</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5a3522]">Visit &amp; pickup</p>
                   <ul className="m-0 mt-2 list-none space-y-[6px] p-0 min-[768px]:space-y-[8px]">
                     <li>
                       <a href={factoryMaps} target="_blank" rel="noopener noreferrer" className={listLinkCls}>
@@ -127,7 +128,7 @@ export async function Footer() {
                     <li>
                       <a
                         href={`mailto:${site.email}`}
-                        className="block w-full break-words text-[13px] leading-[normal] text-[#4a4038] transition-all duration-300 hover:text-[#1f3d30] min-[768px]:text-[14px] min-[992px]:text-[12px] min-[1200px]:text-[14px] min-[1441px]:text-[15px]"
+                        className="block w-full break-words text-[13px] leading-[normal] text-[#4a4038] transition-all duration-300 hover:text-[#5a3522] min-[768px]:text-[14px] min-[992px]:text-[12px] min-[1200px]:text-[14px] min-[1441px]:text-[15px]"
                       >
                         {emailDomain ? (
                           <>
@@ -150,7 +151,7 @@ export async function Footer() {
               <div className="mt-6 pt-5 min-[1200px]:mt-7" style={{ borderTop: '1px solid #d9cdbc' }}>
                 <div className="flex flex-col gap-3 min-[576px]:flex-row min-[576px]:items-end min-[576px]:justify-between">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1f3d30]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5a3522]">
                       Have a cut list ready?
                     </p>
                     <p className="mt-1 max-w-[360px] text-[11px] leading-[17px] text-[#4a4038] min-[768px]:text-[12px] min-[768px]:leading-[19px]">
@@ -163,13 +164,13 @@ export async function Footer() {
                       href={waLink(site.whatsappNumber, site.whatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-[6px] bg-[#1f3d30] px-3 text-[11px] font-medium text-white transition-colors hover:bg-[#2c5644] min-[1200px]:text-[12px]"
+                      className="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-[6px] bg-[#5a3522] px-3 text-[11px] font-medium text-white transition-colors hover:bg-[#6d4428] min-[1200px]:text-[12px]"
                     >
                       <MessageCircle className="size-3.5" aria-hidden="true" /> WhatsApp cut list
                     </a>
                     <a
                       href={`tel:${site.phoneE164}`}
-                      className="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-[6px] border border-[#1f3d30] px-3 text-[11px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white min-[1200px]:text-[12px]"
+                      className="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-[6px] border border-[#5a3522] px-3 text-[11px] font-medium text-[#5a3522] transition-colors hover:bg-[#5a3522] hover:text-white min-[1200px]:text-[12px]"
                     >
                       <Phone className="size-3.5" aria-hidden="true" /> Call
                     </a>
@@ -269,7 +270,8 @@ export async function Footer() {
               © {new Date().getFullYear()} Gracewood Industry. Trade-only CNC job work &amp; panel processing in Nagercoil. All Rights Reserved.
             </p>
           </div>
-          <div className="flex w-full items-center justify-center md:w-5/12 md:justify-end">
+          <div className="flex w-full flex-col items-center gap-3 md:w-5/12 md:items-end">
+            <LanguageSwitcher variant="footer" />
             <ul className="flex items-center gap-[10px] min-[1200px]:gap-3 min-[1441px]:gap-5">
               {socials.map((s) => (
                 <li key={s.label}>

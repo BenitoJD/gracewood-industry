@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { cn } from '@/lib/format'
 import type { Media } from '@/lib/types'
@@ -39,7 +39,7 @@ export function ModelCard({
   return (
     <Link
       href={item.href}
-      className={cn('group relative block w-full overflow-hidden bg-[#f0e9de] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f3d30]', heightClass ?? DEFAULT_HEIGHT, className)}
+      className={cn('group relative block w-full overflow-hidden bg-[#f0e9de] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5a3522]', heightClass ?? DEFAULT_HEIGHT, className)}
     >
       <SmartImage
         media={item.media}

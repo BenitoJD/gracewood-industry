@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/format'
 
@@ -113,13 +113,13 @@ export function TestimonialCarousel({ items }: { items: TestimonialItem[] }) {
           )}
         </div>
         <span
-          className="absolute bottom-[7px] right-[7px] z-[3] grid size-[28px] place-items-center rounded-full bg-[#1f3d30] text-white min-[575px]:size-[32px] min-[768px]:size-[36px] min-[992px]:size-[40px]"
+          className="absolute bottom-[7px] right-[7px] z-[3] grid size-[28px] place-items-center rounded-full bg-[#5a3522] text-white min-[575px]:size-[32px] min-[768px]:size-[36px] min-[992px]:size-[40px]"
           aria-hidden="true"
         >
           <QuoteMark className="w-[13px] min-[575px]:w-[15px] min-[768px]:w-[17px] min-[992px]:w-[19px]" />
         </span>
       </div>
-      <p className="mb-[5px] text-[16px] font-normal leading-[normal] text-[#1f3d30] min-[575px]:mb-[6px] min-[575px]:text-[17px] min-[768px]:mb-[7px] min-[768px]:text-[18px] min-[992px]:mb-[8px] min-[992px]:text-[20px]">
+      <p className="mb-[5px] text-[16px] font-normal leading-[normal] text-[#5a3522] min-[575px]:mb-[6px] min-[575px]:text-[17px] min-[768px]:mb-[7px] min-[768px]:text-[18px] min-[992px]:mb-[8px] min-[992px]:text-[20px]">
         {t.name}
       </p>
       <p className="line-clamp-2 text-[13px] font-normal leading-[normal] text-[#4a4038] min-[575px]:text-[14px] min-[992px]:text-[15px]">
@@ -180,7 +180,7 @@ export function TestimonialCarousel({ items }: { items: TestimonialItem[] }) {
             aria-current={i === safePage ? 'true' : undefined}
             className={cn(
               'relative size-[7px] rounded-full border-0 p-0 transition-colors duration-300 after:absolute after:-inset-[8px] after:content-[""] min-[575px]:size-[8px] min-[992px]:size-[10px]',
-              i === safePage ? 'bg-[#1f3d30]' : 'bg-[#dbdbdb] hover:bg-[#1f3d30]/50',
+              i === safePage ? 'bg-[#5a3522]' : 'bg-[#dbdbdb] hover:bg-[#5a3522]/50',
             )}
           />
         ))}

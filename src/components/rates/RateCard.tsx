@@ -22,14 +22,14 @@ export function RateCard({ item, priority = false }: { item: RateItem; priority?
           <span className="text-[11px] font-normal leading-[1.2] tracking-[0.06em] text-[#4a4038] min-[992px]:text-[12px]">
             {item.category.replace(/-/g, ' ')}
           </span>
-          <h3 className="mt-1 text-[17px] font-black leading-[1.12] text-[#1f3d30] min-[992px]:text-[19px]">
+          <h3 className="mt-1 text-[17px] font-black leading-[1.12] text-[#5a3522] min-[992px]:text-[19px]">
             {item.label}
           </h3>
         </div>
       </div>
       <div className="flex flex-1 flex-col items-center justify-start px-[15px] pb-[22px] pt-[20px]">
         <div className="flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5">
-          <span className="text-[28px] font-semibold leading-none text-[#1f3d30] min-[992px]:text-[32px]">
+          <span className="text-[28px] font-semibold leading-none text-[#5a3522] min-[992px]:text-[32px]">
             {rateAmount(item)}
           </span>
           {item.unit ? (

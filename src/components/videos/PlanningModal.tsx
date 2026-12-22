@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/format'
 
 const FIELD_CLASS =
-  'h-[50px] w-full rounded-[5px] border border-[#6e665c] bg-white px-[20px] text-[15px] text-[#241c16] placeholder:text-[#6e665c] focus:border-[#1f3d30] focus:outline-none focus:ring-2 focus:ring-[#1f3d30]/15 max-[467px]:text-[13px]'
+  'h-[50px] w-full rounded-[5px] border border-[#6e665c] bg-white px-[20px] text-[15px] text-[#241c16] placeholder:text-[#6e665c] focus:border-[#5a3522] focus:outline-none focus:ring-2 focus:ring-[#5a3522]/15 max-[467px]:text-[13px]'
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])'
@@ -191,7 +191,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
           type="button"
           onClick={onClose}
           aria-label="Close enquiry form"
-          className="absolute right-[14px] top-[16px] z-10 grid size-8 place-items-center rounded-full text-[#241c16] transition-colors hover:bg-[#f3ede3] hover:text-[#1f3d30] min-[576px]:right-[20px] min-[576px]:top-[20px]"
+          className="absolute right-[14px] top-[16px] z-10 grid size-8 place-items-center rounded-full text-[#241c16] transition-colors hover:bg-[#f3ede3] hover:text-[#5a3522] min-[576px]:right-[20px] min-[576px]:top-[20px]"
         >
           <X className="size-5" aria-hidden="true" />
         </button>
@@ -209,7 +209,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
           {result ? (
             <div className="py-4 text-center" role="status" aria-live="polite">
               <span className="mx-auto grid size-12 place-items-center rounded-full bg-[#efe6d8]">
-                <CheckCircle2 className="size-7 text-[#1f3d30]" aria-hidden="true" />
+                <CheckCircle2 className="size-7 text-[#5a3522]" aria-hidden="true" />
               </span>
               <p className="mt-4 text-[18px] font-medium text-[#241c16]">Thank you, {values.name.trim().split(' ')[0] || 'there'}!</p>
               <p className="mt-2 text-[15px] leading-[22px] text-[#4a4038]">
@@ -219,7 +219,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-6 inline-flex h-[44px] items-center justify-center rounded-[5px] bg-[#1f3d30] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#3b6350] min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:text-[15px]"
+                className="mt-6 inline-flex h-[44px] items-center justify-center rounded-[5px] bg-[#5a3522] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#7a5235] min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:text-[15px]"
               >
                 Close
               </button>
@@ -336,7 +336,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
                     name="consent"
                     checked={values.consent}
                     onChange={(e) => set('consent', e.target.checked)}
-                    className="mt-0.5 size-4 shrink-0 rounded border-[#6e665c] accent-[#1f3d30]"
+                    className="mt-0.5 size-4 shrink-0 rounded border-[#6e665c] accent-[#5a3522]"
                     aria-invalid={error === 'Please accept the privacy consent to continue' ? true : undefined}
                     aria-describedby={error ? errorId : undefined}
                   />
@@ -347,7 +347,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
                       href="/privacy-policy"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#1f3d30] transition-colors hover:text-[#d9a441]"
+                      className="text-[#5a3522] transition-colors hover:text-[#d9a441]"
                     >
                       privacy policy
                     </a>
@@ -365,7 +365,7 @@ export function PlanningModal({ open, onClose }: { open: boolean; onClose: () =>
                   type="submit"
                   disabled={submitting}
                   className={cn(
-                    'mt-4 inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[5px] border border-[#1f3d30] bg-[#1f3d30] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#3b6350] disabled:opacity-60 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:text-[15px]',
+                    'mt-4 inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-[5px] border border-[#5a3522] bg-[#5a3522] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#7a5235] disabled:opacity-60 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:text-[15px]',
                   )}
                 >
                   {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}

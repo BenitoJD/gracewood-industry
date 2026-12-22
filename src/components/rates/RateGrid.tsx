@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { RATE_CATEGORIES, RATE_FOOTNOTE, type RateCategoryId } from '@/lib/rates'
 import { RateCard } from './RateCard'
 
@@ -74,12 +74,12 @@ export function RateGrid({
               ))}
               {note ? (
                 <article className="flex w-full max-w-[340px] flex-col border border-[#e4d9cb] bg-[#f7f2e9] p-6 text-left min-[576px]:max-w-[640px] min-[992px]:w-auto min-[992px]:min-w-[360px] min-[992px]:max-w-[660px] min-[992px]:flex-1 min-[992px]:basis-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">{note.eyebrow}</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5a3522]">{note.eyebrow}</p>
                   <h4 className="mt-2 font-display text-[22px] font-medium leading-[1.2] text-[#241c16]">{note.title}</h4>
                   <p className="mt-3 text-[14px] leading-[22px] text-[#4a4038]">{note.body}</p>
                   <Link
                     href={note.href}
-                    className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#1f3d30] hover:underline"
+                    className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#5a3522] hover:underline"
                   >
                     {note.linkLabel} <span aria-hidden="true">→</span>
                   </Link>

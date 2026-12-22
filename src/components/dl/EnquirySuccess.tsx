@@ -39,7 +39,7 @@ export function EnquirySuccess({
   return (
     <div role="status" aria-live="polite" className="py-2 text-center">
       <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#efe6d8]">
-        <CheckCircle2 className="size-8 text-[#1f3d30]" aria-hidden="true" />
+        <CheckCircle2 className="size-8 text-[#5a3522]" aria-hidden="true" />
       </span>
       <h3 ref={headingRef} tabIndex={-1} className="mt-4 text-[20px] font-medium leading-tight text-black outline-none">
         Thank you, {firstName}!
@@ -49,7 +49,7 @@ export function EnquirySuccess({
       </p>
       <p className="mt-2 text-[14px] leading-[22px] text-[#4a4038]">
         Our job-work team will call or WhatsApp you within{' '}
-        <strong className="text-[#1f3d30]">{slaMinutes} minutes</strong> during business hours.
+        <strong className="text-[#5a3522]">{slaMinutes} minutes</strong> during business hours.
       </p>
       <div className="mt-5 flex flex-col gap-2.5">
         <a
@@ -65,7 +65,7 @@ export function EnquirySuccess({
         </a>
         <a
           href={`tel:${phoneE164}`}
-          className="inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-[8px] border border-[#1f3d30] bg-white px-5 text-[14px] font-medium text-[#1f3d30] transition-colors hover:bg-[#efe6d8]"
+          className="inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-[8px] border border-[#5a3522] bg-white px-5 text-[14px] font-medium text-[#5a3522] transition-colors hover:bg-[#efe6d8]"
         >
           <Phone className="size-4" aria-hidden="true" /> {phone}
         </a>
@@ -73,7 +73,7 @@ export function EnquirySuccess({
       <button
         type="button"
         onClick={onReset}
-        className="mt-4 text-[13px] text-[#4a4038] underline underline-offset-4 transition-colors hover:text-[#1f3d30]"
+        className="mt-4 text-[13px] text-[#4a4038] underline underline-offset-4 transition-colors hover:text-[#5a3522]"
       >
         {resetLabel}
       </button>

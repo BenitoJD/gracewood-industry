@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { PageHero } from '@/components/layout/PageHero'
 import { ProjectFilters, type ProjectFilterGroup } from '@/components/projects/ProjectFilters'
 import { ProjectShowcase, type ShowcaseProject } from '@/components/projects/ProjectShowcase'
@@ -149,7 +149,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
             finish or workflow, city or batch size to find a job close to your own plan.
           </p>
           <div className="mt-8 flex justify-center">
-            <Link href="/contact#enquiry" className="dl-btn-main btn-sweep [--sweep-color:#3b6350]">
+            <Link href="/contact#enquiry" className="dl-btn-main btn-sweep [--sweep-color:#7a5235]">
               Send Your Cut List for a Quote
             </Link>
           </div>
@@ -172,7 +172,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
             <p className="font-display text-xl text-ink">No case studies match those filters yet.</p>
             <Link
               href="/projects"
-              className="mt-3 inline-flex text-sm font-semibold text-[#1f3d30] transition-colors hover:text-[#d9a441]"
+              className="mt-3 inline-flex text-sm font-semibold text-[#5a3522] transition-colors hover:text-[#d9a441]"
             >
               Clear filters
             </Link>

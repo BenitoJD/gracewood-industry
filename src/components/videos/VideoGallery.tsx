@@ -3,7 +3,7 @@
 import { ArrowUpRight, Play, Volume2, X } from 'lucide-react'
 import { InstagramIcon } from '@/components/ui/InstagramIcon'
 import { PlanningModal } from '@/components/videos/PlanningModal'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/format'
 import { youtubeEmbed } from '@/lib/video'
@@ -146,8 +146,8 @@ export function VideoGallery({
             className={cn(
               'inline-flex h-11 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
               !filter
-                ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
-                : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
+                ? 'border-[#5a3522] bg-[#5a3522] text-white'
+                : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#5a3522]/40 hover:bg-[#efe6d8] hover:text-[#5a3522]',
             )}
           >
             All videos
@@ -161,8 +161,8 @@ export function VideoGallery({
               className={cn(
                 'inline-flex h-11 items-center rounded-[3px] border px-4 text-[13px] font-medium transition-colors duration-300',
                 filter === c
-                  ? 'border-[#1f3d30] bg-[#1f3d30] text-white'
-                  : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#1f3d30]/40 hover:bg-[#efe6d8] hover:text-[#1f3d30]',
+                  ? 'border-[#5a3522] bg-[#5a3522] text-white'
+                  : 'border-[#e4d9cb] bg-white text-[#4a4038] hover:border-[#5a3522]/40 hover:bg-[#efe6d8] hover:text-[#5a3522]',
               )}
             >
               {categoryLabels[c] || c}
@@ -222,7 +222,7 @@ export function VideoGallery({
                       <Volume2 className="size-3" aria-hidden="true" />
                       Sound
                     </span>
-                    <span className="absolute left-1/2 top-1/2 z-10 grid size-12 place-items-center rounded-full bg-white/95 text-[#1f3d30] shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#1f3d30] group-hover:text-white min-[992px]:size-14">
+                    <span className="absolute left-1/2 top-1/2 z-10 grid size-12 place-items-center rounded-full bg-white/95 text-[#5a3522] shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#5a3522] group-hover:text-white min-[992px]:size-14">
                       <Play className="ml-0.5 size-5 fill-current" aria-hidden="true" />
                     </span>
                   </button>
@@ -258,7 +258,7 @@ export function VideoGallery({
               href={youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-sweep flex h-[44px] items-center justify-center rounded-[5px] border border-[#4a4038] bg-transparent px-[15px] text-[12px] font-medium text-black [--sweep-color:#ffffff] hover:border-[#1f3d30] hover:text-[#1f3d30] min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[15px] min-[992px]:px-5 min-[992px]:text-[13px]"
+              className="btn-sweep flex h-[44px] items-center justify-center rounded-[5px] border border-[#4a4038] bg-transparent px-[15px] text-[12px] font-medium text-black [--sweep-color:#ffffff] hover:border-[#5a3522] hover:text-[#5a3522] min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[15px] min-[992px]:px-5 min-[992px]:text-[13px]"
             >
               <span className="pr-[12px] min-[992px]:pr-[18px]">View More Videos on Our YouTube Channel</span>
               <YoutubeGlyph className="w-[26px] shrink-0 text-[#ff0000] min-[468px]:w-9" />
@@ -269,7 +269,7 @@ export function VideoGallery({
           <button
             type="button"
             onClick={() => setPlanningOpen(true)}
-            className="dl-btn-main btn-sweep [--sweep-color:#3b6350]"
+            className="dl-btn-main btn-sweep [--sweep-color:#7a5235]"
           >
             Send Your Cut List for a Quote
           </button>
@@ -280,7 +280,7 @@ export function VideoGallery({
         <div className="mt-14 min-[768px]:mt-20">
           <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#e4d9cb] pb-4">
             <div className="flex items-center gap-3">
-              <span className="grid size-8 place-items-center rounded-full bg-[#1f3d30] text-white">
+              <span className="grid size-8 place-items-center rounded-full bg-[#5a3522] text-white">
                 <InstagramIcon className="size-4" aria-hidden="true" />
               </span>
               <h2 className="font-display text-[22px] font-normal uppercase leading-none text-black min-[768px]:text-[26px]">
@@ -292,7 +292,7 @@ export function VideoGallery({
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1f3d30] transition-colors hover:text-[#d9a441]"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#5a3522] transition-colors hover:text-[#d9a441]"
               >
                 Follow on Instagram <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
@@ -323,11 +323,11 @@ export function VideoGallery({
                     </span>
                   ) : null}
                   <DurationBadge duration={v.duration} />
-                  <span className="absolute left-1/2 top-1/2 z-10 grid size-12 place-items-center rounded-full bg-white/95 text-[#1f3d30] shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#1f3d30] group-hover:text-white min-[576px]:size-14">
+                  <span className="absolute left-1/2 top-1/2 z-10 grid size-12 place-items-center rounded-full bg-white/95 text-[#5a3522] shadow-[0_6px_22px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#5a3522] group-hover:text-white min-[576px]:size-14">
                     <Play className="ml-0.5 size-5 fill-current min-[576px]:size-[22px]" aria-hidden="true" />
                   </span>
                 </button>
-                <h3 className="mt-1.5 text-center font-display text-[13.5px] font-medium leading-snug text-black transition-colors duration-300 group-hover:text-[#1f3d30] min-[992px]:text-[14.5px]">
+                <h3 className="mt-1.5 text-center font-display text-[13.5px] font-medium leading-snug text-black transition-colors duration-300 group-hover:text-[#5a3522] min-[992px]:text-[14.5px]">
                   <button
                     type="button"
                     onClick={() => openVideo(v)}

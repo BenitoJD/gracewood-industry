@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { RatePromoCard } from '@/components/rates/RateTable'
 
 /**
@@ -26,7 +26,7 @@ export function BlogOfferCta() {
           <RatePromoCard titleId="journal-offer" />
           <Link
             href="/offers"
-            className="btn-sweep mt-4 inline-flex h-[45px] w-fit items-center justify-center rounded-lg bg-[#1f3d30] px-5 text-[13px] font-medium leading-[normal] text-white [--sweep-color:#3b6350]"
+            className="btn-sweep mt-4 inline-flex h-[45px] w-fit items-center justify-center rounded-lg bg-[#5a3522] px-5 text-[13px] font-medium leading-[normal] text-white [--sweep-color:#7a5235]"
           >
             View the full price list
           </Link>

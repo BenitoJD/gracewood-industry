@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { cn } from '@/lib/format'
 
 // v=2 busts browser / Next Image caches of the old white-backed PNG (the optimizer caches by URL for hours).

@@ -1,9 +1,11 @@
 'use client'
 
 import { Phone, Search } from 'lucide-react'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher'
+import { stripLocalePrefix } from '@/i18n/config'
 import { cn } from '@/lib/format'
 import { Logo } from './Logo'
 
@@ -157,7 +159,7 @@ export function HeaderClient(props: HeaderProps) {
   const drawerCloseRef = useRef<HTMLButtonElement>(null)
   const drawerOpenerRef = useRef<HTMLElement | null>(null)
 
-  const pathname = usePathname() || '/'
+  const pathname = stripLocalePrefix(usePathname() || '/')
   // D'LIFE shows a transparent header over the banner, then swaps to a white sticky header on scroll.
   const [hasHero, setHasHero] = useState(() => !NO_HERO_RE.test(pathname))
 
@@ -451,14 +453,14 @@ export function HeaderClient(props: HeaderProps) {
     'invisible pointer-events-none absolute top-full z-50 translate-y-[13px] bg-white normal-case tracking-normal text-[#241c16] opacity-0 transition-all duration-300'
   const panelOpenCls = 'visible pointer-events-auto translate-y-0 opacity-100'
   const dropLinkCls =
-    'block border-b border-[#e3e3e3] px-5 py-[15px] text-[14px] font-medium uppercase leading-[normal] text-black transition-colors duration-300 last:border-b-0 hover:bg-[#1f3d30] hover:text-white'
+    'block border-b border-[#e3e3e3] px-5 py-[15px] text-[14px] font-medium uppercase leading-[normal] text-black transition-colors duration-300 last:border-b-0 hover:bg-[#5a3522] hover:text-white'
 
   return (
     <>
       <header
         className={cn(
           'inset-x-0 top-0 z-[60] w-full transition-[background-color,box-shadow,color] duration-300',
-          scrolled ? 'fixed max-[991px]:bg-[#1f3d30] min-[992px]:bg-white max-[467px]:h-0 max-[467px]:overflow-hidden' : 'absolute',
+          scrolled ? 'fixed max-[991px]:bg-[#5a3522] min-[992px]:bg-white max-[467px]:h-0 max-[467px]:overflow-hidden' : 'absolute',
           !scrolled && (onHero ? 'bg-transparent text-white' : 'bg-white text-[#4a4038]'),
           scrolled && 'header-sticky-in shadow-[0_0_25px_rgba(0,0,0,0.1)]',
         )}
@@ -480,7 +482,7 @@ export function HeaderClient(props: HeaderProps) {
           {/* D'LIFE .LogoSec: white mobile block with purple wordmark; purple desktop block with white wordmark */}
           <div
             className={cn(
-              'gw-header-logo flex shrink-0 items-center justify-center bg-white transition-[width,height] duration-300 min-[992px]:self-stretch min-[992px]:bg-[#1f3d30]',
+              'gw-header-logo flex shrink-0 items-center justify-center bg-white transition-[width,height] duration-300 min-[992px]:self-stretch min-[992px]:bg-[#5a3522]',
               scrolled
                 ? 'h-[75px] w-[160px] min-[769px]:h-[80px] min-[769px]:w-[170px] min-[992px]:h-auto min-[992px]:w-[130px] min-[1200px]:w-[160px] min-[1441px]:w-[200px] max-[467px]:hidden'
                 : 'h-[84px] w-[152px] min-[576px]:h-[95px] min-[576px]:w-[175px] min-[992px]:h-auto min-[992px]:w-[130px] min-[1200px]:w-[160px] min-[1441px]:w-[200px]',
@@ -508,10 +510,10 @@ export function HeaderClient(props: HeaderProps) {
                 className="hidden size-[32px] min-[992px]:inline-flex min-[1200px]:size-[40px] min-[1441px]:size-[52px]"
               />
               <span className="flex min-w-0 flex-col items-start justify-center whitespace-nowrap leading-none">
-                <span className="text-[12px] font-bold uppercase leading-none tracking-[0.04em] text-[#1f3d30] min-[576px]:text-[13px] min-[992px]:text-[10px] min-[992px]:text-white min-[1200px]:text-[12px] min-[1441px]:text-[15px]">
+                <span className="text-[12px] font-bold uppercase leading-none tracking-[0.04em] text-[#5a3522] min-[576px]:text-[13px] min-[992px]:text-[10px] min-[992px]:text-white min-[1200px]:text-[12px] min-[1441px]:text-[15px]">
                   Gracewood
                 </span>
-                <span className="mt-[2px] text-[7.5px] font-semibold uppercase leading-none tracking-[0.22em] text-[#1f3d30]/80 min-[576px]:text-[8.5px] min-[992px]:text-[7px] min-[992px]:text-[#d9a441] min-[1200px]:mt-[3px] min-[1200px]:text-[8.5px] min-[1441px]:mt-[4px] min-[1441px]:text-[10px]">
+                <span className="mt-[2px] text-[7.5px] font-semibold uppercase leading-none tracking-[0.22em] text-[#5a3522]/80 min-[576px]:text-[8.5px] min-[992px]:text-[7px] min-[992px]:text-[#d9a441] min-[1200px]:mt-[3px] min-[1200px]:text-[8.5px] min-[1441px]:mt-[4px] min-[1441px]:text-[10px]">
                   Industry
                 </span>
               </span>
@@ -521,7 +523,7 @@ export function HeaderClient(props: HeaderProps) {
           <div className="flex min-w-0 flex-1 flex-col">
             {/* Mobile: 60px purple strip with hamburger flush to the right edge */}
             {!scrolled ? (
-              <div className="gw-header-burger-strip ml-auto hidden h-[84px] w-[60px] items-center justify-center bg-[#1f3d30] min-[468px]:flex min-[576px]:h-[95px] min-[992px]:hidden">
+              <div className="gw-header-burger-strip ml-auto hidden h-[84px] w-[60px] items-center justify-center bg-[#5a3522] min-[468px]:flex min-[576px]:h-[95px] min-[992px]:hidden">
                 <HeaderHamburger
                   className="text-white"
                   open={false}
@@ -531,7 +533,7 @@ export function HeaderClient(props: HeaderProps) {
                 />
               </div>
             ) : (
-              <div className="gw-header-burger-strip ml-auto flex h-[75px] w-[60px] items-center justify-center bg-[#1f3d30] min-[769px]:h-[80px] min-[992px]:hidden max-[467px]:hidden">
+              <div className="gw-header-burger-strip ml-auto flex h-[75px] w-[60px] items-center justify-center bg-[#5a3522] min-[769px]:h-[80px] min-[992px]:hidden max-[467px]:hidden">
                 <HeaderHamburger
                   className="text-white"
                   open={false}
@@ -551,6 +553,7 @@ export function HeaderClient(props: HeaderProps) {
                 )}
               >
                 <p className="m-0 min-w-0 uppercase leading-[26px]">{citiesText}</p>
+                <LanguageSwitcher variant="header" className="ml-[25px] shrink-0" />
                 <div
                   data-gw-menu-root
                   data-open={callVisible}
@@ -575,7 +578,7 @@ export function HeaderClient(props: HeaderProps) {
                       lightText ? 'text-white' : 'text-[#4a4038]',
                     )}
                   >
-                    <span className="mr-2.5 grid size-[25px] place-items-center rounded-full bg-[#1f3d30]">
+                    <span className="mr-2.5 grid size-[25px] place-items-center rounded-full bg-[#5a3522]">
                       <Phone className="size-[11px] fill-white text-white" aria-hidden="true" />
                     </span>
                     <span className="text-[14px] uppercase leading-none min-[1551px]:text-[15px]">Call Now</span>
@@ -587,13 +590,13 @@ export function HeaderClient(props: HeaderProps) {
                       callVisible ? 'visible pointer-events-auto translate-y-0 opacity-100' : 'invisible pointer-events-none translate-y-[13px] opacity-0',
                     )}
                   >
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#1f3d30]">
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#5a3522]">
                       Nagercoil factory &amp; pickup point
                     </p>
                     <a
                       href={`tel:${phoneE164}`}
                       onClick={dismissCall}
-                      className="mt-1.5 block text-[14px] font-medium leading-[20px] text-[#241c16] transition-colors hover:text-[#1f3d30]"
+                      className="mt-1.5 block text-[14px] font-medium leading-[20px] text-[#241c16] transition-colors hover:text-[#5a3522]"
                     >
                       {phone}
                     </a>
@@ -605,7 +608,7 @@ export function HeaderClient(props: HeaderProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={dismissCall}
-                        className="mt-2 inline-flex text-[10px] font-medium uppercase tracking-[0.08em] text-[#1f3d30] hover:underline"
+                        className="mt-2 inline-flex text-[10px] font-medium uppercase tracking-[0.08em] text-[#5a3522] hover:underline"
                       >
                         Get directions →
                       </a>
@@ -619,7 +622,7 @@ export function HeaderClient(props: HeaderProps) {
             <nav
               aria-label="Primary"
               className={cn(
-                'hidden w-full items-stretch justify-between whitespace-nowrap pl-5 pr-0 text-[13px] uppercase leading-[normal] tracking-normal transition-[color] duration-300 min-[992px]:flex min-[1200px]:text-[15px] min-[1340px]:text-[17px] min-[1441px]:pl-[30px] min-[1441px]:text-[16px] min-[1551px]:text-[18px] min-[1681px]:text-[19px] min-[1760px]:text-[20px]',
+                'gw-primary-nav hidden w-full items-stretch justify-between whitespace-nowrap pl-5 pr-0 text-[13px] uppercase leading-[normal] tracking-normal transition-[color] duration-300 min-[992px]:flex min-[1200px]:text-[15px] min-[1340px]:text-[17px] min-[1441px]:pl-[30px] min-[1441px]:text-[16px] min-[1551px]:text-[18px] min-[1681px]:text-[19px] min-[1760px]:text-[20px]',
                 navText,
               )}
             >
@@ -761,7 +764,7 @@ export function HeaderClient(props: HeaderProps) {
               >
                 <HeaderHamburger
                   variant="desktop"
-                  className={cn(lightText ? 'text-white' : scrolled ? 'text-black' : 'text-[#1f3d30]')}
+                  className={cn(lightText ? 'text-white' : scrolled ? 'text-black' : 'text-[#5a3522]')}
                   open={false}
                   expanded={utilityVisible}
                   ariaControls="desk-utility-panel"
@@ -805,7 +808,7 @@ export function HeaderClient(props: HeaderProps) {
           id="gw-mobile-drawer"
           inert={!open}
           style={{ transform: open ? 'translateX(0)' : 'translateX(-100%)', transition: 'transform 0.3s ease-out' }}
-          className="absolute inset-y-0 left-0 flex w-[calc(100vw-60px)] flex-col overflow-hidden bg-[#1f3d30] text-white"
+          className="absolute inset-y-0 left-0 flex w-[calc(100vw-60px)] flex-col overflow-hidden bg-[#5a3522] text-white"
         >
           <button
             ref={drawerCloseRef}
@@ -869,6 +872,9 @@ export function HeaderClient(props: HeaderProps) {
               </MobileLink>
             </div>
           </nav>
+          <div className="shrink-0 border-t border-white/15 px-10 py-4">
+            <LanguageSwitcher variant="drawer" />
+          </div>
         </div>
       </div>
     </>
@@ -929,7 +935,7 @@ function MobileGroup({
             key={l.href}
             href={l.href}
             onClick={onNavigate}
-            className="block px-[50px] py-[5px] text-[14px] font-normal uppercase leading-[normal] text-white transition-colors hover:bg-[#1f3d30] hover:text-white"
+            className="block px-[50px] py-[5px] text-[14px] font-normal uppercase leading-[normal] text-white transition-colors hover:bg-[#5a3522] hover:text-white"
           >
             {l.label}
           </Link>

@@ -2,7 +2,7 @@
 
 import { ChevronDown } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/format'
 
@@ -82,7 +82,7 @@ export function ProjectShowcase({ projects }: { projects: ShowcaseProject[] }) {
           <button
             type="button"
             onClick={loadMore}
-            className="dl-load-btn btn-sweep relative z-10 [--sweep-color:#3b6350] hover:text-white max-[768px]:h-8 max-[768px]:min-w-[117px] max-[768px]:rounded-[3px] max-[768px]:px-0 max-[768px]:text-[15px]"
+            className="dl-load-btn btn-sweep relative z-10 [--sweep-color:#7a5235] hover:text-white max-[768px]:h-8 max-[768px]:min-w-[117px] max-[768px]:rounded-[3px] max-[768px]:px-0 max-[768px]:text-[15px]"
           >
             <span>Load More</span>
             <ChevronDown className="size-[13px] shrink-0 min-[1200px]:size-4" aria-hidden="true" />

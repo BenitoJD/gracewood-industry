@@ -7,6 +7,7 @@ import { DL_ERROR_CLASS, DL_FIELD_CLASS, DL_SUBMIT_FULL_CLASS } from '@/componen
 import { Button } from '@/components/ui/Button'
 import { cn, waLink } from '@/lib/format'
 import { SITE_FALLBACK } from '@/lib/site'
+import { LocalizedLink } from '@/components/i18n/LocalizedLink'
 
 type LeadSource =
   | 'free_estimate'
@@ -367,7 +368,7 @@ export function LeadForm({
     return (
       <div id={id} className={cn('rounded-card border border-line bg-card p-6 text-center md:p-8', className)} role="status" aria-live="polite">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#efe6d8]">
-          <CheckCircle2 className="size-8 text-[#1f3d30]" aria-hidden="true" />
+          <CheckCircle2 className="size-8 text-[#5a3522]" aria-hidden="true" />
         </span>
         <h3 ref={successRef} tabIndex={-1} className="mt-4 font-display text-2xl text-ink outline-none">Thank you, {values.name.split(' ')[0] || 'there'}!</h3>
         <p className="mt-2 text-sm text-body">
@@ -598,9 +599,9 @@ export function LeadForm({
               />
               <span>
                 I agree to be contacted by Gracewood Industry about my enquiry by call, WhatsApp or email, and I accept the{' '}
-                <a href="/privacy-policy" className="link-underline text-evergreen" target="_blank" rel="noopener noreferrer">
+                <LocalizedLink href="/privacy-policy" className="link-underline text-evergreen" target="_blank" rel="noopener noreferrer">
                   privacy policy
-                </a>
+                </LocalizedLink>
                 . *
               </span>
             </label>
@@ -616,7 +617,7 @@ export function LeadForm({
         {isCompact ? (
           <div className="mt-6 flex flex-col gap-4">
             <p className="flex items-start gap-1.5 text-xs text-muted">
-              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#5a3522]" aria-hidden="true" />
               <span>Reply within {slaMinutes} min during business hours</span>
             </p>
             <button type="submit" disabled={submitting} className={DL_SUBMIT_FULL_CLASS}>
@@ -644,7 +645,7 @@ export function LeadForm({
               </Button>
             ) : (
               <p className="flex items-start gap-1.5 text-xs text-muted">
-                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#5a3522]" aria-hidden="true" />
                 <span>No obligation · Reply within {slaMinutes} min</span>
               </p>
             )}
@@ -679,7 +680,7 @@ function Field({
     <div className={className}>
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
         <label htmlFor={htmlFor} className="text-sm font-medium text-ink">
-          {label} {required ? <span className="text-[#1f3d30]">*</span> : null}
+          {label} {required ? <span className="text-[#5a3522]">*</span> : null}
         </label>
         {hint ? <span className="text-xs text-muted">{hint}</span> : null}
       </div>

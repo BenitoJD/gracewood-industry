@@ -1,6 +1,6 @@
 import { ArrowLeft, Check, MessageCircle } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { BlogSidebar } from '@/components/blog/BlogSidebar'
 import { BlogTile } from '@/components/blog/BlogTile'
@@ -92,13 +92,13 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="grid min-[992px]:grid-cols-[minmax(0,1fr)_clamp(345px,32vw,429px)] min-[992px]:justify-center min-[992px]:gap-4">
             <div className="min-w-0 bg-white px-3 pb-[15px] pt-[25px] min-[576px]:px-5 min-[576px]:pb-[25px] min-[576px]:pt-[30px] min-[992px]:self-start min-[992px]:px-[25px] min-[992px]:pb-[75px] min-[992px]:pl-7 min-[992px]:pt-[35px] min-[1200px]:pb-[95px] min-[1200px]:pl-9 min-[1200px]:pr-[29px] min-[1200px]:pt-10 min-[1441px]:px-[35px] min-[1441px]:pb-[110px] min-[1441px]:pl-[50px] min-[1441px]:pt-[45px]">
               <nav aria-label="Breadcrumb" className="mb-3 text-[12px] leading-5 text-muted">
-                <Link href="/blog" className="transition-colors hover:text-[#1f3d30]">
+                <Link href="/blog" className="transition-colors hover:text-[#5a3522]">
                   Trade Guides
                 </Link>
                 {category ? (
                   <>
                     {' / '}
-                    <Link href={`/blog/category/${category.slug}`} className="transition-colors hover:text-[#1f3d30]">
+                    <Link href={`/blog/category/${category.slug}`} className="transition-colors hover:text-[#5a3522]">
                       {category.name}
                     </Link>
                   </>
@@ -110,13 +110,13 @@ export default async function BlogPostPage({ params }: Props) {
                   {post.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <time dateTime={post.publishedAt} className="text-[18px] font-normal leading-[normal] text-[#1f3d30]">
+                  <time dateTime={post.publishedAt} className="text-[18px] font-normal leading-[normal] text-[#5a3522]">
                     {formatDate(post.publishedAt)}
                   </time>
                   <span className="flex flex-wrap items-center gap-x-2 text-[12px] leading-5 text-muted">
                     {author ? (
                       <span className="inline-flex items-center gap-1.5" title={author.role || undefined}>
-                        <span className="grid size-5 place-items-center rounded-full bg-[#efe6d8] text-[9px] font-semibold text-[#1f3d30]">
+                        <span className="grid size-5 place-items-center rounded-full bg-[#efe6d8] text-[9px] font-semibold text-[#5a3522]">
                           {initials(author.name)}
                         </span>
                         {author.name}
@@ -139,8 +139,8 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
               {/* GEO: answer-first summary for readers and answer engines */}
               {post.quickAnswer ? (
-                <div className="mb-6 border-l-4 border-[#1f3d30] bg-sand/70 p-5 min-[992px]:p-6">
-                  <p className="mb-2 text-[13px] font-medium text-[#1f3d30]">Quick answer</p>
+                <div className="mb-6 border-l-4 border-[#5a3522] bg-sand/70 p-5 min-[992px]:p-6">
+                  <p className="mb-2 text-[13px] font-medium text-[#5a3522]">Quick answer</p>
                   <p className="font-display text-lg leading-snug text-ink md:text-[1.25rem]">{post.quickAnswer}</p>
                 </div>
               ) : null}
@@ -186,7 +186,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </a>
                 <Link
                   href="/blog"
-                  className="inline-flex h-11 items-center gap-1.5 border border-[#1f3d30] px-4 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
+                  className="inline-flex h-11 items-center gap-1.5 border border-[#5a3522] px-4 text-[13px] font-medium text-[#5a3522] transition-colors hover:bg-[#5a3522] hover:text-white"
                 >
                   <ArrowLeft className="size-4" aria-hidden="true" /> All guides
                 </Link>

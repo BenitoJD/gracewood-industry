@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { cn } from '@/lib/format'
 
@@ -6,14 +6,14 @@ export type ButtonVariant = 'primary' | 'brass' | 'outline' | 'ghost' | 'light' 
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'btn-sweep border border-evergreen bg-evergreen text-white [--sweep-color:#3b6350]',
+  primary: 'btn-sweep border border-evergreen bg-evergreen text-white [--sweep-color:#7a5235]',
   // Legacy alias: yellow brass fills are no longer used as primary actions on D'LIFE-parity pages.
-  brass: 'btn-sweep border border-evergreen bg-evergreen text-white [--sweep-color:#3b6350]',
+  brass: 'btn-sweep border border-evergreen bg-evergreen text-white [--sweep-color:#7a5235]',
   outline: 'border border-evergreen bg-white text-evergreen hover:bg-evergreen hover:text-white',
   ghost: 'text-evergreen hover:bg-[#efe6d8]',
   light: 'bg-white text-evergreen hover:bg-[#efe6d8]',
   whatsapp: 'bg-whatsapp text-white hover:brightness-95',
-  dark: 'btn-sweep bg-[#2a1e16] text-white [--sweep-color:#1f3d30]',
+  dark: 'btn-sweep bg-[#2a1e16] text-white [--sweep-color:#5a3522]',
 }
 
 const SIZES: Record<ButtonSize, string> = {

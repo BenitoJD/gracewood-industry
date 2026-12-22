@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/format'
 
