@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 import { generateArticle, generatePlan } from './generate'
-import { createImageService } from './images'
+import { createImageService, createLibraryImageService } from './images'
 import { resolveLlmConfig, createLlmClient, llmModelFromEnv } from './llm'
 import { createMockServices } from './mock'
 import { buildLexicalContent } from './lexical'
@@ -65,10 +65,31 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
     }
   }
   const llmConfig = resolveLlmConfig(settings, env)
+  const baseImages = createImageService(env)
+  const provider = (env.AGENT_IMAGE_PROVIDER || '').trim().toLowerCase()
+  const imagesDisabled = provider === 'none' || provider === 'off' || provider === 'false'
+  let images = baseImages
+  if (!imagesDisabled) {
+    // Even if internet search is rate-limited, returns nothing under the attribution-free
+    // licence filter, or the configured provider only searches one source, every post still
+    // gets a real Gracewood workshop/library photo as the final fallback.
+    const libraryFallback = createLibraryImageService(env, { genericFallback: true })
+    images = {
+      async findImage(input) {
+        try {
+          const found = await baseImages.findImage(input)
+          if (found) return found
+        } catch (error) {
+          console.warn('[agent:daily] image search failed, using Gracewood library fallback:', errorMessage(error))
+        }
+        return libraryFallback.findImage(input)
+      },
+    }
+  }
   return {
     llm: createLlmClient(llmConfig),
     research: createResearchService(env),
-    images: createImageService(env),
+    images,
     model: llmConfig.model,
   }
 }

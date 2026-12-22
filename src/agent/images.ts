@@ -380,11 +380,23 @@ function loadLibrary(rootDir: string, maxBytes: number): LibraryPhoto[] {
  * always get relevant, licensed workshop imagery without depending on a rate-limited
  * third-party API. Falls back to Openverse when no local photo matches the query.
  */
+const GENERIC_FALLBACK_FILES = [
+  'blog-cut-list.jpg',
+  'factory-floor-wide.jpg',
+  'workshop-team.jpg',
+  'plywood-stack-real.jpg',
+  'carcass-panel-set-1.jpg',
+  'laminate-shutter-blank-1.jpg',
+  'cnc-screen-real.jpg',
+  'workshop-craftsman.jpg',
+]
+
 export function createLibraryImageService(
   env: AgentEnv = process.env,
-  deps: { rootDir?: string } = {},
+  deps: { rootDir?: string; genericFallback?: boolean } = {},
 ): ImageService {
   const rootDir = deps.rootDir || env.AGENT_PHOTO_LIBRARY_DIR || path.resolve(process.cwd(), ...DEFAULT_LIBRARY_DIR)
+  const genericFallback = deps.genericFallback === true
   const maxBytes = Number(env.AGENT_IMAGE_MAX_BYTES || 8_000_000) || 8_000_000
   let cache: { photos: LibraryPhoto[]; df: Map<string, number> } | null = null
   const library = () => {
@@ -406,14 +418,29 @@ export function createLibraryImageService(
       const scored = photos
         .filter((photo) => !excluded.has(photo.sourceUrl) && !excluded.has(photo.directUrl))
         .map((photo) => ({ photo, score: scorePhoto(photo, query, concepts, idf) }))
-        .filter((item) => item.score >= 3)
         .sort((a, b) => b.score - a.score)
-      if (!scored.length) return null
-      // Randomise among exact top-scoring photos so consecutive daily drafts do not
-      // always reuse the exact same image while still staying tightly on-topic.
-      const topScore = scored[0].score
-      const band = scored.filter((item) => item.score === topScore).slice(0, 3)
-      const picked = band[Math.floor(Math.random() * band.length)] ?? scored[0]
+      const relevant = scored.filter((item) => item.score >= 3)
+      let picked: { photo: LibraryPhoto; score: number } | undefined
+      if (relevant.length) {
+        // Randomise among exact top-scoring photos so consecutive daily drafts do not
+        // always reuse the exact same image while still staying tightly on-topic.
+        const topScore = relevant[0].score
+        const band = relevant.filter((item) => item.score === topScore).slice(0, 3)
+        picked = band[Math.floor(Math.random() * band.length)] ?? relevant[0]
+      } else if (genericFallback) {
+        // Never publish an imageless post: fall back to a curated workshop/CNC photo
+        // (different from the hero, via excludeUrls) when no query keywords score.
+        const byFile = new Map(scored.map((item) => [item.photo.file, item]))
+        for (const file of GENERIC_FALLBACK_FILES) {
+          const match = byFile.get(file)
+          if (match) {
+            picked = match
+            break
+          }
+        }
+        picked ??= scored[0]
+      }
+      if (!picked) return null
       const photo = picked.photo
       let buffer: Buffer
       try {

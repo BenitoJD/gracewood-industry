@@ -13,6 +13,7 @@ import * as migration_20261221_150000_add_visitor_tracking from './20261221_1500
 import * as migration_20261222_120000_remove_thiruvananthapuram_coverage from './20261222_120000_remove_thiruvananthapuram_coverage';
 import * as migration_20261222_180000_remove_public_photo_credits from './20261222_180000_remove_public_photo_credits';
 import * as migration_20261222_190000_add_translations from './20261222_190000_add_translations';
+import * as migration_20261222_200000_attach_missing_blog_hero_images from './20261222_200000_attach_missing_blog_hero_images';
 
 export const migrations = [
   {
@@ -89,5 +90,10 @@ export const migrations = [
     up: migration_20261222_190000_add_translations.up,
     down: migration_20261222_190000_add_translations.down,
     name: '20261222_190000_add_translations',
+  },
+  {
+    up: migration_20261222_200000_attach_missing_blog_hero_images.up,
+    down: migration_20261222_200000_attach_missing_blog_hero_images.down,
+    name: '20261222_200000_attach_missing_blog_hero_images',
   },
 ];

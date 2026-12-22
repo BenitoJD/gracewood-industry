@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { buildLexicalContent } from '@/agent/lexical'
 import { createLlmFromEnv, AgentConfigError } from '@/agent/llm'
-import { createImageService } from '@/agent/images'
+import { createImageService, createLibraryImageService } from '@/agent/images'
 import { createResearchService, htmlToText, isSafeHttpUrl, parseRssItems } from '@/agent/research'
 import {
   countWordsInBlocks,
@@ -638,6 +638,22 @@ describe('Gracewood photo library image sourcing', () => {
 })
 
 describe('Internet-first image sourcing', () => {
+  it('can fall back to a curated workshop photo for unmatched queries and excludes the hero image', async () => {
+    const fallback = createLibraryImageService({}, { genericFallback: true })
+    const first = await fallback.findImage({ query: 'zzzzzz unknown topic', alt: 'a', caption: 'c' })
+    expect(first).not.toBeNull()
+    expect(first?.filename).toMatch(/^agent-gracewood-/)
+    expect(first?.license).toBe('Pexels Free License')
+    const second = await fallback.findImage({
+      query: 'zzzzzz unknown topic',
+      alt: 'a',
+      caption: 'c',
+      excludeUrls: [first!.sourceUrl],
+    })
+    expect(second).not.toBeNull()
+    expect(second?.sourceUrl).not.toBe(first?.sourceUrl)
+  })
+
   it('uses internet image search by default before the local Gracewood library', async () => {
     const imageBytes = Buffer.alloc(1500, 4)
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
