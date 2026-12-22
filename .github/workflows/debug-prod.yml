@@ -1,0 +1,31 @@
+name: Debug production logs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Configure SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat > ~/.ssh/config <<EOC
+          Host vps
+            HostName ${VPS_HOST}
+            User ${VPS_USER}
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+          EOC
+          chmod 600 ~/.ssh/config
+      - name: Show recent app errors and deploy state
+        run: |
+          ssh vps "cd /opt/gracewood && cat .deploy-state && docker compose ps --format '{{.Service}} {{.Status}}' && echo '--- LOGS ---' && docker compose logs --tail 500 app_blue app_green 2>&1 | grep -iE '3753927638|error|digest|exception' | tail -120"
