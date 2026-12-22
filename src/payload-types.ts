@@ -2992,6 +2992,14 @@ export interface AgentSetting {
    */
   apiKey?: string | null;
   /**
+   * Optional free Hobby-plan key from agent.tinyfish.ai/api-keys. Enables TinyFish TinySearch for research and free stock-photo search (Pexels, Pixabay, Unsplash) for article images. Encrypted at rest; leave untouched to keep the saved key.
+   */
+  tinyfishApiKey?: string | null;
+  /**
+   * Check and save to delete the stored TinyFish key.
+   */
+  clearTinyfishApiKey?: boolean | null;
+  /**
    * Used only for “Other OpenAI-compatible endpoint”, e.g. https://api.openai.com/v1 or a local Ollama URL (http://localhost:11434/v1).
    */
   customBaseUrl?: string | null;
@@ -3271,6 +3279,8 @@ export interface EstimatorSettingsSelect<T extends boolean = true> {
 export interface AgentSettingsSelect<T extends boolean = true> {
   provider?: T;
   apiKey?: T;
+  tinyfishApiKey?: T;
+  clearTinyfishApiKey?: T;
   customBaseUrl?: T;
   model?: T;
   clearApiKey?: T;

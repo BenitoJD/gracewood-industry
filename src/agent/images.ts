@@ -43,7 +43,7 @@ type WikimediaResponse = {
   query?: { pages?: Record<string, WikimediaPage> }
 }
 
-const USER_AGENT = 'GracewoodContentAgent/1.0 (+https://gracewoodindustry.in)'
+export const USER_AGENT = 'GracewoodContentAgent/1.0 (+https://gracewoodindustry.in)'
 // Attribution-free licenses only: public photo captions do not display credits.
 const DEFAULT_IMAGE_LICENSES = 'cc0,pdm'
 const ACCEPTED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
@@ -71,7 +71,7 @@ function licenseLabel(license: string | undefined, version: string | undefined):
   return `${code.toUpperCase()}${ver ? ` ${ver}` : ''}`
 }
 
-function filenameFor(query: string, mimeType: string, prefix = 'agent'): string {
+export function filenameFor(query: string, mimeType: string, prefix = 'agent'): string {
   const stem = query
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
@@ -216,7 +216,7 @@ function queryTerms(value: string): string[] {
     .filter((word) => word.length > 1 && !STOPWORDS.has(word) && !QUERY_NOISE_WORDS.has(word))
 }
 
-function buildOpenverseQueryVariants(query: string): string[] {
+export function buildOpenverseQueryVariants(query: string): string[] {
   const original = query.replace(/\s+/g, ' ').trim()
   const cleaned = queryTerms(original).join(' ').trim()
   const variants: string[] = []
@@ -254,7 +254,7 @@ function openversePreference(result: OpenverseResult): number {
   return score
 }
 
-async function downloadValidatedImage(
+export async function downloadValidatedImage(
   url: string,
   fetchImpl: typeof fetch,
   maxBytes: number,

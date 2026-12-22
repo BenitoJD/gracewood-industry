@@ -36,6 +36,7 @@ export function createPayloadAgentStore(
         apiKey: settings.apiKey ?? null,
         customBaseUrl: settings.customBaseUrl ?? null,
         model: settings.model ?? null,
+        tinyfishApiKey: settings.tinyfishApiKey ?? null,
       }
     },
 

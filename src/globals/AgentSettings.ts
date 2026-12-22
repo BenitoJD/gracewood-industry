@@ -39,6 +39,16 @@ export const AgentSettings: GlobalConfig = {
           else next.apiKey = trimmed
         }
 
+        if (next.clearTinyfishApiKey) {
+          next.tinyfishApiKey = ''
+          next.clearTinyfishApiKey = false
+        } else if (typeof next.tinyfishApiKey === 'string') {
+          const trimmedTiny = next.tinyfishApiKey.trim()
+          if (!trimmedTiny) next.tinyfishApiKey = ''
+          else if (!isEncryptedSecret(trimmedTiny)) next.tinyfishApiKey = encryptSecret(trimmedTiny)
+          else next.tinyfishApiKey = trimmedTiny
+        }
+
         if (typeof next.customBaseUrl === 'string') {
           const baseUrl = next.customBaseUrl.trim().replace(/\/+$/, '')
           next.customBaseUrl = baseUrl || null
@@ -76,6 +86,29 @@ export const AgentSettings: GlobalConfig = {
         description:
           'Paste your own provider API key. It is encrypted at rest. Leave it untouched to keep the saved key.',
         autoComplete: 'off',
+      },
+    },
+    {
+      name: 'tinyfishApiKey',
+      type: 'text',
+      label: 'TinyFish API key (free web search + image search)',
+      admin: {
+        components: {
+          Field: '@/components/admin/ApiKeyField#ApiKeyField',
+        },
+        description:
+          'Optional free Hobby-plan key from agent.tinyfish.ai/api-keys. Enables TinyFish TinySearch for research and free stock-photo search (Pexels, Pixabay, Unsplash) for article images. Encrypted at rest; leave untouched to keep the saved key.',
+        autoComplete: 'off',
+      },
+    },
+    {
+      name: 'clearTinyfishApiKey',
+      type: 'checkbox',
+      label: 'Remove saved TinyFish key on save',
+      defaultValue: false,
+      admin: {
+        condition: (data) => Boolean(data?.tinyfishApiKey),
+        description: 'Check and save to delete the stored TinyFish key.',
       },
     },
     {

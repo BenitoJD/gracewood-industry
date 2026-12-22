@@ -6,6 +6,7 @@ export type StoredAgentSettings = {
   apiKey?: string | null
   customBaseUrl?: string | null
   model?: string | null
+  tinyfishApiKey?: string | null
 }
 
 export type TrendSignal = {

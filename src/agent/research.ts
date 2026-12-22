@@ -1,3 +1,4 @@
+import { tinyfishSearch } from './tinyfish'
 import type { AgentEnv, ResearchArticle, ResearchService, TrendSignal } from './types'
 
 const USER_AGENT = 'GracewoodContentAgent/1.0 (+https://gracewoodindustry.in)'
@@ -254,15 +255,21 @@ function parseSearchResults(query: string, hits: SearchHit[]): TrendSignal[] {
 }
 
 /**
- * Optional premium web-search provider. Without TAVILY_API_KEY / BRAVE_SEARCH_API_KEY
- * the agent still researches the web via Google News RSS + Google Trends RSS.
+ * Optional web-search provider. TinyFish TinySearch is free on the Hobby plan and takes
+ * priority when TINYFISH_API_KEY is set; TAVILY_API_KEY / BRAVE_SEARCH_API_KEY also work.
+ * Without any search key the agent still researches via Google News RSS + Google Trends RSS.
  */
 function createSearchProvider(
   env: AgentEnv,
   fetchImpl: typeof fetch,
 ): ((query: string) => Promise<TrendSignal[]>) | null {
+  const tinyfishKey = env.TINYFISH_API_KEY?.trim()
   const tavilyKey = env.TAVILY_API_KEY
   const braveKey = env.BRAVE_SEARCH_API_KEY
+
+  if (tinyfishKey) {
+    return (query: string) => tinyfishSearch(query, env, { fetch: fetchImpl, limit: 6 })
+  }
 
   if (tavilyKey) {
     return async (query: string) => {
@@ -355,7 +362,7 @@ export function createResearchService(
           .filter(isRelevantSignal),
       )
       if (!signals.length) {
-        throw new Error('Web research returned no usable trend signals. Check network access or configure TAVILY_API_KEY.')
+        throw new Error('Web research returned no usable trend signals. Check network access or configure TINYFISH_API_KEY / TAVILY_API_KEY.')
       }
 
       const candidates = signals.slice(0, MAX_ARTICLES + 1)

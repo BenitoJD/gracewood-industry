@@ -1,6 +1,8 @@
 import type { Payload } from 'payload'
 import { generateArticle, generatePlan } from './generate'
 import { createImageService, createLibraryImageService } from './images'
+import { createTinyFishImageService } from './tinyfish-images'
+import { decryptSecret, isEncryptedSecret } from './secrets'
 import { resolveLlmConfig, createLlmClient, llmModelFromEnv } from './llm'
 import { createMockServices } from './mock'
 import { buildLexicalContent } from './lexical'
@@ -65,22 +67,41 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
     }
   }
   const llmConfig = resolveLlmConfig(settings, env)
-  const baseImages = createImageService(env)
-  const provider = (env.AGENT_IMAGE_PROVIDER || '').trim().toLowerCase()
+  let tinyfishKey = (env.TINYFISH_API_KEY || '').trim()
+  const savedTinyfishKey = typeof settings?.tinyfishApiKey === 'string' ? settings.tinyfishApiKey.trim() : ''
+  if (savedTinyfishKey) {
+    try {
+      tinyfishKey = isEncryptedSecret(savedTinyfishKey) ? decryptSecret(savedTinyfishKey) : savedTinyfishKey
+    } catch (error) {
+      console.warn('[agent:daily] could not decrypt saved TinyFish key:', errorMessage(error))
+    }
+  }
+  const effectiveEnv: AgentEnv = { ...env, TINYFISH_API_KEY: tinyfishKey || undefined }
+  const baseImages = createImageService(effectiveEnv)
+  const tinyfishImages = tinyfishKey ? createTinyFishImageService(effectiveEnv) : null
+  const provider = (effectiveEnv.AGENT_IMAGE_PROVIDER || '').trim().toLowerCase()
   const imagesDisabled = provider === 'none' || provider === 'off' || provider === 'false'
   let images = baseImages
   if (!imagesDisabled) {
-    // Even if internet search is rate-limited, returns nothing under the attribution-free
-    // licence filter, or the configured provider only searches one source, every post still
-    // gets a real Gracewood workshop/library photo as the final fallback.
-    const libraryFallback = createLibraryImageService(env, { genericFallback: true })
+    // Even if Openverse/Wikimedia are rate-limited or return nothing under the attribution-free
+    // licence filter, try TinyFish image search (free Hobby-plan key) and then a real Gracewood
+    // workshop/library photo as the final fallback so every post gets an image.
+    const libraryFallback = createLibraryImageService(effectiveEnv, { genericFallback: true })
     images = {
       async findImage(input) {
         try {
           const found = await baseImages.findImage(input)
           if (found) return found
         } catch (error) {
-          console.warn('[agent:daily] image search failed, using Gracewood library fallback:', errorMessage(error))
+          console.warn('[agent:daily] primary image search failed, trying TinyFish/library:', errorMessage(error))
+        }
+        if (tinyfishImages) {
+          try {
+            const found = await tinyfishImages.findImage(input)
+            if (found) return found
+          } catch (error) {
+            console.warn('[agent:daily] TinyFish image search failed, using library fallback:', errorMessage(error))
+          }
         }
         return libraryFallback.findImage(input)
       },
@@ -88,7 +109,7 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
   }
   return {
     llm: createLlmClient(llmConfig),
-    research: createResearchService(env),
+    research: createResearchService(effectiveEnv),
     images,
     model: llmConfig.model,
   }
