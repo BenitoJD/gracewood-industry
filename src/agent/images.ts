@@ -44,7 +44,8 @@ type WikimediaResponse = {
 }
 
 const USER_AGENT = 'GracewoodContentAgent/1.0 (+https://gracewoodindustry.in)'
-const DEFAULT_IMAGE_LICENSES = 'cc0,pdm,by,by-sa'
+// Attribution-free licenses only: public photo captions do not display credits.
+const DEFAULT_IMAGE_LICENSES = 'cc0,pdm'
 const ACCEPTED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
 const EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -558,9 +559,9 @@ function wikimediaLicense(meta: Record<string, { value?: string }>): string | nu
   if (/(^|\W)(nc|nd)(\W|$)/i.test(lower) || lower.includes('noncommercial') || lower.includes('no derivatives')) {
     return null
   }
+  // Show no credit captions on public posts, so accept only attribution-free licenses here.
   if (
     lower.includes('cc0') ||
-    lower.includes('cc by') ||
     lower.includes('public domain') ||
     lower.startsWith('pd') ||
     lower.includes('no restrictions') ||

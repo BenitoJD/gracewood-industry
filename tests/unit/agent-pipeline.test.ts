@@ -66,13 +66,11 @@ function makeStore(overrides: Partial<AgentStore> = {}) {
 }
 
 describe('formatImageCaption', () => {
-  it('appends credit and license to the base caption', () => {
+  it('keeps the base caption clean without appending public photo credits', () => {
     const image = makeImage('hero')
-    expect(formatImageCaption('A calm kitchen.', image)).toBe(
-      'A calm kitchen. Photo: Test Photographer / Unsplashtest (CC0 1.0).',
-    )
-    expect(formatImageCaption('   ', image)).toBe('Photo: Test Photographer / Unsplashtest (CC0 1.0).')
-    expect(formatImageCaption('Caption', { ...image, credit: '', license: '' })).toBe('Caption')
+    expect(formatImageCaption('A calm kitchen.', image)).toBe('A calm kitchen.')
+    expect(formatImageCaption('   ', image)).toBe('')
+    expect(formatImageCaption('Caption', image)).toBe('Caption')
   })
 })
 
@@ -135,7 +133,7 @@ describe('runDailyAgent', () => {
     expect(contentJson).toContain('"blockType":"ctaBanner"')
     expect(contentJson).toContain('"blockType":"imageWithCaption"')
     expect(contentJson).toContain('"image":2')
-    expect(contentJson).toContain('Photo: Test Photographer / Unsplashtest (CC0 1.0).')
+    expect(contentJson).not.toContain('Photo:')
 
     // Two images saved to Media; inline query excludes the hero image URL
     expect(state.media).toHaveLength(2)

@@ -73,11 +73,8 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
   }
 }
 
-export function formatImageCaption(baseCaption: string, image: SourcedImage): string {
-  const base = baseCaption.trim()
-  const credit = [image.credit, image.license ? `(${image.license})` : ''].filter(Boolean).join(' ').trim()
-  if (!credit) return base
-  return base ? `${base} Photo: ${credit}.` : `Photo: ${credit}.`
+export function formatImageCaption(baseCaption: string, _image?: SourcedImage): string {
+  return baseCaption.trim()
 }
 
 async function logRunSafe(store: AgentStore, run: AgentRunRecord): Promise<void> {

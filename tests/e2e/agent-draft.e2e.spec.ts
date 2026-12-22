@@ -188,7 +188,7 @@ test.describe('Daily agent drafts: admin review, publish & public rendering', ()
     await expect(cta).toHaveText('Book a consultation')
     await expect(cta).toHaveAttribute('href', '/contact')
     const publicText = await publicPage.locator('body').innerText()
-    expect(publicText).toContain('Image: TST Agent Photographer / AgentSource (CC0 1.0)')
+    expect(publicText).not.toContain('TST Agent Photographer')
     expect(publicText).not.toContain('https://example.com/trends/one')
 
     // Agent Runs log is visible to staff in admin

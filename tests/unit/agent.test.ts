@@ -331,7 +331,7 @@ describe('Openverse image sourcing', () => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
       if (url.includes('api.openverse.org')) {
         const params = new URL(url).searchParams
-        expect(params.get('license')).toBe('cc0,pdm,by,by-sa')
+        expect(params.get('license')).toBe('cc0,pdm')
         expect(params.get('page_size')).toBe('20')
         return new Response(
           JSON.stringify({
@@ -389,7 +389,7 @@ describe('Openverse image sourcing', () => {
     expect(downloaded).toEqual(['https://images.example.com/kitchen.jpg'])
   })
 
-  it('cleans localised queries, ranks relevant landscape candidates and labels BY-SA licenses', async () => {
+  it('cleans localised queries, ranks relevant landscape candidates and accepts attribution-free licenses', async () => {
     const imageBytes = Buffer.alloc(1500, 8)
     const downloaded: string[] = []
     const queries: string[] = []
@@ -407,8 +407,8 @@ describe('Openverse image sourcing', () => {
                 category: 'people',
                 url: 'https://images.example.com/chef.jpg',
                 foreign_landing_url: 'https://example.com/photos/chef',
-                license: 'by',
-                license_version: '4.0',
+                license: 'cc0',
+                license_version: '1.0',
                 filetype: 'jpg',
                 width: 1800,
                 height: 1200,
@@ -419,8 +419,7 @@ describe('Openverse image sourcing', () => {
                 foreign_landing_url: 'https://example.com/photos/cnc-small',
                 creator: 'Small Photo',
                 provider: 'flickr',
-                license: 'by-sa',
-                license_version: '4.0',
+                license: 'pdm',
                 filetype: 'jpg',
                 width: 500,
                 height: 800,
@@ -433,8 +432,8 @@ describe('Openverse image sourcing', () => {
                 foreign_landing_url: 'https://example.com/photos/cnc-wide',
                 creator: 'Wide Maker',
                 provider: 'flickr',
-                license: 'by-sa',
-                license_version: '4.0',
+                license: 'cc0',
+                license_version: '1.0',
                 filetype: 'jpg',
                 width: 1800,
                 height: 1200,
@@ -462,11 +461,11 @@ describe('Openverse image sourcing', () => {
     expect(image).toMatchObject({
       credit: 'Wide Maker / flickr',
       sourceUrl: 'https://example.com/photos/cnc-wide',
-      license: 'BY-SA 4.0',
+      license: 'CC0 1.0',
     })
   })
 
-  it('honours exclusions for both image and landing URLs and labels BY licenses', async () => {
+  it('honours exclusions for both image and landing URLs', async () => {
     const imageBytes = Buffer.alloc(1500, 6)
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
@@ -480,8 +479,8 @@ describe('Openverse image sourcing', () => {
                 foreign_landing_url: 'https://example.com/photos/bench-1',
                 creator: 'First',
                 provider: 'flickr',
-                license: 'by',
-                license_version: '4.0',
+                license: 'cc0',
+                license_version: '1.0',
                 filetype: 'jpg',
                 width: 1200,
                 height: 800,
@@ -492,8 +491,8 @@ describe('Openverse image sourcing', () => {
                 foreign_landing_url: 'https://example.com/photos/bench-2',
                 creator: 'Second',
                 provider: 'flickr',
-                license: 'by',
-                license_version: '4.0',
+                license: 'cc0',
+                license_version: '1.0',
                 filetype: 'jpg',
                 width: 1200,
                 height: 800,
@@ -516,7 +515,7 @@ describe('Openverse image sourcing', () => {
       excludeUrls: ['https://example.com/photos/bench-1'],
     })
     expect(image?.sourceUrl).toBe('https://example.com/photos/bench-2')
-    expect(image?.license).toBe('BY 4.0')
+    expect(image?.license).toBe('CC0 1.0')
 
     const none = await service.findImage({
       query: 'wood workshop',
@@ -735,7 +734,7 @@ describe('Internet-first image sourcing', () => {
                       width: 1600,
                       height: 1000,
                       extmetadata: {
-                        LicenseShortName: { value: 'CC BY-SA 4.0' },
+                        LicenseShortName: { value: 'CC0' },
                         Artist: { value: '<a href="#">Wikimedia Maker</a>' },
                         ImageDescription: { value: 'Woodworking workshop bench with tools' },
                       },
@@ -763,7 +762,7 @@ describe('Internet-first image sourcing', () => {
     expect(image?.buffer.length).toBe(1500)
     expect(image).toMatchObject({
       credit: 'Wikimedia Maker / Wikimedia Commons',
-      license: 'CC BY-SA 4.0',
+      license: 'CC0',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Woodworking_workshop_benches.jpg',
     })
   })

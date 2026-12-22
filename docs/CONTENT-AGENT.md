@@ -19,7 +19,7 @@ Code lives in `src/agent/`:
 | 5. Lexical content | `lexical.ts` | Converts structured blocks into Payload Lexical JSON using the shared content blocks from `src/blocks/` (Callout, Key takeaways, Image with caption, Pull quote, CTA banner) |
 | 6. Post + audit | `store.ts`, `pipeline.ts` | Creates a Blog Post (`aiGenerated: true`, `aiSources`, hero image, inline image, category, author), **auto-published by default** or saved as a draft when `AGENT_AUTO_PUBLISH=false`; logs an `agent-runs` record; enforces one post per time slot (06:00 / 18:00 IST) with skip reason `already-created-this-slot` |
 
-The hero image credit is displayed on the public blog post; inline image captions include the photo credit; full license/source data stays on the Media record in admin.
+Photo credit/license/source metadata stays on the Media record in admin; public blog posts do not show credit lines or license captions. Image search therefore accepts attribution-free sources (CC0, Public Domain, Pexels Free License).
 
 ## Admin workflow
 
@@ -76,7 +76,7 @@ BRAVE_SEARCH_API_KEY=
 
 # Images (internet-first, free & keyless: Openverse, then Wikimedia Commons, then local library)
 AGENT_IMAGE_PROVIDER=internet
-AGENT_IMAGE_LICENSES=cc0,pdm,by,by-sa              # comma-separated free license codes
+AGENT_IMAGE_LICENSES=cc0,pdm                       # attribution-free free license codes
 
 # Auto-publish (default true = publish immediately; false = save drafts for admin review)
 AGENT_AUTO_PUBLISH=true
@@ -89,7 +89,7 @@ AGENT_RSS_FEEDS=https://example.com/feed.xml
 ```
 
 - **LLM:** works with OpenCode Go and Command Code presets from the admin settings, or any provider exposing an OpenAI-compatible `/chat/completions` endpoint via env/custom settings; `response_format` is retried automatically without it if a provider rejects JSON mode. For OpenRouter you can add optional `AGENT_LLM_SITE_URL` / `AGENT_LLM_APP_NAME` headers.
-- **Images & licensing:** free and keyless internet search — Openverse first (default licenses `cc0,pdm,by,by-sa`), then Wikimedia Commons, for real workshop/machine/machined-panel photos; if internet search finds nothing usable it falls back to the real CNC/workshop photo library already used on the site (`public/cnc/real-photos`, credits and licenses in `manifest.json`). Credit is stored/displayed on the Media record and post; inline captions include the photo credit.
+- **Images & licensing:** free and keyless internet search — Openverse first (default licenses `cc0,pdm`), then Wikimedia Commons (CC0 / Public Domain only), for real workshop/machine/machined-panel photos; if internet search finds nothing usable it falls back to the real CNC/workshop photo library already used on the site (`public/cnc/real-photos`, Pexels Free License). Credit/license/source metadata is stored on the Media record in admin only; public posts do not display credit captions.
 - **Pi.dev note:** Pi (`pi.dev`) is an open-source *coding-agent harness* (CLI/SDK), not a hosted search/writing API - it still needs a model provider and web-search extension. This pipeline implements the same research → write → publish workflow directly inside the app, so it can run unattended on your VPS/cron without a terminal agent. If you specifically want Pi later, it can be run from the `tools` container or as a separate worker calling the same Payload API.
 
 ---
@@ -162,7 +162,7 @@ The workflow is independent of the deploy pipeline; it just calls the endpoint w
 - `tests/int/agent-settings.int.spec.ts` - real Payload global: key encrypted at rest, untouched save preserves blob, remove-key checkbox clears it, store resolves admin settings, anonymous access denied
 - `tests/int/agent-daily.int.spec.ts` - real Postgres/Payload: post + media + audit log creation, auto-publish and draft mode, same-slot skip before services are touched
 - `tests/int/agent-api.int.spec.ts` - endpoint auth: missing secret → 503, wrong secret → 401, valid secret + missing LLM key → config 503 and failed run logged
-- `tests/e2e/agent-draft.e2e.spec.ts` - editor/admin provenance in admin, public blog rendering of article/blocks/hero credit, Agent Runs list
+- `tests/e2e/agent-draft.e2e.spec.ts` - editor/admin provenance in admin, public blog rendering of article/blocks (no public credit captions), Agent Runs list
 
 ## Changing the agent
 

@@ -54,7 +54,6 @@ export default async function BlogPostPage({ params }: Props) {
 
   const category = one(post.category)
   const author = one(post.author)
-  const heroMedia = one(post.heroImage)
   const linkedFaqs = many(post.faqs)
   const updated =
     post.updatedAt && post.publishedAt && new Date(post.updatedAt).getTime() - new Date(post.publishedAt).getTime() > 24 * 60 * 60 * 1000
@@ -138,26 +137,6 @@ export default async function BlogPostPage({ params }: Props) {
                   priority
                 />
               </div>
-              {heroMedia?.credit ? (
-                <p className="-mt-[14px] mb-[22px] text-[12px] leading-5 text-muted">
-                  Image: {heroMedia.credit}
-                  {heroMedia.license ? ` (${heroMedia.license})` : ''}
-                  {heroMedia.sourceUrl && /^https?:\/\//i.test(heroMedia.sourceUrl) ? (
-                    <>
-                      {' · '}
-                      <a
-                        href={heroMedia.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline underline-offset-2 hover:text-[#1f3d30]"
-                      >
-                        source
-                      </a>
-                    </>
-                  ) : null}
-                </p>
-              ) : null}
-
               {/* GEO: answer-first summary for readers and answer engines */}
               {post.quickAnswer ? (
                 <div className="mb-6 border-l-4 border-[#1f3d30] bg-sand/70 p-5 min-[992px]:p-6">

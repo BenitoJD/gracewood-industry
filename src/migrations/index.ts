@@ -11,6 +11,7 @@ import * as migration_20261221_100000_single_nagercoil_branch from './20261221_1
 import * as migration_20261221_120000_horizontal_cnc_cutting_video from './20261221_120000_horizontal_cnc_cutting_video';
 import * as migration_20261221_150000_add_visitor_tracking from './20261221_150000_add_visitor_tracking';
 import * as migration_20261222_120000_remove_thiruvananthapuram_coverage from './20261222_120000_remove_thiruvananthapuram_coverage';
+import * as migration_20261222_180000_remove_public_photo_credits from './20261222_180000_remove_public_photo_credits';
 
 export const migrations = [
   {
@@ -77,5 +78,10 @@ export const migrations = [
     up: migration_20261222_120000_remove_thiruvananthapuram_coverage.up,
     down: migration_20261222_120000_remove_thiruvananthapuram_coverage.down,
     name: '20261222_120000_remove_thiruvananthapuram_coverage',
+  },
+  {
+    up: migration_20261222_180000_remove_public_photo_credits.up,
+    down: migration_20261222_180000_remove_public_photo_credits.down,
+    name: '20261222_180000_remove_public_photo_credits',
   },
 ];

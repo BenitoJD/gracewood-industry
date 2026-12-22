@@ -179,7 +179,7 @@ describe('daily content agent - real Payload persistence', () => {
     const blockTypes = state.root.children.filter((node) => node.type === 'block').map((node) => node.fields?.blockType)
     expect(blockTypes).toEqual(['imageWithCaption', 'callout', 'quote', 'ctaBanner'])
     const imageBlock = state.root.children.find((node) => node.fields?.blockType === 'imageWithCaption')
-    expect(String(imageBlock?.fields?.caption)).toContain('Photo: TST Photographer / TestSource (CC0 1.0).')
+    expect(String(imageBlock?.fields?.caption)).not.toContain('Photo:')
 
     const inlineImage = imageBlock?.fields?.image
     const inlineId = typeof inlineImage === 'object' && inlineImage ? (inlineImage as { id?: number }).id : Number(inlineImage)
