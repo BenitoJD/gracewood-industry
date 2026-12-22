@@ -1,9 +1,10 @@
 'use client'
 
 import { MessageCircle, Phone, RotateCcw } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { RATE_CATEGORIES, RATE_FOOTNOTE, formatRate, rateAmount, type RateItem } from '@/lib/rates'
 import { waLink } from '@/lib/format'
+import { fetchVisitorState, trackEvent } from '@/lib/track-client'
 
 type Props = {
   whatsappNumber: string
@@ -26,6 +27,73 @@ function formatRupees(value: number): string {
 
 export function RateEstimator({ whatsappNumber, phone, phoneE164 }: Props) {
   const [quantities, setQuantities] = useState<Record<string, string>>({})
+  const [hydrated, setHydrated] = useState(false)
+  const lastSavedRef = useRef('{}')
+  const pendingRef = useRef<Record<string, string> | null>(null)
+
+  // Restore this browser's silently saved draft (returning visitors resume where they left off).
+  useEffect(() => {
+    let cancelled = false
+    fetchVisitorState()
+      .then((state) => {
+        if (cancelled) return
+        const saved = state?.estimateDraft?.quantities
+        if (saved && typeof saved === 'object') {
+          const clean: Record<string, string> = {}
+          for (const [key, value] of Object.entries(saved)) {
+            if (typeof value === 'string' && value.trim() !== '') clean[key] = value
+          }
+          if (Object.keys(clean).length) {
+            lastSavedRef.current = JSON.stringify(clean)
+            setQuantities((prev) => (Object.keys(prev).length ? prev : clean))
+          }
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setHydrated(true)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Silently save the draft while they enter quantities (debounced; no prompt, no form).
+  useEffect(() => {
+    if (!hydrated) return
+    const serialized = JSON.stringify(quantities)
+    if (serialized === lastSavedRef.current) {
+      pendingRef.current = null
+      return
+    }
+    pendingRef.current = quantities
+    const timer = window.setTimeout(() => {
+      lastSavedRef.current = serialized
+      pendingRef.current = null
+      trackEvent('estimate_progress', { quantities })
+    }, 900)
+    return () => window.clearTimeout(timer)
+  }, [quantities, hydrated])
+
+  // Flush any pending draft when the tab closes, hides or the visitor navigates away.
+  useEffect(() => {
+    const flush = () => {
+      if (!pendingRef.current) return
+      const quantitiesToSave = pendingRef.current
+      pendingRef.current = null
+      lastSavedRef.current = JSON.stringify(quantitiesToSave)
+      trackEvent('estimate_progress', { quantities: quantitiesToSave })
+    }
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flush()
+    }
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVisibility)
+      flush()
+    }
+  }, [])
 
   const lines = useMemo(
     () =>

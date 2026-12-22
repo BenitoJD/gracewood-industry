@@ -5,7 +5,8 @@ import { getPayload } from 'payload'
 import { z } from 'zod'
 import { escapeHtml, sendEmail } from '@/lib/email'
 import { payloadRestFor } from '@/lib/payload-rest'
-import type { Package as PackageDoc } from '@/payload-types'
+import { getVisitorIdFromRequest } from '@/lib/visitor-tracking'
+import type { Package as PackageDoc, VisitorSession } from '@/payload-types'
 
 export const runtime = 'nodejs'
 
@@ -177,6 +178,25 @@ export async function POST(req: NextRequest) {
     const payload = await getPayload({ config })
     const phone = normalizePhone(data.phone)
 
+    // Anonymous first-party visitor session (gw_vid cookie) — links this lead to its journey and
+    // supplies first-touch attribution when the form could not read it client-side.
+    const visitorId = getVisitorIdFromRequest(req)
+    let visitorSession: VisitorSession | null = null
+    if (visitorId) {
+      try {
+        const found = await payload.find({
+          collection: 'visitor-sessions',
+          where: { visitorId: { equals: visitorId } },
+          limit: 1,
+          depth: 0,
+          overrideAccess: true,
+        })
+        visitorSession = found.docs[0] ?? null
+      } catch {
+        visitorSession = null
+      }
+    }
+
     // Package lookup (for name in notifications)
     let pkg: PackageDoc | null = null
     if (data.packageInterest) {
@@ -229,12 +249,16 @@ export async function POST(req: NextRequest) {
         stage: 'new',
         attribution: {
           pageUrl: data.pageUrl,
-          referrer: data.referrer,
-          utmSource: data.utmSource,
-          utmMedium: data.utmMedium,
-          utmCampaign: data.utmCampaign,
-          gclid: data.gclid,
-          fbclid: data.fbclid,
+          referrer: data.referrer || visitorSession?.referrer || undefined,
+          utmSource: data.utmSource || visitorSession?.utmSource || undefined,
+          utmMedium: data.utmMedium || visitorSession?.utmMedium || undefined,
+          utmCampaign: data.utmCampaign || visitorSession?.utmCampaign || undefined,
+          utmTerm: data.utmTerm || visitorSession?.utmTerm || undefined,
+          utmContent: data.utmContent || visitorSession?.utmContent || undefined,
+          gclid: data.gclid || visitorSession?.gclid || undefined,
+          fbclid: data.fbclid || visitorSession?.fbclid || undefined,
+          landingPage: visitorSession?.landingPage || undefined,
+          visitorId: visitorId || undefined,
           consentVersion: 'v1',
           consentAt: new Date().toISOString(),
           ipHash,
@@ -242,6 +266,18 @@ export async function POST(req: NextRequest) {
         },
       },
     })
+
+    if (visitorSession) {
+      await payload
+        .update({
+          collection: 'visitor-sessions',
+          id: visitorSession.id,
+          data: { lead: lead.id, engagement: 'lead', lastSeenAt: new Date().toISOString() },
+          depth: 0,
+          overrideAccess: true,
+        })
+        .catch(() => undefined)
+    }
 
     await payload.create({
       collection: 'lead-activities',

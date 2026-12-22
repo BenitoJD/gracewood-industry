@@ -152,6 +152,7 @@ export function createLlmClient(config: ResolvedLlmConfig): LlmClient {
   return {
     async generate(request: LlmRequest): Promise<string> {
       const url = `${baseUrl}/chat/completions`
+      // No max_tokens cap: let the model use its full output budget for quality.
       const body: Record<string, unknown> = {
         model: config.model,
         messages: [
@@ -159,7 +160,6 @@ export function createLlmClient(config: ResolvedLlmConfig): LlmClient {
           { role: 'user', content: request.user },
         ],
         temperature: request.temperature ?? 0.7,
-        max_tokens: request.maxTokens ?? 4096,
         response_format: { type: 'json_object' },
       }
 
@@ -179,18 +179,37 @@ export function createLlmClient(config: ResolvedLlmConfig): LlmClient {
           method: 'POST',
           headers,
           body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(180_000),
+          signal: AbortSignal.timeout(280_000),
         })
         const text = await res.text()
         return { res, text }
       }
 
-      let { res, text } = await call(body)
+      const retryableStatus = new Set([408, 409, 425, 429, 500, 502, 503, 504])
+      const callWithRetry = async (payload: Record<string, unknown>) => {
+        let lastError: unknown = null
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const result = await call(payload)
+            if (result.res.ok || !retryableStatus.has(result.res.status)) return result
+            lastError = new Error(`LLM request failed (${result.res.status}): ${result.text.slice(0, 500)}`)
+          } catch (error) {
+            lastError = error
+          }
+          if (attempt < 2) {
+            await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)))
+          }
+        }
+        if (lastError instanceof Error) throw lastError
+        throw new Error('LLM request failed after retries')
+      }
+
+      let { res, text } = await callWithRetry(body)
       // Some OpenAI-compatible providers don't support response_format: retry once without it.
       if (!res.ok && res.status === 400 && /response_format|json_object/i.test(text)) {
         const fallback = { ...body }
         delete fallback.response_format
-        ;({ res, text } = await call(fallback))
+        ;({ res, text } = await callWithRetry(fallback))
       }
 
       if (!res.ok) {

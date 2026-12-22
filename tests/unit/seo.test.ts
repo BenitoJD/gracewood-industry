@@ -91,7 +91,7 @@ describe('structured data builders', () => {
     expect(org.telephone).toBe('+916374043346')
     expect(org.address.addressLocality).toBe('Nagercoil')
     expect(org.address.addressRegion).toBe('Tamil Nadu')
-    expect(org.areaServed.map((a: { name: string }) => a.name)).toEqual(['Nagercoil', 'Kanyakumari', 'Tirunelveli', 'Thiruvananthapuram'])
+    expect(org.areaServed.map((a: { name: string }) => a.name)).toEqual(['Nagercoil', 'Kanyakumari', 'Tirunelveli'])
     expect(org.contactPoint.contactType).toBe('sales')
     expect(org.sameAs).toContain(site.instagram)
     expect(org.knowsAbout.length).toBeGreaterThan(3)

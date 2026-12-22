@@ -2,8 +2,8 @@ import type { AgentCategory, GeneratedArticle, LlmClient, ResearchArticle, Resea
 import { AGENT_SYSTEM_PROMPT, buildArticlePrompt, buildPlanPrompt } from './prompts'
 import { countWordsInBlocks, parseGeneratedArticle, parseTopicPlan } from './schema'
 
-const PLAN_ATTEMPTS = 2
-const WRITE_ATTEMPTS = 2
+const PLAN_ATTEMPTS = 3
+const WRITE_ATTEMPTS = 3
 const MIN_ARTICLE_WORDS = 250
 
 function errorMessage(error: unknown): string {
@@ -38,8 +38,6 @@ export async function generatePlan(
         system: AGENT_SYSTEM_PROMPT,
         user,
         temperature: 0.45,
-        // Reasoning models (e.g. deepseek-v4.1-flash) spend part of this budget on hidden reasoning tokens.
-        maxTokens: 4096,
       })
     } catch (error) {
       lastError = errorMessage(error)
@@ -84,8 +82,6 @@ export async function generateArticle(
         system: AGENT_SYSTEM_PROMPT,
         user,
         temperature: 0.75,
-        // Leave headroom for reasoning tokens on thinking models before the long JSON article.
-        maxTokens: 12000,
       })
     } catch (error) {
       lastError = errorMessage(error)

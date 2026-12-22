@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { AdminViewServerProps, CollectionSlug, Payload, Where } from 'payload'
 import type { ReactNode } from 'react'
 import {
+  Activity,
   ArrowUpRight,
   BookOpen,
   Briefcase,
@@ -69,6 +70,20 @@ type ApplicationRow = {
   status?: string | null
   createdAt?: string | null
   job?: { title?: string | null } | number | string | null
+}
+
+type VisitorRow = {
+  id: number | string
+  visitorId?: string | null
+  engagement?: string | null
+  pageViewCount?: number | null
+  city?: string | null
+  landingPage?: string | null
+  lastPage?: string | null
+  lastSeenAt?: string | null
+  estimateSummary?: string | null
+  quizSummary?: string | null
+  utmSource?: string | null
 }
 
 const ROLE_LABELS: Record<Role, string> = {
@@ -211,6 +226,7 @@ export async function AdminDashboard(props: AdminViewServerProps) {
   const role = roleOf(sessionUser?.role)
   const roleLabel = ROLE_LABELS[role]
   const canLeads = role === 'admin' || role === 'sales'
+  const canVisitors = role === 'admin'
   const canApps = role === 'admin' || role === 'editor'
   const canEdit = role === 'admin' || role === 'editor'
   const canSettings = role === 'admin' || role === 'editor'
@@ -296,6 +312,47 @@ export async function AdminDashboard(props: AdminViewServerProps) {
       .catch(() => null),
   ])
 
+  // Anonymous first-party visitor analytics — admin-only (collections enforce the same access).
+  const visitorsTodayStart = new Date(
+    `${new Date(now).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })}T00:00:00+05:30`,
+  ).toISOString()
+  const visitorsWeekStart = new Date(now - 7 * 24 * 60 * 60 * 1000).toISOString()
+  const [visitorsTodayRes, visitorsWeekRes, hotVisitorsRes] = canVisitors
+    ? await Promise.all([
+        payload
+          .count({
+            collection: 'visitor-sessions',
+            where: { lastSeenAt: { greater_than: visitorsTodayStart } },
+            overrideAccess: false,
+            user: userKey as never,
+          })
+          .catch(() => null),
+        payload
+          .count({
+            collection: 'visitor-sessions',
+            where: { lastSeenAt: { greater_than: visitorsWeekStart } },
+            overrideAccess: false,
+            user: userKey as never,
+          })
+          .catch(() => null),
+        payload
+          .find({
+            collection: 'visitor-sessions',
+            where: { engagement: { in: ['hot', 'warm'] } },
+            sort: '-lastSeenAt',
+            limit: 5,
+            depth: 0,
+            overrideAccess: false,
+            user: userKey as never,
+          })
+          .catch(() => null),
+      ])
+    : [null, null, null]
+  const visitorsToday = visitorsTodayRes?.totalDocs ?? 0
+  const visitorsWeek = visitorsWeekRes?.totalDocs ?? 0
+  const hotVisitors = ((hotVisitorsRes?.docs || []) as unknown as VisitorRow[]).filter(Boolean)
+  const hotVisitorCount = hotVisitorsRes?.totalDocs ?? hotVisitors.length
+
   const leads = ((leadsRes?.docs || []) as unknown as LeadRow[]).filter(Boolean)
   const openLeads = leads.filter((lead) => !TERMINAL_STAGES.has(lead.stage || 'new'))
   const newLeads = leads.filter((lead) => (lead.stage || 'new') === 'new')
@@ -346,6 +403,15 @@ export async function AdminDashboard(props: AdminViewServerProps) {
       href: '/admin/collections/leads',
       icon: <CalendarClock className="gw-dash-ico" aria-hidden="true" />,
       tone: overdueLeads.length > 0 ? 'attention' : 'good',
+    })
+  }
+  if (canVisitors) {
+    kpis.push({
+      label: 'Anonymous visitors',
+      value: visitorsWeek,
+      note: `${visitorsToday} today · ${hotVisitorCount} hot/warm sessions · admin-only`,
+      href: '/admin/collections/visitor-sessions',
+      icon: <Activity className="gw-dash-ico" aria-hidden="true" />,
     })
   }
   if (canApps) {
@@ -472,6 +538,18 @@ export async function AdminDashboard(props: AdminViewServerProps) {
         { label: 'Cover letters and CV files', href: '/admin/collections/private-files' },
       ],
     },
+    ...(canVisitors
+      ? [
+          {
+            title: 'Analytics',
+            note: 'Anonymous visitor journeys, saved drafts and click events',
+            links: [
+              { label: 'Visitor sessions', href: '/admin/collections/visitor-sessions' },
+              { label: 'Tracking events', href: '/admin/collections/tracking-events' },
+            ],
+          },
+        ]
+      : []),
     {
       title: 'Factory & settings',
       note: 'Location, SEO defaults, redirects and team',
@@ -680,6 +758,75 @@ export async function AdminDashboard(props: AdminViewServerProps) {
               )}
             </section>
           )}
+
+          {canVisitors ? (
+            <section className="gw-dash-panel">
+              <header className="gw-dash-panel__head">
+                <div>
+                  <p className="gw-dash-panel__eyebrow">Analytics · Anonymous journeys</p>
+                  <h2>Hot anonymous visitors</h2>
+                </div>
+                <Link href="/admin/collections/visitor-sessions" className="gw-dash-link">
+                  All sessions <ChevronRight className="gw-dash-ico" aria-hidden="true" />
+                </Link>
+              </header>
+              {hotVisitors.length ? (
+                <div className="gw-dash-list">
+                  {hotVisitors.map((visitor) => {
+                    const engagement = visitor.engagement === 'hot' ? 'hot' : visitor.engagement === 'lead' ? 'lead' : 'warm'
+                    const summary = visitor.estimateSummary || visitor.quizSummary
+                    const metaParts = [
+                      visitor.city,
+                      `${visitor.pageViewCount || 0} page${(visitor.pageViewCount || 0) === 1 ? '' : 's'}`,
+                      visitor.lastSeenAt ? formatDateTime(visitor.lastSeenAt) : null,
+                    ].filter(Boolean)
+                    return (
+                      <Link
+                        key={visitor.id}
+                        href={`/admin/collections/visitor-sessions/${visitor.id}`}
+                        className="gw-dash-lead"
+                      >
+                        <span className="gw-dash-lead__main">
+                          <strong>{visitor.lastPage || visitor.landingPage || 'Anonymous visitor'}</strong>
+                          <span>
+                            {summary ||
+                              `Landed on ${visitor.landingPage || '/'}${visitor.utmSource ? ` · ${visitor.utmSource}` : ''}`}
+                          </span>
+                        </span>
+                        <span className="gw-dash-lead__meta">
+                          <span className={`gw-dash-pill gw-dash-pill--visitor-${engagement}`}>
+                            {engagement === 'lead' ? 'Lead' : engagement[0].toUpperCase() + engagement.slice(1)}
+                          </span>
+                          <span className="gw-dash-lead__source">{metaParts.join(' · ')}</span>
+                        </span>
+                        <ChevronRight className="gw-dash-ico gw-dash-lead__chev" aria-hidden="true" />
+                      </Link>
+                    )
+                  })}
+                </div>
+              ) : (
+                <div className="gw-dash-empty">
+                  <Activity className="gw-dash-empty__ico" aria-hidden="true" />
+                  <div>
+                    <strong>No visitor activity captured yet</strong>
+                    <p>
+                      Page views, WhatsApp/call clicks and silently saved calculator or finish-finder drafts appear here
+                      automatically — admin-only.
+                    </p>
+                  </div>
+                </div>
+              )}
+              <footer className="gw-dash-panel__foot">
+                <span>
+                  <ShieldCheck className="gw-dash-ico" aria-hidden="true" />
+                  Anonymous first-party data · admin-only
+                </span>
+                <Link href="/admin/collections/tracking-events" className="gw-dash-link">
+                  Event log <ChevronRight className="gw-dash-ico" aria-hidden="true" />
+                </Link>
+              </footer>
+            </section>
+          ) : null}
 
           {canEdit ? (
             <section className="gw-dash-panel">
@@ -894,6 +1041,8 @@ export async function AdminDashboard(props: AdminViewServerProps) {
                   <Package className="gw-dash-ico" aria-hidden="true" />
                 ) : group.title === 'CRM & HR' ? (
                   <Users className="gw-dash-ico" aria-hidden="true" />
+                ) : group.title === 'Analytics' ? (
+                  <Activity className="gw-dash-ico" aria-hidden="true" />
                 ) : (
                   <Wrench className="gw-dash-ico" aria-hidden="true" />
                 )}

@@ -14,8 +14,10 @@ const title = `${TEST_PREFIX} Agent Draft ${stamp}`
 const SIGNAL_A = 'https://example.com/tst-agent-trend'
 const SIGNAL_B = 'https://example.com/tst-agent-guide'
 const ENV = { AGENT_TIMEZONE: 'Asia/Kolkata', NEXT_PUBLIC_SITE_URL: 'https://gracewood.test' }
+const RUN_NOW = new Date()
 
 let postId: number | null = null
+let draftPostId: number | null = null
 let mediaIds: number[] = []
 
 const filler = (count: number) =>
@@ -77,14 +79,14 @@ const article = {
   sourceUrls: [SIGNAL_A],
 }
 
-async function image(role: 'hero' | 'inline'): Promise<SourcedImage> {
+async function image(role: 'hero' | 'inline', label = ''): Promise<SourcedImage> {
   const color = role === 'hero' ? { r: 236, g: 228, b: 214 } : { r: 210, g: 214, b: 205 }
   const buffer = await sharp({ create: { width: 1200, height: 800, channels: 3, background: color } })
     .jpeg({ quality: 80 })
     .toBuffer()
   return {
     buffer,
-    filename: `tst-agent-${stamp}-${role}.jpg`,
+    filename: `tst-agent-${stamp}${label ? `-${label}` : ''}-${role}.jpg`,
     mimeType: 'image/jpeg',
     alt: `${title} ${role} image`,
     caption: `${title} ${role} caption`,
@@ -121,9 +123,9 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
-  if (postId) {
-    await payload.delete({ collection: 'agent-runs', where: { post: { equals: postId } } }).catch(() => undefined)
-    await payload.delete({ collection: 'blog-posts', id: postId }).catch(() => undefined)
+  for (const id of [postId, draftPostId].filter((value): value is number => typeof value === 'number')) {
+    await payload.delete({ collection: 'agent-runs', where: { post: { equals: id } } }).catch(() => undefined)
+    await payload.delete({ collection: 'blog-posts', id }).catch(() => undefined)
   }
   // Clean up any media/run rows even if a test failed before recording their IDs
   await payload.delete({ collection: 'media', where: { filename: { like: `tst-agent-${stamp}` } } }).catch(() => undefined)
@@ -134,25 +136,27 @@ afterAll(async () => {
 })
 
 describe('daily content agent - real Payload persistence', () => {
-  it('creates an unpublished AI draft with blocks, sourced media, provenance and an audit log', async () => {
+  it('publishes an AI post by default with blocks, sourced media, provenance and an audit log', async () => {
     const store = createPayloadAgentStore(payload, { authorSlug: 'gracewood-design-team' })
     const services = makeServices([await image('hero'), await image('inline')])
-    const result = await runDailyAgent({ store, services, env: ENV, now: new Date() })
+    const result = await runDailyAgent({ store, services, env: ENV, now: RUN_NOW })
 
     expect(result.status).toBe('created')
-    if (result.status !== 'created') throw new Error('expected created draft')
+    if (result.status !== 'created') throw new Error('expected created post')
     postId = result.postId
     expect(result).toMatchObject({
       title,
       slug,
       sources: 2,
       images: 2,
+      published: true,
       adminUrl: `https://gracewood.test/admin/collections/blog-posts/${postId}`,
       publicUrl: `https://gracewood.test/blog/${slug}`,
     })
+    expect(['morning', 'evening']).toContain(result.slot)
 
     const draft = await payload.findByID({ collection: 'blog-posts', id: postId, draft: true, depth: 2 })
-    expect(draft._status).toBe('draft')
+    expect(draft._status).toBe('published')
     expect(draft.aiGenerated).toBe(true)
     expect(draft.title).toBe(title)
     expect(draft.slug).toBe(slug)
@@ -191,38 +195,19 @@ describe('daily content agent - real Payload persistence', () => {
       sort: '-createdAt',
     })
     expect(runs.docs.some((run) => run.status === 'success' && run.model === 'test-llm')).toBe(true)
+    expect(runs.docs[0].summary).toContain('Published')
     expect(runs.docs[0].summary).toContain('2 image(s)')
-  })
 
-  it('keeps the draft hidden from public reads until an admin publishes it', async () => {
-    expect(postId).toBeTruthy()
     const publicBySlug = await payload.find({
       collection: 'blog-posts',
       where: { slug: { equals: slug } },
       overrideAccess: false,
       limit: 1,
     })
-    expect(publicBySlug.totalDocs).toBe(0)
-
-    const published = await payload.update({
-      collection: 'blog-posts',
-      id: postId as number,
-      data: { _status: 'published' } as never,
-    })
-    expect(published._status).toBe('published')
-
-    const visible = await payload.find({
-      collection: 'blog-posts',
-      where: { slug: { equals: slug } },
-      overrideAccess: false,
-      limit: 1,
-    })
-    expect(visible.totalDocs).toBe(1)
-    // Agent research sources are staff-only, never returned by the public API
-    expect(visible.docs[0].aiSources ?? []).toEqual([])
+    expect(publicBySlug.totalDocs).toBe(1)
   })
 
-  it('skips a second run on the same day before touching LLM/search/images, even after publishing', async () => {
+  it('skips a second run in the same slot before touching LLM/search/images, even after publishing', async () => {
     expect(postId).toBeTruthy()
     const store = createPayloadAgentStore(payload, { authorSlug: 'gracewood-design-team' })
     const called: string[] = []
@@ -248,11 +233,72 @@ describe('daily content agent - real Payload persistence', () => {
       },
     }
 
-    const result = await runDailyAgent({ store, services, env: ENV, now: new Date() })
-    expect(result).toMatchObject({ status: 'skipped', reason: 'already-created-today', postId, title })
+    const result = await runDailyAgent({ store, services, env: ENV, now: RUN_NOW })
+    expect(result).toMatchObject({ status: 'skipped', reason: 'already-created-this-slot', postId, title })
+    if (result.status === 'skipped') {
+      expect(['morning', 'evening']).toContain(result.slot)
+    }
     expect(called).toEqual([])
 
     const runs = await payload.find({ collection: 'agent-runs', where: { post: { equals: postId } }, depth: 0 })
     expect(runs.docs.some((run) => run.status === 'skipped')).toBe(true)
+  })
+
+  it('keeps an explicit publish:false run as a hidden draft until an admin publishes it', async () => {
+    const store = createPayloadAgentStore(payload, { authorSlug: 'gracewood-design-team' })
+    const services = makeServices([await image('hero', 'draft'), await image('inline', 'draft')])
+    const draftSlug = `${slug}-2`
+    const result = await runDailyAgent({
+      store,
+      services,
+      env: ENV,
+      now: RUN_NOW,
+      force: true,
+      publish: false,
+    })
+
+    expect(result.status).toBe('created')
+    if (result.status !== 'created') throw new Error('expected created draft')
+    draftPostId = result.postId
+    expect(result).toMatchObject({
+      title,
+      slug: draftSlug,
+      sources: 2,
+      images: 2,
+      published: false,
+      adminUrl: `https://gracewood.test/admin/collections/blog-posts/${draftPostId}`,
+      publicUrl: `https://gracewood.test/blog/${draftSlug}`,
+    })
+
+    const draft = await payload.findByID({ collection: 'blog-posts', id: draftPostId, draft: true, depth: 0 })
+    expect(draft._status).toBe('draft')
+
+    const publicBySlug = await payload.find({
+      collection: 'blog-posts',
+      where: { slug: { equals: draftSlug } },
+      overrideAccess: false,
+      limit: 1,
+    })
+    expect(publicBySlug.totalDocs).toBe(0)
+
+    const runs = await payload.find({ collection: 'agent-runs', where: { post: { equals: draftPostId } }, depth: 0 })
+    expect(runs.docs[0]?.summary).toContain('Draft')
+
+    const published = await payload.update({
+      collection: 'blog-posts',
+      id: draftPostId as number,
+      data: { _status: 'published' } as never,
+    })
+    expect(published._status).toBe('published')
+
+    const visible = await payload.find({
+      collection: 'blog-posts',
+      where: { slug: { equals: draftSlug } },
+      overrideAccess: false,
+      limit: 1,
+    })
+    expect(visible.totalDocs).toBe(1)
+    // Agent research sources are staff-only, never returned by the public API
+    expect(visible.docs[0].aiSources ?? []).toEqual([])
   })
 })

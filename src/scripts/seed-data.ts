@@ -915,7 +915,7 @@ export const LOCATIONS = [
     intro:
       'Gracewood Industry runs its trade-only CNC job-work factory and pickup point in Chettikulam, Nagercoil. Trade customers can drop off boards and cut lists at the counter, see the cold press, nesting, edge banding and side boring machines, and collect labelled panels when the batch is packed.',
     description:
-      'From carpenters and small studios to interior factories and furniture makers, we machine panels for trade customers across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala). Pickup is at our Chettikulam factory, or delivery/Porter is arranged at actuals. Rates are indicative and GST extra; final quotes are confirmed after cut-list review.',
+      'From carpenters and small studios to interior factories and furniture makers, we machine panels for trade customers across Nagercoil, Kanyakumari district and Tirunelveli. Pickup is at our Chettikulam factory, or delivery/Porter is arranged at actuals. Rates are indicative and GST extra; final quotes are confirmed after cut-list review.',
     whyChooseUs: [
       'Bring your cut list and get a written quote after review',
       'Pickup at the Nagercoil factory or delivery/Porter at actuals',
@@ -936,10 +936,6 @@ export const LOCATIONS = [
       'Palayamkottai',
       'Nanguneri',
       'Vallioor',
-      'Thiruvananthapuram city',
-      'Neyyattinkara',
-      'Parassala',
-      'Kazhakkoottam',
     ],
   },
 ]
@@ -1350,19 +1346,6 @@ export const TESTIMONIALS = [
     portraitKey: '29',
   },
   {
-    authorName: 'N. Sathish',
-    slug: 'sathish-furniture-thiruvananthapuram',
-    city: 'Thiruvananthapuram',
-    homeType: 'Custom furniture studio · Bed and TV unit parts',
-    rating: 5,
-    quote:
-      'We send files from Thiruvananthapuram and usually ask Gracewood to supply boards and laminate so we do not haul sheets across the border. Material is quoted on a separate line, and machine work is finalised only after they review the DWG. The cold press finish on bed panels is clean and flat, and 2 mm edges look sharp. Porter delivery was arranged at actuals, with each label matching our drawing.',
-    source: 'direct',
-    verified: false,
-    isFeatured: false,
-    portraitKey: '34',
-  },
-  {
     authorName: 'R. Meenakshi',
     slug: 'meenakshi-modular-kitchen-nagercoil',
     city: 'Nagercoil',
@@ -1467,19 +1450,6 @@ export const TESTIMONIALS = [
     portraitKey: '21',
   },
   {
-    authorName: 'K. Priyadharshini',
-    slug: 'priyadharshini-wardrobe-thiruvananthapuram',
-    city: 'Thiruvananthapuram',
-    homeType: 'Wardrobe studio · Villa project batches',
-    rating: 5,
-    quote:
-      'Villa wardrobe projects come to us through architects, and confidentiality is non-negotiable. Gracewood works strictly to our approved cut list, never contacts the client, and leaves design, finishing and our own site work to us. Their packing is excellent: labelled bundles wrapped for each room, so nothing gets mixed on site. On a 30-sheet batch the nesting was tight and cold press lamination stayed flat on every shutter.',
-    source: 'direct',
-    verified: false,
-    isFeatured: true,
-    portraitKey: '02',
-  },
-  {
     authorName: 'S. Murugan',
     slug: 'murugan-joinery-contractor-nagercoil',
     city: 'Nagercoil',
@@ -1543,19 +1513,6 @@ export const TESTIMONIALS = [
     verified: false,
     isFeatured: false,
     portraitKey: '17',
-  },
-  {
-    authorName: 'R. Rajkumar',
-    slug: 'rajkumar-fitout-thiruvananthapuram',
-    city: 'Thiruvananthapuram',
-    homeType: 'Fit-out contractor · Cut-to-size panels',
-    rating: 5,
-    quote:
-      'I run fit-out work in Thiruvananthapuram and order cut-to-size panels for site carpentry every month. My sizes are already finished sizes, so edge banding sits inside the cut list and the team double-checks that before nesting. Panels arrive true to measurement, packed neatly, and Porter charges are passed on at actuals. A straightforward trade arrangement with no hidden charges beyond GST.',
-    source: 'direct',
-    verified: false,
-    isFeatured: false,
-    portraitKey: '13',
   },
   {
     authorName: 'M. Muthukumar',
@@ -1650,7 +1607,7 @@ export const FAQS = [
   {
     question: 'Where do you pick up and deliver?',
     answer:
-      'Pickup is at our factory and pickup point, 26J, Rajjakamangalam Road, Chettikulam, Nagercoil, Tamil Nadu, Monday to Saturday, 9 AM to 7 PM (Sunday by appointment). We serve trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala); these are delivery coverage areas, not branch offices. Delivery or Porter can be arranged at actuals. Call or WhatsApp +91 63740 43346 before sending material.',
+      'Pickup is at our factory and pickup point, 26J, Rajjakamangalam Road, Chettikulam, Nagercoil, Tamil Nadu, Monday to Saturday, 9 AM to 7 PM (Sunday by appointment). We serve trade partners across Nagercoil, Kanyakumari district and Tirunelveli; these are delivery coverage areas, not branch offices. Delivery or Porter can be arranged at actuals. Call or WhatsApp +91 63740 43346 before sending material.',
     category: 'locations',
     sortOrder: 11,
   },
@@ -2047,7 +2004,7 @@ export const PAGES = [
       'Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil. Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors send cut lists or DXF/DWG files; we return machined, labelled panels.',
     content: lexicalDoc([
       { p: 'Gracewood Industry began with a practical gap in the trade: carpenters, modular kitchen studios and furniture makers needed reliable machine capacity without buying a cold press, nesting router, edge bander and side boring machine themselves. So we built a job-work shop around those four machines and kept it trade-only.' },
-      { p: 'Today we process panels for trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram. You send the cut list or drawing; we run the machines and hand back flat, labelled components, with factory assembling and on-site installation available at listed rates.' },
+      { p: 'Today we process panels for trade partners across Nagercoil, Kanyakumari district and Tirunelveli. You send the cut list or drawing; we run the machines and hand back flat, labelled components, with factory assembling and on-site installation available at listed rates.' },
       { h: 2, text: 'Our four core machine processes' },
       {
         ul: [
@@ -2066,7 +2023,7 @@ export const PAGES = [
       { h: 2, text: 'Indicative rates and clear quotes' },
       { p: 'Our price list: Single Side Laminate ₹170, Double Side Laminate ₹340, Acrylic – Single Side Laminated ₹500, Multiwood – Laminated ₹700; Cutting Charge ₹350, Acrylic Cutting Charge ₹450; 2MM Edgeband Lipping ₹9/R.ft, 0.8MM Edgeband Lipping ₹8/R.ft; Holes ₹25, Connector Drill Charge ₹25; Factory Assembling ₹150/Sq.ft, Installation Charge - On Site ₹450/Sq.ft. Every price is indicative, GST extra and confirmed after cut-list / site review.' },
       { h: 2, text: 'Where we work' },
-      { p: 'Trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram send work to our factory. Pickup is at Nagercoil, or delivery/Porter can be arranged at actuals. Our hours are Monday to Saturday, 9 AM to 7 PM.' },
+      { p: 'Trade partners across Nagercoil, Kanyakumari district and Tirunelveli send work to our factory. Pickup is at Nagercoil, or delivery/Porter can be arranged at actuals. Our hours are Monday to Saturday, 9 AM to 7 PM.' },
       { h: 2, text: 'Visit the factory' },
       { p: 'You are welcome to walk through our job-work factory at 26J, Rajjakamangalam Road, Chettikulam, Nagercoil, Tamil Nadu. See the cold press, nesting, edge banding and side boring machines and watch a first-piece check in person. Call +91 63740 43346 to check a suitable time.' },
     ]),
@@ -2084,7 +2041,7 @@ export const PAGES = [
         ul: [
           'Job-work enquiry details you submit: name, phone number, email, city, cut-list or drawing details, sheet counts, requirements and your message.',
           'Files you share for quoting or machining, such as cut lists, DXF/DWG/PDF drawings, photos and hardware notes.',
-          'Technical data: pages visited, referring links, campaign parameters (UTM/gclid/fbclid) and a hashed version of your IP address used for spam prevention.',
+          'Technical data: pages visited, referring links, campaign parameters (UTM/gclid/fbclid), a random first-party visitor ID stored in your browser for anonymous session analytics (such as a saved price-calculator or finish-finder draft), clicks on WhatsApp/call/email links, and a hashed version of your IP address. Visitor analytics are visible only to administrators.',
           'Application data: CV and contact details you share when applying for a job.',
         ],
       },
@@ -2103,7 +2060,7 @@ export const PAGES = [
       { h: 2, text: 'Your rights' },
       { p: 'You may ask us to access, correct or erase your personal data, or withdraw consent, by writing to info.gracewoodindustry@gmail.com. We will respond within a reasonable time.' },
       { h: 2, text: 'Cookies and analytics' },
-      { p: 'We use minimal analytics to understand traffic and improve the site. You can block cookies in your browser settings without losing access to the website.' },
+      { p: 'We use a first-party anonymous visitor cookie (gw_vid) and minimal analytics to understand traffic, restore saved price-calculator or finish-finder drafts on your device, and improve the site. No name, phone number or email is stored with an anonymous session unless you choose to submit an enquiry. You can block cookies in your browser settings without losing access to the website.' },
       { h: 2, text: 'Contact' },
       { p: 'Gracewood Industry, 26J, Rajjakamangalam Road, Chettikulam, Nagercoil, Tamil Nadu. Email: info.gracewoodindustry@gmail.com · Phone: +91 63740 43346.' },
     ]),
@@ -2170,7 +2127,7 @@ export const PAGES = [
         ul: [
           'Itemised trade rates for laminate finishes, cutting, edgeband lipping, drilling, factory assembling and on-site installation.',
           'Material can be customer-supplied or quoted separately, whichever suits your studio.',
-          'Pickup at Nagercoil or delivery/Porter at actuals across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
+          'Pickup at Nagercoil or delivery/Porter at actuals across Kanyakumari district and Tirunelveli.',
           'Your cut lists, drawings and client details stay confidential; we never approach your client.',
         ],
       },

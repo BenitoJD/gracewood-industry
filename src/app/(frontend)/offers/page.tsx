@@ -200,6 +200,36 @@ export default async function OffersPage() {
               <Link href="/faq" className="mt-5 inline-flex text-sm font-semibold text-[#1f3d30] link-underline">
                 Read all FAQs
               </Link>
+              <div className="mt-7 rounded-[8px] border border-[#e4d9cb] bg-white/70 p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">
+                  What to send for a quote
+                </p>
+                <ul className="mt-3 space-y-2 text-[14px] leading-[21px] text-[#4a4038]">
+                  {[
+                    'Cut list (Excel / PDF) or DXF / DWG drawing',
+                    'Board thickness, laminate and edge-tape choice',
+                    'Sheet count, boring notes and batch reference',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="mt-[8px] size-[5px] shrink-0 rounded-full bg-[#1f3d30]" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium text-[#1f3d30]">
+                  <a href={`tel:${site.phoneE164}`} className="hover:underline">
+                    Call {site.phone}
+                  </a>
+                  <a
+                    href={`https://wa.me/${site.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    WhatsApp your list →
+                  </a>
+                </div>
+              </div>
             </div>
             <Accordion items={faqs.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))} name="offers-faq" defaultFirst />
           </Container>

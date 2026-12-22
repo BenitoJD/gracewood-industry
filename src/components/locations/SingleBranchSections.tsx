@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Clock, Mail, MapPin, MessageCircle, PackageOpen, Phone } from 'lucide-react'
+import { ArrowRight, Check, Clock, Mail, MapPin, MessageCircle, PackageOpen, Phone, Truck } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { extraLandmark } from '@/components/locations/content'
@@ -72,7 +72,7 @@ export function VisitFacts({ showroom, site }: { showroom: Showroom; site: SiteS
   )
 }
 
-/** Single factory origin card + three delivery service-area rows (not branches). */
+/** Single factory origin card + two delivery service-area rows (not branches). */
 export function CoverageRouteBoard({ showroom, site }: { showroom: Showroom; site: SiteSettingsView }) {
   const maps = mapLink(showroom, site)
   const hours = (showroom.hours || site.hours).replace(/\n/g, ' · ')
@@ -167,6 +167,32 @@ export function CoverageRouteBoard({ showroom, site }: { showroom: Showroom; sit
                   </div>
                 </article>
               ))}
+            </div>
+
+            <div className="mt-5 flex flex-col gap-3 rounded-[8px] border border-[#d9cdbc] bg-white/75 p-4 min-[576px]:flex-row min-[576px]:items-center min-[576px]:justify-between">
+              <div className="flex items-start gap-3">
+                <Truck className="mt-0.5 size-4 shrink-0 text-[#1f3d30]" aria-hidden="true" />
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">
+                    Outside these two districts?
+                  </p>
+                  <p className="mt-1 text-[13px] leading-[20px] text-[#4a4038]">
+                    Pickup stays at Chettikulam. Send your location and sheet count on WhatsApp and we&apos;ll confirm the
+                    nearest delivery or Porter option at actuals before you send material.
+                  </p>
+                </div>
+              </div>
+              <a
+                href={waLink(
+                  site.whatsappNumber,
+                  `Hi Gracewood Industry, I'd like to check the pickup or delivery option for my town.`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[8px] border border-[#1f3d30] px-4 text-[13px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white"
+              >
+                <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp us
+              </a>
             </div>
           </div>
         </div>

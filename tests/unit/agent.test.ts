@@ -140,6 +140,18 @@ describe('agent schema & validation', () => {
     expect(plan.whyNow).toBe('')
     expect(plan.sourceUrls).toEqual(['https://example.com/a'])
 
+    // Google News redirect URLs regularly exceed 600 characters; they must still validate.
+    const longUrl = `https://news.google.com/rss/articles/${'A'.repeat(900)}?oc=5`
+    const longPlan = parseTopicPlan(
+      JSON.stringify({
+        topic: 'Nagercoil CNC job work planning',
+        angle: 'How Nagercoil studios plan cut lists '.repeat(20),
+        keywords: ['CNC job work Nagercoil'],
+        sourceUrls: [longUrl],
+      }),
+    )
+    expect(longPlan.sourceUrls).toEqual([longUrl])
+
     const article = parseGeneratedArticle(
       JSON.stringify({
         title: 'A Practical Kitchen Guide',
@@ -303,6 +315,8 @@ describe('OpenAI-compatible LLM client', () => {
     expect(raw).toBe('{"ok":true}')
     expect(calls).toHaveLength(2)
     expect(calls[0]).toMatchObject({ model: 'test-model', response_format: { type: 'json_object' } })
+    expect(calls[0]).not.toHaveProperty('max_tokens')
+    expect(calls[0]).not.toHaveProperty('max_completion_tokens')
     expect(calls[1]).not.toHaveProperty('response_format')
     const headers = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].headers as Record<string, string>
     expect(headers.authorization).toBe('Bearer test-key')
@@ -310,24 +324,29 @@ describe('OpenAI-compatible LLM client', () => {
 })
 
 describe('Openverse image sourcing', () => {
-  it('downloads a CC0 image and stores credit/license/source metadata', async () => {
+  it('downloads a relevant image with the default commercial-use licenses and stores metadata', async () => {
     const imageBytes = Buffer.alloc(1500, 7)
+    const downloaded: string[] = []
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
       if (url.includes('api.openverse.org')) {
         const params = new URL(url).searchParams
-        expect(params.get('license')).toBe('cc0,pdm')
+        expect(params.get('license')).toBe('cc0,pdm,by,by-sa')
+        expect(params.get('page_size')).toBe('20')
         return new Response(
           JSON.stringify({
             results: [
               {
-                title: 'CC BY image should be skipped',
-                url: 'https://images.example.com/by.jpg',
-                foreign_landing_url: 'https://example.com/by',
-                license: 'by',
-                license_version: '4.0',
+                title: 'Mountain hiking trail',
+                description: 'Person walking on a rocky hill',
+                tags: [{ name: 'outdoors' }],
+                url: 'https://images.example.com/mountain.jpg',
+                foreign_landing_url: 'https://example.com/photos/mountain',
+                license: 'cc0',
+                license_version: '1.0',
                 filetype: 'jpg',
-                width: 1200,
+                width: 1800,
+                height: 1200,
               },
               {
                 title: 'Kitchen photo',
@@ -339,19 +358,18 @@ describe('Openverse image sourcing', () => {
                 license_version: '1.0',
                 filetype: 'jpg',
                 width: 1600,
+                height: 1000,
               },
             ],
           }),
           { headers: { 'content-type': 'application/json' } },
         )
       }
-      if (url === 'https://images.example.com/kitchen.jpg') {
+      if (url === 'https://images.example.com/kitchen.jpg' || url === 'https://images.example.com/mountain.jpg') {
+        downloaded.push(url)
         return new Response(imageBytes, {
           headers: { 'content-type': 'image/jpeg', 'content-length': String(imageBytes.length) },
         })
-      }
-      if (url === 'https://images.example.com/by.jpg') {
-        return new Response(imageBytes, { headers: { 'content-type': 'image/jpeg' } })
       }
       throw new Error(`Unexpected fetch: ${url}`)
     })
@@ -368,6 +386,145 @@ describe('Openverse image sourcing', () => {
       sourceUrl: 'https://example.com/photos/kitchen',
       license: 'CC0 1.0',
     })
+    expect(downloaded).toEqual(['https://images.example.com/kitchen.jpg'])
+  })
+
+  it('cleans localised queries, ranks relevant landscape candidates and labels BY-SA licenses', async () => {
+    const imageBytes = Buffer.alloc(1500, 8)
+    const downloaded: string[] = []
+    const queries: string[] = []
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.includes('api.openverse.org')) {
+        queries.push(new URL(url).searchParams.get('q') || '')
+        return new Response(
+          JSON.stringify({
+            results: [
+              {
+                title: 'Portrait of a chef in a sunny garden',
+                description: 'Smiling woman outdoors',
+                tags: [{ name: 'people' }],
+                category: 'people',
+                url: 'https://images.example.com/chef.jpg',
+                foreign_landing_url: 'https://example.com/photos/chef',
+                license: 'by',
+                license_version: '4.0',
+                filetype: 'jpg',
+                width: 1800,
+                height: 1200,
+              },
+              {
+                title: 'CNC nesting machine portal',
+                url: 'https://images.example.com/cnc-small.jpg',
+                foreign_landing_url: 'https://example.com/photos/cnc-small',
+                creator: 'Small Photo',
+                provider: 'flickr',
+                license: 'by-sa',
+                license_version: '4.0',
+                filetype: 'jpg',
+                width: 500,
+                height: 800,
+              },
+              {
+                title: 'CNC nesting machine in workshop',
+                description: 'CNC router nesting plywood sheets',
+                tags: [{ name: 'cnc' }, { name: 'machine' }],
+                url: 'https://images.example.com/cnc-wide.jpg',
+                foreign_landing_url: 'https://example.com/photos/cnc-wide',
+                creator: 'Wide Maker',
+                provider: 'flickr',
+                license: 'by-sa',
+                license_version: '4.0',
+                filetype: 'jpg',
+                width: 1800,
+                height: 1200,
+              },
+            ],
+          }),
+          { headers: { 'content-type': 'application/json' } },
+        )
+      }
+      if (url.startsWith('https://images.example.com/')) {
+        downloaded.push(url)
+        return new Response(imageBytes, { headers: { 'content-type': 'image/jpeg' } })
+      }
+      throw new Error(`Unexpected fetch: ${url}`)
+    })
+    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'openverse' }, { fetch: fetchMock as unknown as typeof fetch })
+    const image = await service.findImage({
+      query: 'CNC nesting machine in Nagercoil, Kerala realistic photo closeup',
+      alt: 'CNC nesting',
+      caption: 'Workshop',
+    })
+    expect(image).not.toBeNull()
+    expect(queries[0]).toBe('cnc nesting machine')
+    expect(downloaded).toEqual(['https://images.example.com/cnc-wide.jpg'])
+    expect(image).toMatchObject({
+      credit: 'Wide Maker / flickr',
+      sourceUrl: 'https://example.com/photos/cnc-wide',
+      license: 'BY-SA 4.0',
+    })
+  })
+
+  it('honours exclusions for both image and landing URLs and labels BY licenses', async () => {
+    const imageBytes = Buffer.alloc(1500, 6)
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.includes('api.openverse.org')) {
+        return new Response(
+          JSON.stringify({
+            results: [
+              {
+                title: 'Wood workshop bench',
+                url: 'https://images.example.com/bench-1.jpg',
+                foreign_landing_url: 'https://example.com/photos/bench-1',
+                creator: 'First',
+                provider: 'flickr',
+                license: 'by',
+                license_version: '4.0',
+                filetype: 'jpg',
+                width: 1200,
+                height: 800,
+              },
+              {
+                title: 'Wood workshop bench two',
+                url: 'https://images.example.com/bench-2.jpg',
+                foreign_landing_url: 'https://example.com/photos/bench-2',
+                creator: 'Second',
+                provider: 'flickr',
+                license: 'by',
+                license_version: '4.0',
+                filetype: 'jpg',
+                width: 1200,
+                height: 800,
+              },
+            ],
+          }),
+          { headers: { 'content-type': 'application/json' } },
+        )
+      }
+      if (url.startsWith('https://images.example.com/')) {
+        return new Response(imageBytes, { headers: { 'content-type': 'image/jpeg' } })
+      }
+      throw new Error(`Unexpected fetch: ${url}`)
+    })
+    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'openverse' }, { fetch: fetchMock as unknown as typeof fetch })
+    const image = await service.findImage({
+      query: 'wood workshop',
+      alt: 'Wood workshop',
+      caption: 'Bench',
+      excludeUrls: ['https://example.com/photos/bench-1'],
+    })
+    expect(image?.sourceUrl).toBe('https://example.com/photos/bench-2')
+    expect(image?.license).toBe('BY 4.0')
+
+    const none = await service.findImage({
+      query: 'wood workshop',
+      alt: 'Wood workshop',
+      caption: 'Bench',
+      excludeUrls: ['https://example.com/photos/bench-1', 'https://images.example.com/bench-2.jpg'],
+    })
+    expect(none).toBeNull()
   })
 
   it('returns null when disabled or when the image response is not an accepted image', async () => {
@@ -446,6 +603,7 @@ describe('Gracewood photo library image sourcing', () => {
           JSON.stringify({
             results: [
               {
+                title: 'Local match workshop',
                 url: 'https://images.example.com/fallback.jpg',
                 foreign_landing_url: 'https://example.com/photos/fallback',
                 creator: 'Fallback Photographer',
@@ -477,5 +635,136 @@ describe('Gracewood photo library image sourcing', () => {
     expect(await libraryOnly.findImage({ query: 'zzzzzz unknown', alt: 'x', caption: 'x' })).toBeNull()
     const disabled = createImageService({ AGENT_IMAGE_PROVIDER: 'none' })
     expect(await disabled.findImage({ query: 'x', alt: 'x', caption: 'x' })).toBeNull()
+  })
+})
+
+describe('Internet-first image sourcing', () => {
+  it('uses internet image search by default before the local Gracewood library', async () => {
+    const imageBytes = Buffer.alloc(1500, 4)
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.includes('api.openverse.org')) {
+        return new Response(
+          JSON.stringify({
+            results: [
+              {
+                title: 'CNC nesting machine cutting plywood panels',
+                url: 'https://images.example.com/internet-cnc.jpg',
+                foreign_landing_url: 'https://example.com/photos/internet-cnc',
+                creator: 'Web Maker',
+                provider: 'flickr',
+                license: 'cc0',
+                license_version: '1.0',
+                filetype: 'jpg',
+                width: 1600,
+                height: 1000,
+              },
+            ],
+          }),
+          { headers: { 'content-type': 'application/json' } },
+        )
+      }
+      if (url === 'https://images.example.com/internet-cnc.jpg') {
+        return new Response(imageBytes, { headers: { 'content-type': 'image/jpeg' } })
+      }
+      throw new Error(`Unexpected fetch: ${url}`)
+    })
+    const service = createImageService({}, { fetch: fetchMock as unknown as typeof fetch })
+    const image = await service.findImage({
+      query: 'CNC nesting machine cutting plywood panels',
+      alt: 'CNC nesting',
+      caption: 'Workshop',
+    })
+    expect(image).not.toBeNull()
+    expect(image?.credit).toBe('Web Maker / flickr')
+    expect(image?.sourceUrl).toBe('https://example.com/photos/internet-cnc')
+    expect(image?.license).toBe('CC0 1.0')
+    expect(image?.filename).toMatch(/^agent-cnc-nesting-machine-[a-z0-9-]+-[a-f0-9]+\.jpg$/)
+  })
+
+  it('falls back to the Gracewood library when no relevant internet image is found', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.includes('api.openverse.org')) {
+        return new Response(JSON.stringify({ results: [] }), {
+          headers: { 'content-type': 'application/json' },
+        })
+      }
+      if (url.includes('commons.wikimedia.org')) {
+        return new Response(JSON.stringify({ query: { pages: {} } }), {
+          headers: { 'content-type': 'application/json' },
+        })
+      }
+      throw new Error(`Unexpected fetch: ${url}`)
+    })
+    const service = createImageService({}, { fetch: fetchMock as unknown as typeof fetch })
+    const image = await service.findImage({
+      query: 'CNC nesting machine cutting plywood panels',
+      alt: 'CNC nesting',
+      caption: 'Workshop',
+    })
+    expect(fetchMock).toHaveBeenCalled()
+    expect(image).not.toBeNull()
+    expect(image?.filename).toMatch(/^agent-gracewood-[a-z0-9-]+-[a-f0-9]{8}\.jpg$/)
+    expect(image?.license).toBe('Pexels Free License')
+    expect(image?.sourceUrl).toContain('pexels.com/photo/')
+  })
+
+  it('uses free Wikimedia Commons when Openverse is unavailable and stores credit/license/source', async () => {
+    const imageBytes = Buffer.alloc(1500, 3)
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.includes('api.openverse.org')) {
+        return new Response('throttled', { status: 429 })
+      }
+      if (url.includes('commons.wikimedia.org')) {
+        const params = new URL(url).searchParams
+        expect(params.get('gsrsearch')).toContain('woodworking workshop')
+        return new Response(
+          JSON.stringify({
+            query: {
+              pages: {
+                1: {
+                  title: 'File:Woodworking workshop benches.jpg',
+                  imageinfo: [
+                    {
+                      url: 'https://upload.wikimedia.org/original.jpg',
+                      thumburl: 'https://upload.wikimedia.org/thumb.jpg',
+                      descriptionurl: 'https://commons.wikimedia.org/wiki/File:Woodworking_workshop_benches.jpg',
+                      mime: 'image/jpeg',
+                      width: 1600,
+                      height: 1000,
+                      extmetadata: {
+                        LicenseShortName: { value: 'CC BY-SA 4.0' },
+                        Artist: { value: '<a href="#">Wikimedia Maker</a>' },
+                        ImageDescription: { value: 'Woodworking workshop bench with tools' },
+                      },
+                    },
+                  ],
+                },
+              },
+            },
+          }),
+          { headers: { 'content-type': 'application/json' } },
+        )
+      }
+      if (url === 'https://upload.wikimedia.org/thumb.jpg') {
+        return new Response(imageBytes, { headers: { 'content-type': 'image/jpeg' } })
+      }
+      throw new Error(`Unexpected fetch: ${url}`)
+    })
+    const service = createImageService({}, { fetch: fetchMock as unknown as typeof fetch })
+    const image = await service.findImage({
+      query: 'woodworking workshop benches',
+      alt: 'Wood workshop',
+      caption: 'Bench',
+    })
+    expect(image).not.toBeNull()
+    expect(image?.buffer.length).toBe(1500)
+    expect(image).toMatchObject({
+      credit: 'Wikimedia Maker / Wikimedia Commons',
+      license: 'CC BY-SA 4.0',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Woodworking_workshop_benches.jpg',
+    })
   })
 })

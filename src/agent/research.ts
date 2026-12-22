@@ -2,11 +2,57 @@ import type { AgentEnv, ResearchArticle, ResearchService, TrendSignal } from './
 
 const USER_AGENT = 'GracewoodContentAgent/1.0 (+https://gracewoodindustry.in)'
 const DEFAULT_QUERIES = [
-  'CNC panel processing job work India',
-  'CNC cutting and nesting plywood MDF',
-  'edge banding and side boring furniture panels',
-  'cold press lamination laminate panels',
+  'CNC job work Nagercoil',
+  'CNC panel cutting Nagercoil',
+  'CNC woodworking machine India',
+  'plywood MDF laminate furniture India',
+  'modular kitchen wardrobe manufacturing India',
+  'edge banding CNC panel processing',
 ]
+
+/** Domain terms used to keep generic feeds/trends from polluting research signals. */
+const RELEVANT_SIGNAL_TERMS = [
+  'cnc',
+  'woodworking',
+  'wood',
+  'wooden',
+  'plywood',
+  'mdf',
+  'hdhmr',
+  'laminate',
+  'lamination',
+  'panel',
+  'panels',
+  'panelling',
+  'paneling',
+  'furniture',
+  'kitchen',
+  'kitchens',
+  'wardrobe',
+  'wardrobes',
+  'cabinet',
+  'cabinets',
+  'modular',
+  'carpentry',
+  'carpenter',
+  'timber',
+  'ply',
+  'veneer',
+  'banding',
+  'boring',
+  'routing',
+  'router',
+  'sawmill',
+  'job work',
+  'nagercoil',
+  'kanyakumari',
+  'tirunelveli',
+]
+
+function isRelevantSignal(signal: TrendSignal): boolean {
+  const text = `${signal.title} ${signal.snippet || ''}`.toLowerCase()
+  return RELEVANT_SIGNAL_TERMS.some((term) => text.includes(term))
+}
 
 const MAX_SIGNALS = 30
 const MAX_ARTICLES = 4
@@ -304,7 +350,9 @@ export function createResearchService(
 
       const settled = await Promise.allSettled(tasks)
       const signals = dedupeSignals(
-        settled.flatMap((result) => (result.status === 'fulfilled' ? result.value : [])),
+        settled
+          .flatMap((result) => (result.status === 'fulfilled' ? result.value : []))
+          .filter(isRelevantSignal),
       )
       if (!signals.length) {
         throw new Error('Web research returned no usable trend signals. Check network access or configure TAVILY_API_KEY.')

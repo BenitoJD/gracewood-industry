@@ -36,17 +36,9 @@ export const SERVICE_ZONES: ServiceZone[] = [
     state: 'Tamil Nadu',
     towns: ['Tirunelveli town', 'Palayamkottai', 'Nanguneri', 'Vallioor'],
   },
-  {
-    id: 'thiruvananthapuram',
-    number: '03',
-    label: 'Thiruvananthapuram (Kerala)',
-    state: 'Kerala',
-    towns: ['Thiruvananthapuram city', 'Neyyattinkara', 'Parassala', 'Kazhakkoottam'],
-  },
 ]
 
-export const COVERAGE_SUMMARY =
-  'Nagercoil & Kanyakumari district, Tirunelveli, and Thiruvananthapuram (Kerala)'
+export const COVERAGE_SUMMARY = 'Nagercoil & Kanyakumari district, and Tirunelveli'
 
 export const MACHINE_TILES = [
   {

@@ -62,7 +62,7 @@ Do **not** copy D'LIFE's invented scale, pricing, or brand names. All claims mus
 
 Gracewood has **one facility in Nagercoil** today. Do not fabricate 30 showrooms like D'LIFE.
 - Launch: **Nagercoil** showroom/experience-centre page (real NAP, hours, map, photos).
-- Service-area city pages only where Gracewood genuinely delivers: candidates to confirm with owner: Kanyakumari, Padmanabhapuram, Thuckalay, Marthandam, Kuzhithurai, Colachel, Tirunelveli, Thiruvananthapuram.
+- Service-area city pages only where Gracewood genuinely delivers: candidates to confirm with owner: Kanyakumari, Padmanabhapuram, Thuckalay, Marthandam, Kuzhithurai, Colachel, Tirunelveli.
 - Every city×service page is gated by `seo.indexable` + unique local content (intro, price table, local projects, FAQs). No thin doorway pages.
 - Schema: `LocalBusiness` only for the real Nagercoil facility; other cities use `Service.areaServed`.
 

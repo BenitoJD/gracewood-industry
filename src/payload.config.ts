@@ -29,7 +29,9 @@ import { Redirects } from './collections/Redirects'
 import { Services } from './collections/Services'
 import { Showrooms } from './collections/Showrooms'
 import { Testimonials } from './collections/Testimonials'
+import { TrackingEvents } from './collections/TrackingEvents'
 import { Users } from './collections/Users'
+import { VisitorSessions } from './collections/VisitorSessions'
 import { Videos } from './collections/Videos'
 import { EstimatorSettings } from './globals/EstimatorSettings'
 import { LeadSettings } from './globals/LeadSettings'
@@ -82,6 +84,7 @@ if (
 export default buildConfig({
   admin: {
     user: Users.slug,
+    theme: 'light',
     importMap: {
       baseDir: path.resolve(dirname),
     },
@@ -94,6 +97,7 @@ export default buildConfig({
         Icon: '@/components/admin/Brand#BrandIcon',
       },
       beforeLogin: ['@/components/admin/Brand#LoginIntro'],
+      providers: ['@/components/admin/AdminNavDefault#AdminNavDefault'],
       views: {
         dashboard: {
           Component: {
@@ -128,6 +132,9 @@ export default buildConfig({
     // CRM
     Leads,
     LeadActivities,
+    // Analytics (admin-only, first-party, anonymous)
+    VisitorSessions,
+    TrackingEvents,
     // HR
     Jobs,
     Applications,

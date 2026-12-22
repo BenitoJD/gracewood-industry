@@ -134,7 +134,6 @@ async function main() {
   /* --------------------------- testimonials -------------------------- */
   const testimonialSlugs = [
     'kavitha-furniture-tirunelveli',
-    'priyadharshini-wardrobe-thiruvananthapuram',
     'senthil-kumar-fitout-palayamkottai',
   ]
   for (const slug of testimonialSlugs) {
@@ -150,7 +149,7 @@ async function main() {
     if (!doc) continue
     await payload.update({ collection: 'testimonials', id: doc.id, context: ctx, data: { quote: item.quote } as never })
   }
-  console.log('   · 3 testimonials refreshed')
+  console.log('   · 2 testimonials refreshed')
 
   /* ----------------------------- home page --------------------------- */
   try {

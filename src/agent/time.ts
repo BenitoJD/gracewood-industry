@@ -1,3 +1,22 @@
+/** Split `now` into the local morning (00:00–11:59) or evening (12:00–23:59) slot in `timeZone`. */
+export function startOfSlotInTimeZone(
+  now: Date,
+  timeZone: string,
+  slotOverride?: 'morning' | 'evening',
+): { slot: 'morning' | 'evening'; since: Date } {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    hourCycle: 'h23',
+    hour: '2-digit',
+  }).formatToParts(now)
+  const hour = Number(parts.find((part) => part.type === 'hour')?.value ?? 0)
+  const dayStart = startOfDayInTimeZone(now, timeZone)
+  const slot = slotOverride ?? (hour < 12 ? 'morning' : 'evening')
+  if (slot === 'morning') return { slot, since: dayStart }
+  // India has no DST, so local noon is always 12 hours after local midnight.
+  return { slot, since: new Date(dayStart.getTime() + 12 * 60 * 60 * 1000) }
+}
+
 /** Return the UTC instant corresponding to 00:00 local time on `now`'s calendar day in `timeZone`. */
 export function startOfDayInTimeZone(now: Date, timeZone: string): Date {
   const parts = new Intl.DateTimeFormat('en-US', {

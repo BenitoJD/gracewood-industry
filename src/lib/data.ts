@@ -193,7 +193,6 @@ export const getEstimatorSettings = cache(async (): Promise<EstimatorSetting> =>
       { id: 'c1', name: 'Nagercoil', factor: 1 },
       { id: 'c2', name: 'Kanyakumari', factor: 1.04 },
       { id: 'c3', name: 'Tirunelveli', factor: 1.06 },
-      { id: 'c4', name: 'Thiruvananthapuram', factor: 1.1 },
     ],
     emi: { downPaymentPercent: 20, annualInterestRate: 12, tenureMonths: 36 },
     disclaimer:

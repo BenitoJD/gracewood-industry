@@ -103,7 +103,6 @@ async function main() {
         { name: 'Nagercoil', factor: 1 },
         { name: 'Kanyakumari', factor: 1.04 },
         { name: 'Tirunelveli', factor: 1.06 },
-        { name: 'Thiruvananthapuram', factor: 1.1 },
       ],
       emi: { downPaymentPercent: 20, annualInterestRate: 12, tenureMonths: 36 },
       disclaimer:

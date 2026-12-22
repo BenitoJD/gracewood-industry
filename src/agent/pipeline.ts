@@ -7,7 +7,7 @@ import { buildLexicalContent } from './lexical'
 import { isSafeHttpUrl, createResearchService } from './research'
 import { countWordsInBlocks, slugifyTitle } from './schema'
 import { createPayloadAgentStore } from './store'
-import { formatLocalDate, startOfDayInTimeZone } from './time'
+import { formatLocalDate, startOfSlotInTimeZone } from './time'
 import type {
   AgentEnv,
   AgentRunRecord,
@@ -28,14 +28,27 @@ export type RunDailyAgentOptions = {
   env?: AgentEnv
   /** Fixed clock for tests. */
   now?: Date
-  /** Allow a second draft on the same day. */
+  /** Allow a second post in the same day/slot. */
   force?: boolean
   /** Hermetic mock mode (no network, no LLM key needed). */
   mock?: boolean
+  /** Override auto-publish behavior. Defaults to env AGENT_AUTO_PUBLISH (true unless 0/false/no/off). */
+  publish?: boolean
+  /** Explicit slot override (e.g. from the scheduled workflow). Defaults to local morning/evening based on `now`. */
+  slot?: 'morning' | 'evening'
 }
 
 function isTruthy(value: string | undefined): boolean {
   return Boolean(value && ['1', 'true', 'yes', 'on'].includes(value.toLowerCase()))
+}
+
+function resolvePublish(option: boolean | undefined, env: AgentEnv): boolean {
+  if (typeof option === 'boolean') return option
+  const raw = env.AGENT_AUTO_PUBLISH
+  if (raw === undefined) return true
+  const normalized = raw.trim().toLowerCase()
+  if (!normalized) return true
+  return !['0', 'false', 'no', 'off'].includes(normalized)
 }
 
 function errorMessage(error: unknown): string {
@@ -86,11 +99,34 @@ async function uniqueSlug(store: AgentStore, desired: string): Promise<string> {
   return `${base.slice(0, 55)}-${Date.now().toString(36)}`
 }
 
+/** Try the article's preferred visual query first, then fall back to planned queries. */
+async function findImageWithFallbacks(
+  images: AgentServices['images'],
+  queries: (string | null | undefined)[],
+  input: { alt: string; caption: string; excludeUrls?: string[] },
+): Promise<SourcedImage | null> {
+  const uniqueQueries = Array.from(
+    new Set(queries.map((query) => (query || '').trim()).filter((query): query is string => Boolean(query))),
+  )
+  let lastError: unknown = null
+  for (const query of uniqueQueries) {
+    try {
+      const found = await images.findImage({ ...input, query })
+      if (found) return found
+    } catch (error) {
+      lastError = error
+    }
+  }
+  if (lastError) throw lastError
+  return null
+}
+
 /**
  * Daily content agent pipeline:
  * research the web → plan a trade-focused topic → write a workshop-grounded article →
  * source licensed images → build Lexical content with our content blocks →
- * save an unpublished draft (aiGenerated = true) for admin review + log the run.
+ * publish the article (aiGenerated = true) by default, or save a draft when publish is false
+ * / AGENT_AUTO_PUBLISH is disabled, then log the run.
  */
 export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise<DailyAgentResult> {
   const env = options.env ?? process.env
@@ -98,27 +134,29 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
   const timezone = env.AGENT_TIMEZONE || 'Asia/Kolkata'
   const now = options.now ? new Date(options.now) : new Date()
   const startedAt = now
+  const { slot, since } = startOfSlotInTimeZone(now, timezone, options.slot)
+  const publish = resolvePublish(options.publish, env)
   const store = options.store ?? createPayloadAgentStore(options.payload)
   const adminBase = (env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
   let modelForLog = options.services?.model ?? (mock ? 'mock' : llmModelFromEnv(env))
 
   try {
     if (!options.force) {
-      const dayStart = startOfDayInTimeZone(now, timezone)
-      const existing = await store.findAiDraftSince(dayStart)
+      const existing = await store.findAiDraftSince(since)
       if (existing) {
         await logRunSafe(store, {
           status: 'skipped',
           startedAt,
           finishedAt: new Date(),
-          topic: 'Skipped: AI draft already created today',
+          topic: `Skipped: AI content already created this ${slot}`,
           model: 'skipped',
           postId: existing.id,
-          summary: `A draft created today already exists (#${existing.id}${existing.title ? `: ${existing.title}` : ''}).`,
+          summary: `An AI post created this ${slot} already exists (#${existing.id}${existing.title ? `: ${existing.title}` : ''}).`,
         })
         return {
           status: 'skipped',
-          reason: 'already-created-today',
+          reason: 'already-created-this-slot',
+          slot,
           postId: existing.id,
           title: existing.title ?? undefined,
         }
@@ -131,7 +169,7 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
     const today = formatLocalDate(now, timezone)
 
     const [existingTitles, categories] = await Promise.all([
-      store.findExistingTitles(40),
+      store.findExistingTitles(150),
       store.listCategories(),
     ])
     const research = await services.research.collect({ existingTitles })
@@ -184,11 +222,14 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
     let inlineImageId: number | null = null
     let inlineImage: SourcedImage | null = null
 
-    const heroQuery = article.heroImageQuery?.trim() || plan.imageQueries[0] || `${plan.topic} CNC panel processing`
+    const heroQueries = [
+      article.heroImageQuery,
+      ...(plan.imageQueries || []).slice(0, 2),
+      `${plan.topic} CNC panel workshop`,
+    ]
     try {
-      heroImage = await services.images.findImage({
-        query: heroQuery,
-        alt: `${plan.topic} CNC job work`,
+      heroImage = await findImageWithFallbacks(services.images, heroQueries, {
+        alt: `${title} — Gracewood Industry, Nagercoil`,
         caption: title,
       })
       if (heroImage) {
@@ -200,10 +241,14 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
       warnings.push(`hero image failed: ${errorMessage(error)}`)
     }
 
-    const inlineQuery = article.inlineImageQuery?.trim() || plan.imageQueries[1] || `${plan.topic} panel detail`
+    const inlineQueries = [
+      article.inlineImageQuery,
+      ...(plan.imageQueries || []).slice(1, 3),
+      plan.imageQueries?.[0],
+      `${plan.topic} panel detail`,
+    ]
     try {
-      inlineImage = await services.images.findImage({
-        query: inlineQuery,
+      inlineImage = await findImageWithFallbacks(services.images, inlineQueries, {
         alt: article.inlineImageCaption || `${plan.topic} panel detail`,
         caption: article.inlineImageCaption || title,
         excludeUrls: heroImage ? [heroImage.sourceUrl] : [],
@@ -245,12 +290,14 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
       seoTitle: article.seoTitle || title.slice(0, 60),
       seoDescription: article.seoDescription || article.excerpt.slice(0, 155),
       aiSources,
+      status: publish ? 'published' : 'draft',
     })
 
     const imagesCount = Number(Boolean(heroImageId)) + Number(Boolean(inlineImageId))
-    const summary = `Draft "${title}" created with ${imagesCount} image(s) and ${aiSources.length} source(s).${
-      warnings.length ? ` Warnings: ${warnings.join('; ')}` : ''
-    } Review and publish from Blog Posts.`
+    const warningsText = warnings.length ? ` Warnings: ${warnings.join('; ')}` : ''
+    const summary = publish
+      ? `Published "${title}" with ${imagesCount} image(s) and ${aiSources.length} source(s).${warningsText}`
+      : `Draft "${title}" created with ${imagesCount} image(s) and ${aiSources.length} source(s).${warningsText} Review and publish from Blog Posts.`
     await logRunSafe(store, {
       status: 'success',
       startedAt,
@@ -271,6 +318,8 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
       topic: plan.topic,
       sources: aiSources.length,
       images: imagesCount,
+      published: publish,
+      slot,
     }
   } catch (error) {
     await logRunSafe(store, {

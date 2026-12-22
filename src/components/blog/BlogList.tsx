@@ -81,6 +81,7 @@ export function BlogList({
             {rows1.map((post) => (
               <BlogRow key={post.id} post={post} />
             ))}
+            {rows1.length % 2 === 1 ? <BlogHelpCard /> : null}
           </div>
         ) : null}
 
@@ -107,5 +108,29 @@ export function BlogList({
         <LoadMorePosts posts={posts} gridClassName="grid grid-cols-1 gap-y-8" streamId="blog-stream-mobile" />
       </div>
     </div>
+  )
+}
+
+/** Fills the empty cell when the desktop row list has an odd number of guides. */
+function BlogHelpCard() {
+  return (
+    <article className="flex h-full flex-col justify-center border border-[#e4d9cb] bg-[#f7f2e9] p-5">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1f3d30]">Need a hand?</p>
+      <h3 className="mt-2 font-display text-[19px] font-medium leading-[24px] text-black">
+        Not sure what your cut list needs?
+      </h3>
+      <p className="mt-2 text-[14px] leading-[21px] text-[#4a4038]">
+        Send your sheet count, board grade, laminate and edge-tape details for a free nesting review and written quote from
+        our Chettikulam job-work team.
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium text-[#1f3d30]">
+        <Link href="/contact#enquiry" className="hover:underline">
+          Send your cut list →
+        </Link>
+        <Link href="/offers" className="hover:underline">
+          View price list →
+        </Link>
+      </div>
+    </article>
   )
 }

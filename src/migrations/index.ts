@@ -9,6 +9,8 @@ import * as migration_20261220_220000_add_content_agent from './20261220_220000_
 import * as migration_20261221_060000_add_agent_settings from './20261221_060000_add_agent_settings'
 import * as migration_20261221_100000_single_nagercoil_branch from './20261221_100000_single_nagercoil_branch';
 import * as migration_20261221_120000_horizontal_cnc_cutting_video from './20261221_120000_horizontal_cnc_cutting_video';
+import * as migration_20261221_150000_add_visitor_tracking from './20261221_150000_add_visitor_tracking';
+import * as migration_20261222_120000_remove_thiruvananthapuram_coverage from './20261222_120000_remove_thiruvananthapuram_coverage';
 
 export const migrations = [
   {
@@ -65,5 +67,15 @@ export const migrations = [
     up: migration_20261221_120000_horizontal_cnc_cutting_video.up,
     down: migration_20261221_120000_horizontal_cnc_cutting_video.down,
     name: '20261221_120000_horizontal_cnc_cutting_video',
+  },
+  {
+    up: migration_20261221_150000_add_visitor_tracking.up,
+    down: migration_20261221_150000_add_visitor_tracking.down,
+    name: '20261221_150000_add_visitor_tracking',
+  },
+  {
+    up: migration_20261222_120000_remove_thiruvananthapuram_coverage.up,
+    down: migration_20261222_120000_remove_thiruvananthapuram_coverage.down,
+    name: '20261222_120000_remove_thiruvananthapuram_coverage',
   },
 ];

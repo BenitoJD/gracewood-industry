@@ -107,9 +107,7 @@ export function cityFaqs({
   const city = location.city
   const areas = (location.areasServed || []).filter(Boolean)
   const areaText = areas.length ? listJoin(areas.slice(0, 6)) : city
-  const isCoastal =
-    location.state === 'Kerala' ||
-    /kanyakumari|thiruvananthapuram|nagercoil|colachel|padmanabhapuram/i.test(city)
+  const isCoastal = /kanyakumari|nagercoil|colachel|padmanabhapuram/i.test(city)
 
   const priceList = RATE_ITEMS.map((item) => `${item.label}: ${formatRate(item)}`).join(', ')
 
@@ -148,7 +146,7 @@ export function cityFaqs({
       question: `How are panels checked against the cut list for ${city} jobs?`,
       answer: `We run a first-piece check against your approved cut list, check dimensions and edge quality, and label every part before packing. Customer-supplied boards are machined at customer risk after our inspection on arrival. ${
         isCoastal
-          ? 'For coastal and Kerala deliveries, moisture-resistant board grades are worth discussing with us before you send material. '
+          ? 'For coastal deliveries, moisture-resistant board grades are worth discussing with us before you send material. '
           : ''
       }Call or WhatsApp ${phone} for our rework policy and batch details.`,
     },
@@ -343,7 +341,7 @@ export function showroomFaqs(showroom: Showroom, _location?: Location | null): F
     {
       id: 'showroom-faq-5',
       question: 'Which areas do you serve from Nagercoil?',
-      answer: `Our Nagercoil factory machines batches for trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala). Pickup is at Chettikulam, Nagercoil, or delivery and Porter are arranged at actuals; these are service areas, not branch offices, and the same trade rates apply everywhere.`,
+      answer: `Our Nagercoil factory machines batches for trade partners across Nagercoil, Kanyakumari district and Tirunelveli. Pickup is at Chettikulam, Nagercoil, or delivery and Porter are arranged at actuals; these are service areas, not branch offices, and the same trade rates apply everywhere.`,
     },
   ]
 }
@@ -369,7 +367,7 @@ export function branchFaqs({
     {
       id: 'branch-faq-2',
       question: 'Do you have branches elsewhere?',
-      answer: `No. Chettikulam, Nagercoil is our only factory and pickup point. Kanyakumari district, Tirunelveli and Thiruvananthapuram are pickup and delivery service areas. Every batch is machined at Chettikulam, collected there, or sent by delivery/Porter at actuals.`,
+      answer: `No. Chettikulam, Nagercoil is our only factory and pickup point. Kanyakumari district and Tirunelveli are pickup and delivery service areas. Every batch is machined at Chettikulam, collected there, or sent by delivery/Porter at actuals.`,
     },
     {
       id: 'branch-faq-3',
@@ -379,7 +377,7 @@ export function branchFaqs({
     {
       id: 'branch-faq-4',
       question: 'Do you deliver to my town, and how is it charged?',
-      answer: `Pickup is always at Chettikulam, Nagercoil. If you are in Nagercoil or Kanyakumari district, Tirunelveli or Thiruvananthapuram (Kerala), we can arrange delivery or a Porter at actuals. The delivery charge is separate from machine-work rates and confirmed with your written quote; GST is extra.`,
+      answer: `Pickup is always at Chettikulam, Nagercoil. If you are in Nagercoil or Kanyakumari district, or in Tirunelveli, we can arrange delivery or a Porter at actuals. The delivery charge is separate from machine-work rates and confirmed with your written quote; GST is extra.`,
     },
     {
       id: 'branch-faq-5',

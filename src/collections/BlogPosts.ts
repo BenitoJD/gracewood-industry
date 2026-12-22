@@ -11,7 +11,8 @@ export const BlogPosts: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishedAt', 'aiGenerated', 'isFeatured'],
     group: 'Content',
-    description: 'CNC job-work guides, rates notes and shop-floor explainers. Posts are drafted automatically until published.',
+    description:
+      'CNC job-work guides, rates notes and shop-floor explainers. Generated and auto-published by the daily content agent by default; set AGENT_AUTO_PUBLISH=false to save drafts instead.',
   },
   access: {
     read: staffOrPublished,
@@ -82,7 +83,8 @@ export const BlogPosts: CollectionConfig = {
       admin: {
         position: 'sidebar',
         readOnly: true,
-        description: 'Created by the daily content agent. Review and edit before publishing.',
+        description:
+          'Created by the daily content agent. Auto-published by default with this AI-generated flag and the research sources kept; edit or unpublish in admin as needed.',
       },
     },
     {
@@ -90,7 +92,7 @@ export const BlogPosts: CollectionConfig = {
       type: 'array',
       label: 'Agent research sources',
       admin: {
-        description: 'Sources the daily content agent used for this draft. Verify claims before publishing.',
+        description: 'Sources the daily content agent used for this post. Verify claims when editing.',
       },
       access: { read: isAdminOrEditorField },
       fields: [

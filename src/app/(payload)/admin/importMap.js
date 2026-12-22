@@ -27,6 +27,7 @@ import { ApiKeyField as ApiKeyField_2eaee1a2580d542d57c8ca674e3a4bbb } from '@/c
 import { BrandIcon as BrandIcon_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
 import { BrandLogo as BrandLogo_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
 import { LoginIntro as LoginIntro_066c562e10ad4e70ff0de1a39f9b91f6 } from '@/components/admin/Brand'
+import { AdminNavDefault as AdminNavDefault_d95b4172f808e5c38b3ac672ed8f32e7 } from '@/components/admin/AdminNavDefault'
 import { AdminDashboard as AdminDashboard_0e7b23c75ea046975e1784ba01f82886 } from '@/components/admin/Dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -61,6 +62,7 @@ export const importMap = {
   "@/components/admin/Brand#BrandIcon": BrandIcon_066c562e10ad4e70ff0de1a39f9b91f6,
   "@/components/admin/Brand#BrandLogo": BrandLogo_066c562e10ad4e70ff0de1a39f9b91f6,
   "@/components/admin/Brand#LoginIntro": LoginIntro_066c562e10ad4e70ff0de1a39f9b91f6,
+  "@/components/admin/AdminNavDefault#AdminNavDefault": AdminNavDefault_d95b4172f808e5c38b3ac672ed8f32e7,
   "@/components/admin/Dashboard#AdminDashboard": AdminDashboard_0e7b23c75ea046975e1784ba01f82886,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

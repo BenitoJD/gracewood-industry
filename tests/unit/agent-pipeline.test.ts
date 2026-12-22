@@ -34,11 +34,13 @@ function makeStore(overrides: Partial<AgentStore> = {}) {
     runs: [] as AgentRunRecord[],
     slugChecks: [] as string[],
     findSinceCalls: 0,
+    findSinceArguments: [] as Date[],
   }
   const store: AgentStore = {
     findExistingTitles: async () => state.titles,
-    findAiDraftSince: async () => {
+    findAiDraftSince: async (since) => {
       state.findSinceCalls++
+      state.findSinceArguments.push(since)
       return state.draftToday
     },
     slugExists: async (slug) => {
@@ -75,7 +77,7 @@ describe('formatImageCaption', () => {
 })
 
 describe('runDailyAgent', () => {
-  it('creates an unpublished draft with blocks, sources, images and logs a success run', async () => {
+  it('publishes by default with blocks, sources, images and logs a success run', async () => {
     const { store, state } = makeStore()
     const services = createMockServices()
     const imageCalls: { query: string; excludeUrls?: string[]; alt: string }[] = []
@@ -95,18 +97,22 @@ describe('runDailyAgent', () => {
       slug: 'clean-cut-list-cnc-job-work-rework',
       sources: 2,
       images: 2,
+      published: true,
+      slot: 'evening',
       adminUrl: 'https://gracewood.test/admin/collections/blog-posts/42',
       publicUrl: 'https://gracewood.test/blog/clean-cut-list-cnc-job-work-rework',
     })
     expect(state.findSinceCalls).toBe(1)
     expect(state.drafts).toHaveLength(1)
     const draft = state.drafts[0]
+    expect(state.drafts[0].status).toBe('published')
     expect(draft).toMatchObject({
       title: 'How a Clean Cut List Cuts CNC Job-Work Rework',
       categoryId: 5,
       authorId: 7,
       heroImageId: 1,
       readTimeMinutes: 1,
+      status: 'published',
     })
     expect(draft.aiSources).toEqual([
       {
@@ -138,11 +144,55 @@ describe('runDailyAgent', () => {
 
     expect(state.runs).toHaveLength(1)
     expect(state.runs[0]).toMatchObject({ status: 'success', postId: 42, model: 'mock' })
+    expect(state.runs[0].summary).toContain('Published')
+    expect(state.runs[0].summary).not.toContain('Draft')
     expect(state.runs[0].summary).toContain('2 image(s)')
     expect(state.runs[0].summary).toContain('2 source(s)')
   })
 
-  it('skips without calling services when an AI draft was already created today', async () => {
+  it('creates a draft when publish is false and logs Draft wording', async () => {
+    const { store, state } = makeStore()
+
+    const result = await runDailyAgent({
+      store,
+      services: createMockServices(),
+      env: ENV,
+      now: NOW,
+      publish: false,
+    })
+
+    expect(result).toMatchObject({ status: 'created', published: false, slot: 'evening' })
+    expect(state.drafts).toHaveLength(1)
+    expect(state.drafts[0].status).toBe('draft')
+    expect(state.runs).toHaveLength(1)
+    expect(state.runs[0].summary).toContain('Draft')
+    expect(state.runs[0].summary).not.toContain('Published')
+  })
+
+  it('reads AGENT_AUTO_PUBLISH from env and lets the explicit publish option override it', async () => {
+    const envDisabled = makeStore()
+    const draftResult = await runDailyAgent({
+      store: envDisabled.store,
+      services: createMockServices(),
+      env: { ...ENV, AGENT_AUTO_PUBLISH: 'FALSE' },
+      now: NOW,
+    })
+    expect(draftResult).toMatchObject({ status: 'created', published: false })
+    expect(envDisabled.state.drafts[0].status).toBe('draft')
+
+    const explicitPublish = makeStore()
+    const publishedResult = await runDailyAgent({
+      store: explicitPublish.store,
+      services: createMockServices(),
+      env: { ...ENV, AGENT_AUTO_PUBLISH: 'off' },
+      now: NOW,
+      publish: true,
+    })
+    expect(publishedResult).toMatchObject({ status: 'created', published: true })
+    expect(explicitPublish.state.drafts[0].status).toBe('published')
+  })
+
+  it('skips without calling services when an AI post was already created this slot', async () => {
     const { store, state } = makeStore({
       findAiDraftSince: async () => {
         state.findSinceCalls++
@@ -157,11 +207,51 @@ describe('runDailyAgent', () => {
 
     const result = await runDailyAgent({ store, services, env: ENV, now: NOW })
 
-    expect(result).toEqual({ status: 'skipped', reason: 'already-created-today', postId: 9, title: 'Existing draft' })
+    expect(result).toEqual({
+      status: 'skipped',
+      reason: 'already-created-this-slot',
+      slot: 'evening',
+      postId: 9,
+      title: 'Existing draft',
+    })
     expect(llm).not.toHaveBeenCalled()
     expect(state.drafts).toHaveLength(0)
     expect(state.runs).toHaveLength(1)
     expect(state.runs[0]).toMatchObject({ status: 'skipped', postId: 9 })
+  })
+
+  it('uses local morning and evening slots for the dedupe window', async () => {
+    const morning = makeStore()
+    const morningResult = await runDailyAgent({
+      store: morning.store,
+      services: createMockServices(),
+      env: ENV,
+      now: new Date('2026-12-20T03:00:00.000Z'), // 08:30 IST
+    })
+    expect(morningResult).toMatchObject({ status: 'created', slot: 'morning' })
+    expect(morning.state.findSinceArguments[0].toISOString()).toBe('2026-12-19T18:30:00.000Z')
+
+    const evening = makeStore()
+    const eveningResult = await runDailyAgent({
+      store: evening.store,
+      services: createMockServices(),
+      env: ENV,
+      now: new Date('2026-12-20T06:30:00.000Z'), // 12:00 IST
+    })
+    expect(eveningResult).toMatchObject({ status: 'created', slot: 'evening' })
+    expect(evening.state.findSinceArguments[0].toISOString()).toBe('2026-12-20T06:30:00.000Z')
+
+    // Explicit slot from the scheduled workflow stays deterministic even if GitHub cron is delayed.
+    const delayed = makeStore()
+    const delayedResult = await runDailyAgent({
+      store: delayed.store,
+      services: createMockServices(),
+      env: ENV,
+      now: new Date('2026-12-20T06:30:00.000Z'), // 12:00 IST would normally be evening
+      slot: 'morning',
+    })
+    expect(delayedResult).toMatchObject({ status: 'created', slot: 'morning' })
+    expect(delayed.state.findSinceArguments[0].toISOString()).toBe('2026-12-19T18:30:00.000Z')
   })
 
   it('bypasses the daily check with force and resolves slug collisions', async () => {

@@ -185,8 +185,22 @@ export const Leads: CollectionConfig = {
         {
           type: 'row',
           fields: [
+            { name: 'utmTerm', type: 'text', admin: { width: '50%' } },
+            { name: 'utmContent', type: 'text', admin: { width: '50%' } },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
             { name: 'gclid', type: 'text', admin: { width: '50%' } },
             { name: 'fbclid', type: 'text', admin: { width: '50%' } },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            { name: 'landingPage', type: 'text', admin: { width: '50%', description: 'First page of the visitor journey.' } },
+            { name: 'visitorId', type: 'text', admin: { width: '50%', description: 'Links the lead to its anonymous Visitor Session.' } },
           ],
         },
         { name: 'consentVersion', type: 'text' },

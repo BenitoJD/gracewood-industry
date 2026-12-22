@@ -4,10 +4,12 @@ on:
   schedule:
     # 00:30 UTC = 06:00 IST, every day. GitHub cron can be delayed a few minutes.
     - cron: '30 0 * * *'
+    # 12:30 UTC = 18:00 IST, every day (second slot).
+    - cron: '30 12 * * *'
   workflow_dispatch:
     inputs:
       force:
-        description: 'Create another draft even if one was already created today'
+        description: 'Create another post even if the current slot already ran'
         required: false
         default: 'false'
 
@@ -30,9 +32,16 @@ jobs:
             exit 1
           fi
           URL="${SITE_URL%/}/api/agent/daily"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force }}" = "true" ]; then
-            URL="$URL?force=1"
+          QUERY=""
+          if [ "${{ github.event.schedule }}" = "30 0 * * *" ]; then
+            QUERY="slot=morning"
+          elif [ "${{ github.event.schedule }}" = "30 12 * * *" ]; then
+            QUERY="slot=evening"
           fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force }}" = "true" ]; then
+            if [ -n "$QUERY" ]; then QUERY="$QUERY&force=1"; else QUERY="force=1"; fi
+          fi
+          if [ -n "$QUERY" ]; then URL="$URL?$QUERY"; fi
           curl -fsS -X POST \
             -H "Authorization: Bearer $AGENT_CRON_SECRET" \
             -H "Content-Type: application/json" \

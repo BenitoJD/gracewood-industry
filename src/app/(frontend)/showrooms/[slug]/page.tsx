@@ -290,8 +290,8 @@ export default async function ShowroomPage({ params }: Props) {
         <div className="container-page">
           <div className="flex flex-col gap-4 border-t border-[#d9cdbc] pt-6 min-[992px]:flex-row min-[992px]:items-center min-[992px]:justify-between">
             <p className="max-w-4xl text-[14px] leading-[23px] text-[#4a4038] min-[992px]:text-[15px] min-[992px]:leading-[25px]">
-              Coming from outside Nagercoil? Pickup stays at Chettikulam. Delivery/Porter is arranged to Kanyakumari district,
-              Tirunelveli and Thiruvananthapuram (Kerala) at actuals. These are service areas, not branches.
+              Coming from outside Nagercoil? Pickup stays at Chettikulam. Delivery/Porter is arranged to Kanyakumari district
+              and Tirunelveli at actuals. These are service areas, not branches.
             </p>
             <Link
               href="/locations#service-areas"

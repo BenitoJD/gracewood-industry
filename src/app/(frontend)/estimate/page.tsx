@@ -95,6 +95,21 @@ export default async function EstimatePage() {
               <Link href="/faq" className="mt-4 block text-sm font-semibold text-evergreen hover:text-[#d9a441]">
                 Read all FAQs
               </Link>
+              <div className="mt-6 rounded-card border border-line bg-sand/60 p-4 text-[13px] leading-[20px] text-body">
+                <p className="font-medium text-ink">Have your cut list ready?</p>
+                <p className="mt-1">
+                  Send it on WhatsApp or call {site.phone} and we&apos;ll check the sizes, edge-band allowances and boring
+                  notes before confirming your written quote.
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-medium text-evergreen">
+                  <Link href="/contact#enquiry" className="hover:underline">
+                    Send cut list →
+                  </Link>
+                  <Link href="/offers" className="hover:underline">
+                    Full price list →
+                  </Link>
+                </div>
+              </div>
             </div>
             <Accordion items={faqList.map((f) => ({ id: String(f.id), question: f.question, answer: f.answer }))} name="estimate-faq" defaultFirst />
           </Container>

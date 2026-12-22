@@ -1,8 +1,8 @@
 # Daily Content Agent
 
-An automated editorial pipeline that researches current home-interior trends on the web, writes a human-toned blog draft, sources licensed photos, and drops an **unpublished draft** into Payload's Blog Posts for a human editor to review, edit and publish.
+An automated editorial pipeline focused on **Nagercoil / Kanyakumari district / Tirunelveli corridor** trade search intent. It researches current CNC job-work and panel-processing topics on the web, writes a human-toned blog post, sources licensed real workshop photos internet-first, and creates a Blog Post in Payload's Blog Posts.
 
-Nothing is ever auto-published. Drafts created by the agent are marked **AI generated** with a staff-only **Agent research sources** list, and every run is logged in **Content → Agent Runs**.
+By default the post is **auto-published immediately** (`AGENT_AUTO_PUBLISH=true`). Every agent post is marked **AI generated** with a staff-only **Agent research sources** list, and every run is logged in **Content → Agent Runs**. Set `AGENT_AUTO_PUBLISH=false` to save unpublished drafts for admin review instead.
 
 ---
 
@@ -12,21 +12,21 @@ Code lives in `src/agent/`:
 
 | Stage | Module | What it does |
 |---|---|---|
-| 1. Web research | `research.ts` | Queries Google News/Trends RSS (plus optional Tavily or Brave Search API if keys are configured), dedupes signals, fetches top article pages and extracts readable text (SSRF-guarded, timeouts, size limits) |
-| 2. Topic planning | `prompts.ts`, `generate.ts`, `schema.ts` | LLM picks one timely angle for Indian homeowners, avoiding existing posts; validated with Zod (2 attempts) |
-| 3. Article writing | `prompts.ts`, `generate.ts` | LLM writes a 950–1400 word, human-sounding article with SEO fields, quick answer, key takeaways and structured blocks (callout, list, quote, CTA banner). No fabricated stats/quotes; retried if schema or length fails |
-| 4. Images | `images.ts` | Picks a relevant real workshop photo from the Gracewood photo library (`public/cnc/real-photos` + `manifest.json`) with alt/caption/credit/license/source URL; falls back to Openverse (CC0 / Public Domain Mark, no API key) or skips gracefully if no image is found |
+| 1. Web research | `research.ts` | Queries Nagercoil / Kanyakumari job-work searches by default (CNC job work Nagercoil, panel cutting, edge banding/side boring, cold press lamination, modular kitchen/wardrobe job work, Kanyakumari/Tirunelveli) via Google News/Trends RSS (plus optional Tavily or Brave Search API if keys are configured), dedupes signals, fetches top article pages and extracts readable text (SSRF-guarded, timeouts, size limits) |
+| 2. Topic planning | `prompts.ts`, `generate.ts`, `schema.ts` | LLM picks one timely Nagercoil / Kanyakumari trade-partner angle targeting local search intent, avoiding existing posts; validated with Zod (2 attempts) |
+| 3. Article writing | `prompts.ts`, `generate.ts` | LLM writes a 950–1400 word, human-sounding article focused on Nagercoil/Kanyakumari search intent with SEO fields, quick answer, key takeaways and structured blocks (callout, list, quote, CTA banner). No fabricated stats/quotes; retried if schema or length fails |
+| 4. Images | `images.ts` | Internet-first and keyless: searches Openverse then Wikimedia Commons for licensed real workshop/machine/machined-panel photos; falls back to the Gracewood photo library (`public/cnc/real-photos` + `manifest.json`), storing alt/caption/credit/license/source URL, and skips gracefully if no image is found |
 | 5. Lexical content | `lexical.ts` | Converts structured blocks into Payload Lexical JSON using the shared content blocks from `src/blocks/` (Callout, Key takeaways, Image with caption, Pull quote, CTA banner) |
-| 6. Draft + audit | `store.ts`, `pipeline.ts` | Creates a **draft** Blog Post (`aiGenerated: true`, `aiSources`, hero image, inline image, category, author), logs an `agent-runs` record, and enforces one draft per day by default |
+| 6. Post + audit | `store.ts`, `pipeline.ts` | Creates a Blog Post (`aiGenerated: true`, `aiSources`, hero image, inline image, category, author), **auto-published by default** or saved as a draft when `AGENT_AUTO_PUBLISH=false`; logs an `agent-runs` record; enforces one post per time slot (06:00 / 18:00 IST) with skip reason `already-created-this-slot` |
 
 The hero image credit is displayed on the public blog post; inline image captions include the photo credit; full license/source data stays on the Media record in admin.
 
-## Admin review flow
+## Admin workflow
 
 1. **Settings → AI Agent Settings** - pick the LLM provider and paste your own API key (OpenCode Go or Command Code, plus a custom OpenAI-compatible endpoint). Saved keys are encrypted at rest; the agent reads these settings on its next run. See [Choosing an LLM provider](#choosing-an-llm-provider-in-admin).
-2. **Content → Blog Posts** - the new draft has a `Draft` status and an **AI generated** checkbox in the sidebar, plus an **Agent research sources** array (title, URL, publisher). These sources are visible/editable to admin & editor roles only and are **not exposed by the public API**.
-3. Editor verifies facts/sources, edits text, swaps images or blocks, checks SEO fields, then clicks **Publish changes** - the post goes live and revalidates through the normal hook.
-4. **Content → Agent Runs** - read-only log of each run (`success` / `failed` / `skipped`), its topic, model, linked draft, summary/warnings and error message. Useful for debugging daily failures.
+2. **Content → Blog Posts** - with auto-publish on (default) the new post is live after the run and revalidated through the normal hook; with `AGENT_AUTO_PUBLISH=false` it appears as a `Draft`. Either way it has an **AI generated** checkbox in the sidebar, plus an **Agent research sources** array (title, URL, publisher). These sources are visible/editable to admin & editor roles only and are **not exposed by the public API**.
+3. Editor reviews facts/sources, edits text, swaps images or blocks, checks SEO fields, then saves/publishes (or unpublishes to take a post offline). Drafts only go live after **Publish changes**; published posts update through the normal hook.
+4. **Content → Agent Runs** - read-only log of each run (`success` / `failed` / `skipped`), its topic, model, linked post, summary/warnings and error message. Useful for debugging failures.
 5. Drafts are hidden from anonymous reads: `BlogPosts`/`Pages` read access limits anonymous users to `_status = published`.
 
 ---
@@ -74,20 +74,23 @@ AGENT_LLM_MODEL=gpt-4o-mini
 TAVILY_API_KEY=
 BRAVE_SEARCH_API_KEY=
 
-# Images: curated Gracewood real-photo library first, Openverse fallback (both need no key; provider=none skips images)
-AGENT_IMAGE_PROVIDER=gracewood
-AGENT_IMAGE_LICENSES=cc0,pdm                       # comma-separated Openverse fallback license codes
+# Images (internet-first, free & keyless: Openverse, then Wikimedia Commons, then local library)
+AGENT_IMAGE_PROVIDER=internet
+AGENT_IMAGE_LICENSES=cc0,pdm,by,by-sa              # comma-separated free license codes
+
+# Auto-publish (default true = publish immediately; false = save drafts for admin review)
+AGENT_AUTO_PUBLISH=true
 
 # Optional overrides
-AGENT_TIMEZONE=Asia/Kolkata                        # day boundary for "one draft per day"
-AGENT_AUTHOR_SLUG=gracewood-design-team            # author record used for drafts
-AGENT_RESEARCH_QUERIES=home interior design trends India, modular kitchen design trends
+AGENT_TIMEZONE=Asia/Kolkata                        # day/slot boundary for the one-post-per-slot check
+AGENT_AUTHOR_SLUG=gracewood-design-team            # author record used for posts
+AGENT_RESEARCH_QUERIES=CNC job work Nagercoil,CNC panel cutting Nagercoil,edge banding side boring Nagercoil
 AGENT_RSS_FEEDS=https://example.com/feed.xml
 ```
 
 - **LLM:** works with OpenCode Go and Command Code presets from the admin settings, or any provider exposing an OpenAI-compatible `/chat/completions` endpoint via env/custom settings; `response_format` is retried automatically without it if a provider rejects JSON mode. For OpenRouter you can add optional `AGENT_LLM_SITE_URL` / `AGENT_LLM_APP_NAME` headers.
-- **Images & licensing:** matches draft image queries to the real CNC/workshop photo library already used on the site (`public/cnc/real-photos`, credits and licenses in `manifest.json`), then falls back to Openverse with CC0 + Public Domain Mark defaults so commercial use needs no extra licence. Credit is stored/displayed on the Media record and post; inline captions include the photo credit.
-- **Pi.dev note:** Pi (`pi.dev`) is an open-source *coding-agent harness* (CLI/SDK), not a hosted search/writing API - it still needs a model provider and web-search extension. This pipeline implements the same research → write → draft workflow directly inside the app, so it can run unattended on your VPS/cron without a terminal agent. If you specifically want Pi later, it can be run from the `tools` container or as a separate worker calling the same Payload draft API.
+- **Images & licensing:** free and keyless internet search — Openverse first (default licenses `cc0,pdm,by,by-sa`), then Wikimedia Commons, for real workshop/machine/machined-panel photos; if internet search finds nothing usable it falls back to the real CNC/workshop photo library already used on the site (`public/cnc/real-photos`, credits and licenses in `manifest.json`). Credit is stored/displayed on the Media record and post; inline captions include the photo credit.
+- **Pi.dev note:** Pi (`pi.dev`) is an open-source *coding-agent harness* (CLI/SDK), not a hosted search/writing API - it still needs a model provider and web-search extension. This pipeline implements the same research → write → publish workflow directly inside the app, so it can run unattended on your VPS/cron without a terminal agent. If you specifically want Pi later, it can be run from the `tools` container or as a separate worker calling the same Payload API.
 
 ---
 
@@ -100,13 +103,13 @@ AGENT_RSS_FEEDS=https://example.com/feed.xml
 npm run agent:daily -- --mock
 ```
 
-Creates a sample draft in Blog Posts and a mock Agent Run record. Delete it from admin when done.
+Creates a sample post and a mock Agent Run record. It auto-publishes unless `AGENT_AUTO_PUBLISH=false`; delete it from admin when done.
 
 ### Manual real run (local / VPS tools container)
 
 ```bash
-npm run agent:daily                # creates one draft for today (skips if one exists)
-npm run agent:daily -- --force     # create another draft even if one exists today
+npm run agent:daily                # creates one post for the current slot (auto-published unless AGENT_AUTO_PUBLISH=false; skips if the slot already ran)
+npm run agent:daily -- --force     # create another post even if this slot already ran
 ```
 
 On the VPS, the `tools` container has the full builder environment and env file:
@@ -129,14 +132,14 @@ curl -fsS -X POST \
 ```
 
 Responses:
-- `201` `{ status: "created", postId, title, slug, adminUrl, publicUrl, topic, sources, images }`
-- `200` `{ status: "skipped", reason: "already-created-today", postId, title }` - one draft per local day in `AGENT_TIMEZONE`
-- `201`/`200` also works with `?force=1` or body `{"force": true}`
+- `201` `{ status: "created", postId, title, slug, adminUrl, publicUrl, topic, sources, images, published, slot }` - `published` is `true` for a live post or `false` when saved as a draft (`AGENT_AUTO_PUBLISH=false`); `slot` identifies the 06:00 / 18:00 IST slot
+- `200` `{ status: "skipped", reason: "already-created-this-slot", slot, postId, title }` - one post per slot (06:00 or 18:00 IST) in `AGENT_TIMEZONE`
+- `201`/`200` also works with `?force=1` / body `{"force": true}` and optional `?slot=morning|evening` / body `{"slot": "evening"}` (the scheduled workflow sends the slot explicitly so delayed cron runs stay in the right slot)
 - `401` bad/missing secret · `409` another run is in progress · `503` missing secret or LLM key config · `500` pipeline failure (details in Agent Runs + server logs)
 
-### Daily schedule
+### Schedule (twice daily)
 
-**GitHub Actions (included):** `.github/workflows/daily-blog.yml` runs every day at **00:30 UTC (06:00 IST)** and can be triggered manually. Add repository secrets:
+**GitHub Actions (included):** `.github/workflows/daily-blog.yml` runs every day at **00:30 UTC (06:00 IST)** and **12:30 UTC (18:00 IST)**, serialized in one concurrency group, and can be triggered manually (`force` creates another post for the current slot). Add repository secrets:
 - `AGENT_CRON_SECRET` (required) - same value as in the app `.env`
 - `AGENT_SITE_URL` (optional) - defaults to `https://gracewoodindustry.in`
 
@@ -145,8 +148,8 @@ The workflow is independent of the deploy pipeline; it just calls the endpoint w
 **VPS cron alternative** (if you prefer not to use GitHub Actions):
 
 ```bash
-# Daily at 06:00 IST on the VPS
-30 0 * * * docker compose -f /opt/gracewood/docker-compose.yml --profile tools run --rm tools npm run agent:daily >> /opt/gracewood/agent.log 2>&1
+# Twice daily at 06:00 and 18:00 IST on the VPS
+30 0,12 * * * docker compose -f /opt/gracewood/docker-compose.yml --profile tools run --rm tools npm run agent:daily >> /opt/gracewood/agent.log 2>&1
 ```
 
 ---
@@ -155,17 +158,17 @@ The workflow is independent of the deploy pipeline; it just calls the endpoint w
 
 - `tests/unit/agent.test.ts` - URL safety, HTML/RSS parsing, LLM client/retries, schema validation, Lexical builder, Openverse licensing/filtering, timezones
 - `tests/unit/agent-settings.test.ts` - API key AES-256-GCM encryption/decryption, provider registry presets, admin-vs-env resolution precedence, provider session/auth headers
-- `tests/unit/agent-pipeline.test.ts` - orchestration with fake services: draft fields, blocks, image credits, skip/force/slug collisions, failure logging, mock mode
+- `tests/unit/agent-pipeline.test.ts` - orchestration with fake services: post fields, blocks, image credits, auto-publish/draft, skip/force/slug collisions, failure logging, mock mode
 - `tests/int/agent-settings.int.spec.ts` - real Payload global: key encrypted at rest, untouched save preserves blob, remove-key checkbox clears it, store resolves admin settings, anonymous access denied
-- `tests/int/agent-daily.int.spec.ts` - real Postgres/Payload: draft + media + audit log creation, draft hidden from public reads, admin publish makes it public, same-day skip before services are touched
+- `tests/int/agent-daily.int.spec.ts` - real Postgres/Payload: post + media + audit log creation, auto-publish and draft mode, same-slot skip before services are touched
 - `tests/int/agent-api.int.spec.ts` - endpoint auth: missing secret → 503, wrong secret → 401, valid secret + missing LLM key → config 503 and failed run logged
-- `tests/e2e/agent-draft.e2e.spec.ts` - editor logs in, reviews provenance in admin, publishes via UI, public blog renders article/blocks/hero credit, Agent Runs list renders
+- `tests/e2e/agent-draft.e2e.spec.ts` - editor/admin provenance in admin, public blog rendering of article/blocks/hero credit, Agent Runs list
 
 ## Changing the agent
 
 - **Blocks the agent can write:** add to `DraftBlock` in `src/agent/types.ts`, the Zod union in `src/agent/schema.ts`, the switch in `src/agent/lexical.ts`, and document it in the `blocks` JSON shape in `src/agent/prompts.ts`.
-- **Editorial tone / prompt:** `src/agent/prompts.ts` (`AGENT_SYSTEM_PROMPT`, plan + article prompts).
-- **Research sources:** `src/agent/research.ts` default queries / RSS feeds.
-- **Images:** `src/agent/images.ts` (Openverse; swap provider behind the `ImageService` interface).
+- **Editorial tone / prompt:** `src/agent/prompts.ts` (`AGENT_SYSTEM_PROMPT`, plan + article prompts) - keeps the Nagercoil / Kanyakumari trade-partner angle and local SEO intent.
+- **Research sources:** `src/agent/research.ts` Nagercoil / Kanyakumari default queries / RSS feeds.
+- **Images:** `src/agent/images.ts` (free internet-first Openverse + Wikimedia Commons, Gracewood photo library fallback; swap provider behind the `ImageService` interface).
 - **Storage fields:** `src/agent/store.ts` + `src/collections/BlogPosts.ts` / `AgentRuns.ts` / `Media.ts`.
 - **New LLM providers:** add a preset to `src/agent/providers.ts` (base URL, default model, optional session header); the admin dropdown, resolver and encrypted key settings update automatically.

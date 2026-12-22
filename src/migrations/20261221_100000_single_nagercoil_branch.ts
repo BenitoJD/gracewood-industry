@@ -43,7 +43,7 @@ export async function down({ db }: MigrateDownArgs): Promise<void> {
         WHEN 1 THEN 'Nagercoil'
         WHEN 2 THEN 'Kanyakumari'
         WHEN 3 THEN 'Tirunelveli'
-        WHEN 4 THEN 'Thiruvananthapuram'
+        WHEN 4 THEN 'Pickup or delivery at actuals'
         ELSE "city"
       END
     WHERE "_order" IN (1, 2, 3, 4);`)

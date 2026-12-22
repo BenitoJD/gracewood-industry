@@ -22,9 +22,10 @@ function secretMatches(provided: string, expected: string): boolean {
 }
 
 /**
- * Daily content agent trigger. Call from cron / GitHub Actions with:
+ * Twice-daily content agent trigger (morning and evening slots). Call from cron / GitHub Actions with:
  *   Authorization: Bearer <AGENT_CRON_SECRET>
- * Creates a single unpublished Payload draft per day (unless ?force=1) for admin review.
+ * Publishes one Nagercoil-focused post per local slot by default (set AGENT_AUTO_PUBLISH=false to
+ * save a draft instead). Pass ?force=1 to create another post even if the current slot already ran.
  */
 export async function POST(req: Request) {
   const expected = process.env.AGENT_CRON_SECRET || ''
@@ -41,16 +42,18 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'A daily agent run is already in progress.' }, { status: 409 })
   }
 
-  let body: { force?: boolean } = {}
+  let body: { force?: boolean; slot?: string } = {}
   try {
-    const parsed = (await req.json()) as { force?: boolean }
+    const parsed = (await req.json()) as { force?: boolean; slot?: string }
     if (parsed && typeof parsed === 'object') body = parsed
   } catch {
     // empty / non-JSON body is fine
   }
   const force = new URL(req.url).searchParams.get('force') === '1' || body.force === true
+  const requestedSlot = new URL(req.url).searchParams.get('slot') || body.slot
+  const slot = requestedSlot === 'morning' || requestedSlot === 'evening' ? requestedSlot : undefined
 
-  const run = runDailyAgent({ force })
+  const run = runDailyAgent({ force, slot })
   inFlight = run
   try {
     const result = await run

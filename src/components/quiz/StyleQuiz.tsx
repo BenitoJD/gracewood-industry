@@ -2,11 +2,12 @@
 
 import { ArrowLeft, ArrowUpRight, Check, MessageCircle, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { LeadForm } from '@/components/forms/LeadForm'
 import { Button } from '@/components/ui/Button'
 import { waLink } from '@/lib/format'
 import { QUIZ_QUESTIONS, STYLE_INFO, scoreQuiz, type StyleName } from '@/lib/quiz'
+import { fetchVisitorState, trackEvent } from '@/lib/track-client'
 
 type QuizProject = {
   title: string
@@ -28,8 +29,53 @@ type Props = {
 export function StyleQuiz({ projects, whatsappNumber, phone, phoneE164, slaMinutes = 5, turnstileSiteKey }: Props) {
   const [answers, setAnswers] = useState<number[]>([])
   const [showForm, setShowForm] = useState(false)
+  const [hydrated, setHydrated] = useState(false)
+  const lastSavedRef = useRef('[]')
   const current = answers.length
   const done = current >= QUIZ_QUESTIONS.length
+
+  // Restore a silently saved finish-finder draft (returning visitors continue or see their result).
+  useEffect(() => {
+    let cancelled = false
+    fetchVisitorState()
+      .then((state) => {
+        if (cancelled) return
+        const saved = state?.quizDraft?.answers
+        if (!Array.isArray(saved) || !saved.length) return
+        const valid: number[] = []
+        for (let i = 0; i < saved.length && i < QUIZ_QUESTIONS.length; i += 1) {
+          const value = saved[i]
+          if (
+            typeof value !== 'number' ||
+            !Number.isInteger(value) ||
+            value < 0 ||
+            value >= QUIZ_QUESTIONS[i].options.length
+          ) {
+            break
+          }
+          valid.push(value)
+        }
+        if (valid.length) {
+          lastSavedRef.current = JSON.stringify(valid)
+          setAnswers((prev) => (prev.length ? prev : valid))
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setHydrated(true)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Silently save every answer, back-step and restart — no prompt, no form required.
+  useEffect(() => {
+    if (!hydrated) return
+    const serialized = JSON.stringify(answers)
+    if (serialized === lastSavedRef.current) return
+    lastSavedRef.current = serialized
+    trackEvent('quiz_progress', { answers })
+  }, [answers, hydrated])
 
   const result = useMemo(() => (done ? scoreQuiz(answers) : null), [done, answers])
   const style = result ? STYLE_INFO[result.style as StyleName] : null

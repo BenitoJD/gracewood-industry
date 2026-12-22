@@ -92,7 +92,7 @@ export function createPayloadAgentStore(
           name: 'Gracewood Production Team',
           slug: authorSlug,
           role: 'CNC & Production, Gracewood Industry',
-          bio: 'Our machinists and production team share practical job-work knowledge from the CNC shop floor in Nagercoil, serving trade partners across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
+          bio: 'Our machinists and production team share practical job-work knowledge from the CNC shop floor in Nagercoil, serving trade partners across Kanyakumari district and Tirunelveli.',
         } as never,
       })
       return Number(created.id)
@@ -122,33 +122,40 @@ export function createPayloadAgentStore(
 
     async createDraft(input: AgentDraftRecord) {
       const p = await db()
-      const created = await p.create({
-        collection: 'blog-posts',
-        draft: true,
-        context: { disableRevalidate: true },
-        data: {
-          title: input.title,
-          slug: input.slug,
-          excerpt: input.excerpt,
-          quickAnswer: input.quickAnswer,
-          keyTakeaways: input.keyTakeaways,
-          author: input.authorId ?? undefined,
-          category: input.categoryId ?? undefined,
-          heroImage: input.heroImageId ?? undefined,
-          content: input.content,
-          publishedAt: input.publishedAt.toISOString(),
-          readTimeMinutes: input.readTimeMinutes,
-          isFeatured: false,
-          aiGenerated: true,
-          aiSources: input.aiSources,
-          seo: {
-            title: input.seoTitle,
-            description: input.seoDescription,
-            noIndex: false,
-          },
-          _status: 'draft',
-        } as never,
-      })
+      const publish = input.status === 'published'
+      const data = {
+        title: input.title,
+        slug: input.slug,
+        excerpt: input.excerpt,
+        quickAnswer: input.quickAnswer,
+        keyTakeaways: input.keyTakeaways,
+        author: input.authorId ?? undefined,
+        category: input.categoryId ?? undefined,
+        heroImage: input.heroImageId ?? undefined,
+        content: input.content,
+        publishedAt: input.publishedAt.toISOString(),
+        readTimeMinutes: input.readTimeMinutes,
+        isFeatured: false,
+        aiGenerated: true,
+        aiSources: input.aiSources,
+        seo: {
+          title: input.seoTitle,
+          description: input.seoDescription,
+          noIndex: false,
+        },
+        _status: publish ? 'published' : 'draft',
+      } as never
+      const created = publish
+        ? await p.create({
+            collection: 'blog-posts',
+            data,
+          })
+        : await p.create({
+            collection: 'blog-posts',
+            draft: true,
+            context: { disableRevalidate: true },
+            data,
+          })
       return { id: Number(created.id) }
     },
 

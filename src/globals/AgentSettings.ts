@@ -18,7 +18,7 @@ export const AgentSettings: GlobalConfig = {
   admin: {
     group: 'Settings',
     description:
-      'Choose the LLM provider for the daily CNC & panel job-work blog-draft agent and paste your own API key. Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. OpenCode Go keys: opencode.ai/console · Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys',
+      'Choose the LLM provider for the Nagercoil-focused twice-daily content agent and paste your own API key. Posts auto-publish by default (set AGENT_AUTO_PUBLISH=false in the environment to save drafts instead). Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. OpenCode Go keys: opencode.ai/console · Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys',
   },
   access: {
     read: isAdminOrEditor,

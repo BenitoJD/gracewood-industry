@@ -101,6 +101,7 @@ export type AgentDraftRecord = {
   seoTitle?: string
   seoDescription?: string
   aiSources: AiSource[]
+  status?: 'draft' | 'published'
 }
 
 export type AgentRunRecord = {
@@ -146,7 +147,6 @@ export type LlmRequest = {
   step: LlmStep
   system: string
   user: string
-  maxTokens?: number
   temperature?: number
 }
 
@@ -172,11 +172,14 @@ export type DailyAgentResult =
       topic: string
       sources: number
       images: number
+      published: boolean
+      slot: 'morning' | 'evening'
       runId?: number
     }
   | {
       status: 'skipped'
       reason: string
+      slot: 'morning' | 'evening'
       postId?: number
       title?: string
     }

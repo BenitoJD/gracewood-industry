@@ -53,7 +53,7 @@ const COMPANY_STEPS: CompanyStep[] = [
   },
   {
     label: 'Pickup & Delivery',
-    text: 'Collect your labelled panels from our Chettikulam factory, or we arrange delivery and Porter at actuals across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram. Rush slots are subject to the production queue.',
+    text: 'Collect your labelled panels from our Chettikulam factory, or we arrange delivery and Porter at actuals across Nagercoil, Kanyakumari district and Tirunelveli. Rush slots are subject to the production queue.',
   },
 ]
 
@@ -308,6 +308,14 @@ export default async function AboutPage() {
                     <span className="block text-[clamp(1.4rem,7.8vw,2.2rem)] uppercase leading-[0.9] text-white min-[576px]:text-[38px] min-[992px]:text-[40px] min-[1441px]:text-[42px]">Trade Only</span>
                   </div>
                   <p className="mt-1 text-[clamp(1.4rem,8vw,2.25rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[60px] min-[992px]:text-[56px] min-[1441px]:text-[60px]">Partner</p>
+                  <div className="mt-4 border-t border-[#e9e0d3] pt-3" style={{ fontFamily: 'var(--font-roboto), Roboto, sans-serif' }}>
+                    <p className="text-[10px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-[#6e665c]">
+                      Four machines, one roof
+                    </p>
+                    <p className="mt-1 text-[12px] leading-[1.45] text-[#4a4038]">
+                      Cold press lamination · CNC nesting &amp; cutting · Edge banding · Side boring
+                    </p>
+                  </div>
                   <div className="mt-auto border-t border-[#e9e0d3] pt-3" style={{ fontFamily: 'var(--font-roboto), Roboto, sans-serif' }}>
                     <p className="text-[11px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-[#1f3d30]">
                       Gracewood Industry · Nagercoil
@@ -435,8 +443,8 @@ export default async function AboutPage() {
               <p className="mb-7 text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:leading-[26px] min-[1200px]:text-base">
                 Our factory sits on Rajjakamangalam Road in Chettikulam, Nagercoil. Walk through the machines that press,
                 cut, band and bore every panel, see sample components and talk to the production team who will handle your
-                cut list. We serve trade partners across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram,
-                and you are welcome to visit any working day, Monday to Saturday, 9 AM to 7 PM.
+                cut list. We serve trade partners across Nagercoil, Kanyakumari district and Tirunelveli, and you are
+                welcome to visit any working day, Monday to Saturday, 9 AM to 7 PM.
               </p>
               <div className="flex justify-center min-[992px]:justify-start">
                 <Link href="/locations" className={cn(DL_BTN_SWEEP, 'min-[992px]:mx-0')}>

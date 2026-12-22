@@ -25,7 +25,7 @@ export const HUB_ROW1 = {
     'Itemised rates for laminate finishes, cutting, edgeband lipping, drilling, factory assembling and on-site installation, GST extra, confirmed after cut-list review.',
     'Edge banding in 0.8, 1 or 2 mm PVC tape, with banding allowances flagged before cutting.',
     'Trade-only job work: we machine your parts and never approach your client.',
-    'Pickup at Nagercoil or delivery and Porter arranged at actuals across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
+    'Pickup at Nagercoil or delivery and Porter arranged at actuals across Kanyakumari district and Tirunelveli.',
   ],
   cta: 'Send Your Cut List',
 }

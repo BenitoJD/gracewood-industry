@@ -1,3 +1,4 @@
+import { MessageCircle, Phone } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getRooms, getServices, getShowrooms, getSiteSettings } from '@/lib/data'
@@ -140,10 +141,57 @@ export async function Footer() {
                     </li>
                   </ul>
                   <p className="mt-3 text-[10px] leading-[16px] text-[#4a4038]/75 min-[768px]:text-[11px] min-[768px]:leading-[18px]">
-                    Pickup at Chettikulam or delivery/Porter at actuals across Nagercoil &amp; Kanyakumari district, Tirunelveli
-                    and Thiruvananthapuram (Kerala). These are service areas, not branches.
+                    Pickup at Chettikulam or delivery/Porter at actuals across Nagercoil &amp; Kanyakumari district and
+                    Tirunelveli. These are service areas, not branches.
                   </p>
                 </div>
+              </div>
+
+              <div className="mt-6 border-t border-[#d9cdbc] pt-5 min-[1200px]:mt-7">
+                <div className="flex flex-col gap-3 min-[576px]:flex-row min-[576px]:items-end min-[576px]:justify-between">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1f3d30]">
+                      Have a cut list ready?
+                    </p>
+                    <p className="mt-1 max-w-[360px] text-[11px] leading-[17px] text-[#4a4038] min-[768px]:text-[12px] min-[768px]:leading-[19px]">
+                      Send your cut list, DXF or sheet count with board thickness, laminate and edge-tape details for a
+                      free nesting review and written quote during business hours.
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <a
+                      href={waLink(site.whatsappNumber, site.whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-[6px] bg-[#1f3d30] px-3 text-[11px] font-medium text-white transition-colors hover:bg-[#2c5644] min-[1200px]:text-[12px]"
+                    >
+                      <MessageCircle className="size-3.5" aria-hidden="true" /> WhatsApp cut list
+                    </a>
+                    <a
+                      href={`tel:${site.phoneE164}`}
+                      className="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-[6px] border border-[#1f3d30] px-3 text-[11px] font-medium text-[#1f3d30] transition-colors hover:bg-[#1f3d30] hover:text-white min-[1200px]:text-[12px]"
+                    >
+                      <Phone className="size-3.5" aria-hidden="true" /> Call
+                    </a>
+                  </div>
+                </div>
+                <ul className="m-0 mt-3 flex list-none flex-wrap gap-1.5 p-0">
+                  {[
+                    'Cold press lamination',
+                    'CNC nesting & cutting',
+                    'Edge banding',
+                    'Side boring',
+                    'Factory assembling',
+                    'On-site installation',
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-[#d9cdbc] bg-white/55 px-2.5 py-1 text-[10px] leading-[14px] text-[#4a4038] min-[768px]:text-[11px]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </FooterAccordion>
 

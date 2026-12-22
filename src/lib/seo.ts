@@ -13,7 +13,6 @@ export const SERVICE_AREA_CITIES = [
   { '@type': 'City', name: 'Nagercoil' },
   { '@type': 'City', name: 'Kanyakumari' },
   { '@type': 'City', name: 'Tirunelveli' },
-  { '@type': 'City', name: 'Thiruvananthapuram' },
 ]
 
 export function absoluteUrl(path = '/'): string {

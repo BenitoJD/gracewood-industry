@@ -118,7 +118,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
           {
             '@type': 'CollectionPage',
             name: 'Gracewood Industry Job-Work Case Studies',
-            description: 'CNC panel job-work case studies: machined batches across Tamil Nadu and Kerala.',
+            description: 'CNC panel job-work case studies: machined batches across Kanyakumari district and Tirunelveli.',
           },
         ]}
       />
@@ -136,7 +136,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
       <section className="bg-white pt-[35px] min-[992px]:pt-[70px]">
         <Container className="mb-6 min-[992px]:mb-0">
           <h1 className="mb-[25px] text-center text-[22px] font-bold leading-[28px] text-black min-[992px]:mb-[35px] min-[992px]:text-[34px] min-[992px]:font-normal min-[992px]:leading-[38px]">
-            {projects.length} Job-Work Case Studies Across Tamil Nadu &amp; Kerala
+            {projects.length} Job-Work Case Studies Across Kanyakumari &amp; Tirunelveli
           </h1>
           <p className="mx-auto max-w-[1320px] text-justify text-[15px] leading-[22px] text-[#4a4038] min-[576px]:text-base min-[576px]:leading-[26px]">
             The case studies below show how trade partners such as kitchen studios, interior contractors and furniture

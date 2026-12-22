@@ -182,7 +182,6 @@ export default async function DesignAndBuildPage() {
               { '@type': 'City', name: 'Nagercoil' },
               { '@type': 'City', name: 'Kanyakumari' },
               { '@type': 'City', name: 'Tirunelveli' },
-              { '@type': 'City', name: 'Thiruvananthapuram' },
             ],
           },
           howToSchema({

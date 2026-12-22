@@ -33,6 +33,6 @@ export const DESIGN_STEPS: DesignStep[] = [
     label: 'Pickup at Nagercoil or delivery',
     lines: ['Pickup at Nagercoil', 'or delivery'],
     description:
-      'Collect your labelled panels from our Chettikulam factory, or we arrange delivery and Porter at actuals across Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram.',
+      'Collect your labelled panels from our Chettikulam factory, or we arrange delivery and Porter at actuals across Nagercoil, Kanyakumari district and Tirunelveli.',
   },
 ]

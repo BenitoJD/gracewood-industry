@@ -4,8 +4,8 @@ import { isAdminOrEditor } from '../access'
 /**
  * Audit log for the daily content agent (see `src/agent/`).
  * Records are written by the agent through the Local API, never from the public REST API;
- * admins/editors can read them under Content → Agent Runs to see what ran, what it drafted
- * and why a run failed. Drafts themselves live in Blog Posts with `aiGenerated = true`.
+ * admins/editors can read them under Content → Agent Runs to see what ran, what it
+ * published or saved as a draft and why a run failed. Posts live in Blog Posts with `aiGenerated = true`.
  */
 export const AgentRuns: CollectionConfig = {
   slug: 'agent-runs',
@@ -14,7 +14,8 @@ export const AgentRuns: CollectionConfig = {
     useAsTitle: 'topic',
     defaultColumns: ['status', 'topic', 'startedAt', 'finishedAt', 'post'],
     group: 'Content',
-    description: 'History of the daily CNC & panel job-work content agent. Drafts awaiting review are in Blog Posts.',
+    description:
+      'History of the twice-daily Nagercoil-focused CNC content agent. Published posts and drafts are in Blog Posts.',
   },
   access: {
     read: isAdminOrEditor,

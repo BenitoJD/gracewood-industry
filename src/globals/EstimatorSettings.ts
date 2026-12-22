@@ -42,7 +42,6 @@ export const EstimatorSettings: GlobalConfig = {
         { name: 'Nagercoil', factor: 1 },
         { name: 'Kanyakumari', factor: 1.04 },
         { name: 'Tirunelveli', factor: 1.06 },
-        { name: 'Thiruvananthapuram', factor: 1.1 },
       ],
     },
     {

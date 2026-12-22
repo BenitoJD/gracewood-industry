@@ -27,46 +27,46 @@ const optionalText = (max: number) => z.string().trim().max(max).optional()
 
 const paragraphBlockSchema = z.object({
   type: z.literal('paragraph'),
-  text: z.string().trim().min(1).max(4000),
+  text: z.string().trim().min(1).max(8000),
 })
 
 const headingBlockSchema = z.object({
   type: z.literal('heading'),
-  text: shortText(180),
+  text: shortText(240),
   level: z.union([z.literal(2), z.literal(3)]).optional().default(2),
 })
 
 const listBlockSchema = z.object({
   type: z.literal('list'),
   style: z.enum(['bullet', 'number']).optional().default('bullet'),
-  items: z.array(shortText(500)).min(2).max(12),
+  items: z.array(shortText(800)).min(2).max(16),
 })
 
 const calloutBlockSchema = z.object({
   type: z.literal('callout'),
   tone: z.enum(['note', 'tip', 'warning']).optional().default('note'),
-  heading: optionalText(180),
-  body: z.string().trim().min(1).max(3000),
+  heading: optionalText(240),
+  body: z.string().trim().min(1).max(5000),
 })
 
 const keyTakeawaysBlockSchema = z.object({
   type: z.literal('keyTakeaways'),
-  heading: optionalText(180),
-  items: z.array(shortText(400)).min(1).max(8),
+  heading: optionalText(240),
+  items: z.array(shortText(600)).min(1).max(8),
 })
 
 const quoteBlockSchema = z.object({
   type: z.literal('quote'),
-  quote: z.string().trim().min(1).max(800),
-  attribution: optionalText(140),
-  role: optionalText(140),
+  quote: z.string().trim().min(1).max(1200),
+  attribution: optionalText(180),
+  role: optionalText(180),
 })
 
 const ctaBannerBlockSchema = z.object({
   type: z.literal('ctaBanner'),
-  heading: shortText(200),
-  body: optionalText(800),
-  buttonLabel: shortText(100),
+  heading: shortText(240),
+  body: optionalText(1200),
+  buttonLabel: shortText(120),
   buttonHref: z
     .string()
     .trim()
@@ -88,28 +88,28 @@ export const draftBlockSchema = z.union([
 ])
 
 export const topicPlanSchema = z.object({
-  topic: z.string().trim().min(8).max(200),
-  angle: z.string().trim().min(5).max(400),
-  whyNow: optionalText(800).default(''),
-  keywords: z.array(shortText(100)).max(12).default([]),
-  imageQueries: z.array(shortText(140)).max(6).default([]),
-  sourceUrls: z.array(z.string().trim().max(600)).max(8).default([]),
+  topic: z.string().trim().min(8).max(320),
+  angle: z.string().trim().min(5).max(1600),
+  whyNow: optionalText(1600).default(''),
+  keywords: z.array(shortText(180)).max(15).default([]),
+  imageQueries: z.array(shortText(220)).max(8).default([]),
+  sourceUrls: z.array(z.string().trim().max(4000)).max(12).default([]),
 })
 
 export const generatedArticleSchema = z.object({
-  title: z.string().trim().min(8).max(180),
-  slug: optionalText(120),
-  excerpt: z.string().trim().min(20).max(400),
-  quickAnswer: z.string().trim().min(20).max(900),
-  keyTakeaways: z.array(shortText(300)).min(3).max(5),
-  categorySlug: optionalText(100),
-  heroImageQuery: optionalText(160),
-  inlineImageQuery: optionalText(160),
-  inlineImageCaption: optionalText(220),
-  seoTitle: optionalText(100),
-  seoDescription: optionalText(220),
-  blocks: z.array(draftBlockSchema).min(4).max(40),
-  sourceUrls: z.array(z.string().trim().max(600)).max(10).default([]),
+  title: z.string().trim().min(8).max(220),
+  slug: optionalText(160),
+  excerpt: z.string().trim().min(20).max(600),
+  quickAnswer: z.string().trim().min(20).max(1400),
+  keyTakeaways: z.array(shortText(600)).min(3).max(6),
+  categorySlug: optionalText(120),
+  heroImageQuery: optionalText(240),
+  inlineImageQuery: optionalText(240),
+  inlineImageCaption: optionalText(320),
+  seoTitle: optionalText(180),
+  seoDescription: optionalText(450),
+  blocks: z.array(draftBlockSchema).min(4).max(60),
+  sourceUrls: z.array(z.string().trim().max(4000)).max(12).default([]),
 })
 
 export function parseTopicPlan(raw: string): TopicPlan {

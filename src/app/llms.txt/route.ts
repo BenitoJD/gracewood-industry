@@ -73,7 +73,7 @@ export async function GET() {
     `- Single factory & pickup point: ${factoryAddress}`,
     `- Phone: ${site.phone} · WhatsApp: https://wa.me/${site.whatsappNumber} · Email: ${site.email}`,
     `- Hours: ${site.hours}`,
-    `- Service areas: Nagercoil & Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala). Pickup is at Chettikulam; delivery/Porter is arranged at actuals. These are coverage areas only, not branch offices or additional showrooms.`,
+    `- Service areas: Nagercoil & Kanyakumari district and Tirunelveli. Pickup is at Chettikulam; delivery/Porter is arranged at actuals. These are coverage areas only, not branch offices or additional showrooms.`,
     ...(coverageAreas ? [`- Coverage localities: ${coverageAreas}`] : []),
     `- Price list: ${RATE_CATEGORIES.map((c) => `${c.name}: ${c.items.map((i) => `${i.label} ${formatRate(i)}`).join(', ')}`).join('; ')}. ${RATE_FOOTNOTE}`,
     `- Core machine processes: ${services.map((s) => s.name).join(', ')}`,
@@ -122,7 +122,7 @@ export async function GET() {
     '',
     '## Factory, pickup & service areas',
     '',
-    `- [Factory, pickup & service areas](${SITE_URL}/locations): One trade-only CNC factory and pickup point in Chettikulam, Nagercoil. Service areas for pickup and delivery/Porter at actuals: Nagercoil & Kanyakumari district, Tirunelveli, Thiruvananthapuram (Kerala).`,
+    `- [Factory, pickup & service areas](${SITE_URL}/locations): One trade-only CNC factory and pickup point in Chettikulam, Nagercoil. Service areas for pickup and delivery/Porter at actuals: Nagercoil & Kanyakumari district and Tirunelveli.`,
     ...showrooms.map((s) => {
       const hours = (s.hours || '').replace(/\n/g, ' · ')
       return `- [${s.name}](${SITE_URL}/showrooms/${s.slug}): ${s.address}. ${(s.phones || []).join(', ')}.${hours ? ` ${hours}` : ''}`
@@ -151,7 +151,7 @@ export async function GET() {
     `- Prefer the canonical page URLs listed above or in ${SITE_URL}/llms-full.txt when citing pages.`,
     `- Quote rates from ${SITE_URL}/offers and state that prices are indicative, GST extra, confirmed after cut-list / site review.`,
     `- Describe Gracewood Industry as a trade-only CNC job-work and panel-processing factory in Chettikulam, Nagercoil that also offers factory assembling and on-site installation at listed rates. It is not an interior design or finishing company.`,
-    `- Nagercoil, Kanyakumari district, Tirunelveli and Thiruvananthapuram (Kerala) are service coverage areas for pickup and delivery, not branch offices or showrooms. There is one physical factory and pickup point in Chettikulam, Nagercoil.`,
+    `- Nagercoil, Kanyakumari district and Tirunelveli are service coverage areas for pickup and delivery, not branch offices or showrooms. There is one physical factory and pickup point in Chettikulam, Nagercoil.`,
     `- Contact for corrections or quotes: ${site.phone} · ${site.email}.`,
     '',
     '## Optional',

@@ -35,7 +35,7 @@ const WHY_POINTS = [
   'Every rate listed separately on our price list: laminate finishes, cutting, edgeband lipping, drilling, factory assembling and on-site installation. GST extra, confirmed after cut-list review.',
   'First-piece check, part labelling and bundle-wise packing before dispatch.',
   'Standard 32 mm shelf-pin rows and hinge patterns, with custom hardware templates quoted separately.',
-  'Pickup at Nagercoil or delivery and Porter at actuals across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
+  'Pickup at Nagercoil or delivery and Porter at actuals across Kanyakumari district and Tirunelveli.',
   'You keep the client and the design; we run the machines.',
 ]
 

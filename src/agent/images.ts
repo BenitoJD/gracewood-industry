@@ -4,9 +4,12 @@ import path from 'node:path'
 import { isSafeHttpUrl } from './research'
 import type { AgentEnv, ImageService, SourcedImage } from './types'
 
+type OpenverseTag = { name?: string | null } | string
+
 type OpenverseResult = {
   id?: string
   title?: string
+  description?: string | null
   url?: string
   foreign_landing_url?: string
   creator?: string | null
@@ -17,11 +20,31 @@ type OpenverseResult = {
   filetype?: string
   width?: number
   height?: number
+  tags?: OpenverseTag[] | null
+  category?: string | null
 }
 
 type OpenverseResponse = { results?: OpenverseResult[] }
 
+type WikimediaPage = {
+  title?: string
+  imageinfo?: {
+    url?: string
+    thumburl?: string
+    descriptionurl?: string
+    mime?: string
+    width?: number
+    height?: number
+    extmetadata?: Record<string, { value?: string }>
+  }[]
+}
+
+type WikimediaResponse = {
+  query?: { pages?: Record<string, WikimediaPage> }
+}
+
 const USER_AGENT = 'GracewoodContentAgent/1.0 (+https://gracewoodindustry.in)'
+const DEFAULT_IMAGE_LICENSES = 'cc0,pdm,by,by-sa'
 const ACCEPTED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
 const EXTENSIONS: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -37,10 +60,12 @@ const LIBRARY_MIME: Record<string, string> = {
 const DEFAULT_LIBRARY_DIR = ['public', 'cnc', 'real-photos']
 
 function licenseLabel(license: string | undefined, version: string | undefined): string {
-  const code = (license || '').toLowerCase()
+  const code = (license || '').trim().toLowerCase()
   const ver = (version || '').trim()
   if (code === 'cc0') return `CC0${ver ? ` ${ver}` : ''}`
   if (code === 'pdm') return 'Public Domain Mark'
+  if (code === 'by') return `BY${ver ? ` ${ver}` : ''}`
+  if (code === 'by-sa') return `BY-SA${ver ? ` ${ver}` : ''}`
   if (!code) return 'Unknown license'
   return `${code.toUpperCase()}${ver ? ` ${ver}` : ''}`
 }
@@ -152,13 +177,108 @@ const STOPWORDS = new Set([
 const MACHINE_QUERY_HINTS = ['cnc', 'machine', 'nesting', 'cutting', 'boring', 'drilling', 'banding', 'factory', 'workshop', 'plywood', 'panel', 'laminate', 'production', 'console']
 const INTERIOR_SUBJECT_WORDS = ['kitchen with', 'bedroom', 'bathroom', 'walk-in wardrobe', 'lobby', 'living room', 'tv unit', 'study desk', 'vanity', 'dining']
 
+function singularize(word: string): string {
+  return word.length > 3 && word.endsWith('s') ? word.slice(0, -1) : word
+}
+
 function tokenize(value: string): string[] {
   return value
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .split(' ')
-    .map((word) => (word.length > 3 && word.endsWith('s') ? word.slice(0, -1) : word))
+    .map(singularize)
     .filter((word) => word.length > 2 && !STOPWORDS.has(word))
+}
+
+/**
+ * Filler/location/brand words that hurt internet image search. Cleaned queries
+ * keep the visual subject (e.g. "cnc nesting machine cutting plywood") and drop
+ * local SEO terms such as "Nagercoil", "Kanyakumari", "Kerala" or "Gracewood".
+ */
+const QUERY_NOISE_WORDS = new Set([
+  'nagercoil', 'kanyakumari', 'tirunelveli', 'chettikulam', 'kerala', 'tamil', 'nadu', 'tamilnadu',
+  'india', 'indian', 'coimbatore', 'chennai', 'madurai', 'trivandrum', 'thiruvananthapuram',
+  'bangalore', 'bengaluru', 'mumbai', 'delhi', 'gracewood', 'gracewoodindustry',
+  'realistic', 'photorealistic', 'photo', 'photograph', 'photography', 'image', 'picture', 'pictures',
+  'closeup', 'close', 'up', 'shot', 'view', 'stock', 'royalty', 'free', 'editorial',
+  'high', 'quality', 'resolution', 'hd', '4k', 'cinematic', 'professional', 'stunning', 'beautiful',
+  'detailed', 'detail', 'macro', 'angle', 'perspective',
+])
+
+function queryTerms(value: string): string[] {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(singularize)
+    .filter((word) => word.length > 1 && !STOPWORDS.has(word) && !QUERY_NOISE_WORDS.has(word))
+}
+
+function buildOpenverseQueryVariants(query: string): string[] {
+  const original = query.replace(/\s+/g, ' ').trim()
+  const cleaned = queryTerms(original).join(' ').trim()
+  const variants: string[] = []
+  if (cleaned) variants.push(cleaned)
+  if (original && !variants.some((variant) => variant.toLowerCase() === original.toLowerCase())) {
+    variants.push(original)
+  }
+  return variants
+}
+
+function openverseResultText(result: OpenverseResult): string {
+  const tags = Array.isArray(result.tags)
+    ? result.tags
+        .map((tag) => (typeof tag === 'string' ? tag : tag?.name || ''))
+        .filter(Boolean)
+        .join(' ')
+    : ''
+  return [result.title, result.description, tags, result.category].filter(Boolean).join(' ')
+}
+
+function openverseRelevance(result: OpenverseResult, terms: Set<string>): number {
+  if (!terms.size) return 0
+  const resultTerms = new Set(queryTerms(openverseResultText(result)))
+  let overlap = 0
+  for (const term of terms) if (resultTerms.has(term)) overlap += 1
+  return overlap
+}
+
+function openversePreference(result: OpenverseResult): number {
+  const width = Number(result.width || 0)
+  const height = Number(result.height || 0)
+  let score = 0
+  if (width >= 700) score += 2
+  if (width > 0 && height > 0 && width > height) score += width / height >= 1.2 ? 2 : 1
+  return score
+}
+
+async function downloadValidatedImage(
+  url: string,
+  fetchImpl: typeof fetch,
+  maxBytes: number,
+  excluded: Set<string>,
+): Promise<{ buffer: Buffer; contentType: string } | null> {
+  try {
+    if (!isSafeHttpUrl(url) || excluded.has(url)) return null
+    const imgRes = await fetchImpl(url, {
+      headers: { 'user-agent': USER_AGENT, accept: 'image/*' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(20_000),
+    })
+    if (!imgRes.ok) return null
+    const finalUrl = imgRes.url || url
+    if (!isSafeHttpUrl(finalUrl) || excluded.has(finalUrl)) return null
+    const contentType = (imgRes.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()
+    if (!ACCEPTED_MIME_TYPES.has(contentType)) return null
+    const declaredSize = Number(imgRes.headers.get('content-length') || 0)
+    if (declaredSize > maxBytes) return null
+    const buffer = Buffer.from(await imgRes.arrayBuffer())
+    if (buffer.length < 1000 || buffer.length > maxBytes) return null
+    return { buffer, contentType }
+  } catch {
+    return null
+  }
 }
 
 function queryConcepts(words: string[], raw: string): Set<string> {
@@ -317,57 +437,80 @@ export function createLibraryImageService(
 }
 
 /* ------------------------------------------------------------------ */
-/* Openverse fallback (https://api.openverse.org, no API key needed)   */
+/* Openverse (https://api.openverse.org, free / no API key needed)     */
 /* ------------------------------------------------------------------ */
 
 function createOpenverseImageService(env: AgentEnv, deps: { fetch?: typeof fetch }): ImageService {
   const fetchImpl = deps.fetch ?? fetch
   const apiUrl = env.AGENT_IMAGE_API_URL || 'https://api.openverse.org/v1/images/'
-  const licenses = (env.AGENT_IMAGE_LICENSES || 'cc0,pdm')
+  const configuredLicenses = (env.AGENT_IMAGE_LICENSES || DEFAULT_IMAGE_LICENSES)
     .split(',')
     .map((value) => value.trim().toLowerCase())
     .filter(Boolean)
+  const licenses = configuredLicenses.length ? configuredLicenses : DEFAULT_IMAGE_LICENSES.split(',')
   const maxBytes = Number(env.AGENT_IMAGE_MAX_BYTES || 8_000_000) || 8_000_000
 
   return {
     async findImage({ query, alt, caption, excludeUrls = [] }): Promise<SourcedImage | null> {
-      try {
-        const params = new URLSearchParams({
-          q: query,
-          page_size: '12',
-          license: licenses.join(','),
-          aspect_ratio: 'wide',
-          mature: 'false',
-        })
-        const res = await fetchImpl(`${apiUrl}?${params.toString()}`, {
-          headers: { accept: 'application/json', 'user-agent': USER_AGENT },
-          signal: AbortSignal.timeout(15_000),
-        })
-        if (!res.ok) return null
-        const json = (await res.json()) as OpenverseResponse
-        const excluded = new Set(excludeUrls)
+      const variants = buildOpenverseQueryVariants(query)
+      const terms = new Set(queryTerms(query))
+      const excluded = new Set(excludeUrls)
+      const attemptedDownloads = new Set<string>()
 
-        for (const result of json.results ?? []) {
-          const licenseCode = (result.license || '').toLowerCase()
-          if (!result.url || !licenses.includes(licenseCode)) continue
-          if (!isSafeHttpUrl(result.url)) continue
-          if (excluded.has(result.url) || (result.foreign_landing_url && excluded.has(result.foreign_landing_url))) continue
-          if (result.width && result.width < 700) continue
-          if (result.filetype && !['jpg', 'jpeg', 'png', 'webp'].includes(result.filetype.toLowerCase())) continue
-
-          const imgRes = await fetchImpl(result.url, {
-            headers: { 'user-agent': USER_AGENT, accept: 'image/*' },
-            redirect: 'follow',
-            signal: AbortSignal.timeout(20_000),
+      for (const variant of variants) {
+        let results: OpenverseResult[] = []
+        try {
+          const params = new URLSearchParams({
+            q: variant,
+            page_size: '20',
+            license: licenses.join(','),
+            aspect_ratio: 'wide',
+            mature: 'false',
           })
-          if (!imgRes.ok) continue
-          if (!isSafeHttpUrl(imgRes.url || result.url)) continue
-          const contentType = (imgRes.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()
-          if (!ACCEPTED_MIME_TYPES.has(contentType)) continue
-          const declaredSize = Number(imgRes.headers.get('content-length') || 0)
-          if (declaredSize > maxBytes) continue
-          const buffer = Buffer.from(await imgRes.arrayBuffer())
-          if (buffer.length < 1000 || buffer.length > maxBytes) continue
+          const res = await fetchImpl(`${apiUrl}?${params.toString()}`, {
+            headers: { accept: 'application/json', 'user-agent': USER_AGENT },
+            signal: AbortSignal.timeout(15_000),
+          })
+          if (!res.ok) continue
+          const json = (await res.json()) as OpenverseResponse
+          results = json.results ?? []
+        } catch {
+          continue
+        }
+
+        const ranked = results
+          .filter((result) => {
+            const licenseCode = (result.license || '').trim().toLowerCase()
+            if (!result.url || !licenses.includes(licenseCode)) return false
+            if (!isSafeHttpUrl(result.url)) return false
+            if (excluded.has(result.url) || (result.foreign_landing_url && excluded.has(result.foreign_landing_url))) {
+              return false
+            }
+            if (result.filetype && !['jpg', 'jpeg', 'png', 'webp'].includes(result.filetype.toLowerCase())) {
+              return false
+            }
+            return true
+          })
+          .map((result) => ({
+            result,
+            relevance: openverseRelevance(result, terms),
+            preference: openversePreference(result),
+          }))
+          .filter((item) => terms.size === 0 || item.relevance > 0)
+          .sort((a, b) => {
+            if (b.relevance !== a.relevance) return b.relevance - a.relevance
+            if (b.preference !== a.preference) return b.preference - a.preference
+            const areaA = Number(a.result.width || 0) * Number(a.result.height || 0)
+            const areaB = Number(b.result.width || 0) * Number(b.result.height || 0)
+            return areaB - areaA
+          })
+
+        for (const { result } of ranked) {
+          if (!result.url || attemptedDownloads.has(result.url)) continue
+          attemptedDownloads.add(result.url)
+
+          const downloaded = await downloadValidatedImage(result.url, fetchImpl, maxBytes, excluded)
+          if (!downloaded) continue
 
           const creator = (result.creator || '').trim()
           const via = (result.provider || result.source || 'Openverse').trim()
@@ -375,9 +518,9 @@ function createOpenverseImageService(env: AgentEnv, deps: { fetch?: typeof fetch
           const sourceUrl = result.foreign_landing_url || result.url
 
           return {
-            buffer,
-            filename: filenameFor(query, contentType),
-            mimeType: contentType,
+            buffer: downloaded.buffer,
+            filename: filenameFor(query, downloaded.contentType),
+            mimeType: downloaded.contentType,
             alt,
             caption,
             credit,
@@ -385,18 +528,165 @@ function createOpenverseImageService(env: AgentEnv, deps: { fetch?: typeof fetch
             license: licenseLabel(result.license, result.license_version),
           }
         }
-        return null
-      } catch {
-        return null
       }
+      return null
+    },
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Wikimedia Commons (https://commons.wikimedia.org, free / no key)    */
+/* ------------------------------------------------------------------ */
+
+function stripMetaHtml(value: string | undefined): string {
+  return (value || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function wikimediaLicense(meta: Record<string, { value?: string }>): string | null {
+  const short = stripMetaHtml(meta.LicenseShortName?.value)
+  const usage = stripMetaHtml(meta.UsageTerms?.value)
+  const label = short || usage
+  if (!label) return null
+  const lower = label.toLowerCase()
+  if (/(^|\W)(nc|nd)(\W|$)/i.test(lower) || lower.includes('noncommercial') || lower.includes('no derivatives')) {
+    return null
+  }
+  if (
+    lower.includes('cc0') ||
+    lower.includes('cc by') ||
+    lower.includes('public domain') ||
+    lower.startsWith('pd') ||
+    lower.includes('no restrictions') ||
+    lower.includes('copyrighted free use')
+  ) {
+    return label
+  }
+  return null
+}
+
+function createWikimediaImageService(env: AgentEnv, deps: { fetch?: typeof fetch }): ImageService {
+  const fetchImpl = deps.fetch ?? fetch
+  const apiUrl = env.AGENT_WIKIMEDIA_API_URL || 'https://commons.wikimedia.org/w/api.php'
+  const maxBytes = Number(env.AGENT_IMAGE_MAX_BYTES || 8_000_000) || 8_000_000
+
+  return {
+    async findImage({ query, alt, caption, excludeUrls = [] }): Promise<SourcedImage | null> {
+      const variants = buildOpenverseQueryVariants(query)
+      const terms = new Set(queryTerms(query))
+      const excluded = new Set(excludeUrls)
+      const attempted = new Set<string>()
+
+      for (const variant of variants) {
+        let pages: WikimediaPage[] = []
+        try {
+          const params = new URLSearchParams({
+            action: 'query',
+            generator: 'search',
+            gsrsearch: `filetype:bitmap ${variant}`,
+            gsrnamespace: '6',
+            gsrlimit: '16',
+            prop: 'imageinfo',
+            iiprop: 'url|extmetadata|size|mime',
+            iiurlwidth: '1600',
+            format: 'json',
+            origin: '*',
+          })
+          const res = await fetchImpl(`${apiUrl}?${params.toString()}`, {
+            headers: { accept: 'application/json', 'user-agent': USER_AGENT },
+            signal: AbortSignal.timeout(15_000),
+          })
+          if (!res.ok) continue
+          const json = (await res.json()) as WikimediaResponse
+          pages = Object.values(json.query?.pages || {})
+        } catch {
+          continue
+        }
+
+        const ranked = pages
+          .map((page) => {
+            const info = page.imageinfo?.[0]
+            if (!page.title || !info) return null
+            const mime = (info.mime || '').toLowerCase()
+            if (!ACCEPTED_MIME_TYPES.has(mime)) return null
+            const license = wikimediaLicense(info.extmetadata || {})
+            if (!license) return null
+            const description = stripMetaHtml(
+              info.extmetadata?.ImageDescription?.value || info.extmetadata?.ObjectName?.value,
+            )
+            const searchable = `${page.title} ${description}`
+            const resultTerms = new Set(queryTerms(searchable))
+            let relevance = 0
+            for (const term of terms) if (resultTerms.has(term)) relevance += 1
+            if (terms.size > 0 && relevance === 0) return null
+            return {
+              page,
+              info,
+              description,
+              license,
+              relevance,
+              preference: openversePreference({
+                width: Number(info.width || 0),
+                height: Number(info.height || 0),
+              }),
+            }
+          })
+          .filter((item): item is NonNullable<typeof item> => Boolean(item))
+          .sort((a, b) => {
+            if (b.relevance !== a.relevance) return b.relevance - a.relevance
+            if (b.preference !== a.preference) return b.preference - a.preference
+            return Number(b.info.width || 0) * Number(b.info.height || 0) - Number(a.info.width || 0) * Number(a.info.height || 0)
+          })
+
+        for (const candidate of ranked) {
+          const { page, info, license } = candidate
+          const sourceUrl =
+            info.descriptionurl ||
+            `https://commons.wikimedia.org/wiki/${encodeURIComponent((page.title || 'File').replace(/ /g, '_'))}`
+          if (excluded.has(sourceUrl)) continue
+          const urls = [info.thumburl, info.url].filter(
+            (value): value is string => typeof value === 'string' && value.length > 0 && isSafeHttpUrl(value),
+          )
+          let downloaded: { buffer: Buffer; contentType: string } | null = null
+          for (const candidateUrl of urls) {
+            if (attempted.has(candidateUrl) || excluded.has(candidateUrl)) continue
+            attempted.add(candidateUrl)
+            downloaded = await downloadValidatedImage(candidateUrl, fetchImpl, maxBytes, new Set([...excluded, sourceUrl]))
+            if (downloaded) break
+          }
+          if (!downloaded) continue
+          const meta = info.extmetadata || {}
+          const artist = stripMetaHtml(meta.Artist?.value || meta.Credit?.value)
+          const credit = artist ? `${artist.slice(0, 80)} / Wikimedia Commons` : 'Wikimedia Commons'
+          return {
+            buffer: downloaded.buffer,
+            filename: filenameFor(query, downloaded.contentType),
+            mimeType: downloaded.contentType,
+            alt,
+            caption,
+            credit,
+            sourceUrl,
+            license,
+          }
+        }
+      }
+      return null
     },
   }
 }
 
 /**
- * Image service factory.
- * - `AGENT_IMAGE_PROVIDER=gracewood` (default): Gracewood photo library first, then Openverse fallback.
- * - `openverse`: Openverse only (legacy behaviour).
+ * Image service factory. All internet sources are free and keyless.
+ * - `internet` / `web` (default): Openverse, then Wikimedia Commons, then Gracewood photo library fallback.
+ * - `gracewood`: Gracewood photo library first, then Openverse / Wikimedia fallback.
+ * - `openverse`: Openverse only.
+ * - `wikimedia` / `commons`: Wikimedia Commons only.
  * - `local` / `library`: Gracewood library only.
  * - `none` / `off` / `false`: no images.
  */
@@ -404,17 +694,36 @@ export function createImageService(
   env: AgentEnv = process.env,
   deps: { fetch?: typeof fetch; rootDir?: string } = {},
 ): ImageService {
-  const provider = (env.AGENT_IMAGE_PROVIDER || 'gracewood').toLowerCase()
+  const provider = (env.AGENT_IMAGE_PROVIDER || 'internet').trim().toLowerCase()
   if (provider === 'none' || provider === 'off' || provider === 'false') return createNoopImageService()
-  if (provider === 'openverse') return createOpenverseImageService(env, deps)
+
+  const openverse = createOpenverseImageService(env, deps)
+  if (provider === 'openverse') return openverse
+  const wikimedia = createWikimediaImageService(env, deps)
+  if (provider === 'wikimedia' || provider === 'commons') return wikimedia
+
   const library = createLibraryImageService(env, deps)
   if (provider === 'local' || provider === 'library' || provider === 'gracewood-only') return library
-  const openverse = createOpenverseImageService(env, deps)
+
+  if (provider === 'gracewood') {
+    return {
+      async findImage(input) {
+        const local = await library.findImage(input)
+        if (local) return local
+        const openverseImage = await openverse.findImage(input)
+        if (openverseImage) return openverseImage
+        return wikimedia.findImage(input)
+      },
+    }
+  }
+
   return {
     async findImage(input) {
-      const local = await library.findImage(input)
-      if (local) return local
-      return openverse.findImage(input)
+      const internetImage = await openverse.findImage(input)
+      if (internetImage) return internetImage
+      const commonsImage = await wikimedia.findImage(input)
+      if (commonsImage) return commonsImage
+      return library.findImage(input)
     },
   }
 }

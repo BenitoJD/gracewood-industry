@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: 'Factory, Pickup & Service Areas',
     description:
-      'One trade-only CNC factory and pickup point in Chettikulam, Nagercoil. Collect machined panels here, or arrange delivery/Porter at actuals across Kanyakumari, Tirunelveli and Thiruvananthapuram.',
+      'One trade-only CNC factory and pickup point in Chettikulam, Nagercoil. Collect machined panels here, or arrange delivery/Porter at actuals across Kanyakumari district and Tirunelveli.',
     path: '/locations',
     image: showroom?.coverImage,
   })
@@ -76,9 +76,9 @@ export default async function LocationsPage() {
                 labelled panels when the batch is packed.
               </p>
               <p>
-                Pickup is at Chettikulam, Nagercoil. We serve trade partners across Nagercoil, Kanyakumari district,
-                Tirunelveli and Thiruvananthapuram (Kerala). These are service areas for pickup and delivery/Porter at
-                actuals, not branch offices. Every batch is machined by our own team under this one roof.
+                Pickup is at Chettikulam, Nagercoil. We serve trade partners across Nagercoil, Kanyakumari district and
+                Tirunelveli. These are service areas for pickup and delivery/Porter at actuals, not branch offices. Every
+                batch is machined by our own team under this one roof.
               </p>
             </div>
           </div>

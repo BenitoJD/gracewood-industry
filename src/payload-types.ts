@@ -86,6 +86,8 @@ export interface Config {
     showrooms: Showroom;
     leads: Lead;
     'lead-activities': LeadActivity;
+    'visitor-sessions': VisitorSession;
+    'tracking-events': TrackingEvent;
     jobs: Job;
     applications: Application;
     'private-files': PrivateFile;
@@ -117,6 +119,8 @@ export interface Config {
     showrooms: ShowroomsSelect<false> | ShowroomsSelect<true>;
     leads: LeadsSelect<false> | LeadsSelect<true>;
     'lead-activities': LeadActivitiesSelect<false> | LeadActivitiesSelect<true>;
+    'visitor-sessions': VisitorSessionsSelect<false> | VisitorSessionsSelect<true>;
+    'tracking-events': TrackingEventsSelect<false> | TrackingEventsSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
     applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
     'private-files': PrivateFilesSelect<false> | PrivateFilesSelect<true>;
@@ -311,7 +315,7 @@ export interface Media {
   };
 }
 /**
- * CNC job-work guides, rates notes and shop-floor explainers. Posts are drafted automatically until published.
+ * CNC job-work guides, rates notes and shop-floor explainers. Generated and auto-published by the daily content agent by default; set AGENT_AUTO_PUBLISH=false to save drafts instead.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "blog-posts".
@@ -368,11 +372,11 @@ export interface BlogPost {
   relatedPosts?: (number | BlogPost)[] | null;
   isFeatured?: boolean | null;
   /**
-   * Created by the daily content agent. Review and edit before publishing.
+   * Created by the daily content agent. Auto-published by default with this AI-generated flag and the research sources kept; edit or unpublish in admin as needed.
    */
   aiGenerated?: boolean | null;
   /**
-   * Sources the daily content agent used for this draft. Verify claims before publishing.
+   * Sources the daily content agent used for this post. Verify claims when editing.
    */
   aiSources?:
     | {
@@ -457,7 +461,7 @@ export interface BlogCategory {
   createdAt: string;
 }
 /**
- * History of the daily CNC & panel job-work content agent. Drafts awaiting review are in Blog Posts.
+ * History of the twice-daily Nagercoil-focused CNC content agent. Published posts and drafts are in Blog Posts.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "agent-runs".
@@ -1296,8 +1300,18 @@ export interface Lead {
     utmSource?: string | null;
     utmMedium?: string | null;
     utmCampaign?: string | null;
+    utmTerm?: string | null;
+    utmContent?: string | null;
     gclid?: string | null;
     fbclid?: string | null;
+    /**
+     * First page of the visitor journey.
+     */
+    landingPage?: string | null;
+    /**
+     * Links the lead to its anonymous Visitor Session.
+     */
+    visitorId?: string | null;
     consentVersion?: string | null;
     consentAt?: string | null;
     ipHash?: string | null;
@@ -1355,6 +1369,134 @@ export interface LeadActivity {
    */
   completedAt?: string | null;
   createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Anonymous visitor journeys captured automatically (admin-only). Shows pages viewed, approximate city, first-touch source, click telemetry and silently saved price-calculator / finish-finder drafts.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visitor-sessions".
+ */
+export interface VisitorSession {
+  id: number;
+  /**
+   * Random first-party browser ID from the gw_vid cookie (not a person).
+   */
+  visitorId: string;
+  /**
+   * Hot = started a calculator/finder draft or viewed 3+ pages; warm = 2 pages; lead = submitted a form.
+   */
+  engagement?: ('cold' | 'warm' | 'hot' | 'lead') | null;
+  /**
+   * Set automatically when this visitor submits an enquiry.
+   */
+  lead?: (number | null) | Lead;
+  firstSeenAt: string;
+  lastSeenAt: string;
+  pageViewCount?: number | null;
+  eventCount?: number | null;
+  /**
+   * First page path of the first visit.
+   */
+  landingPage?: string | null;
+  lastPage?: string | null;
+  /**
+   * External referrer on the first visit, if any.
+   */
+  referrer?: string | null;
+  /**
+   * Approximate, from CDN geo headers when present.
+   */
+  city?: string | null;
+  region?: string | null;
+  country?: string | null;
+  device?: ('desktop' | 'mobile' | 'tablet' | 'other') | null;
+  browser?: string | null;
+  os?: string | null;
+  language?: string | null;
+  timezone?: string | null;
+  screen?: string | null;
+  /**
+   * Salted SHA-256 prefix — raw IP is never stored.
+   */
+  ipHash?: string | null;
+  userAgent?: string | null;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+  utmTerm?: string | null;
+  utmContent?: string | null;
+  gclid?: string | null;
+  fbclid?: string | null;
+  /**
+   * Silently saved price-calculator draft — latest quantities and total.
+   */
+  estimateSummary?: string | null;
+  /**
+   * Full saved price-calculator state (restored automatically on return).
+   */
+  estimateDraft?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  estimateUpdatedAt?: string | null;
+  /**
+   * Silently saved finish-finder progress or result.
+   */
+  quizSummary?: string | null;
+  /**
+   * Full saved finish-finder state (answers and style result).
+   */
+  quizDraft?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  quizUpdatedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Raw first-party event stream (page views, scroll depth, WhatsApp/call/email clicks, calculator and finish-finder progress). Admin-only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-events".
+ */
+export interface TrackingEvent {
+  id: number;
+  visitorId: string;
+  type:
+    | 'page_view'
+    | 'scroll_depth'
+    | 'page_leave'
+    | 'whatsapp_click'
+    | 'call_click'
+    | 'email_click'
+    | 'cta_click'
+    | 'estimate_progress'
+    | 'quiz_progress'
+    | 'other';
+  path?: string | null;
+  title?: string | null;
+  meta?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1591,6 +1733,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'lead-activities';
         value: number | LeadActivity;
+      } | null)
+    | ({
+        relationTo: 'visitor-sessions';
+        value: number | VisitorSession;
+      } | null)
+    | ({
+        relationTo: 'tracking-events';
+        value: number | TrackingEvent;
       } | null)
     | ({
         relationTo: 'jobs';
@@ -2237,8 +2387,12 @@ export interface LeadsSelect<T extends boolean = true> {
         utmSource?: T;
         utmMedium?: T;
         utmCampaign?: T;
+        utmTerm?: T;
+        utmContent?: T;
         gclid?: T;
         fbclid?: T;
+        landingPage?: T;
+        visitorId?: T;
         consentVersion?: T;
         consentAt?: T;
         ipHash?: T;
@@ -2258,6 +2412,61 @@ export interface LeadActivitiesSelect<T extends boolean = true> {
   dueAt?: T;
   completedAt?: T;
   createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visitor-sessions_select".
+ */
+export interface VisitorSessionsSelect<T extends boolean = true> {
+  visitorId?: T;
+  engagement?: T;
+  lead?: T;
+  firstSeenAt?: T;
+  lastSeenAt?: T;
+  pageViewCount?: T;
+  eventCount?: T;
+  landingPage?: T;
+  lastPage?: T;
+  referrer?: T;
+  city?: T;
+  region?: T;
+  country?: T;
+  device?: T;
+  browser?: T;
+  os?: T;
+  language?: T;
+  timezone?: T;
+  screen?: T;
+  ipHash?: T;
+  userAgent?: T;
+  utmSource?: T;
+  utmMedium?: T;
+  utmCampaign?: T;
+  utmTerm?: T;
+  utmContent?: T;
+  gclid?: T;
+  fbclid?: T;
+  estimateSummary?: T;
+  estimateDraft?: T;
+  estimateUpdatedAt?: T;
+  quizSummary?: T;
+  quizDraft?: T;
+  quizUpdatedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tracking-events_select".
+ */
+export interface TrackingEventsSelect<T extends boolean = true> {
+  visitorId?: T;
+  type?: T;
+  path?: T;
+  title?: T;
+  meta?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2725,7 +2934,7 @@ export interface EstimatorSetting {
   createdAt?: string | null;
 }
 /**
- * Choose the LLM provider for the daily CNC & panel job-work blog-draft agent and paste your own API key. Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. OpenCode Go keys: opencode.ai/console · Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys
+ * Choose the LLM provider for the Nagercoil-focused twice-daily content agent and paste your own API key. Posts auto-publish by default (set AGENT_AUTO_PUBLISH=false in the environment to save drafts instead). Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. OpenCode Go keys: opencode.ai/console · Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "agent-settings".

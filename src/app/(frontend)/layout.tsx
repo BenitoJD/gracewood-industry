@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Plus_Jakarta_Sans } from 'next/font/google'
 import React from 'react'
+import { VisitorTracker } from '@/components/analytics/VisitorTracker'
 import { FixedRail } from '@/components/layout/FixedRail'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           phoneE164={site.phoneE164}
         />
         <Analytics site={site} />
+        <VisitorTracker />
       </body>
     </html>
   )
