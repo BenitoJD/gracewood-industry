@@ -2,6 +2,7 @@ import crypto from 'crypto'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { NextResponse, type NextRequest } from 'next/server'
 import { CMS_CACHE_TAG } from '@/lib/cache'
+import { purgeHtmlCache } from '@/lib/revalidate'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -30,5 +31,6 @@ export async function POST(req: NextRequest) {
   }
   revalidateTag(CMS_CACHE_TAG, { expire: 0 })
   revalidatePath('/', 'layout')
+  await purgeHtmlCache()
   return NextResponse.json({ ok: true, revalidated: true })
 }

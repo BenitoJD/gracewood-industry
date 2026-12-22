@@ -2,6 +2,15 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterChangeHook } from 'payload'
 import { CMS_CACHE_TAG } from './cache'
 
+/** Ask the in-container HTML cache proxy to drop cached pages (no-op outside production). */
+export function purgeHtmlCache(): Promise<void> {
+  const url = process.env.GW_HTML_CACHE_PURGE_URL
+  if (!url) return Promise.resolve()
+  return fetch(url, { method: 'POST', signal: AbortSignal.timeout(800) })
+    .then(() => undefined)
+    .catch(() => undefined)
+}
+
 function safeRevalidate() {
   try {
     // { expire: 0 } = the next request revalidates immediately instead of serving stale content.
@@ -14,6 +23,7 @@ function safeRevalidate() {
   } catch {
     // revalidatePath throws outside a request scope (e.g. seed scripts): safe to ignore
   }
+  void purgeHtmlCache()
 }
 
 /**

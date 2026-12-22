@@ -31,8 +31,7 @@ async function getRequestLocale(): Promise<Locale> {
 
 const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '900'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500', '700', '900'],
   display: 'swap',
   variable: '--font-fraunces',
 })
@@ -131,7 +130,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           />
           <Analytics site={site} />
           <VisitorTracker />
-          <AutoTranslate />
+          {locale !== 'en' ? <AutoTranslate /> : null}
         </LocaleProvider>
       </body>
     </html>

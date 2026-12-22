@@ -1357,13 +1357,8 @@ html[lang='hi-IN'] .gw-primary-nav > div > button {
   }
 }
 
-/* Keep each language switcher label in its own script's font. */
-a[hreflang='en-IN'] {
-  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-}
-a[hreflang='ta-IN'] {
-  font-family: var(--font-noto-tamil), 'Noto Sans Tamil', sans-serif;
-}
-a[hreflang='hi-IN'] {
-  font-family: var(--font-noto-devanagari), 'Noto Sans Devanagari', sans-serif;
+/* Language switcher labels use the OS script fonts so English pages never download the
+   heavy Tamil/Devanagari webfonts just to render "தமிழ் / हिन्दी" in the header/footer. */
+a[hreflang] {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Nirmala UI', 'Latha', 'Tamil Sangam', sans-serif;
 }

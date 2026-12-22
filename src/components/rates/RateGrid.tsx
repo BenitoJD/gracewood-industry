@@ -55,7 +55,7 @@ export function RateGrid({
 }) {
   return (
     <div className="space-y-12 min-[992px]:space-y-16">
-      {RATE_CATEGORIES.map((category, categoryIndex) => {
+      {RATE_CATEGORIES.map((category) => {
         const note = category.items.length === 2 ? CATEGORY_NOTES[category.id] : null
         return (
           <div key={category.id} id={category.id} className="scroll-mt-28">
@@ -70,7 +70,7 @@ export function RateGrid({
             ) : null}
             <div className="flex flex-wrap justify-center gap-[18px] min-[576px]:gap-[20px]">
               {category.items.map((item, i) => (
-                <RateCard key={item.id} item={item} priority={categoryIndex === 0 && i < 2} />
+                <RateCard key={item.id} item={item} priority={false} />
               ))}
               {note ? (
                 <article className="flex w-full max-w-[340px] flex-col border border-[#e4d9cb] bg-[#f7f2e9] p-6 text-left min-[576px]:max-w-[640px] min-[992px]:w-auto min-[992px]:min-w-[360px] min-[992px]:max-w-[660px] min-[992px]:flex-1 min-[992px]:basis-0">

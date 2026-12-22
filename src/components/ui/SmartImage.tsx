@@ -104,6 +104,7 @@ export function SmartImage({
               alt=""
               fill
               sizes={sizes}
+              quality={60}
               className="scale-110 object-cover opacity-75 blur-2xl"
             />
             <span className="absolute inset-0 bg-gradient-to-br from-[#14110d]/75 via-[#14110d]/60 to-[#14110d]/80" />
@@ -113,6 +114,7 @@ export function SmartImage({
             alt={resolvedAlt}
             fill
             sizes={sizes}
+            quality={68}
             priority={priority}
             className={cn('object-contain', className)}
           />
@@ -125,6 +127,7 @@ export function SmartImage({
         alt={resolvedAlt}
         fill
         sizes={sizes}
+        quality={68}
         priority={priority}
         className={cn('object-cover', className)}
       />
