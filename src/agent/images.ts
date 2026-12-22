@@ -720,7 +720,7 @@ function createWikimediaImageService(env: AgentEnv, deps: { fetch?: typeof fetch
  */
 export function createImageService(
   env: AgentEnv = process.env,
-  deps: { fetch?: typeof fetch; rootDir?: string } = {},
+  deps: { fetch?: typeof fetch; rootDir?: string; skipLibraryFallback?: boolean } = {},
 ): ImageService {
   const provider = (env.AGENT_IMAGE_PROVIDER || 'internet').trim().toLowerCase()
   if (provider === 'none' || provider === 'off' || provider === 'false') return createNoopImageService()
@@ -751,6 +751,7 @@ export function createImageService(
       if (internetImage) return internetImage
       const commonsImage = await wikimedia.findImage(input)
       if (commonsImage) return commonsImage
+      if (deps.skipLibraryFallback) return null
       return library.findImage(input)
     },
   }

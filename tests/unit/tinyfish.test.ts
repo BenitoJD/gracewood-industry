@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createTinyFishImageService } from '@/agent/tinyfish-images'
 import { tinyfishSearch } from '@/agent/tinyfish'
 import { createResearchService } from '@/agent/research'
+import { createImageService } from '@/agent/images'
 
 describe('TinyFish search integration', () => {
   it('searches with the X-API-Key header and parses ranked results', async () => {
@@ -78,6 +79,20 @@ describe('TinyFish search integration', () => {
 })
 
 describe('TinyFish image search', () => {
+  it('lets the pipeline try TinyFish before the Gracewood library when skipLibraryFallback is enabled', async () => {
+    const fetchMock = vi.fn(async () => new Response('unavailable', { status: 503 }))
+    const service = createImageService(
+      { AGENT_IMAGE_PROVIDER: 'internet' },
+      { fetch: fetchMock as unknown as typeof fetch, skipLibraryFallback: true },
+    )
+    const image = await service.findImage({
+      query: 'CNC nesting machine cutting plywood panels',
+      alt: 'a',
+      caption: 'c',
+    })
+    expect(image).toBeNull()
+  })
+
   it('finds a free stock photo page, extracts image links and downloads the photo', async () => {
     const photoBytes = Buffer.alloc(12000, 7)
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {

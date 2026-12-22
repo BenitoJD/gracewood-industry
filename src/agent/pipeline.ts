@@ -77,8 +77,8 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
     }
   }
   const effectiveEnv: AgentEnv = { ...env, TINYFISH_API_KEY: tinyfishKey || undefined }
-  const baseImages = createImageService(effectiveEnv)
   const tinyfishImages = tinyfishKey ? createTinyFishImageService(effectiveEnv) : null
+  const baseImages = createImageService(effectiveEnv, { skipLibraryFallback: Boolean(tinyfishImages) })
   const provider = (effectiveEnv.AGENT_IMAGE_PROVIDER || '').trim().toLowerCase()
   const imagesDisabled = provider === 'none' || provider === 'off' || provider === 'false'
   let images = baseImages
