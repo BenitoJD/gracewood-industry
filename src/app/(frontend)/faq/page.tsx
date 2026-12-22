@@ -4,11 +4,12 @@ import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
 import { getFAQs, getGalleryAlbums, getSiteSettings, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'CNC Job Work FAQs: Rates, Files, Materials, Turnaround & More',
     description:
       'Answers to common questions about Gracewood Industry CNC panel job work: rates, cut lists, file formats, materials, turnaround, tolerances and pickup or delivery.',

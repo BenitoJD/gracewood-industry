@@ -12,8 +12,9 @@ import { getProductCtaChannels } from '@/components/products/ctaConfig'
 import { productDescription } from '@/components/products/copy'
 import { getProductBySlugs, one } from '@/lib/data'
 import { formatINR, waLink } from '@/lib/format'
-import { breadcrumbSchema, buildMetadata, productSchema } from '@/lib/seo'
+import { breadcrumbSchema, productSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 type Props = { params: Promise<{ room: string; type: string; model: string }> }
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await getProductBySlugs(room, type, model)
   if (!data) return {}
   const p = data.product
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: p.seo?.title || `${p.name}: ${data.type.name}`,
     description:
       p.seo?.description ||

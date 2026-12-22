@@ -11,7 +11,8 @@ import { Accordion } from '@/components/ui/Accordion'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { getBlogCategories, getBlogPosts, getPostBySlug, getSiteSettings, many, one } from '@/lib/data'
 import { formatDate, initials } from '@/lib/format'
-import { articleSchema, breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
+import { articleSchema, breadcrumbSchema, faqSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {}
   const author = one(post.author)
   const category = one(post.category)
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: post.seo?.title || post.title,
     description: post.seo?.description || post.excerpt || undefined,
     path: `/blog/${post.slug}`,

@@ -8,9 +8,10 @@ import { Container, LineHeading, Section } from '@/components/ui/Section'
 import { VideoGallery, type VideoItem } from '@/components/videos/VideoGallery'
 import { normalizeMediaUrl } from '@/lib/format'
 import { getGalleryAlbums, getSiteSettings, getShowrooms, getVideos, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
+import { breadcrumbSchema, SITE_URL } from '@/lib/seo'
 import type { Media } from '@/lib/types'
 import { youtubeId, youtubeThumb } from '@/lib/video'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 function isoDuration(duration?: string | null): string | undefined {
   if (!duration) return undefined
@@ -29,7 +30,7 @@ function absoluteUrl(url?: string | null): string | undefined {
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Video Gallery: Inside Our CNC, Boring & Edge-Banding Floor',
     description:
       'Watch real reels from Gracewood Industry in Chettikulam, Nagercoil: CNC cutting, precision boring, automatic edge banding, custom panel batches and Onam 2026 at the workshop.',

@@ -13,7 +13,7 @@ import {
   one,
 } from '@/lib/data'
 import { LOCALES, localizePath } from '@/i18n/config'
-import { SITE_URL } from '@/lib/seo'
+import { SITE_URL, absoluteUrl } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -54,10 +54,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     opts?: { lastmod?: DateInput; priority?: number; changeFrequency?: MetadataRoute.Sitemap[number]['changeFrequency'] },
   ) => {
     const lastModified = validDate(opts?.lastmod)
+    const enUrl = absoluteUrl(localizePath(path, 'en'))
+    const taUrl = absoluteUrl(localizePath(path, 'ta'))
+    const hiUrl = absoluteUrl(localizePath(path, 'hi'))
+    const languages = {
+      'en-IN': enUrl,
+      'ta-IN': taUrl,
+      'hi-IN': hiUrl,
+      'x-default': enUrl,
+    }
     for (const locale of LOCALES) {
       const localizedPath = localizePath(path, locale)
+      const url = localizedPath === '/' ? SITE_URL : `${SITE_URL}${localizedPath}`
       const entry: MetadataRoute.Sitemap[number] = {
-        url: `${SITE_URL}${localizedPath}`,
+        url,
+        alternates: { languages },
         changeFrequency: opts?.changeFrequency ?? 'weekly',
         priority: opts?.priority ?? 0.6,
       }

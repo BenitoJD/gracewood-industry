@@ -13,7 +13,8 @@ import { SmartImage } from '@/components/ui/SmartImage'
 import { getGalleryAlbums, getLeadSettings, getShowroomBySlug, getShowrooms, getSiteSettings, one } from '@/lib/data'
 import { waLink } from '@/lib/format'
 import type { Media } from '@/lib/types'
-import { breadcrumbSchema, buildMetadata, faqSchema, localBusinessSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema, localBusinessSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateStaticParams() {
   const showrooms = await getShowrooms()
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const showroom = await getShowroomBySlug(slug)
   if (!showroom) return {}
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: showroom.seo?.title || `Factory & Pickup Point, Nagercoil`,
     description:
       showroom.seo?.description ||

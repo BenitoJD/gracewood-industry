@@ -9,12 +9,13 @@ import { collectGalleryPhotos } from '@/components/services/catalog'
 import { getProductCtaChannels } from '@/components/products/ctaConfig'
 import { HUB_BANNER, HUB_H1, HUB_INTRO, HUB_ROW1, HUB_ROW2 } from '@/components/products/copy'
 import { getGalleryAlbums, getRooms, getServices } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, itemListSchema } from '@/lib/seo'
+import { breadcrumbSchema, itemListSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const rooms = await getRooms()
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Components We Machine | CNC Job Work in Nagercoil',
     description:
       'CNC-machined components in Nagercoil: kitchen and wardrobe panels, shutters, feature panels, furniture parts and drawer parts from your cut list. Request a quote.',

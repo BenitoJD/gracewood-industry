@@ -12,10 +12,11 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Container, LineHeading, Section } from '@/components/ui/Section'
 import { getFAQs, getGalleryAlbums, getSiteSettings, one } from '@/lib/data'
 import { RATE_CATEGORIES, RATE_FOOTNOTE, formatRate } from '@/lib/rates'
-import { breadcrumbSchema, buildMetadata, faqSchema, itemListSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema, itemListSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Price List: CNC Cutting, Lamination, Edge Banding, Drilling & Assembly',
     description:
       'Gracewood Industry price list: laminate finishes from ₹170, cutting charge from ₹350, edgeband lipping from ₹8/R.ft, holes ₹25, factory assembling ₹150/Sq.ft and on-site installation ₹450/Sq.ft. Indicative, GST extra.',

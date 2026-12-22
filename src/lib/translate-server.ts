@@ -503,3 +503,62 @@ export async function prewarmBlogPostTranslations(postId: number | string): Prom
     )
   }
 }
+
+/**
+ * Look up translations from the bundled dictionary + persistent cache ONLY (never calls the LLM).
+ * Used for render-critical SEO metadata so page generation stays fast and deterministic.
+ */
+export async function lookupCachedTranslations(
+  texts: string[],
+  locale: TranslateLocale,
+): Promise<Record<string, string>> {
+  const result: Record<string, string> = {}
+  const dictionary = await loadDictionary(locale)
+  const pending: string[] = []
+  for (const text of texts) {
+    if (typeof text !== 'string' || Object.prototype.hasOwnProperty.call(result, text)) continue
+    result[text] = text
+    if (!text.trim()) continue
+    const cached = memoryCache.get(memoryKey(locale, text))
+    if (typeof cached === 'string') {
+      result[text] = cached
+      continue
+    }
+    const bundled = dictionary[text]
+    if (typeof bundled === 'string' && bundled.length > 0) {
+      result[text] = bundled
+      remember(locale, text, bundled)
+      continue
+    }
+    pending.push(text)
+  }
+  if (pending.length === 0) return result
+
+  const payload = await getPayloadClient()
+  if (!payload) return result
+  try {
+    const keys = pending.map((text) => translationKey(locale, text))
+    const found = await payload.find({
+      collection: 'translations',
+      where: { key: { in: keys } },
+      limit: keys.length,
+      depth: 0,
+      pagination: false,
+      overrideAccess: true,
+    })
+    const byKey = new Map<string, TranslationDoc>()
+    for (const doc of found.docs) {
+      if (typeof doc.key === 'string') byKey.set(doc.key, doc)
+    }
+    for (const text of pending) {
+      const doc = byKey.get(translationKey(locale, text))
+      if (doc && typeof doc.translated === 'string' && doc.translated.length > 0) {
+        result[text] = doc.translated
+        remember(locale, text, doc.translated)
+      }
+    }
+  } catch (error) {
+    console.error('[translate] Cached metadata lookup failed:', error instanceof Error ? error.message : error)
+  }
+  return result
+}

@@ -6,8 +6,9 @@ import { sourceLabelFor, TestimonialCard, type TestimonialView } from '@/compone
 import { ButtonLink } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Section'
 import { getTestimonialBySlug, getTestimonials, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema } from '@/lib/seo'
 import type { Testimonial } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTestimonialBySlug(slug)
   if (!t) return {}
   const snippet = t.quote.length > 120 ? `${t.quote.slice(0, 117)}…` : t.quote
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: t.seo?.title || `${t.authorName}: Trade Partner Review${t.city ? `, ${t.city}` : ''}`,
     description: t.seo?.description || snippet,
     path: `/testimonials/${t.slug}`,

@@ -15,12 +15,13 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { ProcessSteps } from '@/components/sections/ProcessSteps'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getFAQs, getShowrooms, getSiteSettings } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const [showrooms] = await Promise.all([getShowrooms()])
   const showroom = showrooms[0]
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Factory, Pickup & Service Areas',
     description:
       'One trade-only CNC factory and pickup point in Chettikulam, Nagercoil. Collect machined panels here, or arrange delivery/Porter at actuals across Kanyakumari district and Tirunelveli.',

@@ -112,7 +112,7 @@ export function HeroSlider({ slides, autoplay = true }: { slides: HeroSlide[]; a
             {mounted.includes(i) ? (
               <SmartImage
                 media={s.image}
-                alt=""
+                alt={s.title || 'Gracewood Industry CNC panel-processing workshop in Chettikulam, Nagercoil'}
                 seed={`hero-slide-${i}`}
                 sizes="100vw"
                 priority={i === 0}

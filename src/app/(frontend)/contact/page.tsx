@@ -11,10 +11,11 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { getFAQs, getGalleryAlbums, getLeadSettings, getShowrooms, getSiteSettings, one } from '@/lib/data'
 import { waLink } from '@/lib/format'
 import type { Media } from '@/lib/types'
-import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Contact Gracewood Industry: Send Your Cut List or Visit the Factory',
     description:
       'Talk to our job-work team in Chettikulam, Nagercoil. Call +91 63740 43346, WhatsApp your cut list, email us, or plan a factory visit and pickup. We reply within 5 minutes during business hours.',

@@ -9,7 +9,8 @@ import { TypeShowcase, type TypeShowcaseRow } from '@/components/products/TypeSh
 import { getProductCtaChannels } from '@/components/products/ctaConfig'
 import { roomBannerCaption, roomIntro, typeIntro } from '@/components/products/copy'
 import { getProductsByType, getRoomBySlug, getRooms, getTypesForRoom } from '@/lib/data'
-import { absoluteUrl, breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { absoluteUrl, breadcrumbSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateStaticParams() {
   const rooms = await getRooms()
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { room: roomSlug } = await params
   const room = await getRoomBySlug(roomSlug)
   if (!room) return {}
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: room.seo?.title || `${room.name}: Machined to Your Cut List`,
     description: room.seo?.description || room.description || room.tagline || undefined,
     path: `/products/${room.slug}`,

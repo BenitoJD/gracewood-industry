@@ -770,39 +770,38 @@ export function AutoTranslate(props: AutoTranslateProps = {}): null {
           }
         }
 
-        // 3. Document title.
-        {
+        // 3 & 4. Title + meta description. When the server already rendered localized metadata
+        // (see buildLocalizedMetadata), leave it alone so Tamil/Hindi titles are never re-translated.
+        const metaLocalized = document.documentElement.getAttribute('data-gw-meta-localized') === targetLocale
+        if (!metaLocalized) {
           const currentTitle = document.title
-          const decision = evaluateValue(currentTitle, titleState ?? undefined, cache)
-          if (decision.write !== undefined && decision.write !== currentTitle) {
-            document.title = decision.write
+          const titleDecision = evaluateValue(currentTitle, titleState ?? undefined, cache)
+          if (titleDecision.write !== undefined && titleDecision.write !== currentTitle) {
+            document.title = titleDecision.write
           }
-          if (decision.state) {
-            titleState = decision.state
-          } else if (decision.clearState) {
+          if (titleDecision.state) {
+            titleState = titleDecision.state
+          } else if (titleDecision.clearState) {
             titleState = null
           }
-          if (decision.missingKey) missing.add(decision.missingKey)
-        }
+          if (titleDecision.missingKey) missing.add(titleDecision.missingKey)
 
-        // 4. Meta description.
-        {
           const meta = document.querySelector('meta[name="description"]')
           if (meta && !isExcluded(meta, attrExclusionCache, 'attr')) {
             const current = meta.getAttribute('content')
             if (current === null || current === '') {
               metaState = null
             } else {
-              const decision = evaluateValue(current, metaState ?? undefined, cache)
-              if (decision.write !== undefined && decision.write !== current) {
-                meta.setAttribute('content', decision.write)
+              const metaDecision = evaluateValue(current, metaState ?? undefined, cache)
+              if (metaDecision.write !== undefined && metaDecision.write !== current) {
+                meta.setAttribute('content', metaDecision.write)
               }
-              if (decision.state) {
-                metaState = decision.state
-              } else if (decision.clearState) {
+              if (metaDecision.state) {
+                metaState = metaDecision.state
+              } else if (metaDecision.clearState) {
                 metaState = null
               }
-              if (decision.missingKey) missing.add(decision.missingKey)
+              if (metaDecision.missingKey) missing.add(metaDecision.missingKey)
             }
           } else if (!meta) {
             metaState = null

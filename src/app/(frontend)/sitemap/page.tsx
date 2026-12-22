@@ -18,10 +18,11 @@ import {
   one,
 } from '@/lib/data'
 import { RATE_CATEGORIES } from '@/lib/rates'
-import { absoluteUrl, buildMetadata, SITE_URL } from '@/lib/seo'
+import { absoluteUrl, SITE_URL } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Sitemap',
     description:
       'Browse every page on Gracewood Industry: price list, machined components, projects, trade guides, services, our Nagercoil factory and pickup point, and more.',

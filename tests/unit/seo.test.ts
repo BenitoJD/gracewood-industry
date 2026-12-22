@@ -76,6 +76,27 @@ describe('absoluteUrl / buildMetadata', () => {
     expect((m.twitter as { card?: string })?.card).toBe('summary_large_image')
   })
 
+  it('localizes canonical, OG locale and hreflang alternates for Tamil and Hindi', () => {
+    const ta = buildMetadata({ title: 'Price List', description: 'Rates', path: '/offers', locale: 'ta' })
+    expect(ta.alternates?.canonical).toBe(`${SITE_URL}/ta/offers`)
+    expect((ta.alternates as { languages?: Record<string, string> })?.languages).toMatchObject({
+      'en-IN': `${SITE_URL}/offers`,
+      'ta-IN': `${SITE_URL}/ta/offers`,
+      'hi-IN': `${SITE_URL}/hi/offers`,
+      'x-default': `${SITE_URL}/offers`,
+    })
+    expect((ta.openGraph as { locale?: string; url?: string; alternateLocale?: string[] })?.locale).toBe('ta_IN')
+    expect((ta.openGraph as { url?: string })?.url).toBe(`${SITE_URL}/ta/offers`)
+    expect((ta.openGraph as { alternateLocale?: string[] })?.alternateLocale).toEqual(['en_IN', 'hi_IN'])
+
+    const hi = buildMetadata({ title: 'Price List', path: '/offers', locale: 'hi' })
+    expect(hi.alternates?.canonical).toBe(`${SITE_URL}/hi/offers`)
+    expect((hi.openGraph as { locale?: string })?.locale).toBe('hi_IN')
+    const en = buildMetadata({ title: 'Price List', path: '/offers' })
+    expect(en.alternates?.canonical).toBe(`${SITE_URL}/offers`)
+    expect((en.openGraph as { alternateLocale?: string[] })?.alternateLocale).toEqual(['ta_IN', 'hi_IN'])
+  })
+
   it('sets noindex when requested and falls back to the default OG image when none provided', () => {
     const m = buildMetadata({ title: 'Search', path: '/search', noIndex: true })
     expect(m.robots).toEqual({ index: false, follow: false })
@@ -93,6 +114,7 @@ describe('structured data builders', () => {
     expect(org.address.addressRegion).toBe('Tamil Nadu')
     expect(org.areaServed.map((a: { name: string }) => a.name)).toEqual(['Nagercoil', 'Kanyakumari', 'Tirunelveli'])
     expect(org.contactPoint.contactType).toBe('sales')
+    expect(org.contactPoint.availableLanguage).toEqual(['English', 'Tamil', 'Hindi'])
     expect(org.sameAs).toContain(site.instagram)
     expect(org.knowsAbout.length).toBeGreaterThan(3)
   })

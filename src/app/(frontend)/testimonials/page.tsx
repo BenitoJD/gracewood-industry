@@ -7,11 +7,12 @@ import { VideoTestimonials, type VideoShowcaseItem } from '@/components/testimon
 import { Container, LineHeading } from '@/components/ui/Section'
 import { getGalleryAlbums, getSiteSettings, getTestimonials, getVideos, one } from '@/lib/data'
 import { normalizeMediaUrl, waLink } from '@/lib/format'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema } from '@/lib/seo'
 import { youtubeId, youtubeThumb } from '@/lib/video'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Trade Partner Testimonials & Feedback',
     description:
       'Read feedback from carpenters, kitchen and wardrobe studios, interior makers and contractors who send cut lists to Gracewood Industry for CNC job work.',

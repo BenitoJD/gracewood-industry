@@ -7,11 +7,12 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { collectGalleryPhotos } from '@/components/services/catalog'
 import { Container } from '@/components/ui/Section'
 import { getGalleryAlbums, getProjects, mediaUrl, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const projects = await getProjects()
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Job-Work Case Studies: CNC Panels, Shutters & Kits',
     description:
       'Explore Gracewood Industry CNC job-work case studies across Nagercoil, Kanyakumari and Tirunelveli: cut-list briefs, processes, sheet batches, materials and outcomes.',

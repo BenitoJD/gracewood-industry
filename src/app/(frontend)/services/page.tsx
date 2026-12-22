@@ -6,12 +6,13 @@ import { ValueRow } from '@/components/services/ValueRow'
 import { collectGalleryPhotos, orderServicesForMosaic, serviceTileLabel } from '@/components/services/catalog'
 import { Container } from '@/components/ui/Section'
 import { getGalleryAlbums, getServices, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const services = await getServices()
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Services: CNC Cutting, Cold Press Lamination, Edge Banding & Panel Processing',
     description:
       'Gracewood Industry services for the trade: CNC nesting and cutting, cold press lamination, edge banding, side boring, complete panel processing and quality control, all under one roof in Nagercoil.',

@@ -8,12 +8,12 @@ import { Container, Section } from '@/components/ui/Section'
 import { getRooms, one, searchSite } from '@/lib/data'
 import { RATE_CATEGORIES, formatRate } from '@/lib/rates'
 import { formatINR } from '@/lib/format'
-import { buildMetadata } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Search',
     description: 'Search Gracewood Industry: price list, machined components, projects, trade guides, services, factory and pickup details.',
     path: '/search',

@@ -6,13 +6,14 @@ import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
 import { getGalleryAlbums, getProjects, getServices, getSiteSettings, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, howToSchema } from '@/lib/seo'
+import { breadcrumbSchema, howToSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'How Job Work Works: From Cut List to Labelled Panels',
     description:
       'How Gracewood Industry handles CNC panel job work: send your cut list or DXF, get a file check, nesting and written quote, then pressing, cutting, edge banding, side boring, QC and labelled packing.',

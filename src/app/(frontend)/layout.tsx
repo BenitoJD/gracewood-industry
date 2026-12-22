@@ -79,6 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
         'en-IN': absoluteUrl(localizePath('/', 'en')),
         'ta-IN': absoluteUrl(localizePath('/', 'ta')),
         'hi-IN': absoluteUrl(localizePath('/', 'hi')),
+        'x-default': absoluteUrl(localizePath('/', 'en')),
       },
     },
     openGraph: {
@@ -107,6 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={LOCALE_META[locale].htmlLang}
+      data-gw-meta-localized={locale}
       className={`${fraunces.variable} ${jakarta.variable} ${notoTamil.variable} ${notoDevanagari.variable}`}
     >
       <body className="bg-canvas text-body antialiased">

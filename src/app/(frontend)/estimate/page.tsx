@@ -8,10 +8,11 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { Accordion } from '@/components/ui/Accordion'
 import { Container, Section } from '@/components/ui/Section'
 import { getFAQs, getLeadSettings, getSiteSettings } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, faqSchema } from '@/lib/seo'
+import { breadcrumbSchema, faqSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Price Calculator: Lamination, Cutting, Edge Banding, Drilling & Assembly',
     description:
       'Build an indicative total from Gracewood Industry’s itemised price list: laminate finishes, cutting charges, edgeband lipping, drilling, factory assembling and on-site installation. GST extra; final quote after cut-list review.',

@@ -7,10 +7,11 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
 import { getJobs, getSiteSettings } from '@/lib/data'
 import { waLink } from '@/lib/format'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Careers: Build Precision Panels With Us',
     description:
       'Open roles at Gracewood Industry in Nagercoil: CNC machine operators, edge banding and side boring operators. See why work at Gracewood, shop floor photos and how hiring works. Apply online in minutes.',

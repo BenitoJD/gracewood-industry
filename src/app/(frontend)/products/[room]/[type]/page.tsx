@@ -14,8 +14,9 @@ import { getProductCtaChannels } from '@/components/products/ctaConfig'
 import { ROOM_CAPTIONS, productDescription, typeIntro } from '@/components/products/copy'
 import { getProductsByRoom, getProductsByType, getRooms, getTypeBySlugs, getTypesForRoom, one } from '@/lib/data'
 import { cn } from '@/lib/format'
-import { absoluteUrl, breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { absoluteUrl, breadcrumbSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateStaticParams() {
   const rooms = await getRooms()
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!pair) return {}
   const typeProducts = await getProductsByType(pair.type.id)
   const hasModels = typeProducts.length > 0
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: pair.type.seo?.title || (hasModels ? `${pair.type.name}: Machined Components` : `${pair.type.name}: Component Options`),
     description:
       pair.type.seo?.description ||

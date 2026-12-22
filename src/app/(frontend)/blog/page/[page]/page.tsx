@@ -6,13 +6,13 @@ import { BlogSidebar } from '@/components/blog/BlogSidebar'
 import { PageHero } from '@/components/layout/PageHero'
 import { Container } from '@/components/ui/Section'
 import { getBlogCategories, getBlogPosts } from '@/lib/data'
-import { buildMetadata } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 type Props = { params: Promise<{ page: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page } = await params
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: `Trade Guides: Page ${page}`,
     description: 'Practical CNC job-work guides from the Gracewood Industry production team: cut lists, nesting, materials, rates and machine quality.',
     path: `/blog/page/${page}`,

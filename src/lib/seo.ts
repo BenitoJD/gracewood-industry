@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { localizePath } from '@/i18n/config'
+import { localizePath, type Locale } from '@/i18n/config'
 import { mediaAlt, mediaOgUrl, mediaUrl, one } from './relations'
 import type { SiteSettingsView } from './data'
 import type { Faq, GalleryAlbum, Location, Media, Post, Product, Project, Service, Showroom } from './types'
@@ -40,7 +40,7 @@ export function alternateTypes() {
   }
 }
 
-export function buildMetadata(input: {
+export type BuildMetadataInput = {
   title: string
   description?: string | null
   path: string
@@ -48,20 +48,31 @@ export function buildMetadata(input: {
   noIndex?: boolean | null
   site?: SiteSettingsView
   type?: 'website' | 'article'
+  locale?: Locale
   article?: {
     publishedTime?: string | null
     modifiedTime?: string | null
     authors?: (string | null | undefined)[]
     section?: string | null
   }
-}): Metadata {
-  const { title, description, path, image, noIndex, type = 'website', article } = input
+}
+
+const OG_LOCALE: Record<Locale, string> = { en: 'en_IN', ta: 'ta_IN', hi: 'hi_IN' }
+
+export function buildMetadata(input: BuildMetadataInput): Metadata {
+  const { title, description, path, image, noIndex, type = 'website', article, locale = 'en' } = input
   const desc = description || undefined
   const media = one<Media>(image)
   const img = mediaOgUrl(image) || DEFAULT_OG_IMAGE
   const width = media?.sizes?.og?.url ? media.sizes.og.width || 1200 : media?.width || 1200
   const height = media?.sizes?.og?.url ? media.sizes.og.height || 630 : media?.height || 630
-  const canonical = absoluteUrl(path)
+  const canonical = absoluteUrl(localizePath(path, locale))
+  const enUrl = absoluteUrl(localizePath(path, 'en'))
+  const taUrl = absoluteUrl(localizePath(path, 'ta'))
+  const hiUrl = absoluteUrl(localizePath(path, 'hi'))
+  const alternateLocale = (['en', 'ta', 'hi'] as Locale[])
+    .filter((code) => code !== locale)
+    .map((code) => OG_LOCALE[code])
   const articleAuthors = article?.authors?.filter((name): name is string => Boolean(name))
   return {
     title,
@@ -70,9 +81,10 @@ export function buildMetadata(input: {
       canonical,
       types: alternateTypes(),
       languages: {
-        'en-IN': absoluteUrl(localizePath(path, 'en')),
-        'ta-IN': absoluteUrl(localizePath(path, 'ta')),
-        'hi-IN': absoluteUrl(localizePath(path, 'hi')),
+        'en-IN': enUrl,
+        'ta-IN': taUrl,
+        'hi-IN': hiUrl,
+        'x-default': enUrl,
       },
     },
     robots: noIndex ? { index: false, follow: false } : undefined,
@@ -81,7 +93,8 @@ export function buildMetadata(input: {
       description: desc,
       url: canonical,
       siteName: 'Gracewood Industry',
-      locale: 'en_IN',
+      locale: OG_LOCALE[locale],
+      alternateLocale,
       type,
       images: [{ url: absoluteUrl(img), width, height, alt: mediaAlt(image) || title }],
       ...(type === 'article' && article
@@ -244,7 +257,7 @@ export function organizationSchema(site: SiteSettingsView) {
       contactType: 'sales',
       email: site.email,
       url: absoluteUrl('/contact'),
-      availableLanguage: ['English', 'Tamil', 'Malayalam'],
+      availableLanguage: ['English', 'Tamil', 'Hindi'],
       areaServed: SERVICE_AREA_CITIES,
       ...(hoursAvailable.length ? { hoursAvailable } : {}),
     },

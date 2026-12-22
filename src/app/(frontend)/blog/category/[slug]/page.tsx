@@ -7,8 +7,9 @@ import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
 import { getBlogCategories, getBlogPosts, getGalleryAlbums, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cats = await getBlogCategories()
   const cat = cats.find((c) => c.slug === slug)
   if (!cat) return {}
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: `${cat.name}: Trade Guides & Job-Work Notes`,
     description: cat.description || `Trade guides on ${cat.name.toLowerCase()} from Gracewood Industry.`,
     path: `/blog/category/${cat.slug}`,

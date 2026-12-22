@@ -6,6 +6,7 @@ import { Container } from '@/components/ui/Section'
 
 export const metadata: Metadata = {
   title: 'Page not found',
+  robots: { index: false, follow: true },
   description: 'This page seems to have moved, or was never cut. Return home or explore Gracewood Industry CNC job work.',
   openGraph: {
     title: 'Page not found | Gracewood Industry',

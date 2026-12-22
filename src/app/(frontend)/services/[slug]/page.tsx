@@ -8,8 +8,9 @@ import { ValueRow } from '@/components/services/ValueRow'
 import { collectGalleryPhotos, serviceTileLabel, SERVICE_BANNER_LINES } from '@/components/services/catalog'
 import { Container } from '@/components/ui/Section'
 import { getGalleryAlbums, getLeadSettings, getServiceBySlug, getServices, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, serviceSchema } from '@/lib/seo'
+import { breadcrumbSchema, serviceSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateStaticParams() {
   const services = await getServices()
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const service = await getServiceBySlug(slug)
   if (!service) return {}
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: service.seo?.title || `${service.name}: CNC Job Work in Nagercoil`,
     description: service.seo?.description || service.tagline,
     path: `/services/${service.slug}`,

@@ -13,11 +13,12 @@ import type { ServiceCta } from '@/components/services/types'
 import { Container } from '@/components/ui/Section'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { getGalleryAlbums, getServices, getSiteSettings, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, howToSchema } from '@/lib/seo'
+import { breadcrumbSchema, howToSchema } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Inside Our Factory: CNC Job-Work Capacity & Quality',
     description:
       'Inside our Nagercoil job-work factory: cold press lamination, CNC nesting and cutting, edge banding and side boring machines, first-piece checks, part labelling and bundle-wise packing.',

@@ -10,7 +10,8 @@ import { RichText } from '@/components/seo/RichText'
 import { Container } from '@/components/ui/Section'
 import { getJobBySlug, getJobs, getSiteSettings } from '@/lib/data'
 import { lexicalToText } from '@/lib/lexical-text'
-import { absoluteUrl, breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { absoluteUrl, breadcrumbSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 const EMPLOYMENT_LABELS: Record<string, string> = {
   'full-time': 'Full time',
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const job = await getJobBySlug(slug)
   if (!job) return {}
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: job.seo?.title || `${job.title}: Careers`,
     description:
       job.seo?.description ||

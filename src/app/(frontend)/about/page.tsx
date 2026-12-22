@@ -11,14 +11,15 @@ import { Container } from '@/components/ui/Section'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { getGalleryAlbums, getPageBySlug, getServices, getShowrooms, getSiteSettings, one } from '@/lib/data'
 import { cn } from '@/lib/format'
-import { absoluteUrl, breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
+import { absoluteUrl, breadcrumbSchema, SITE_URL } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug('about')
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: page?.seo?.title || 'About Gracewood Industry: Trade-Only CNC Job Work in Nagercoil',
     description:
       page?.seo?.description ||

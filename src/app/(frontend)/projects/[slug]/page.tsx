@@ -13,8 +13,9 @@ import { SmartImage } from '@/components/ui/SmartImage'
 import { getProjectBySlug, getProjects, mediaUrl, one } from '@/lib/data'
 import { cn, formatDate } from '@/lib/format'
 import { BUDGET_LABELS, PROPERTY_LABELS } from '@/lib/labels'
-import { breadcrumbSchema, buildMetadata, projectSchema } from '@/lib/seo'
+import { breadcrumbSchema, projectSchema } from '@/lib/seo'
 import { youtubeEmbed, youtubeId } from '@/lib/video'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 
 type Props = { params: Promise<{ slug: string }> }
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const project = await getProjectBySlug(slug)
   if (!project) return {}
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: project.seo?.title || `${project.title} | CNC Job Work in ${project.city || 'Nagercoil'}`,
     description: project.seo?.description || project.challenge || project.outcome || undefined,
     path: `/projects/${project.slug}`,

@@ -6,12 +6,13 @@ import { CtaBand } from '@/components/sections/CtaBand'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container, Section } from '@/components/ui/Section'
 import { getLeadSettings, getProjects, getSiteSettings } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata } from '@/lib/seo'
+import { breadcrumbSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 
 export async function generateMetadata(): Promise<Metadata> {
   const projects = await getProjects()
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Panel Finish & Material Finder for CNC Job Work',
     description:
       'Answer six quick questions and find your panel finish and material profile: matte laminate, veneer, carved features, moisture-resistant boards, exposed ply or high-gloss acrylic. See matching job-work examples and send your cut list for a quote.',

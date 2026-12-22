@@ -27,11 +27,12 @@ import {
 import { cn, initials, normalizeMediaUrl } from '@/lib/format'
 import { DEFAULT_HOME_BLOCKS, normalizeHomeBlocks, type HomeBlock } from '@/lib/home'
 import { RATE_CATEGORIES, formatRate } from '@/lib/rates'
-import { buildMetadata, itemListSchema } from '@/lib/seo'
+import { itemListSchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings()
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: site.seo.defaultTitle,
     description: site.seo.defaultDescription || site.description,
     path: '/',

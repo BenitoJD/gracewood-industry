@@ -95,6 +95,9 @@ export async function GET() {
   out.push(`Hours: ${site.hours}`)
   out.push(`Website: ${SITE_URL}`)
   out.push(
+    'Languages: English (default), Tamil (/ta), Hindi (/hi). Localized pages use the same path with a /ta or /hi prefix; every page advertises hreflang alternates and x-default.',
+  )
+  out.push(
     'Pickup & delivery service areas: Nagercoil & Kanyakumari district and Tirunelveli. Pickup is at the Chettikulam factory; delivery or Porter is arranged at actuals. These are coverage areas only, not branch offices or additional showrooms.',
   )
   if (coverageAreas.length) out.push(`Coverage localities: ${coverageAreas.join(', ')}`)

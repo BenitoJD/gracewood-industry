@@ -7,11 +7,12 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { collectGalleryPhotos } from '@/components/services/catalog'
 import { Container, LineHeading, Section } from '@/components/ui/Section'
 import { getGalleryAlbums, getProjects, mediaUrl, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, gallerySchema } from '@/lib/seo'
+import { breadcrumbSchema, gallerySchema } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const albums = await getGalleryAlbums()
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Gallery: Machined Panels, Components & Job-Work Factory',
     description:
       'Browse machined panels, pressed shutters, edge-banded stacks and factory photos from Gracewood Industry’s CNC job-work unit in Nagercoil. Filter by process, finish and city.',

@@ -4,8 +4,9 @@ import { ReferralLanding } from '@/components/referrals/ReferralLanding'
 import { REFERRAL_FAQS } from '@/components/referrals/content'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { getGalleryAlbums, getPageBySlug, getSiteSettings, one } from '@/lib/data'
-import { breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
+import { breadcrumbSchema, SITE_URL } from '@/lib/seo'
 import type { Media } from '@/lib/types'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,7 +19,7 @@ const cormorant = Cormorant_Garamond({
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug('referrals')
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: page?.seo?.title || 'Trade Partner Programme: Work With Gracewood Industry',
     description:
       page?.seo?.description ||

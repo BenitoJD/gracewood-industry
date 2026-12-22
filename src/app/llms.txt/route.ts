@@ -62,6 +62,7 @@ export async function GET() {
     `> ${site.tagline} Gracewood Industry is a trade-only CNC job-work and panel-processing partner in Chettikulam, Nagercoil, Tamil Nadu. Carpenters, kitchen and wardrobe studios, interior makers and fit-out contractors send cut lists or DXF files; Gracewood returns machined components: nested and cut panels, cold-press laminated sheets, edge-banded parts, side-bored panels and labelled bundles. Gracewood also offers factory assembling and on-site installation at listed rates. It does not design, finish or sell finished furniture or interiors.`,
     '',
     `Canonical site: ${SITE_URL}`,
+    `Languages: English (default), Tamil (${SITE_URL}/ta), Hindi (${SITE_URL}/hi). Localized pages use the same path with a /ta or /hi prefix and are linked with hreflang + x-default.`,
     `Full text corpus for AI assistants: ${SITE_URL}/llms-full.txt`,
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     `Human sitemap: ${SITE_URL}/sitemap`,

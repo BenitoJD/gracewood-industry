@@ -7,11 +7,12 @@ import { PageHero } from '@/components/layout/PageHero'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
 import { getBlogCategories, getBlogPosts, getGalleryAlbums, one } from '@/lib/data'
-import { absoluteUrl, breadcrumbSchema, buildMetadata, SITE_URL } from '@/lib/seo'
+import { absoluteUrl, breadcrumbSchema, SITE_URL } from '@/lib/seo'
+import { buildLocalizedMetadata } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await getBlogPosts({ limit: 1, page: 1, mode: 'card' })
-  return buildMetadata({
+  return buildLocalizedMetadata({
     title: 'Trade Guides & Job-Work Notes: CNC Panel Processing',
     description:
       'Practical job-work guides for carpenters, kitchen and wardrobe studios: cut lists, CNC nesting, cold press lamination, edge banding, side boring and job-work rates in Nagercoil.',
