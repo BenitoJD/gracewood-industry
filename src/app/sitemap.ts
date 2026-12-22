@@ -65,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
     for (const locale of LOCALES) {
       const localizedPath = localizePath(path, locale)
-      const url = localizedPath === '/' ? SITE_URL : `${SITE_URL}${localizedPath}`
+      const url = `${SITE_URL}${localizedPath}`
       const entry: MetadataRoute.Sitemap[number] = {
         url,
         alternates: { languages },
