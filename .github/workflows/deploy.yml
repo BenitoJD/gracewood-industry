@@ -57,6 +57,17 @@ jobs:
           EOF
           chmod 600 ~/.ssh/config
 
+      - name: Sync TinyFish search key into production .env
+        env:
+          TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
+        run: |
+          if [ -z "$TINYFISH_API_KEY" ]; then
+            echo "TINYFISH_API_KEY secret is not set; skipping"
+            exit 0
+          fi
+          # Pass the key via stdin so it never appears in the SSH command or logs.
+          printf 'TINYFISH_API_KEY=%s\n' "$TINYFISH_API_KEY" | ssh vps "cd /opt/gracewood && touch .env && (grep -v '^TINYFISH_API_KEY=' .env || true) > .env.tmp && cat >> .env.tmp && mv .env.tmp .env && chmod 600 .env && echo 'TinyFish key synced to production .env'"
+
       - name: Deploy (sync repo + blue/green switch)
         run: |
           ssh vps "cd /opt/gracewood && git fetch --quiet origin main && git reset --hard --quiet origin/main && chmod +x deploy/*.sh && ./deploy/deploy.sh '${{ steps.tag.outputs.tag }}'"
