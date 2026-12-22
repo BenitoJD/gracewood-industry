@@ -49,6 +49,16 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Public pages only: skip API, admin, Next internals, media/img routes and any file with an extension.
-  matcher: ['/((?!api|admin|_next|media|img|.*\\..*).*)'],
+  // Public pages only (skip API, admin, Next internals, media/img and static files),
+  // plus the legacy .html URLs so their 301 redirects are handled before Next routing.
+  matcher: [
+    '/((?!api|admin|_next|media|img|.*\\..*).*)',
+    '/cnc_cutting.html',
+    '/panel_processing.html',
+    '/furniture_manufacturing.html',
+    '/assembly.html',
+    '/quality_control.html',
+    '/service-detail.html',
+    '/index.html',
+  ],
 }

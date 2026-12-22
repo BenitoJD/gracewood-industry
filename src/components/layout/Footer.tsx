@@ -147,7 +147,7 @@ export async function Footer() {
                 </div>
               </div>
 
-              <div className="mt-6 border-t border-[#d9cdbc] pt-5 min-[1200px]:mt-7">
+              <div className="mt-6 pt-5 min-[1200px]:mt-7" style={{ borderTop: '1px solid #d9cdbc' }}>
                 <div className="flex flex-col gap-3 min-[576px]:flex-row min-[576px]:items-end min-[576px]:justify-between">
                   <div className="min-w-0">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1f3d30]">
