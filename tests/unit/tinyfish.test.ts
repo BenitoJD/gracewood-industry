@@ -98,7 +98,7 @@ describe('TinyFish image search', () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
       if (url.includes('api.search.tinyfish.ai')) {
-        expect(new URL(url).searchParams.get('include_domains')).toBe('pexels.com,pixabay.com,unsplash.com')
+        expect(new URL(url).searchParams.get('include_domains')).toBe('pexels.com,pixabay.com,unsplash.com,stocksnap.io,burst.shopify.com')
         return new Response(
           JSON.stringify({
             results: [

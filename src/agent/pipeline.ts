@@ -78,9 +78,14 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
   }
   const effectiveEnv: AgentEnv = { ...env, TINYFISH_API_KEY: tinyfishKey || undefined }
   const tinyfishImages = tinyfishKey ? createTinyFishImageService(effectiveEnv) : null
-  const baseImages = createImageService(effectiveEnv, { skipLibraryFallback: Boolean(tinyfishImages) })
   const provider = (effectiveEnv.AGENT_IMAGE_PROVIDER || '').trim().toLowerCase()
   const imagesDisabled = provider === 'none' || provider === 'off' || provider === 'false'
+  // Always try internet sources first (Openverse/Wikimedia -> TinyFish -> library) unless disabled.
+  const baseProvider = provider === 'openverse' || provider === 'wikimedia' || provider === 'commons' ? provider : 'internet'
+  const baseImages = createImageService(
+    { ...effectiveEnv, AGENT_IMAGE_PROVIDER: baseProvider },
+    { skipLibraryFallback: Boolean(tinyfishImages) },
+  )
   let images = baseImages
   if (!imagesDisabled) {
     // Even if Openverse/Wikimedia are rate-limited or return nothing under the attribution-free

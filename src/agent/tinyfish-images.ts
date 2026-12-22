@@ -24,6 +24,8 @@ const FREE_IMAGE_SITES: SiteLicense[] = [
   { domain: 'pexels.com', label: 'Pexels Free License', credit: 'Pexels' },
   { domain: 'pixabay.com', label: 'Pixabay Content License', credit: 'Pixabay' },
   { domain: 'unsplash.com', label: 'Unsplash License', credit: 'Unsplash' },
+  { domain: 'stocksnap.io', label: 'CC0 / StockSnap', credit: 'StockSnap' },
+  { domain: 'burst.shopify.com', label: 'Burst Free License', credit: 'Burst' },
 ]
 
 const ALLOWED_CDN_HOSTS = [
@@ -32,6 +34,8 @@ const ALLOWED_CDN_HOSTS = [
   'plus.unsplash.com',
   'cdn.pixabay.com',
   'pixabay.com',
+  'cdn.stocksnap.io',
+  'burst.shopifycdn.com',
 ]
 
 function hostOf(raw: string): string {
@@ -106,6 +110,32 @@ function upscalePhotoUrl(raw: string): string {
   return raw
 }
 
+function pageRank(raw: string): number {
+  const lower = raw.toLowerCase()
+  let score = 0
+  if (/\/photos?\/[^/]+/.test(lower)) score += 4
+  if (/\/photo-/.test(lower)) score += 2
+  if (lower.includes('/search') || lower.includes('?q=') || lower.includes('/images/search')) score -= 2
+  return score
+}
+
+function buildImageQueries(query: string): string[] {
+  const variants = buildOpenverseQueryVariants(query)
+    .map((value) => value.replace(/\b(photo|photos|image|images)\b/gi, ' ').replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+  const primary = variants[0] || query.replace(/\s+/g, ' ').trim()
+  const queries: (string | null | undefined)[] = [...variants.slice(0, 2)]
+  if (primary) queries.push(`${primary} workshop`, `${primary} woodworking`)
+  queries.push('CNC woodworking workshop', 'woodworking workshop panels', 'carpentry workshop timber')
+  return Array.from(
+    new Set(
+      queries
+        .map((value) => (value || '').trim())
+        .filter((value) => value.length >= 3),
+    ),
+  ).slice(0, 5)
+}
+
 export function createTinyFishImageService(
   env: AgentEnv = process.env,
   deps: { fetch?: typeof fetch; timeoutMs?: number } = {},
@@ -119,12 +149,12 @@ export function createTinyFishImageService(
       const apiKey = tinyfishApiKey(env)
       if (!apiKey) return null
       const excluded = new Set(excludeUrls)
-      const variants = buildOpenverseQueryVariants(query).slice(0, 2)
-      if (!variants.length) return null
+      const imageQueries = buildImageQueries(query)
+      if (!imageQueries.length) return null
 
-      for (const variant of variants) {
+      for (const searchQuery of imageQueries) {
         const searchParams = new URLSearchParams({
-          query: `${variant} photo`,
+          query: searchQuery,
           location: env.TINYFISH_LOCATION || 'IN',
           language: env.TINYFISH_LANGUAGE || 'en',
           include_domains: FREE_IMAGE_SITES.map((site) => site.domain).join(','),
@@ -149,7 +179,8 @@ export function createTinyFishImageService(
           }))
           .filter((item): item is { url: string; site: SiteLicense } => Boolean(item.site && isSafeHttpUrl(item.url)))
           .filter((item) => !excluded.has(item.url))
-          .slice(0, 4)
+          .sort((a, b) => pageRank(b.url) - pageRank(a.url))
+          .slice(0, 5)
         if (!pages.length) continue
 
         let fetched: TinyFishFetchResult[] = []
