@@ -174,6 +174,43 @@ export default async function BlogPostPage({ params }: Props) {
                 </div>
               ) : null}
 
+              {/* Internal links to money pages (SEO: contextual anchors + crawl paths for every guide) */}
+              <div className="mt-10 border border-line bg-sand/50 p-5 min-[992px]:p-6">
+                <h2 className="mb-3 text-[18px] font-normal leading-6 text-black min-[992px]:text-[22px]">Job-work pages for this topic</h2>
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-2 text-[15px] leading-[24px] min-[576px]:grid-cols-2">
+                  <li>
+                    <Link href="/services/cnc-cutting" className="text-[#5a3522] underline underline-offset-2 hover:text-black">
+                      CNC cutting &amp; nesting in Nagercoil
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/cold-press-lamination" className="text-[#5a3522] underline underline-offset-2 hover:text-black">
+                      Cold press lamination for trade panels
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/edge-banding" className="text-[#5a3522] underline underline-offset-2 hover:text-black">
+                      0.8 mm &amp; 2 mm edge banding
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/side-boring" className="text-[#5a3522] underline underline-offset-2 hover:text-black">
+                      Side boring &amp; 32 mm hinge drilling
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/offers" className="text-[#5a3522] underline underline-offset-2 hover:text-black">
+                      CNC job work price list
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/products" className="text-[#5a3522] underline underline-offset-2 hover:text-black">
+                      Machined kitchen, wardrobe &amp; furniture components
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
               {/* share */}
               <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#e4d9cb] pt-6">
                 <span className="text-[14px] font-medium text-[#241c16]">Found this useful? Share it:</span>
