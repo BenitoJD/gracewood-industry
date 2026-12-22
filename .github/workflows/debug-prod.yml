@@ -2,6 +2,11 @@ name: Debug production logs
 
 on:
   workflow_dispatch:
+    inputs:
+      apply_schema_fix:
+        description: 'Apply the missing payload_locked_documents_rels.translations_id schema fix'
+        required: false
+        default: 'false'
 
 jobs:
   logs:
@@ -26,6 +31,19 @@ jobs:
             IdentitiesOnly yes
           EOC
           chmod 600 ~/.ssh/config
-      - name: Show recent app errors and deploy state
+      - name: Optional schema fix
+        if: ${{ github.event.inputs.apply_schema_fix == 'true' }}
         run: |
-          ssh vps "cd /opt/gracewood && cat .deploy-state && docker compose ps --format '{{.Service}} {{.Status}}' && echo '--- LOGS ---' && docker compose logs --tail 500 app_blue app_green 2>&1 | grep -iE '3753927638|error|digest|exception' | tail -120"
+          cat <<'SQL' | ssh vps "cd /opt/gracewood && docker compose exec -T postgres sh -c 'psql -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -v ON_ERROR_STOP=1'"
+          ALTER TABLE "payload_locked_documents_rels" ADD COLUMN IF NOT EXISTS "translations_id" integer;
+          CREATE INDEX IF NOT EXISTS "payload_locked_documents_rels_translations_id_idx" ON "payload_locked_documents_rels" USING btree ("translations_id");
+          DO $$
+          BEGIN
+            IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'payload_locked_documents_rels_translations_fk' AND conrelid = 'payload_locked_documents_rels'::regclass) THEN
+              ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_translations_fk" FOREIGN KEY ("translations_id") REFERENCES "public"."translations"("id") ON DELETE CASCADE ON UPDATE NO ACTION;
+            END IF;
+          END $$;
+          SQL
+      - name: Show recent app errors
+        run: |
+          ssh vps "cd /opt/gracewood && docker compose logs --tail 100 app_blue app_green 2>&1 | grep -iE 'error|exception' | tail -40 || true"

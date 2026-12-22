@@ -15,6 +15,7 @@ import * as migration_20261222_180000_remove_public_photo_credits from './202612
 import * as migration_20261222_190000_add_translations from './20261222_190000_add_translations';
 import * as migration_20261222_200000_attach_missing_blog_hero_images from './20261222_200000_attach_missing_blog_hero_images';
 import * as migration_20261223_010000_add_tinyfish_agent_key from './20261223_010000_add_tinyfish_agent_key';
+import * as migration_20261223_020000_fix_translations_locked_rels from './20261223_020000_fix_translations_locked_rels';
 
 export const migrations = [
   {
@@ -101,5 +102,10 @@ export const migrations = [
     up: migration_20261223_010000_add_tinyfish_agent_key.up,
     down: migration_20261223_010000_add_tinyfish_agent_key.down,
     name: '20261223_010000_add_tinyfish_agent_key',
+  },
+  {
+    up: migration_20261223_020000_fix_translations_locked_rels.up,
+    down: migration_20261223_020000_fix_translations_locked_rels.down,
+    name: '20261223_020000_fix_translations_locked_rels',
   },
 ];
