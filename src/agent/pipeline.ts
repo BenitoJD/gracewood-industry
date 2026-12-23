@@ -8,7 +8,8 @@ import { createMockServices } from './mock'
 import { buildLexicalContent } from './lexical'
 import { isSafeHttpUrl, createResearchService } from './research'
 import { countWordsInBlocks, slugifyTitle } from './schema'
-import { createPayloadAgentStore } from './store'
+import { createPayloadAgentStore, loadAgentPayload } from './store'
+import { tryAcquireAgentSlotLock } from './lock'
 import { formatLocalDate, startOfSlotInTimeZone } from './time'
 import type {
   AgentEnv,
@@ -63,15 +64,21 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
     try {
       settings = await store.getAgentSettings()
     } catch (error) {
-      console.warn('[agent:daily] could not read admin agent settings, using env config:', errorMessage(error))
+      console.warn(
+        '[agent:daily] could not read admin agent settings, using env config:',
+        errorMessage(error),
+      )
     }
   }
   const llmConfig = resolveLlmConfig(settings, env)
   let tinyfishKey = (env.TINYFISH_API_KEY || '').trim()
-  const savedTinyfishKey = typeof settings?.tinyfishApiKey === 'string' ? settings.tinyfishApiKey.trim() : ''
+  const savedTinyfishKey =
+    typeof settings?.tinyfishApiKey === 'string' ? settings.tinyfishApiKey.trim() : ''
   if (savedTinyfishKey) {
     try {
-      tinyfishKey = isEncryptedSecret(savedTinyfishKey) ? decryptSecret(savedTinyfishKey) : savedTinyfishKey
+      tinyfishKey = isEncryptedSecret(savedTinyfishKey)
+        ? decryptSecret(savedTinyfishKey)
+        : savedTinyfishKey
     } catch (error) {
       console.warn('[agent:daily] could not decrypt saved TinyFish key:', errorMessage(error))
     }
@@ -81,7 +88,10 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
   const provider = (effectiveEnv.AGENT_IMAGE_PROVIDER || '').trim().toLowerCase()
   const imagesDisabled = provider === 'none' || provider === 'off' || provider === 'false'
   // Always try internet sources first (Openverse/Wikimedia -> TinyFish -> library) unless disabled.
-  const baseProvider = provider === 'openverse' || provider === 'wikimedia' || provider === 'commons' ? provider : 'internet'
+  const baseProvider =
+    provider === 'openverse' || provider === 'wikimedia' || provider === 'commons'
+      ? provider
+      : 'internet'
   const baseImages = createImageService(
     { ...effectiveEnv, AGENT_IMAGE_PROVIDER: baseProvider },
     { skipLibraryFallback: Boolean(tinyfishImages) },
@@ -98,14 +108,20 @@ async function createProductionServices(env: AgentEnv, store: AgentStore): Promi
           const found = await baseImages.findImage(input)
           if (found) return found
         } catch (error) {
-          console.warn('[agent:daily] primary image search failed, trying TinyFish/library:', errorMessage(error))
+          console.warn(
+            '[agent:daily] primary image search failed, trying TinyFish/library:',
+            errorMessage(error),
+          )
         }
         if (tinyfishImages) {
           try {
             const found = await tinyfishImages.findImage(input)
             if (found) return found
           } catch (error) {
-            console.warn('[agent:daily] TinyFish image search failed, using library fallback:', errorMessage(error))
+            console.warn(
+              '[agent:daily] TinyFish image search failed, using library fallback:',
+              errorMessage(error),
+            )
           }
         }
         return libraryFallback.findImage(input)
@@ -150,7 +166,11 @@ async function findImageWithFallbacks(
   input: { alt: string; caption: string; excludeUrls?: string[] },
 ): Promise<SourcedImage | null> {
   const uniqueQueries = Array.from(
-    new Set(queries.map((query) => (query || '').trim()).filter((query): query is string => Boolean(query))),
+    new Set(
+      queries
+        .map((query) => (query || '').trim())
+        .filter((query): query is string => Boolean(query)),
+    ),
   )
   let lastError: unknown = null
   for (const query of uniqueQueries) {
@@ -178,193 +198,224 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
   const timezone = env.AGENT_TIMEZONE || 'Asia/Kolkata'
   const now = options.now ? new Date(options.now) : new Date()
   const startedAt = now
-  const { slot, since } = startOfSlotInTimeZone(now, timezone, options.slot)
+  const { slot, since, key: slotKey } = startOfSlotInTimeZone(now, timezone, options.slot)
   const publish = resolvePublish(options.publish, env)
   const store = options.store ?? createPayloadAgentStore(options.payload)
   const adminBase = (env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
   let modelForLog = options.services?.model ?? (mock ? 'mock' : llmModelFromEnv(env))
 
   try {
-    if (!options.force) {
-      const existing = await store.findAiDraftSince(since)
-      if (existing) {
-        await logRunSafe(store, {
-          status: 'skipped',
-          startedAt,
-          finishedAt: new Date(),
-          topic: `Skipped: AI content already created this ${slot}`,
-          model: 'skipped',
-          postId: existing.id,
-          summary: `An AI post created this ${slot} already exists (#${existing.id}${existing.title ? `: ${existing.title}` : ''}).`,
-        })
-        return {
-          status: 'skipped',
-          reason: 'already-created-this-slot',
-          slot,
-          postId: existing.id,
-          title: existing.title ?? undefined,
+    let payload = options.payload ?? null
+    if (!options.store && !payload) payload = await loadAgentPayload()
+
+    const execute = async (): Promise<DailyAgentResult> => {
+      if (!options.force) {
+        const existing = store.findAiPostBySlotKey
+          ? await store.findAiPostBySlotKey(slotKey, since)
+          : await store.findAiDraftSince(since)
+        if (existing) {
+          await logRunSafe(store, {
+            status: 'skipped',
+            startedAt,
+            finishedAt: new Date(),
+            topic: `Skipped: AI content already created this ${slot}`,
+            model: 'skipped',
+            postId: existing.id,
+            slotKey,
+            summary: `An AI post created this ${slot} already exists (#${existing.id}${existing.title ? `: ${existing.title}` : ''}).`,
+          })
+          return {
+            status: 'skipped',
+            reason: 'already-created-this-slot',
+            slot,
+            postId: existing.id,
+            title: existing.title ?? undefined,
+          }
         }
       }
-    }
 
-    const services =
-      options.services ?? (mock ? createMockServices() : await createProductionServices(env, store))
-    modelForLog = services.model
-    const today = formatLocalDate(now, timezone)
+      const services =
+        options.services ??
+        (mock ? createMockServices() : await createProductionServices(env, store))
+      modelForLog = services.model
+      const today = formatLocalDate(now, timezone)
 
-    const [existingTitles, categories] = await Promise.all([
-      store.findExistingTitles(150),
-      store.listCategories(),
-    ])
-    const research = await services.research.collect({ existingTitles })
-    if (!research.signals.length) throw new Error('Web research returned no usable trend signals')
+      const [existingTitles, categories] = await Promise.all([
+        store.findExistingTitles(150),
+        store.listCategories(),
+      ])
+      const research = await services.research.collect({ existingTitles })
+      if (!research.signals.length) throw new Error('Web research returned no usable trend signals')
 
-    const plan = await generatePlan(services.llm, { research, existingTitles, categories, today })
+      const plan = await generatePlan(services.llm, { research, existingTitles, categories, today })
 
-    const signalUrls = new Set(research.signals.map((signal) => signal.url))
-    let chosenUrls = plan.sourceUrls.filter((url) => isSafeHttpUrl(url) && signalUrls.has(url))
-    if (!chosenUrls.length) chosenUrls = research.signals.slice(0, 3).map((signal) => signal.url)
-    chosenUrls = Array.from(new Set(chosenUrls)).slice(0, 6)
-    const chosenSet = new Set(chosenUrls)
-    const chosenSignals = research.signals.filter((signal) => chosenSet.has(signal.url))
-    const chosenArticles = research.articles.filter((article) => chosenSet.has(article.url))
+      const signalUrls = new Set(research.signals.map((signal) => signal.url))
+      let chosenUrls = plan.sourceUrls.filter((url) => isSafeHttpUrl(url) && signalUrls.has(url))
+      if (!chosenUrls.length) chosenUrls = research.signals.slice(0, 3).map((signal) => signal.url)
+      chosenUrls = Array.from(new Set(chosenUrls)).slice(0, 6)
+      const chosenSet = new Set(chosenUrls)
+      const chosenSignals = research.signals.filter((signal) => chosenSet.has(signal.url))
+      const chosenArticles = research.articles.filter((article) => chosenSet.has(article.url))
 
-    const article = await generateArticle(services.llm, {
-      plan,
-      today,
-      research,
-      sources: { signals: chosenSignals, articles: chosenArticles },
-      categories,
-    })
-
-    const title = article.title.trim()
-    const slug = await uniqueSlug(store, article.slug || title)
-
-    const categorySlug = (article.categorySlug || '').trim().toLowerCase()
-    const category =
-      categories.find((item) => item.slug.toLowerCase() === categorySlug) ??
-      categories.find((item) => item.slug.toLowerCase() === plan.keywords[0]?.toLowerCase()) ??
-      categories[0] ??
-      null
-    const authorId = await store.findOrCreateAuthor()
-
-    const sourceMap = new Map<string, AiSource>()
-    for (const signal of chosenSignals) {
-      sourceMap.set(signal.url, { title: signal.title, url: signal.url, publisher: signal.source })
-    }
-    for (const url of article.sourceUrls) {
-      if (isSafeHttpUrl(url) && signalUrls.has(url) && !sourceMap.has(url)) {
-        const signal = research.signals.find((item) => item.url === url)
-        sourceMap.set(url, { title: signal?.title, url, publisher: signal?.source })
-      }
-    }
-    const aiSources = Array.from(sourceMap.values()).slice(0, 8)
-
-    const warnings: string[] = []
-    let heroImageId: number | null = null
-    let heroImage: SourcedImage | null = null
-    let inlineImageId: number | null = null
-    let inlineImage: SourcedImage | null = null
-
-    const heroQueries = [
-      article.heroImageQuery,
-      ...(plan.imageQueries || []).slice(0, 2),
-      `${plan.topic} CNC panel workshop`,
-    ]
-    try {
-      heroImage = await findImageWithFallbacks(services.images, heroQueries, {
-        alt: `${title} — Gracewood Industry, Nagercoil`,
-        caption: title,
+      const article = await generateArticle(services.llm, {
+        plan,
+        today,
+        research,
+        sources: { signals: chosenSignals, articles: chosenArticles },
+        categories,
       })
-      if (heroImage) {
-        const media = await store.createMedia(heroImage)
-        if (media?.id) heroImageId = media.id
-        else warnings.push('hero image could not be saved to Media')
-      }
-    } catch (error) {
-      warnings.push(`hero image failed: ${errorMessage(error)}`)
-    }
 
-    const inlineQueries = [
-      article.inlineImageQuery,
-      ...(plan.imageQueries || []).slice(1, 3),
-      plan.imageQueries?.[0],
-      `${plan.topic} panel detail`,
-    ]
-    try {
-      inlineImage = await findImageWithFallbacks(services.images, inlineQueries, {
-        alt: article.inlineImageCaption || `${plan.topic} panel detail`,
-        caption: article.inlineImageCaption || title,
-        excludeUrls: heroImage ? [heroImage.sourceUrl] : [],
+      const title = article.title.trim()
+      const slug = await uniqueSlug(store, article.slug || title)
+
+      const categorySlug = (article.categorySlug || '').trim().toLowerCase()
+      const category =
+        categories.find((item) => item.slug.toLowerCase() === categorySlug) ??
+        categories.find((item) => item.slug.toLowerCase() === plan.keywords[0]?.toLowerCase()) ??
+        categories[0] ??
+        null
+      const authorId = await store.findOrCreateAuthor()
+
+      const sourceMap = new Map<string, AiSource>()
+      for (const signal of chosenSignals) {
+        sourceMap.set(signal.url, {
+          title: signal.title,
+          url: signal.url,
+          publisher: signal.source,
+        })
+      }
+      for (const url of article.sourceUrls) {
+        if (isSafeHttpUrl(url) && signalUrls.has(url) && !sourceMap.has(url)) {
+          const signal = research.signals.find((item) => item.url === url)
+          sourceMap.set(url, { title: signal?.title, url, publisher: signal?.source })
+        }
+      }
+      const aiSources = Array.from(sourceMap.values()).slice(0, 8)
+
+      const warnings: string[] = []
+      let heroImageId: number | null = null
+      let heroImage: SourcedImage | null = null
+      let inlineImageId: number | null = null
+      let inlineImage: SourcedImage | null = null
+
+      const heroQueries = [
+        article.heroImageQuery,
+        ...(plan.imageQueries || []).slice(0, 2),
+        `${plan.topic} CNC panel workshop`,
+      ]
+      try {
+        heroImage = await findImageWithFallbacks(services.images, heroQueries, {
+          alt: `${title} — Gracewood Industry, Nagercoil`,
+          caption: title,
+        })
+        if (heroImage) {
+          const media = await store.createMedia(heroImage)
+          if (media?.id) heroImageId = media.id
+          else warnings.push('hero image could not be saved to Media')
+        }
+      } catch (error) {
+        warnings.push(`hero image failed: ${errorMessage(error)}`)
+      }
+
+      const inlineQueries = [
+        article.inlineImageQuery,
+        ...(plan.imageQueries || []).slice(1, 3),
+        plan.imageQueries?.[0],
+        `${plan.topic} panel detail`,
+      ]
+      try {
+        inlineImage = await findImageWithFallbacks(services.images, inlineQueries, {
+          alt: article.inlineImageCaption || `${plan.topic} panel detail`,
+          caption: article.inlineImageCaption || title,
+          excludeUrls: heroImage ? [heroImage.sourceUrl] : [],
+        })
+        if (inlineImage) {
+          const media = await store.createMedia(inlineImage)
+          if (media?.id) inlineImageId = media.id
+          else warnings.push('inline image could not be saved to Media')
+        }
+      } catch (error) {
+        warnings.push(`inline image failed: ${errorMessage(error)}`)
+      }
+
+      const lexicalContent = buildLexicalContent(
+        article.blocks,
+        inlineImageId && inlineImage
+          ? {
+              mediaId: inlineImageId,
+              altText: inlineImage.alt,
+              caption: formatImageCaption(
+                article.inlineImageCaption || 'A closer look at the machined panel.',
+                inlineImage,
+              ),
+              insertAfter: 2,
+            }
+          : undefined,
+      )
+      const readTimeMinutes = Math.max(1, Math.round(countWordsInBlocks(article.blocks) / 200))
+
+      const draft = await store.createDraft({
+        title,
+        slug,
+        excerpt: article.excerpt,
+        quickAnswer: article.quickAnswer,
+        keyTakeaways: article.keyTakeaways,
+        categoryId: category?.id ?? null,
+        authorId,
+        heroImageId,
+        content: lexicalContent,
+        publishedAt: now,
+        readTimeMinutes,
+        seoTitle: article.seoTitle || title.slice(0, 60),
+        seoDescription: article.seoDescription || article.excerpt.slice(0, 155),
+        aiSources,
+        status: publish ? 'published' : 'draft',
+        slotKey,
       })
-      if (inlineImage) {
-        const media = await store.createMedia(inlineImage)
-        if (media?.id) inlineImageId = media.id
-        else warnings.push('inline image could not be saved to Media')
+
+      const imagesCount = Number(Boolean(heroImageId)) + Number(Boolean(inlineImageId))
+      const warningsText = warnings.length ? ` Warnings: ${warnings.join('; ')}` : ''
+      const summary = publish
+        ? `Published "${title}" with ${imagesCount} image(s) and ${aiSources.length} source(s).${warningsText}`
+        : `Draft "${title}" created with ${imagesCount} image(s) and ${aiSources.length} source(s).${warningsText} Review and publish from Blog Posts.`
+      await logRunSafe(store, {
+        status: 'success',
+        startedAt,
+        finishedAt: new Date(),
+        topic: plan.topic,
+        model: services.model,
+        postId: draft.id,
+        slotKey,
+        summary,
+      })
+
+      return {
+        status: 'created',
+        postId: draft.id,
+        title,
+        slug,
+        adminUrl: `${adminBase}/admin/collections/blog-posts/${draft.id}`,
+        publicUrl: `${adminBase}/blog/${slug}`,
+        topic: plan.topic,
+        sources: aiSources.length,
+        images: imagesCount,
+        published: publish,
+        slot,
       }
-    } catch (error) {
-      warnings.push(`inline image failed: ${errorMessage(error)}`)
     }
 
-    const lexicalContent = buildLexicalContent(
-      article.blocks,
-      inlineImageId && inlineImage
-        ? {
-            mediaId: inlineImageId,
-            altText: inlineImage.alt,
-            caption: formatImageCaption(article.inlineImageCaption || 'A closer look at the machined panel.', inlineImage),
-            insertAfter: 2,
-          }
-        : undefined,
-    )
-    const readTimeMinutes = Math.max(1, Math.round(countWordsInBlocks(article.blocks) / 200))
-
-    const draft = await store.createDraft({
-      title,
-      slug,
-      excerpt: article.excerpt,
-      quickAnswer: article.quickAnswer,
-      keyTakeaways: article.keyTakeaways,
-      categoryId: category?.id ?? null,
-      authorId,
-      heroImageId,
-      content: lexicalContent,
-      publishedAt: now,
-      readTimeMinutes,
-      seoTitle: article.seoTitle || title.slice(0, 60),
-      seoDescription: article.seoDescription || article.excerpt.slice(0, 155),
-      aiSources,
-      status: publish ? 'published' : 'draft',
-    })
-
-    const imagesCount = Number(Boolean(heroImageId)) + Number(Boolean(inlineImageId))
-    const warningsText = warnings.length ? ` Warnings: ${warnings.join('; ')}` : ''
-    const summary = publish
-      ? `Published "${title}" with ${imagesCount} image(s) and ${aiSources.length} source(s).${warningsText}`
-      : `Draft "${title}" created with ${imagesCount} image(s) and ${aiSources.length} source(s).${warningsText} Review and publish from Blog Posts.`
-    await logRunSafe(store, {
-      status: 'success',
-      startedAt,
-      finishedAt: new Date(),
-      topic: plan.topic,
-      model: services.model,
-      postId: draft.id,
-      summary,
-    })
-
-    return {
-      status: 'created',
-      postId: draft.id,
-      title,
-      slug,
-      adminUrl: `${adminBase}/admin/collections/blog-posts/${draft.id}`,
-      publicUrl: `${adminBase}/blog/${slug}`,
-      topic: plan.topic,
-      sources: aiSources.length,
-      images: imagesCount,
-      published: publish,
-      slot,
+    if (payload) {
+      const lock = await tryAcquireAgentSlotLock(payload, `daily:${slotKey}`)
+      if (!lock.acquired) {
+        return { status: 'skipped', reason: 'already-running-this-slot', slot }
+      }
+      try {
+        return await execute()
+      } finally {
+        await lock.release()
+      }
     }
+    return await execute()
   } catch (error) {
     await logRunSafe(store, {
       status: 'failed',
@@ -372,6 +423,7 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
       finishedAt: new Date(),
       topic: 'Daily agent run failed',
       model: modelForLog,
+      slotKey,
       error: errorMessage(error).slice(0, 900),
     })
     throw error

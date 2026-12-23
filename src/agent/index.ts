@@ -1,4 +1,4 @@
 export { runDailyAgent, formatImageCaption, type RunDailyAgentOptions } from './pipeline'
 export type { AgentDraftRecord, AgentServices, AgentStore, DailyAgentResult, SourcedImage } from './types'
 export { AgentConfigError } from './llm'
-export { startOfDayInTimeZone, startOfSlotInTimeZone } from './time'
+export { startOfDayInTimeZone, startOfSlotInTimeZone, latestDueSlotInTimeZone } from './time'

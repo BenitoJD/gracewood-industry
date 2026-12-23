@@ -2,12 +2,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createMockServices } from '@/agent/mock'
 import { formatImageCaption, runDailyAgent } from '@/agent/pipeline'
-import type {
-  AgentDraftRecord,
-  AgentRunRecord,
-  AgentStore,
-  SourcedImage,
-} from '@/agent/types'
+import type { AgentDraftRecord, AgentRunRecord, AgentStore, SourcedImage } from '@/agent/types'
 
 const NOW = new Date('2026-12-20T10:00:00.000Z')
 const ENV = { AGENT_TIMEZONE: 'Asia/Kolkata', NEXT_PUBLIC_SITE_URL: 'https://gracewood.test/' }
@@ -134,6 +129,7 @@ describe('runDailyAgent', () => {
     expect(contentJson).toContain('"blockType":"imageWithCaption"')
     expect(contentJson).toContain('"image":2')
     expect(contentJson).not.toContain('Photo:')
+    expect(draft.slotKey).toBe('2026-12-20:evening')
 
     // Two images saved to Media; inline query excludes the hero image URL
     expect(state.media).toHaveLength(2)
@@ -141,7 +137,12 @@ describe('runDailyAgent', () => {
     expect(imageCalls[1].excludeUrls).toEqual(['https://example.com/images/kitchen-hero'])
 
     expect(state.runs).toHaveLength(1)
-    expect(state.runs[0]).toMatchObject({ status: 'success', postId: 42, model: 'mock' })
+    expect(state.runs[0]).toMatchObject({
+      status: 'success',
+      postId: 42,
+      model: 'mock',
+      slotKey: '2026-12-20:evening',
+    })
     expect(state.runs[0].summary).toContain('Published')
     expect(state.runs[0].summary).not.toContain('Draft')
     expect(state.runs[0].summary).toContain('2 image(s)')
@@ -218,6 +219,69 @@ describe('runDailyAgent', () => {
     expect(state.runs[0]).toMatchObject({ status: 'skipped', postId: 9 })
   })
 
+  it('uses the persisted slot key for dedupe when the store supports it', async () => {
+    const testedKeys: string[] = []
+    const { store, state } = makeStore()
+    store.findAiPostBySlotKey = async (slotKey, fallbackSince) => {
+      testedKeys.push(slotKey)
+      return slotKey === '2026-12-20:evening' && fallbackSince
+        ? { id: 77, title: 'Existing evening post' }
+        : null
+    }
+    const services = createMockServices()
+    const llm = vi.fn(async () => {
+      throw new Error('should not be called')
+    })
+    services.llm = { generate: llm }
+
+    const result = await runDailyAgent({ store, services, env: ENV, now: NOW })
+
+    expect(testedKeys).toEqual(['2026-12-20:evening'])
+    expect(state.findSinceCalls).toBe(0)
+    expect(result).toEqual({
+      status: 'skipped',
+      reason: 'already-created-this-slot',
+      slot: 'evening',
+      postId: 77,
+      title: 'Existing evening post',
+    })
+    expect(state.runs[0]).toMatchObject({
+      status: 'skipped',
+      postId: 77,
+      slotKey: '2026-12-20:evening',
+    })
+    expect(llm).not.toHaveBeenCalled()
+  })
+
+  it('skips without starting work when another process holds the slot lock', async () => {
+    const { store, state } = makeStore()
+    const release = vi.fn()
+    const client = {
+      query: vi.fn(async () => ({ rows: [{ acquired: false }] })),
+      release,
+    }
+    const payload = {
+      db: { pool: { connect: vi.fn(async () => client) } },
+    } as never
+
+    const result = await runDailyAgent({
+      store,
+      payload,
+      services: createMockServices(),
+      env: ENV,
+      now: NOW,
+    })
+
+    expect(result).toEqual({
+      status: 'skipped',
+      reason: 'already-running-this-slot',
+      slot: 'evening',
+    })
+    expect(state.drafts).toHaveLength(0)
+    expect(state.runs).toHaveLength(0)
+    expect(release).toHaveBeenCalledTimes(1)
+  })
+
   it('uses local morning and evening slots for the dedupe window', async () => {
     const morning = makeStore()
     const morningResult = await runDailyAgent({
@@ -250,6 +314,21 @@ describe('runDailyAgent', () => {
     })
     expect(delayedResult).toMatchObject({ status: 'created', slot: 'morning' })
     expect(delayed.state.findSinceArguments[0].toISOString()).toBe('2026-12-19T18:30:00.000Z')
+
+    // An evening run delayed past midnight resolves to yesterday evening, not a future noon.
+    const delayedEvening = makeStore()
+    const delayedEveningResult = await runDailyAgent({
+      store: delayedEvening.store,
+      services: createMockServices(),
+      env: ENV,
+      now: new Date('2026-12-22T20:30:00.000Z'), // 02:00 IST on Dec 23
+      slot: 'evening',
+    })
+    expect(delayedEveningResult).toMatchObject({ status: 'created', slot: 'evening' })
+    expect(delayedEvening.state.findSinceArguments[0].toISOString()).toBe(
+      '2026-12-22T06:30:00.000Z',
+    )
+    expect(delayedEvening.state.drafts[0].slotKey).toBe('2026-12-22:evening')
   })
 
   it('bypasses the daily check with force and resolves slug collisions', async () => {
@@ -257,10 +336,17 @@ describe('runDailyAgent', () => {
     state.existingSlugs.add('clean-cut-list-cnc-job-work-rework')
     state.existingSlugs.add('clean-cut-list-cnc-job-work-rework-2')
 
-    const result = await runDailyAgent({ store, services: createMockServices(), env: ENV, now: NOW, force: true })
+    const result = await runDailyAgent({
+      store,
+      services: createMockServices(),
+      env: ENV,
+      now: NOW,
+      force: true,
+    })
 
     expect(result.status).toBe('created')
-    if (result.status === 'created') expect(result.slug).toBe('clean-cut-list-cnc-job-work-rework-3')
+    if (result.status === 'created')
+      expect(result.slug).toBe('clean-cut-list-cnc-job-work-rework-3')
     expect(state.findSinceCalls).toBe(0)
     expect(state.slugChecks).toEqual([
       'clean-cut-list-cnc-job-work-rework',
@@ -296,7 +382,9 @@ describe('runDailyAgent', () => {
       },
     }
 
-    await expect(runDailyAgent({ store, services, env: ENV, now: NOW })).rejects.toThrow('network down')
+    await expect(runDailyAgent({ store, services, env: ENV, now: NOW })).rejects.toThrow(
+      'network down',
+    )
     expect(state.drafts).toHaveLength(0)
     expect(state.runs).toHaveLength(1)
     expect(state.runs[0]).toMatchObject({ status: 'failed', topic: 'Daily agent run failed' })

@@ -158,6 +158,7 @@ describe('daily content agent - real Payload persistence', () => {
     const draft = await payload.findByID({ collection: 'blog-posts', id: postId, draft: true, depth: 2 })
     expect(draft._status).toBe('published')
     expect(draft.aiGenerated).toBe(true)
+    expect(draft.agentSlotKey).toMatch(/^\d{4}-\d{2}-\d{2}:(morning|evening)$/)
     expect(draft.title).toBe(title)
     expect(draft.slug).toBe(slug)
     expect(draft.excerpt).toContain('practical test draft')
@@ -195,6 +196,7 @@ describe('daily content agent - real Payload persistence', () => {
       sort: '-createdAt',
     })
     expect(runs.docs.some((run) => run.status === 'success' && run.model === 'test-llm')).toBe(true)
+    expect(runs.docs[0].slotKey).toBe(draft.agentSlotKey)
     expect(runs.docs[0].summary).toContain('Published')
     expect(runs.docs[0].summary).toContain('2 image(s)')
 

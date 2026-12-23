@@ -7,8 +7,11 @@ import type {
   SourcedImage,
 } from './types'
 
-async function loadPayload(): Promise<Payload> {
-  const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')])
+export async function loadAgentPayload(): Promise<Payload> {
+  const [{ getPayload }, { default: config }] = await Promise.all([
+    import('payload'),
+    import('@payload-config'),
+  ])
   return getPayload({ config })
 }
 
@@ -23,7 +26,7 @@ export function createPayloadAgentStore(
   let cached: Payload | null = payload ?? null
   const authorSlug = opts.authorSlug ?? process.env.AGENT_AUTHOR_SLUG ?? 'gracewood-production-team'
   const db = async () => {
-    if (!cached) cached = await loadPayload()
+    if (!cached) cached = await loadAgentPayload()
     return cached
   }
 
@@ -42,7 +45,13 @@ export function createPayloadAgentStore(
 
     async findExistingTitles(limit) {
       const p = await db()
-      const res = await p.find({ collection: 'blog-posts', limit, depth: 0, sort: '-createdAt', draft: true })
+      const res = await p.find({
+        collection: 'blog-posts',
+        limit,
+        depth: 0,
+        sort: '-createdAt',
+        draft: true,
+      })
       return res.docs.map((doc) => doc.title).filter(Boolean)
     },
 
@@ -55,11 +64,66 @@ export function createPayloadAgentStore(
         ],
       }
       const [drafts, published] = await Promise.all([
-        p.find({ collection: 'blog-posts', where: where as never, limit: 1, depth: 0, sort: '-createdAt', draft: true }),
-        p.find({ collection: 'blog-posts', where: where as never, limit: 1, depth: 0, sort: '-createdAt' }),
+        p.find({
+          collection: 'blog-posts',
+          where: where as never,
+          limit: 1,
+          depth: 0,
+          sort: '-createdAt',
+          draft: true,
+        }),
+        p.find({
+          collection: 'blog-posts',
+          where: where as never,
+          limit: 1,
+          depth: 0,
+          sort: '-createdAt',
+        }),
       ])
       const doc = drafts.docs[0] ?? published.docs[0]
       return doc ? { id: doc.id, title: doc.title } : null
+    },
+
+    async findAiPostBySlotKey(slotKey, fallbackLegacySince) {
+      const p = await db()
+      const findOne = async (where: unknown) => {
+        const [drafts, published] = await Promise.all([
+          p.find({
+            collection: 'blog-posts',
+            where: where as never,
+            limit: 1,
+            depth: 0,
+            sort: '-createdAt',
+            draft: true,
+          }),
+          p.find({
+            collection: 'blog-posts',
+            where: where as never,
+            limit: 1,
+            depth: 0,
+            sort: '-createdAt',
+          }),
+        ])
+        return drafts.docs[0] ?? published.docs[0]
+      }
+
+      const keyed = await findOne({ agentSlotKey: { equals: slotKey } })
+      if (keyed) return { id: keyed.id, title: keyed.title }
+
+      // Rollout compatibility: posts created before slot keys were persisted have no
+      // agentSlotKey. Match them only inside this slot's window so we do not duplicate a
+      // post published while the old image was still serving.
+      if (fallbackLegacySince) {
+        const legacy = await findOne({
+          and: [
+            { aiGenerated: { equals: true } },
+            { agentSlotKey: { exists: false } },
+            { createdAt: { greater_than_equal: fallbackLegacySince.toISOString() } },
+          ],
+        })
+        if (legacy) return { id: legacy.id, title: legacy.title }
+      }
+      return null
     },
 
     async slugExists(slug) {
@@ -76,13 +140,23 @@ export function createPayloadAgentStore(
 
     async listCategories(): Promise<AgentCategory[]> {
       const p = await db()
-      const res = await p.find({ collection: 'blog-categories', limit: 100, depth: 0, sort: 'name' })
+      const res = await p.find({
+        collection: 'blog-categories',
+        limit: 100,
+        depth: 0,
+        sort: 'name',
+      })
       return res.docs.map((doc) => ({ id: Number(doc.id), slug: doc.slug, name: doc.name }))
     },
 
     async findOrCreateAuthor() {
       const p = await db()
-      const existing = await p.find({ collection: 'authors', where: { slug: { equals: authorSlug } }, limit: 1, depth: 0 })
+      const existing = await p.find({
+        collection: 'authors',
+        where: { slug: { equals: authorSlug } },
+        limit: 1,
+        depth: 0,
+      })
       if (existing.docs[0]) return Number(existing.docs[0].id)
       const anyAuthor = await p.find({ collection: 'authors', limit: 1, depth: 0 })
       if (anyAuthor.docs[0]) return Number(anyAuthor.docs[0].id)
@@ -139,6 +213,7 @@ export function createPayloadAgentStore(
         isFeatured: false,
         aiGenerated: true,
         aiSources: input.aiSources,
+        agentSlotKey: input.slotKey ?? undefined,
         seo: {
           title: input.seoTitle,
           description: input.seoDescription,
@@ -172,6 +247,7 @@ export function createPayloadAgentStore(
           topic: run.topic || 'Daily agent run',
           model: run.model,
           post: run.postId ?? undefined,
+          slotKey: run.slotKey ?? undefined,
           summary: run.summary,
           error: run.error,
         } as never,

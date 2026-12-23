@@ -39,6 +39,14 @@ export const AgentRuns: CollectionConfig = {
     { name: 'finishedAt', type: 'date' },
     { name: 'topic', type: 'text' },
     { name: 'model', type: 'text' },
+    {
+      name: 'slotKey',
+      type: 'text',
+      index: true,
+      admin: {
+        description: 'Scheduled slot occurrence this run belonged to (e.g. 2026-12-23:morning).',
+      },
+    },
     { name: 'post', type: 'relationship', relationTo: 'blog-posts' },
     { name: 'summary', type: 'textarea' },
     { name: 'error', type: 'textarea' },

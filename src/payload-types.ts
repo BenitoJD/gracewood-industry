@@ -389,6 +389,10 @@ export interface BlogPost {
       }[]
     | null;
   /**
+   * Scheduled slot occurrence that created this AI post (e.g. 2026-12-23:morning). Used to deduplicate and audit twice-daily runs.
+   */
+  agentSlotKey?: string | null;
+  /**
    * Search and answer-engine overrides. Leave blank to use the page content defaults. Canonical URLs, JSON-LD and llms.txt are generated automatically.
    */
   seo?: {
@@ -475,6 +479,10 @@ export interface AgentRun {
   finishedAt?: string | null;
   topic?: string | null;
   model?: string | null;
+  /**
+   * Scheduled slot occurrence this run belonged to (e.g. 2026-12-23:morning).
+   */
+  slotKey?: string | null;
   post?: (number | null) | BlogPost;
   summary?: string | null;
   error?: string | null;
@@ -1887,6 +1895,7 @@ export interface BlogPostsSelect<T extends boolean = true> {
         publisher?: T;
         id?: T;
       };
+  agentSlotKey?: T;
   seo?:
     | T
     | {
@@ -1933,6 +1942,7 @@ export interface AgentRunsSelect<T extends boolean = true> {
   finishedAt?: T;
   topic?: T;
   model?: T;
+  slotKey?: T;
   post?: T;
   summary?: T;
   error?: T;

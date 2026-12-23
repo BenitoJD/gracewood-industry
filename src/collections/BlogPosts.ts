@@ -28,7 +28,11 @@ export const BlogPosts: CollectionConfig = {
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField('title'),
-    { name: 'excerpt', type: 'textarea', admin: { description: 'Short summary shown on cards and in search results.' } },
+    {
+      name: 'excerpt',
+      type: 'textarea',
+      admin: { description: 'Short summary shown on cards and in search results.' },
+    },
     {
       name: 'quickAnswer',
       type: 'textarea',
@@ -48,13 +52,20 @@ export const BlogPosts: CollectionConfig = {
       type: 'relationship',
       relationTo: 'faqs',
       hasMany: true,
-      admin: { description: 'FAQs shown at the end of the article and added to FAQPage structured data.' },
+      admin: {
+        description: 'FAQs shown at the end of the article and added to FAQPage structured data.',
+      },
     },
     {
       type: 'row',
       fields: [
         { name: 'author', type: 'relationship', relationTo: 'authors', admin: { width: '50%' } },
-        { name: 'category', type: 'relationship', relationTo: 'blog-categories', admin: { width: '50%' } },
+        {
+          name: 'category',
+          type: 'relationship',
+          relationTo: 'blog-categories',
+          admin: { width: '50%' },
+        },
       ],
     },
     { name: 'heroImage', type: 'upload', relationTo: 'media' },
@@ -70,8 +81,18 @@ export const BlogPosts: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'publishedAt', type: 'date', required: true, defaultValue: () => new Date().toISOString(), admin: { width: '50%' } },
-        { name: 'readTimeMinutes', type: 'number', admin: { width: '50%', description: 'Optional. Auto-estimated if left blank.' } },
+        {
+          name: 'publishedAt',
+          type: 'date',
+          required: true,
+          defaultValue: () => new Date().toISOString(),
+          admin: { width: '50%' },
+        },
+        {
+          name: 'readTimeMinutes',
+          type: 'number',
+          admin: { width: '50%', description: 'Optional. Auto-estimated if left blank.' },
+        },
       ],
     },
     { name: 'relatedPosts', type: 'relationship', relationTo: 'blog-posts', hasMany: true },
@@ -92,7 +113,8 @@ export const BlogPosts: CollectionConfig = {
       type: 'array',
       label: 'Agent research sources',
       admin: {
-        description: 'Sources the daily content agent used for this post. Verify claims when editing.',
+        description:
+          'Sources the daily content agent used for this post. Verify claims when editing.',
       },
       access: { read: isAdminOrEditorField },
       fields: [
@@ -100,6 +122,18 @@ export const BlogPosts: CollectionConfig = {
         { name: 'url', type: 'text', required: true },
         { name: 'publisher', type: 'text' },
       ],
+    },
+    {
+      name: 'agentSlotKey',
+      type: 'text',
+      index: true,
+      access: { read: isAdminOrEditorField },
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description:
+          'Scheduled slot occurrence that created this AI post (e.g. 2026-12-23:morning). Used to deduplicate and audit twice-daily runs.',
+      },
     },
     seoField,
   ],

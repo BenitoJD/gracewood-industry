@@ -1,9 +1,31 @@
-/** Split `now` into the local morning (00:00–11:59) or evening (12:00–23:59) slot in `timeZone`. */
+export type AgentSlot = 'morning' | 'evening'
+
+export type DueAgentSlot = {
+  slot: AgentSlot
+  /** Local calendar date of the slot (YYYY-MM-DD in `timeZone`). */
+  date: string
+  /** Stable id for the slot, e.g. `2026-12-23:morning`. */
+  key: string
+  /** Instant the scheduled run is due (06:00 / 18:00 local by default). */
+  dueAt: Date
+  /** Start of the slot's dedupe window (local midnight / local noon). */
+  since: Date
+}
+
+const HOUR_MS = 60 * 60 * 1000
+const DEFAULT_DUE_HOURS = { morning: 6, evening: 18 }
+
+/**
+ * Resolve the logical slot occurrence for a run. A no-override run uses the current local
+ * half-day window (legacy CLI/API behavior). An explicit slot override resolves the most recent
+ * scheduled occurrence of that slot at or before `now`, so delayed or cross-midnight runs stay
+ * attached to their intended slot instead of leaking into the next slot's window.
+ */
 export function startOfSlotInTimeZone(
   now: Date,
   timeZone: string,
-  slotOverride?: 'morning' | 'evening',
-): { slot: 'morning' | 'evening'; since: Date } {
+  slotOverride?: AgentSlot,
+): DueAgentSlot {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,
     hourCycle: 'h23',
@@ -11,10 +33,108 @@ export function startOfSlotInTimeZone(
   }).formatToParts(now)
   const hour = Number(parts.find((part) => part.type === 'hour')?.value ?? 0)
   const dayStart = startOfDayInTimeZone(now, timeZone)
-  const slot = slotOverride ?? (hour < 12 ? 'morning' : 'evening')
-  if (slot === 'morning') return { slot, since: dayStart }
-  // India has no DST, so local noon is always 12 hours after local midnight.
-  return { slot, since: new Date(dayStart.getTime() + 12 * 60 * 60 * 1000) }
+  const today = formatLocalDate(dayStart, timeZone)
+  const yesterdayStart = new Date(dayStart.getTime() - 24 * HOUR_MS)
+  const morningDue = new Date(dayStart.getTime() + DEFAULT_DUE_HOURS.morning * HOUR_MS)
+  const eveningDue = new Date(dayStart.getTime() + DEFAULT_DUE_HOURS.evening * HOUR_MS)
+
+  if (slotOverride) {
+    if (slotOverride === 'morning') {
+      if (now.getTime() >= morningDue.getTime()) {
+        return {
+          slot: 'morning',
+          date: today,
+          key: `${today}:morning`,
+          dueAt: morningDue,
+          since: dayStart,
+        }
+      }
+      const previousDate = formatLocalDate(new Date(dayStart.getTime() - HOUR_MS), timeZone)
+      return {
+        slot: 'morning',
+        date: previousDate,
+        key: `${previousDate}:morning`,
+        dueAt: new Date(yesterdayStart.getTime() + DEFAULT_DUE_HOURS.morning * HOUR_MS),
+        since: yesterdayStart,
+      }
+    }
+    if (now.getTime() >= eveningDue.getTime()) {
+      return {
+        slot: 'evening',
+        date: today,
+        key: `${today}:evening`,
+        dueAt: eveningDue,
+        since: new Date(dayStart.getTime() + 12 * HOUR_MS),
+      }
+    }
+    const previousDate = formatLocalDate(new Date(dayStart.getTime() - HOUR_MS), timeZone)
+    return {
+      slot: 'evening',
+      date: previousDate,
+      key: `${previousDate}:evening`,
+      dueAt: new Date(yesterdayStart.getTime() + DEFAULT_DUE_HOURS.evening * HOUR_MS),
+      since: new Date(dayStart.getTime() - 12 * HOUR_MS),
+    }
+  }
+
+  const slot: AgentSlot = hour < 12 ? 'morning' : 'evening'
+  if (slot === 'morning') {
+    return { slot, date: today, key: `${today}:morning`, dueAt: morningDue, since: dayStart }
+  }
+  return {
+    slot,
+    date: today,
+    key: `${today}:evening`,
+    dueAt: eveningDue,
+    since: new Date(dayStart.getTime() + 12 * HOUR_MS),
+  }
+}
+
+/**
+ * Return the most recent scheduled slot whose due time has passed in `timeZone`.
+ * Defaults to 06:00 (morning) and 18:00 (evening) local time, matching the twice-daily trigger.
+ */
+export function latestDueSlotInTimeZone(
+  now: Date,
+  timeZone: string,
+  dueHours: { morning?: number; evening?: number } = {},
+): DueAgentSlot {
+  const morningHour = dueHours.morning ?? DEFAULT_DUE_HOURS.morning
+  const eveningHour = dueHours.evening ?? DEFAULT_DUE_HOURS.evening
+  const dayStart = startOfDayInTimeZone(now, timeZone)
+  const morningDue = new Date(dayStart.getTime() + morningHour * HOUR_MS)
+  const eveningDue = new Date(dayStart.getTime() + eveningHour * HOUR_MS)
+  const today = formatLocalDate(dayStart, timeZone)
+
+  if (now.getTime() >= eveningDue.getTime()) {
+    return {
+      slot: 'evening',
+      date: today,
+      key: `${today}:evening`,
+      dueAt: eveningDue,
+      since: new Date(dayStart.getTime() + 12 * HOUR_MS),
+    }
+  }
+  if (now.getTime() >= morningDue.getTime()) {
+    return {
+      slot: 'morning',
+      date: today,
+      key: `${today}:morning`,
+      dueAt: morningDue,
+      since: dayStart,
+    }
+  }
+
+  // Before today's morning due time the latest due slot is yesterday's evening.
+  const previousDayStart = new Date(dayStart.getTime() - 24 * HOUR_MS)
+  const previousDate = formatLocalDate(new Date(dayStart.getTime() - HOUR_MS), timeZone)
+  return {
+    slot: 'evening',
+    date: previousDate,
+    key: `${previousDate}:evening`,
+    dueAt: new Date(previousDayStart.getTime() + eveningHour * HOUR_MS),
+    since: new Date(previousDayStart.getTime() + 12 * HOUR_MS),
+  }
 }
 
 /** Return the UTC instant corresponding to 00:00 local time on `now`'s calendar day in `timeZone`. */

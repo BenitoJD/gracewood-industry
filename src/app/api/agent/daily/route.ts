@@ -60,6 +60,12 @@ export async function POST(req: Request) {
     const result = await run
     // Warm Tamil/Hindi translations in the background for newly published posts. Skipped in
     // tests/development; the client translator's on-demand API still covers anything missing.
+    if (result.status === 'skipped' && result.reason === 'already-running-this-slot') {
+      return NextResponse.json(
+        { error: 'A daily agent run is already in progress.' },
+        { status: 409 },
+      )
+    }
     if (result.status === 'created' && result.postId && process.env.NODE_ENV === 'production' && process.env.AGENT_MOCK !== 'true') {
       void prewarmBlogPostTranslations(result.postId)
     }

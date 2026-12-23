@@ -11,7 +11,12 @@ import {
   parseTopicPlan,
   slugifyTitle,
 } from '@/agent/schema'
-import { formatLocalDate, startOfDayInTimeZone } from '@/agent/time'
+import {
+  formatLocalDate,
+  latestDueSlotInTimeZone,
+  startOfDayInTimeZone,
+  startOfSlotInTimeZone,
+} from '@/agent/time'
 import type { DraftBlock } from '@/agent/types'
 
 afterEach(() => {
@@ -26,6 +31,58 @@ describe('agent time helpers', () => {
     expect(formatLocalDate(new Date('2026-12-20T10:00:00.000Z'), 'Asia/Kolkata')).toBe('2026-12-20')
     // 18:45 UTC on the 19th is already 00:15 on the 20th in IST
     expect(formatLocalDate(new Date('2026-12-19T18:45:00.000Z'), 'Asia/Kolkata')).toBe('2026-12-20')
+  })
+
+  it('resolves the latest due 06:00/18:00 IST slot and keeps delayed explicit slots on their occurrence', () => {
+    // 09:40 IST on Dec 23 → today's morning slot is due.
+    const morning = latestDueSlotInTimeZone(new Date('2026-12-23T04:10:00.000Z'), 'Asia/Kolkata')
+    expect(morning).toMatchObject({
+      slot: 'morning',
+      date: '2026-12-23',
+      key: '2026-12-23:morning',
+    })
+    expect(morning.dueAt.toISOString()).toBe('2026-12-23T00:30:00.000Z')
+    expect(morning.since.toISOString()).toBe('2026-12-22T18:30:00.000Z')
+
+    // 18:00 IST on Dec 23 → evening slot flips as soon as it is due.
+    const evening = latestDueSlotInTimeZone(new Date('2026-12-23T12:30:00.000Z'), 'Asia/Kolkata')
+    expect(evening).toMatchObject({
+      slot: 'evening',
+      date: '2026-12-23',
+      key: '2026-12-23:evening',
+    })
+    expect(evening.dueAt.toISOString()).toBe('2026-12-23T12:30:00.000Z')
+    expect(evening.since.toISOString()).toBe('2026-12-23T06:30:00.000Z')
+
+    // 02:00 IST on Dec 23 → yesterday's evening slot is still the latest due one.
+    const acrossMidnight = latestDueSlotInTimeZone(
+      new Date('2026-12-22T20:30:00.000Z'),
+      'Asia/Kolkata',
+    )
+    expect(acrossMidnight).toMatchObject({
+      slot: 'evening',
+      date: '2026-12-22',
+      key: '2026-12-22:evening',
+    })
+    expect(acrossMidnight.since.toISOString()).toBe('2026-12-22T06:30:00.000Z')
+
+    // A morning run delayed until 12:27 IST still belongs to today's morning occurrence.
+    const delayedMorning = startOfSlotInTimeZone(
+      new Date('2026-12-23T06:57:00.000Z'),
+      'Asia/Kolkata',
+      'morning',
+    )
+    expect(delayedMorning).toMatchObject({ slot: 'morning', key: '2026-12-23:morning' })
+    expect(delayedMorning.since.toISOString()).toBe('2026-12-22T18:30:00.000Z')
+
+    // An evening run delayed past midnight resolves to yesterday's evening occurrence.
+    const delayedEvening = startOfSlotInTimeZone(
+      new Date('2026-12-22T20:30:00.000Z'),
+      'Asia/Kolkata',
+      'evening',
+    )
+    expect(delayedEvening).toMatchObject({ slot: 'evening', key: '2026-12-22:evening' })
+    expect(delayedEvening.since.toISOString()).toBe('2026-12-22T06:30:00.000Z')
   })
 })
 
@@ -114,7 +171,10 @@ describe('agent URL safety & HTML/RSS parsing', () => {
     expect(urls).toContain('https://example.com/trends')
     expect(new Set(urls).size).toBe(urls.length)
     expect(result.articles).toHaveLength(1)
-    expect(result.articles[0]).toMatchObject({ url: 'https://example.com/article', source: 'Example News' })
+    expect(result.articles[0]).toMatchObject({
+      url: 'https://example.com/article',
+      source: 'Example News',
+    })
     expect(result.articles[0].text).toContain('Modular kitchen trends')
     expect(result.articles[0].text).toContain('warm wood tones')
   })
@@ -122,7 +182,9 @@ describe('agent URL safety & HTML/RSS parsing', () => {
 
 describe('agent schema & validation', () => {
   it('extracts JSON from fenced or prose-wrapped replies', () => {
-    expect(parseJsonObject('```json\n{"topic":"Kitchen trends"}\n```')).toEqual({ topic: 'Kitchen trends' })
+    expect(parseJsonObject('```json\n{"topic":"Kitchen trends"}\n```')).toEqual({
+      topic: 'Kitchen trends',
+    })
     expect(parseJsonObject('Here you go: {"a":1} thanks')).toEqual({ a: 1 })
     expect(() => parseJsonObject('not json')).toThrow(/not valid JSON/)
   })
@@ -162,7 +224,12 @@ describe('agent schema & validation', () => {
           { type: 'paragraph', text: 'Intro paragraph.' },
           { type: 'heading', level: 2, text: 'Section' },
           { type: 'callout', body: 'Tip body.' },
-          { type: 'ctaBanner', heading: 'Talk to us', buttonLabel: 'Contact', buttonHref: '/contact' },
+          {
+            type: 'ctaBanner',
+            heading: 'Talk to us',
+            buttonLabel: 'Contact',
+            buttonHref: '/contact',
+          },
         ],
       }),
     )
@@ -192,7 +259,12 @@ describe('agent schema & validation', () => {
             { type: 'paragraph', text: 'Intro paragraph.' },
             { type: 'heading', text: 'Section' },
             { type: 'paragraph', text: 'More copy.' },
-            { type: 'ctaBanner', heading: 'Talk', buttonLabel: 'Contact', buttonHref: 'javascript:alert(1)' },
+            {
+              type: 'ctaBanner',
+              heading: 'Talk',
+              buttonLabel: 'Contact',
+              buttonHref: 'javascript:alert(1)',
+            },
           ],
         }),
       ),
@@ -200,7 +272,9 @@ describe('agent schema & validation', () => {
   })
 
   it('slugifies titles and counts words across every block type', () => {
-    expect(slugifyTitle('Warm Minimalism: Kitchens & More (2026)!')).toBe('warm-minimalism-kitchens-more-2026')
+    expect(slugifyTitle('Warm Minimalism: Kitchens & More (2026)!')).toBe(
+      'warm-minimalism-kitchens-more-2026',
+    )
     expect(slugifyTitle('!!!')).toBe('post')
     const blocks: DraftBlock[] = [
       { type: 'paragraph', text: 'one two three' },
@@ -211,7 +285,7 @@ describe('agent schema & validation', () => {
       { type: 'ctaBanner', heading: 'fourteen', buttonLabel: 'fifteen', buttonHref: '/contact' },
     ]
     // 15 words of content + 3-word quote attribution
-expect(countWordsInBlocks(blocks)).toBe(18)
+    expect(countWordsInBlocks(blocks)).toBe(18)
   })
 })
 
@@ -223,7 +297,12 @@ describe('lexical content builder', () => {
       { type: 'list', style: 'number', items: ['First', 'Second'] },
       { type: 'callout', tone: 'warning', heading: 'Careful', body: 'Check the measurements.' },
       { type: 'keyTakeaways', items: ['Keep drawers deep', 'Avoid glossy white'] },
-      { type: 'quote', quote: 'Built to last.', attribution: 'Gracewood Design Team', role: 'Designers' },
+      {
+        type: 'quote',
+        quote: 'Built to last.',
+        attribution: 'Gracewood Design Team',
+        role: 'Designers',
+      },
       {
         type: 'ctaBanner',
         heading: 'Planning a kitchen?',
@@ -240,18 +319,32 @@ describe('lexical content builder', () => {
     )
     const children = doc.root.children as Record<string, unknown>[]
     expect(doc.root.type).toBe('root')
-    expect(children[0]).toMatchObject({ type: 'paragraph', children: [{ type: 'text', text: 'Intro paragraph.' }] })
+    expect(children[0]).toMatchObject({
+      type: 'paragraph',
+      children: [{ type: 'text', text: 'Intro paragraph.' }],
+    })
     expect(children[1]).toMatchObject({ type: 'heading', tag: 'h2' })
     // Image inserted after the first two blocks (paragraph + heading)
     expect(children[2]).toMatchObject({
       type: 'block',
       version: 2,
-      fields: { id: 'id-1', blockType: 'imageWithCaption', image: 12, altText: 'Warm kitchen', caption: 'A calm kitchen.' },
+      fields: {
+        id: 'id-1',
+        blockType: 'imageWithCaption',
+        image: 12,
+        altText: 'Warm kitchen',
+        caption: 'A calm kitchen.',
+      },
     })
     expect(children[3]).toMatchObject({ type: 'list', listType: 'number', tag: 'ol' })
     const callout = children[4] as { type: string; fields: Record<string, unknown> }
     expect(callout.type).toBe('block')
-    expect(callout.fields).toMatchObject({ blockType: 'callout', tone: 'warning', heading: 'Careful', body: 'Check the measurements.' })
+    expect(callout.fields).toMatchObject({
+      blockType: 'callout',
+      tone: 'warning',
+      heading: 'Careful',
+      body: 'Check the measurements.',
+    })
     const takeaways = children[5] as { fields: Record<string, unknown> }
     expect(takeaways.fields).toMatchObject({
       blockType: 'keyTakeaways',
@@ -274,7 +367,9 @@ describe('lexical content builder', () => {
       buttonHref: '/contact',
     })
     // All block ids generated uniquely and no unknown node types
-    const blockIds = children.filter((n) => n.type === 'block').map((n) => (n.fields as { id: string }).id)
+    const blockIds = children
+      .filter((n) => n.type === 'block')
+      .map((n) => (n.fields as { id: string }).id)
     expect(new Set(blockIds).size).toBe(5)
   })
 
@@ -288,7 +383,9 @@ describe('lexical content builder', () => {
 describe('OpenAI-compatible LLM client', () => {
   it('requires an API key for remote endpoints but allows local endpoints', () => {
     expect(() => createLlmFromEnv({})).toThrow(AgentConfigError)
-    expect(() => createLlmFromEnv({ AGENT_LLM_BASE_URL: 'http://localhost:11434/v1' })).not.toThrow()
+    expect(() =>
+      createLlmFromEnv({ AGENT_LLM_BASE_URL: 'http://localhost:11434/v1' }),
+    ).not.toThrow()
   })
 
   it('calls chat completions, parses content and retries once when response_format is unsupported', async () => {
@@ -297,7 +394,9 @@ describe('OpenAI-compatible LLM client', () => {
       const body = JSON.parse(String(init?.body || '{}')) as Record<string, unknown>
       calls.push(body)
       if (calls.length === 1) {
-        return new Response(JSON.stringify({ error: 'response_format is not supported' }), { status: 400 })
+        return new Response(JSON.stringify({ error: 'response_format is not supported' }), {
+          status: 400,
+        })
       }
       return new Response(JSON.stringify({ choices: [{ message: { content: '{"ok":true}' } }] }), {
         status: 200,
@@ -314,11 +413,15 @@ describe('OpenAI-compatible LLM client', () => {
     const raw = await client.generate({ step: 'plan', system: 'system', user: 'user' })
     expect(raw).toBe('{"ok":true}')
     expect(calls).toHaveLength(2)
-    expect(calls[0]).toMatchObject({ model: 'test-model', response_format: { type: 'json_object' } })
+    expect(calls[0]).toMatchObject({
+      model: 'test-model',
+      response_format: { type: 'json_object' },
+    })
     expect(calls[0]).not.toHaveProperty('max_tokens')
     expect(calls[0]).not.toHaveProperty('max_completion_tokens')
     expect(calls[1]).not.toHaveProperty('response_format')
-    const headers = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].headers as Record<string, string>
+    const headers = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1]
+      .headers as Record<string, string>
     expect(headers.authorization).toBe('Bearer test-key')
   })
 })
@@ -365,7 +468,10 @@ describe('Openverse image sourcing', () => {
           { headers: { 'content-type': 'application/json' } },
         )
       }
-      if (url === 'https://images.example.com/kitchen.jpg' || url === 'https://images.example.com/mountain.jpg') {
+      if (
+        url === 'https://images.example.com/kitchen.jpg' ||
+        url === 'https://images.example.com/mountain.jpg'
+      ) {
         downloaded.push(url)
         return new Response(imageBytes, {
           headers: { 'content-type': 'image/jpeg', 'content-length': String(imageBytes.length) },
@@ -373,8 +479,15 @@ describe('Openverse image sourcing', () => {
       }
       throw new Error(`Unexpected fetch: ${url}`)
     })
-    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'openverse' }, { fetch: fetchMock as unknown as typeof fetch })
-    const image = await service.findImage({ query: 'warm wood kitchen', alt: 'Warm kitchen', caption: 'Kitchen' })
+    const service = createImageService(
+      { AGENT_IMAGE_PROVIDER: 'openverse' },
+      { fetch: fetchMock as unknown as typeof fetch },
+    )
+    const image = await service.findImage({
+      query: 'warm wood kitchen',
+      alt: 'Warm kitchen',
+      caption: 'Kitchen',
+    })
     expect(image).not.toBeNull()
     expect(image?.mimeType).toBe('image/jpeg')
     expect(image?.buffer.length).toBe(1500)
@@ -449,7 +562,10 @@ describe('Openverse image sourcing', () => {
       }
       throw new Error(`Unexpected fetch: ${url}`)
     })
-    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'openverse' }, { fetch: fetchMock as unknown as typeof fetch })
+    const service = createImageService(
+      { AGENT_IMAGE_PROVIDER: 'openverse' },
+      { fetch: fetchMock as unknown as typeof fetch },
+    )
     const image = await service.findImage({
       query: 'CNC nesting machine in Nagercoil, Kerala realistic photo closeup',
       alt: 'CNC nesting',
@@ -507,7 +623,10 @@ describe('Openverse image sourcing', () => {
       }
       throw new Error(`Unexpected fetch: ${url}`)
     })
-    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'openverse' }, { fetch: fetchMock as unknown as typeof fetch })
+    const service = createImageService(
+      { AGENT_IMAGE_PROVIDER: 'openverse' },
+      { fetch: fetchMock as unknown as typeof fetch },
+    )
     const image = await service.findImage({
       query: 'wood workshop',
       alt: 'Wood workshop',
@@ -549,7 +668,10 @@ describe('Openverse image sourcing', () => {
       }
       return new Response('<html>not an image</html>', { headers: { 'content-type': 'text/html' } })
     })
-    const service = createImageService({ AGENT_IMAGE_PROVIDER: 'openverse' }, { fetch: fetchMock as unknown as typeof fetch })
+    const service = createImageService(
+      { AGENT_IMAGE_PROVIDER: 'openverse' },
+      { fetch: fetchMock as unknown as typeof fetch },
+    )
     expect(await service.findImage({ query: 'x', alt: 'x', caption: 'x' })).toBeNull()
   })
 })
@@ -575,13 +697,25 @@ describe('Gracewood photo library image sourcing', () => {
 
   it('matches specific process queries to the right local photo and honours exclusions', async () => {
     const service = createImageService({ AGENT_IMAGE_PROVIDER: 'gracewood' })
-    const cutList = await service.findImage({ query: 'carpenter reviewing a cut list and drawings', alt: 'a', caption: 'c' })
+    const cutList = await service.findImage({
+      query: 'carpenter reviewing a cut list and drawings',
+      alt: 'a',
+      caption: 'c',
+    })
     expect(cutList?.filename).toContain('blog-cut-list')
 
-    const edges = await service.findImage({ query: 'moisture resistant plywood sheet edges', alt: 'a', caption: 'c' })
+    const edges = await service.findImage({
+      query: 'moisture resistant plywood sheet edges',
+      alt: 'a',
+      caption: 'c',
+    })
     expect(edges?.filename).toContain('bwp-moisture-resistant-shutter-2')
 
-    const boring = await service.findImage({ query: 'CNC boring machine drilling hinge holes in a panel', alt: 'a', caption: 'c' })
+    const boring = await service.findImage({
+      query: 'CNC boring machine drilling hinge holes in a panel',
+      alt: 'a',
+      caption: 'c',
+    })
     expect(boring?.filename).toContain('hinge-bored-wardrobe-side-1')
 
     const excluded = await service.findImage({
@@ -623,7 +757,10 @@ describe('Gracewood photo library image sourcing', () => {
       throw new Error(`Unexpected fetch: ${url}`)
     })
     const service = createImageService(
-      { AGENT_IMAGE_PROVIDER: 'gracewood', AGENT_PHOTO_LIBRARY_DIR: '/tmp/gracewood-missing-photo-library' },
+      {
+        AGENT_IMAGE_PROVIDER: 'gracewood',
+        AGENT_PHOTO_LIBRARY_DIR: '/tmp/gracewood-missing-photo-library',
+      },
       { fetch: fetchMock as unknown as typeof fetch },
     )
     const image = await service.findImage({ query: 'no local match here', alt: 'a', caption: 'c' })
@@ -631,7 +768,9 @@ describe('Gracewood photo library image sourcing', () => {
     expect(image?.sourceUrl).toBe('https://example.com/photos/fallback')
 
     const libraryOnly = createImageService({ AGENT_IMAGE_PROVIDER: 'library' })
-    expect(await libraryOnly.findImage({ query: 'zzzzzz unknown', alt: 'x', caption: 'x' })).toBeNull()
+    expect(
+      await libraryOnly.findImage({ query: 'zzzzzz unknown', alt: 'x', caption: 'x' }),
+    ).toBeNull()
     const disabled = createImageService({ AGENT_IMAGE_PROVIDER: 'none' })
     expect(await disabled.findImage({ query: 'x', alt: 'x', caption: 'x' })).toBeNull()
   })
@@ -640,7 +779,11 @@ describe('Gracewood photo library image sourcing', () => {
 describe('Internet-first image sourcing', () => {
   it('can fall back to a curated workshop photo for unmatched queries and excludes the hero image', async () => {
     const fallback = createLibraryImageService({}, { genericFallback: true })
-    const first = await fallback.findImage({ query: 'zzzzzz unknown topic', alt: 'a', caption: 'c' })
+    const first = await fallback.findImage({
+      query: 'zzzzzz unknown topic',
+      alt: 'a',
+      caption: 'c',
+    })
     expect(first).not.toBeNull()
     expect(first?.filename).toMatch(/^agent-gracewood-/)
     expect(first?.license).toBe('Pexels Free License')
@@ -745,7 +888,8 @@ describe('Internet-first image sourcing', () => {
                     {
                       url: 'https://upload.wikimedia.org/original.jpg',
                       thumburl: 'https://upload.wikimedia.org/thumb.jpg',
-                      descriptionurl: 'https://commons.wikimedia.org/wiki/File:Woodworking_workshop_benches.jpg',
+                      descriptionurl:
+                        'https://commons.wikimedia.org/wiki/File:Woodworking_workshop_benches.jpg',
                       mime: 'image/jpeg',
                       width: 1600,
                       height: 1000,

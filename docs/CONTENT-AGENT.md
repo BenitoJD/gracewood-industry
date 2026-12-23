@@ -17,7 +17,7 @@ Code lives in `src/agent/`:
 | 3. Article writing | `prompts.ts`, `generate.ts` | LLM writes a 950–1400 word, human-sounding article focused on Nagercoil/Kanyakumari search intent with SEO fields, quick answer, key takeaways and structured blocks (callout, list, quote, CTA banner). No fabricated stats/quotes; retried if schema or length fails |
 | 4. Images | `images.ts`, `tinyfish-images.ts` | Internet-first: searches Openverse, then Wikimedia Commons, then TinyFish free stock-photo search (Pexels/Pixabay/Unsplash via TinySearch + TinyFetch `image_links` when a free Hobby-plan `TINYFISH_API_KEY` or admin key is saved), and finally falls back to the Gracewood photo library (`public/cnc/real-photos` + `manifest.json`). Stores alt/caption/credit/license/source URL and never publishes without a photo |
 | 5. Lexical content | `lexical.ts` | Converts structured blocks into Payload Lexical JSON using the shared content blocks from `src/blocks/` (Callout, Key takeaways, Image with caption, Pull quote, CTA banner) |
-| 6. Post + audit | `store.ts`, `pipeline.ts` | Creates a Blog Post (`aiGenerated: true`, `aiSources`, hero image, inline image, category, author), **auto-published by default** or saved as a draft when `AGENT_AUTO_PUBLISH=false`; logs an `agent-runs` record; enforces one post per time slot (06:00 / 18:00 IST) with skip reason `already-created-this-slot` |
+| 6. Post + audit | `store.ts`, `pipeline.ts`, `scheduler.ts`, `lock.ts` | Creates a Blog Post (`aiGenerated: true`, `aiSources`, `agentSlotKey`, hero image, inline image, category, author), **auto-published by default** or saved as a draft when `AGENT_AUTO_PUBLISH=false`; logs an `agent-runs` record with `slotKey`; deduplicates by persisted slot occurrence key + Postgres advisory slot lock; a production in-process scheduler runs the latest due 06:00/18:00 IST slot, catches up missed slots on boot/next tick, and retries failures with exponential backoff |
 
 Photo credit/license/source metadata stays on the Media record in admin; public blog posts do not show credit lines or license captions. Image search therefore accepts attribution-free sources (CC0, Public Domain, Pexels Free License).
 
@@ -81,6 +81,12 @@ AGENT_IMAGE_LICENSES=cc0,pdm                       # attribution-free free licen
 # Auto-publish (default true = publish immediately; false = save drafts for admin review)
 AGENT_AUTO_PUBLISH=true
 
+# Self-healing in-app scheduler (production app server only, enabled by default).
+# Checks the latest due 06:00/18:00 IST slot every 10 minutes, catches up missed slots and
+# retries failures with backoff. Set false only if using an external scheduler.
+AGENT_SCHEDULER_ENABLED=true
+AGENT_SCHEDULER_INTERVAL_MINUTES=10
+
 # Optional overrides
 AGENT_TIMEZONE=Asia/Kolkata                        # day/slot boundary for the one-post-per-slot check
 AGENT_AUTHOR_SLUG=gracewood-design-team            # author record used for posts
@@ -133,19 +139,21 @@ curl -fsS -X POST \
 
 Responses:
 - `201` `{ status: "created", postId, title, slug, adminUrl, publicUrl, topic, sources, images, published, slot }` - `published` is `true` for a live post or `false` when saved as a draft (`AGENT_AUTO_PUBLISH=false`); `slot` identifies the 06:00 / 18:00 IST slot
-- `200` `{ status: "skipped", reason: "already-created-this-slot", slot, postId, title }` - one post per slot (06:00 or 18:00 IST) in `AGENT_TIMEZONE`
-- `201`/`200` also works with `?force=1` / body `{"force": true}` and optional `?slot=morning|evening` / body `{"slot": "evening"}` (the scheduled workflow sends the slot explicitly so delayed cron runs stay in the right slot)
-- `401` bad/missing secret · `409` another run is in progress · `503` missing secret or LLM key config · `500` pipeline failure (details in Agent Runs + server logs)
+- `200` `{ status: "skipped", reason: "already-created-this-slot", slot, postId, title }` - one post per slot occurrence (persisted `agentSlotKey`, e.g. `2026-12-23:morning`) in `AGENT_TIMEZONE`
+- `201`/`200` also works with `?force=1` / body `{"force": true}` and optional `?slot=morning|evening` / body `{"slot": "evening"}` (an explicit slot resolves to the most recent due occurrence at or before now, so delayed/cross-midnight runs stay on their intended slot)
+- `401` bad/missing secret · `409` another run is in progress (same process or cross-process Postgres slot lock) · `503` missing secret or LLM key config · `500` pipeline failure (details in Agent Runs + server logs)
 
-### Schedule (twice daily)
+### Schedule (twice daily, self-healing)
 
-**GitHub Actions (included):** `.github/workflows/daily-blog.yml` runs every day at **00:30 UTC (06:00 IST)** and **12:30 UTC (18:00 IST)**, serialized in one concurrency group, and can be triggered manually (`force` creates another post for the current slot). Add repository secrets:
+**Primary: in-app scheduler (`src/instrumentation.ts` → `src/agent/scheduler.ts`).** Every production app instance checks every 10 minutes for the latest due slot (06:00 / 18:00 IST). If that slot has no AI post yet, it runs the pipeline directly with the explicit slot, including catch-up on boot after downtime, and retries failures with exponential backoff (15 min → 30 min → 60 min → max 2 h). It skips ticks while a slot is gated/draining during blue/green deploys. Duplicate prevention is cross-process: Postgres advisory lock per slot (`src/agent/lock.ts`) plus the persisted `agentSlotKey` on Blog Posts; every run/skip/failure is logged in Agent Runs with its `slotKey`. Set `AGENT_SCHEDULER_ENABLED=false` to disable it.
+
+**Backup: GitHub Actions (`.github/workflows/daily-blog.yml`).** Runs at **00:47 UTC (06:17 IST)** and **12:47 UTC (18:17 IST)** — 17 minutes after the in-app scheduler as a safety net, with retries and HTTP 409 treated as success. GitHub scheduled workflows are best-effort (can be delayed or dropped under load), which is why they are no longer the primary trigger. Add repository secrets:
 - `AGENT_CRON_SECRET` (required) - same value as in the app `.env`
 - `AGENT_SITE_URL` (optional) - defaults to `https://gracewoodindustry.in`
 
 The workflow is independent of the deploy pipeline; it just calls the endpoint with `curl`.
 
-**VPS cron alternative** (if you prefer not to use GitHub Actions):
+**VPS cron alternative** (only if you disable the in-app scheduler):
 
 ```bash
 # Twice daily at 06:00 and 18:00 IST on the VPS
@@ -156,9 +164,10 @@ The workflow is independent of the deploy pipeline; it just calls the endpoint w
 
 ## Testing
 
-- `tests/unit/agent.test.ts` - URL safety, HTML/RSS parsing, LLM client/retries, schema validation, Lexical builder, Openverse licensing/filtering, timezones
+- `tests/unit/agent.test.ts` - URL safety, HTML/RSS parsing, LLM client/retries, schema validation, Lexical builder, Openverse licensing/filtering, timezones, due-slot resolution and delayed explicit slot occurrences
+- `tests/unit/agent-scheduler.test.ts` - scheduler tick/catch-up/backoff/lock-skip behavior, cross-midnight occurrence keys, Postgres advisory slot lock acquire/busy/release
 - `tests/unit/agent-settings.test.ts` - API key AES-256-GCM encryption/decryption, provider registry presets, admin-vs-env resolution precedence, provider session/auth headers
-- `tests/unit/agent-pipeline.test.ts` - orchestration with fake services: post fields, blocks, image credits, auto-publish/draft, skip/force/slug collisions, failure logging, mock mode
+- `tests/unit/agent-pipeline.test.ts` - orchestration with fake services: post fields, blocks, image credits, auto-publish/draft, slot-key dedupe, skip/force/slug collisions, slot-lock busy skip, failure logging, mock mode
 - `tests/int/agent-settings.int.spec.ts` - real Payload global: key encrypted at rest, untouched save preserves blob, remove-key checkbox clears it, store resolves admin settings, anonymous access denied
 - `tests/int/agent-daily.int.spec.ts` - real Postgres/Payload: post + media + audit log creation, auto-publish and draft mode, same-slot skip before services are touched
 - `tests/int/agent-api.int.spec.ts` - endpoint auth: missing secret → 503, wrong secret → 401, valid secret + missing LLM key → config 503 and failed run logged
@@ -170,6 +179,7 @@ The workflow is independent of the deploy pipeline; it just calls the endpoint w
 - **Editorial tone / prompt:** `src/agent/prompts.ts` (`AGENT_SYSTEM_PROMPT`, plan + article prompts) - keeps the Nagercoil / Kanyakumari trade-partner angle and local SEO intent.
 - **Research sources:** `src/agent/research.ts` Nagercoil / Kanyakumari default queries / RSS feeds.
 - **Images:** `src/agent/images.ts` (free internet-first Openverse + Wikimedia Commons, Gracewood photo library fallback; swap provider behind the `ImageService` interface).
+- **Scheduling/catch-up:** `src/instrumentation.ts` starts `src/agent/scheduler.ts` in production; `src/agent/time.ts` resolves due slot occurrences; `src/agent/lock.ts` holds the cross-process Postgres slot lock; `agentSlotKey` on Blog Posts + `slotKey` on Agent Runs are persisted by migration `20261223_030000_add_agent_slot_keys`.
 - **Storage fields:** `src/agent/store.ts` + `src/collections/BlogPosts.ts` / `AgentRuns.ts` / `Media.ts`.
 - **New LLM providers:** add a preset to `src/agent/providers.ts` (base URL, default model, optional session header); the admin dropdown, resolver and encrypted key settings update automatically.
 

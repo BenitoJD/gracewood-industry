@@ -2,10 +2,13 @@ name: Daily blog agent
 
 on:
   schedule:
-    # 00:30 UTC = 06:00 IST, every day. GitHub cron can be delayed a few minutes.
-    - cron: '30 0 * * *'
-    # 12:30 UTC = 18:00 IST, every day (second slot).
-    - cron: '30 12 * * *'
+    # Backup trigger only: the production app has a self-healing in-app scheduler that runs at
+    # 06:00 and 18:00 IST and catches up missed slots. GitHub's scheduled workflows can be
+    # delayed by hours or dropped under load, so this fires 17 minutes later as a safety net.
+    # 00:47 UTC = 06:17 IST, every day.
+    - cron: '47 0 * * *'
+    # 12:47 UTC = 18:17 IST, every day (second slot).
+    - cron: '47 12 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -21,29 +24,50 @@ jobs:
   trigger:
     name: Trigger /api/agent/daily
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - name: Call daily content agent endpoint
         env:
           SITE_URL: ${{ secrets.AGENT_SITE_URL || 'https://gracewoodindustry.in' }}
           AGENT_CRON_SECRET: ${{ secrets.AGENT_CRON_SECRET }}
         run: |
+          set -euo pipefail
           if [ -z "$AGENT_CRON_SECRET" ]; then
             echo "Repository secret AGENT_CRON_SECRET is not set." >&2
             exit 1
           fi
           URL="${SITE_URL%/}/api/agent/daily"
           QUERY=""
-          if [ "${{ github.event.schedule }}" = "30 0 * * *" ]; then
+          if [ "${{ github.event.schedule }}" = "47 0 * * *" ]; then
             QUERY="slot=morning"
-          elif [ "${{ github.event.schedule }}" = "30 12 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "47 12 * * *" ]; then
             QUERY="slot=evening"
           fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.force }}" = "true" ]; then
             if [ -n "$QUERY" ]; then QUERY="$QUERY&force=1"; else QUERY="force=1"; fi
           fi
           if [ -n "$QUERY" ]; then URL="$URL?$QUERY"; fi
-          curl -fsS -X POST \
+
+          RESPONSE="$(mktemp)"
+          trap 'rm -f "$RESPONSE"' EXIT
+          CURL_EXIT=0
+          HTTP_CODE="$(curl -sS --retry 3 --retry-delay 20 --max-time 600 \
+            -o "$RESPONSE" -w '%{http_code}' \
+            -X POST \
             -H "Authorization: Bearer $AGENT_CRON_SECRET" \
             -H "Content-Type: application/json" \
             -d '{}' \
-            "$URL"
+            "$URL")" || CURL_EXIT=$?
+          cat "$RESPONSE" || true
+          if [ "$HTTP_CODE" = "409" ]; then
+            echo "A daily agent run is already in progress (in-app scheduler or another trigger); treating as success."
+            exit 0
+          fi
+          if [ "$CURL_EXIT" != "0" ]; then
+            echo "Daily agent request failed (curl exit $CURL_EXIT, HTTP $HTTP_CODE)." >&2
+            exit "$CURL_EXIT"
+          fi
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "Daily agent endpoint returned HTTP $HTTP_CODE." >&2
+            exit 1
+          fi

@@ -103,6 +103,8 @@ export type AgentDraftRecord = {
   seoDescription?: string
   aiSources: AiSource[]
   status?: 'draft' | 'published'
+  /** Scheduled slot occurrence that produced this post (e.g. `2026-12-23:morning`). */
+  slotKey?: string
 }
 
 export type AgentRunRecord = {
@@ -114,6 +116,8 @@ export type AgentRunRecord = {
   postId?: number | null
   summary?: string
   error?: string
+  /** Scheduled slot occurrence this run belongs to (e.g. `2026-12-23:morning`). */
+  slotKey?: string
 }
 
 export interface AgentStore {
@@ -121,6 +125,11 @@ export interface AgentStore {
   /** Admin-managed LLM provider settings (`agent-settings` global). Optional for test stores. */
   getAgentSettings?(): Promise<StoredAgentSettings | null>
   findAiDraftSince(since: Date): Promise<{ id: number; title?: string | null } | null>
+  /** Find an AI post for a specific scheduled slot occurrence (draft or published). */
+  findAiPostBySlotKey?(
+    slotKey: string,
+    fallbackLegacySince?: Date,
+  ): Promise<{ id: number; title?: string | null } | null>
   slugExists(slug: string): Promise<boolean>
   listCategories(): Promise<AgentCategory[]>
   findOrCreateAuthor(): Promise<number | null>
