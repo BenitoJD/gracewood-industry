@@ -114,7 +114,7 @@ async function image(role: 'hero' | 'inline', label = ''): Promise<SourcedImage>
     alt: `${title} ${role} image`,
     caption: `${title} ${role} caption`,
     credit: 'TST Photographer / TestSource',
-    sourceUrl: `https://example.com/photos/${role}-${stamp}`,
+    sourceUrl: `https://example.com/photos/${role}-${stamp}${label ? `-${label}` : ''}`,
     license: 'CC0 1.0',
   }
 }
