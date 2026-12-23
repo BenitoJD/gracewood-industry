@@ -97,7 +97,11 @@ const article = {
 }
 
 async function image(role: 'hero' | 'inline', label = ''): Promise<SourcedImage> {
-  const color = role === 'hero' ? { r: 236, g: 228, b: 214 } : { r: 210, g: 214, b: 205 }
+  const seed = Array.from(`${role}-${label}`).reduce((sum, char) => sum + char.charCodeAt(0), 0)
+  const color =
+    role === 'hero'
+      ? { r: 226 + (seed % 20), g: 220 + (seed % 12), b: 206 + (seed % 20) }
+      : { r: 200 + (seed % 24), g: 204 + (seed % 16), b: 195 + (seed % 24) }
   const buffer = await sharp({
     create: { width: 1200, height: 800, channels: 3, background: color },
   })
