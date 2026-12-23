@@ -261,6 +261,10 @@ export interface Media {
    * License label, e.g. CC0 1.0 or Public Domain.
    */
   license?: string | null;
+  /**
+   * SHA-256 of the stored image bytes. The content agent checks this so the same image is never reused in another post.
+   */
+  contentHash?: string | null;
   tags?: string[] | null;
   updatedAt: string;
   createdAt: string;
@@ -2111,6 +2115,7 @@ export interface MediaSelect<T extends boolean = true> {
   credit?: T;
   sourceUrl?: T;
   license?: T;
+  contentHash?: T;
   tags?: T;
   updatedAt?: T;
   createdAt?: T;

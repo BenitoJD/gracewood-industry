@@ -45,17 +45,34 @@ export const Media: CollectionConfig = {
     {
       name: 'credit',
       type: 'text',
-      admin: { position: 'sidebar', description: 'Creator/photographer credit (for agent-sourced images).' },
+      admin: {
+        position: 'sidebar',
+        description: 'Creator/photographer credit (for agent-sourced images).',
+      },
     },
     {
       name: 'sourceUrl',
       type: 'text',
-      admin: { position: 'sidebar', description: 'Original source page URL for agent-sourced images.' },
+      admin: {
+        position: 'sidebar',
+        description: 'Original source page URL for agent-sourced images.',
+      },
     },
     {
       name: 'license',
       type: 'text',
       admin: { position: 'sidebar', description: 'License label, e.g. CC0 1.0 or Public Domain.' },
+    },
+    {
+      name: 'contentHash',
+      type: 'text',
+      index: true,
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description:
+          'SHA-256 of the stored image bytes. The content agent checks this so the same image is never reused in another post.',
+      },
     },
     {
       name: 'tags',

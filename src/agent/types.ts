@@ -72,6 +72,8 @@ export type SourcedImage = {
   credit: string
   sourceUrl: string
   license: string
+  /** SHA-256 of the image bytes, stored on Media to prevent repeats across posts. */
+  contentHash?: string
 }
 
 export type AgentCategory = {
@@ -123,6 +125,8 @@ export interface AgentStore {
   findExistingTitles(limit: number): Promise<string[]>
   /** Admin-managed LLM provider settings (`agent-settings` global). Optional for test stores. */
   getAgentSettings?(): Promise<StoredAgentSettings | null>
+  /** Source URLs + byte hashes of images already stored in Media (must never be reused). */
+  getUsedImageReferences?(): Promise<{ sourceUrls: string[]; contentHashes: string[] }>
   findAiDraftSince(since: Date): Promise<{ id: number; title?: string | null } | null>
   /** Find an AI post for a specific scheduled slot occurrence (draft or published). */
   findAiPostBySlotKey?(

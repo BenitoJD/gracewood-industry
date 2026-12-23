@@ -23,7 +23,8 @@ let mediaIds: number[] = []
 const filler = (count: number) =>
   Array.from(
     { length: count },
-    () => 'A practical kitchen should still feel calm after a busy morning of cooking, cleaning and packing lunch boxes.',
+    () =>
+      'A practical kitchen should still feel calm after a busy morning of cooking, cleaning and packing lunch boxes.',
   ).join(' ')
 
 const plan = {
@@ -38,7 +39,8 @@ const plan = {
 const article = {
   title,
   slug,
-  excerpt: 'A practical test draft about planning kitchen storage around daily Indian cooking routines.',
+  excerpt:
+    'A practical test draft about planning kitchen storage around daily Indian cooking routines.',
   quickAnswer:
     'Start with the vessels and appliances you use every day, plan deep drawers at waist height, and choose easy-clean finishes that hide everyday wear.',
   keyTakeaways: [
@@ -54,10 +56,21 @@ const article = {
   seoDescription:
     'A practical guide to planning modular kitchen storage around daily Indian cooking routines, from deep drawers to easy-clean finishes.',
   blocks: [
-    { type: 'paragraph', text: `${filler(4)} The morning rush starts before the first cup of coffee.` },
+    {
+      type: 'paragraph',
+      text: `${filler(4)} The morning rush starts before the first cup of coffee.`,
+    },
     { type: 'heading', level: 2, text: 'Start with what you actually use every day' },
     { type: 'paragraph', text: filler(4) },
-    { type: 'list', style: 'bullet', items: ['Measure your largest pressure cooker.', 'Keep daily vessels at waist height.', 'Use deep drawers for heavy pans.'] },
+    {
+      type: 'list',
+      style: 'bullet',
+      items: [
+        'Measure your largest pressure cooker.',
+        'Keep daily vessels at waist height.',
+        'Use deep drawers for heavy pans.',
+      ],
+    },
     {
       type: 'callout',
       tone: 'tip',
@@ -66,7 +79,11 @@ const article = {
     },
     { type: 'heading', level: 2, text: 'Materials that handle coastal humidity' },
     { type: 'paragraph', text: filler(4) },
-    { type: 'quote', quote: 'A calm kitchen is planned around habits, not photographs.', attribution: 'Gracewood Design Team' },
+    {
+      type: 'quote',
+      quote: 'A calm kitchen is planned around habits, not photographs.',
+      attribution: 'Gracewood Design Team',
+    },
     { type: 'paragraph', text: filler(4) },
     {
       type: 'ctaBanner',
@@ -81,7 +98,9 @@ const article = {
 
 async function image(role: 'hero' | 'inline', label = ''): Promise<SourcedImage> {
   const color = role === 'hero' ? { r: 236, g: 228, b: 214 } : { r: 210, g: 214, b: 205 }
-  const buffer = await sharp({ create: { width: 1200, height: 800, channels: 3, background: color } })
+  const buffer = await sharp({
+    create: { width: 1200, height: 800, channels: 3, background: color },
+  })
     .jpeg({ quality: 80 })
     .toBuffer()
   return {
@@ -106,7 +125,9 @@ function makeServices(images: SourcedImage[]): AgentServices {
           { title: 'TST trend signal', url: SIGNAL_A, source: 'TST Trends', kind: 'trend' },
           { title: 'TST guide signal', url: SIGNAL_B, source: 'TST Guides', kind: 'search' },
         ],
-        articles: [{ title: 'TST trend signal', url: SIGNAL_A, source: 'TST Trends', text: filler(4) }],
+        articles: [
+          { title: 'TST trend signal', url: SIGNAL_A, source: 'TST Trends', text: filler(4) },
+        ],
       }),
     },
     llm: {
@@ -123,13 +144,21 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
-  for (const id of [postId, draftPostId].filter((value): value is number => typeof value === 'number')) {
-    await payload.delete({ collection: 'agent-runs', where: { post: { equals: id } } }).catch(() => undefined)
+  for (const id of [postId, draftPostId].filter(
+    (value): value is number => typeof value === 'number',
+  )) {
+    await payload
+      .delete({ collection: 'agent-runs', where: { post: { equals: id } } })
+      .catch(() => undefined)
     await payload.delete({ collection: 'blog-posts', id }).catch(() => undefined)
   }
   // Clean up any media/run rows even if a test failed before recording their IDs
-  await payload.delete({ collection: 'media', where: { filename: { like: `tst-agent-${stamp}` } } }).catch(() => undefined)
-  await payload.delete({ collection: 'agent-runs', where: { model: { equals: 'test-llm' } } }).catch(() => undefined)
+  await payload
+    .delete({ collection: 'media', where: { filename: { like: `tst-agent-${stamp}` } } })
+    .catch(() => undefined)
+  await payload
+    .delete({ collection: 'agent-runs', where: { model: { equals: 'test-llm' } } })
+    .catch(() => undefined)
   await payload
     .delete({ collection: 'agent-runs', where: { error: { like: '%article body is too short%' } } })
     .catch(() => undefined)
@@ -155,7 +184,12 @@ describe('daily content agent - real Payload persistence', () => {
     })
     expect(['morning', 'evening']).toContain(result.slot)
 
-    const draft = await payload.findByID({ collection: 'blog-posts', id: postId, draft: true, depth: 2 })
+    const draft = await payload.findByID({
+      collection: 'blog-posts',
+      id: postId,
+      draft: true,
+      depth: 2,
+    })
     expect(draft._status).toBe('published')
     expect(draft.aiGenerated).toBe(true)
     expect(draft.agentSlotKey).toMatch(/^\d{4}-\d{2}-\d{2}:(morning|evening)$/)
@@ -164,7 +198,9 @@ describe('daily content agent - real Payload persistence', () => {
     expect(draft.excerpt).toContain('practical test draft')
     expect(draft.quickAnswer).toContain('Start with the vessels')
     expect(draft.keyTakeaways?.length).toBe(3)
-    expect(draft.aiSources?.map((source) => (typeof source === 'object' ? source.url : null))).toEqual([SIGNAL_A, SIGNAL_B])
+    expect(
+      draft.aiSources?.map((source) => (typeof source === 'object' ? source.url : null)),
+    ).toEqual([SIGNAL_A, SIGNAL_B])
     expect(draft.author).toBeTruthy()
     expect(draft.category).toBeTruthy()
 
@@ -173,21 +209,39 @@ describe('daily content agent - real Payload persistence', () => {
     expect(hero?.credit).toBe('TST Photographer / TestSource')
     expect(hero?.sourceUrl).toBe(`https://example.com/photos/hero-${stamp}`)
     expect(hero?.license).toBe('CC0 1.0')
+    expect(hero?.contentHash).toMatch(/^[a-f0-9]{64}$/)
 
     const state = draft.content as unknown as {
       root: { children: { type: string; fields?: Record<string, unknown> }[] }
     }
-    const blockTypes = state.root.children.filter((node) => node.type === 'block').map((node) => node.fields?.blockType)
+    const blockTypes = state.root.children
+      .filter((node) => node.type === 'block')
+      .map((node) => node.fields?.blockType)
     expect(blockTypes).toEqual(['imageWithCaption', 'callout', 'quote', 'ctaBanner'])
-    const imageBlock = state.root.children.find((node) => node.fields?.blockType === 'imageWithCaption')
+    const imageBlock = state.root.children.find(
+      (node) => node.fields?.blockType === 'imageWithCaption',
+    )
     expect(String(imageBlock?.fields?.caption)).not.toContain('Photo:')
 
     const inlineImage = imageBlock?.fields?.image
-    const inlineId = typeof inlineImage === 'object' && inlineImage ? (inlineImage as { id?: number }).id : Number(inlineImage)
-    mediaIds = [Number(hero?.id), Number(inlineId)].filter((id) => Number.isFinite(id) && id > 0) as number[]
+    const inlineId =
+      typeof inlineImage === 'object' && inlineImage
+        ? (inlineImage as { id?: number }).id
+        : Number(inlineImage)
+    mediaIds = [Number(hero?.id), Number(inlineId)].filter(
+      (id) => Number.isFinite(id) && id > 0,
+    ) as number[]
     expect(mediaIds).toHaveLength(2)
-    const mediaDocs = await payload.find({ collection: 'media', where: { id: { in: mediaIds } }, depth: 0 })
-    expect(mediaDocs.docs.every((doc) => doc.credit === 'TST Photographer / TestSource' && doc.license === 'CC0 1.0')).toBe(true)
+    const mediaDocs = await payload.find({
+      collection: 'media',
+      where: { id: { in: mediaIds } },
+      depth: 0,
+    })
+    expect(
+      mediaDocs.docs.every(
+        (doc) => doc.credit === 'TST Photographer / TestSource' && doc.license === 'CC0 1.0',
+      ),
+    ).toBe(true)
 
     const runs = await payload.find({
       collection: 'agent-runs',
@@ -236,13 +290,22 @@ describe('daily content agent - real Payload persistence', () => {
     }
 
     const result = await runDailyAgent({ store, services, env: ENV, now: RUN_NOW })
-    expect(result).toMatchObject({ status: 'skipped', reason: 'already-created-this-slot', postId, title })
+    expect(result).toMatchObject({
+      status: 'skipped',
+      reason: 'already-created-this-slot',
+      postId,
+      title,
+    })
     if (result.status === 'skipped') {
       expect(['morning', 'evening']).toContain(result.slot)
     }
     expect(called).toEqual([])
 
-    const runs = await payload.find({ collection: 'agent-runs', where: { post: { equals: postId } }, depth: 0 })
+    const runs = await payload.find({
+      collection: 'agent-runs',
+      where: { post: { equals: postId } },
+      depth: 0,
+    })
     expect(runs.docs.some((run) => run.status === 'skipped')).toBe(true)
   })
 
@@ -272,7 +335,12 @@ describe('daily content agent - real Payload persistence', () => {
       publicUrl: `https://gracewood.test/blog/${draftSlug}`,
     })
 
-    const draft = await payload.findByID({ collection: 'blog-posts', id: draftPostId, draft: true, depth: 0 })
+    const draft = await payload.findByID({
+      collection: 'blog-posts',
+      id: draftPostId,
+      draft: true,
+      depth: 0,
+    })
     expect(draft._status).toBe('draft')
 
     const publicBySlug = await payload.find({
@@ -283,7 +351,11 @@ describe('daily content agent - real Payload persistence', () => {
     })
     expect(publicBySlug.totalDocs).toBe(0)
 
-    const runs = await payload.find({ collection: 'agent-runs', where: { post: { equals: draftPostId } }, depth: 0 })
+    const runs = await payload.find({
+      collection: 'agent-runs',
+      where: { post: { equals: draftPostId } },
+      depth: 0,
+    })
     expect(runs.docs[0]?.summary).toContain('Draft')
 
     const published = await payload.update({

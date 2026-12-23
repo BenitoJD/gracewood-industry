@@ -1,22 +1,27 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest'
 import { createMockServices } from '@/agent/mock'
+import { hashImageBytes } from '@/agent/hash'
 import { formatImageCaption, runDailyAgent } from '@/agent/pipeline'
 import type { AgentDraftRecord, AgentRunRecord, AgentStore, SourcedImage } from '@/agent/types'
 
 const NOW = new Date('2026-12-20T13:00:00.000Z')
 const ENV = { AGENT_TIMEZONE: 'Asia/Kolkata', NEXT_PUBLIC_SITE_URL: 'https://gracewood.test/' }
 
-const makeImage = (name: string): SourcedImage => ({
-  buffer: Buffer.alloc(1200, 1),
-  filename: `agent-${name}.jpg`,
-  mimeType: 'image/jpeg',
-  alt: `${name} alt`,
-  caption: `${name} caption`,
-  credit: 'Test Photographer / Unsplashtest',
-  sourceUrl: `https://example.com/images/${name}`,
-  license: 'CC0 1.0',
-})
+const makeImage = (name: string): SourcedImage => {
+  const buffer = Buffer.alloc(1200, 1)
+  buffer.write(`image:${name}`, 0, 'utf8')
+  return {
+    buffer,
+    filename: `agent-${name}.jpg`,
+    mimeType: 'image/jpeg',
+    alt: `${name} alt`,
+    caption: `${name} caption`,
+    credit: 'Test Photographer / Unsplashtest',
+    sourceUrl: `https://example.com/images/${name}`,
+    license: 'CC0 1.0',
+  }
+}
 
 function makeStore(overrides: Partial<AgentStore> = {}) {
   const state = {
@@ -280,6 +285,55 @@ describe('runDailyAgent', () => {
     expect(state.drafts).toHaveLength(0)
     expect(state.runs).toHaveLength(0)
     expect(release).toHaveBeenCalledTimes(1)
+  })
+
+  it('never reuses an image already stored in Media, by source URL or identical bytes', async () => {
+    const { store, state } = makeStore()
+    const previouslyUsed = makeImage('already-used')
+    const freshHero = makeImage('fresh-hero')
+    const freshInline = makeImage('fresh-inline')
+    store.getUsedImageReferences = async () => ({
+      sourceUrls: ['https://example.com/images/used-source'],
+      contentHashes: [hashImageBytes(previouslyUsed.buffer)],
+    })
+    const calls: { query: string; excludeUrls?: string[] }[] = []
+    const services = createMockServices()
+    const queue: SourcedImage[] = [
+      {
+        ...previouslyUsed,
+        sourceUrl: 'https://example.com/images/different-source-same-bytes',
+      },
+      freshHero,
+      freshInline,
+    ]
+    services.images = {
+      findImage: async (input) => {
+        calls.push({ query: input.query, excludeUrls: input.excludeUrls })
+        return queue.shift() ?? null
+      },
+    }
+
+    const result = await runDailyAgent({ store, services, env: ENV, now: NOW })
+
+    expect(result.status).toBe('created')
+    if (result.status !== 'created') throw new Error('expected created post')
+    expect(result.images).toBe(2)
+    expect(state.media.map((image) => image.sourceUrl)).toEqual([
+      freshHero.sourceUrl,
+      freshInline.sourceUrl,
+    ])
+    // Existing Media URLs are excluded from the very first search.
+    expect(calls[0]?.excludeUrls).toContain('https://example.com/images/used-source')
+    // The byte-identical duplicate is rejected and its source blocked on retry.
+    expect(calls[1]?.excludeUrls).toContain(
+      'https://example.com/images/different-source-same-bytes',
+    )
+    // The accepted hero is also excluded while picking the inline image.
+    expect(calls[2]?.excludeUrls).toContain(freshHero.sourceUrl)
+    expect(state.media.map((image) => image.contentHash)).toEqual([
+      hashImageBytes(freshHero.buffer),
+      hashImageBytes(freshInline.buffer),
+    ])
   })
 
   it('uses local morning and evening slots for the dedupe window', async () => {

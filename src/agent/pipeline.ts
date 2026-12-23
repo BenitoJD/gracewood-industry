@@ -9,6 +9,7 @@ import { buildLexicalContent } from './lexical'
 import { isSafeHttpUrl, createResearchService } from './research'
 import { countWordsInBlocks, slugifyTitle } from './schema'
 import { createPayloadAgentStore, loadAgentPayload } from './store'
+import { hashImageBytes } from './hash'
 import { tryAcquireAgentSlotLock } from './lock'
 import { formatLocalDate, startOfSlotInTimeZone } from './time'
 import type {
@@ -159,11 +160,18 @@ async function uniqueSlug(store: AgentStore, desired: string): Promise<string> {
   return `${base.slice(0, 55)}-${Date.now().toString(36)}`
 }
 
-/** Try the article's preferred visual query first, then fall back to planned queries. */
-async function findImageWithFallbacks(
+type UsedImageTracker = { urls: Set<string>; hashes: Set<string> }
+
+/**
+ * Try the article's preferred visual query first, then fall back to planned queries, while
+ * guaranteeing that an image already stored in Media is never reused (by source URL or by
+ * identical image bytes).
+ */
+async function findUniqueImageWithFallbacks(
   images: AgentServices['images'],
   queries: (string | null | undefined)[],
   input: { alt: string; caption: string; excludeUrls?: string[] },
+  used: UsedImageTracker,
 ): Promise<SourcedImage | null> {
   const uniqueQueries = Array.from(
     new Set(
@@ -172,13 +180,33 @@ async function findImageWithFallbacks(
         .filter((query): query is string => Boolean(query)),
     ),
   )
+  const excluded = new Set<string>(used.urls)
+  for (const url of input.excludeUrls ?? []) {
+    if (url) excluded.add(url)
+  }
   let lastError: unknown = null
   for (const query of uniqueQueries) {
-    try {
-      const found = await images.findImage({ ...input, query })
-      if (found) return found
-    } catch (error) {
-      lastError = error
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const found = await images.findImage({
+          alt: input.alt,
+          caption: input.caption,
+          query,
+          excludeUrls: Array.from(excluded),
+        })
+        if (!found) break
+        const contentHash = hashImageBytes(found.buffer)
+        if (!used.hashes.has(contentHash) && !used.urls.has(found.sourceUrl)) {
+          used.urls.add(found.sourceUrl)
+          used.hashes.add(contentHash)
+          return { ...found, contentHash }
+        }
+        // Same bytes or same source already used: block it and ask the service for another.
+        if (found.sourceUrl) excluded.add(found.sourceUrl)
+      } catch (error) {
+        lastError = error
+        break
+      }
     }
   }
   if (lastError) throw lastError
@@ -302,20 +330,35 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
       let inlineImageId: number | null = null
       let inlineImage: SourcedImage | null = null
 
+      const usedReferences = store.getUsedImageReferences
+        ? await store.getUsedImageReferences()
+        : { sourceUrls: [], contentHashes: [] }
+      const usedImages: UsedImageTracker = {
+        urls: new Set(usedReferences.sourceUrls.filter(Boolean)),
+        hashes: new Set(usedReferences.contentHashes.filter(Boolean)),
+      }
+
       const heroQueries = [
         article.heroImageQuery,
         ...(plan.imageQueries || []).slice(0, 2),
         `${plan.topic} CNC panel workshop`,
       ]
       try {
-        heroImage = await findImageWithFallbacks(services.images, heroQueries, {
-          alt: `${title} — Gracewood Industry, Nagercoil`,
-          caption: title,
-        })
+        heroImage = await findUniqueImageWithFallbacks(
+          services.images,
+          heroQueries,
+          {
+            alt: `${title} — Gracewood Industry, Nagercoil`,
+            caption: title,
+          },
+          usedImages,
+        )
         if (heroImage) {
           const media = await store.createMedia(heroImage)
           if (media?.id) heroImageId = media.id
           else warnings.push('hero image could not be saved to Media')
+        } else {
+          warnings.push('hero image skipped: no unused image available')
         }
       } catch (error) {
         warnings.push(`hero image failed: ${errorMessage(error)}`)
@@ -328,15 +371,21 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
         `${plan.topic} panel detail`,
       ]
       try {
-        inlineImage = await findImageWithFallbacks(services.images, inlineQueries, {
-          alt: article.inlineImageCaption || `${plan.topic} panel detail`,
-          caption: article.inlineImageCaption || title,
-          excludeUrls: heroImage ? [heroImage.sourceUrl] : [],
-        })
+        inlineImage = await findUniqueImageWithFallbacks(
+          services.images,
+          inlineQueries,
+          {
+            alt: article.inlineImageCaption || `${plan.topic} panel detail`,
+            caption: article.inlineImageCaption || title,
+          },
+          usedImages,
+        )
         if (inlineImage) {
           const media = await store.createMedia(inlineImage)
           if (media?.id) inlineImageId = media.id
           else warnings.push('inline image could not be saved to Media')
+        } else {
+          warnings.push('inline image skipped: no unused image available')
         }
       } catch (error) {
         warnings.push(`inline image failed: ${errorMessage(error)}`)

@@ -1,4 +1,5 @@
 import type { Payload } from 'payload'
+import { hashImageBytes } from './hash'
 import type {
   AgentCategory,
   AgentDraftRecord,
@@ -40,6 +41,35 @@ export function createPayloadAgentStore(
         model: settings.model ?? null,
         tinyfishApiKey: settings.tinyfishApiKey ?? null,
       }
+    },
+
+    async getUsedImageReferences() {
+      const p = await db()
+      const sourceUrls = new Set<string>()
+      const contentHashes = new Set<string>()
+      let page = 1
+      for (let guard = 0; guard < 100; guard++) {
+        const res = await p.find({
+          collection: 'media',
+          depth: 0,
+          limit: 200,
+          page,
+          sort: 'id',
+        })
+        for (const doc of res.docs) {
+          const record = doc as unknown as { sourceUrl?: unknown; contentHash?: unknown }
+          if (typeof record.sourceUrl === 'string' && record.sourceUrl.trim()) {
+            sourceUrls.add(record.sourceUrl.trim())
+          }
+          if (typeof record.contentHash === 'string' && record.contentHash.trim()) {
+            contentHashes.add(record.contentHash.trim())
+          }
+        }
+        const limit = 200
+        if (page * limit >= res.totalDocs) break
+        page += 1
+      }
+      return { sourceUrls: [...sourceUrls], contentHashes: [...contentHashes] }
     },
 
     async findExistingTitles(limit) {
@@ -198,6 +228,7 @@ export function createPayloadAgentStore(
           credit: image.credit,
           sourceUrl: image.sourceUrl,
           license: image.license,
+          contentHash: image.contentHash ?? hashImageBytes(image.buffer),
         } as never,
         file: {
           data: image.buffer,
