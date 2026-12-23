@@ -4,7 +4,6 @@ export type AgentEnv = Record<string, string | undefined>
 export type StoredAgentSettings = {
   provider?: string | null
   apiKey?: string | null
-  customBaseUrl?: string | null
   model?: string | null
   tinyfishApiKey?: string | null
 }

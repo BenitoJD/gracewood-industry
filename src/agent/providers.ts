@@ -5,13 +5,13 @@
  * default model and (if required) session header name. The admin select, resolver and
  * HTTP client pick it up automatically.
  */
-export type AgentProviderId = 'opencode-go' | 'command-code' | 'custom'
+export type AgentProviderId = 'opencode-go' | 'command-code'
 
 export type AgentProviderPreset = {
   id: AgentProviderId
   label: string
-  /** OpenAI-compatible `/v1` base URL. Null for the custom provider (configured in admin). */
-  baseUrl: string | null
+  /** OpenAI-compatible `/v1` base URL. */
+  baseUrl: string
   /** Used when the admin leaves the Model field blank. */
   defaultModel: string | null
   /** Header that receives a stable per-conversation session ID, when the provider asks for one. */
@@ -38,13 +38,6 @@ export const AGENT_PROVIDERS: readonly AgentProviderPreset[] = [
     sessionHeader: 'CommandCode-Session-Id',
     docsUrl: 'https://commandcode.ai/docs/provider',
     keyUrl: 'https://commandcode.ai/settings/keys',
-  },
-  {
-    id: 'custom',
-    label: 'Other OpenAI-compatible endpoint',
-    baseUrl: null,
-    defaultModel: null,
-    sessionHeader: null,
   },
 ]
 

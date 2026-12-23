@@ -9,8 +9,8 @@ const providerDefaults = AGENT_PROVIDERS.filter((provider) => provider.defaultMo
 
 /**
  * Admin-managed LLM provider credentials for the daily content agent.
- * The saved API key is encrypted at rest with PAYLOAD_SECRET. When no key/custom URL is
- * saved here, the agent falls back to AGENT_LLM_* environment variables.
+ * The saved API key is encrypted at rest with PAYLOAD_SECRET. When no key is saved here,
+ * the agent falls back to AGENT_LLM_* environment variables.
  */
 export const AgentSettings: GlobalConfig = {
   slug: 'agent-settings',
@@ -47,11 +47,6 @@ export const AgentSettings: GlobalConfig = {
           if (!trimmedTiny) next.tinyfishApiKey = ''
           else if (!isEncryptedSecret(trimmedTiny)) next.tinyfishApiKey = encryptSecret(trimmedTiny)
           else next.tinyfishApiKey = trimmedTiny
-        }
-
-        if (typeof next.customBaseUrl === 'string') {
-          const baseUrl = next.customBaseUrl.trim().replace(/\/+$/, '')
-          next.customBaseUrl = baseUrl || null
         }
 
         if (typeof next.model === 'string') {
@@ -112,21 +107,11 @@ export const AgentSettings: GlobalConfig = {
       },
     },
     {
-      name: 'customBaseUrl',
-      type: 'text',
-      label: 'OpenAI-compatible base URL',
-      admin: {
-        condition: (data) => data?.provider === 'custom',
-        description: 'Used only for “Other OpenAI-compatible endpoint”, e.g. https://api.openai.com/v1 or a local Ollama URL (http://localhost:11434/v1).',
-        placeholder: 'https://api.openai.com/v1',
-      },
-    },
-    {
       name: 'model',
       type: 'text',
       label: 'Model',
       admin: {
-        description: `Optional model ID override. Leave blank for the provider default (${providerDefaults}). Custom endpoints fall back to AGENT_LLM_MODEL.`,
+        description: `Optional model ID override. Leave blank for the provider default (${providerDefaults}).`,
         placeholder: 'Leave blank for provider default',
       },
     },
@@ -137,7 +122,8 @@ export const AgentSettings: GlobalConfig = {
       defaultValue: false,
       admin: {
         condition: (data) => Boolean(data?.apiKey),
-        description: 'Check and save to delete the encrypted key and revert to the AGENT_LLM_* environment variables.',
+        description:
+          'Check and save to delete the encrypted key and revert to the AGENT_LLM_* environment variables.',
       },
     },
   ],

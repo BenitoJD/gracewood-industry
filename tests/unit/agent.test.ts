@@ -405,11 +405,11 @@ describe('lexical content builder', () => {
 })
 
 describe('OpenAI-compatible LLM client', () => {
-  it('requires an API key for remote endpoints but allows local endpoints', () => {
+  it('requires an API key for every endpoint, including local endpoints', () => {
     expect(() => createLlmFromEnv({})).toThrow(AgentConfigError)
-    expect(() =>
-      createLlmFromEnv({ AGENT_LLM_BASE_URL: 'http://localhost:11434/v1' }),
-    ).not.toThrow()
+    expect(() => createLlmFromEnv({ AGENT_LLM_BASE_URL: 'http://localhost:11434/v1' })).toThrow(
+      AgentConfigError,
+    )
   })
 
   it('calls chat completions, parses content and retries once when response_format is unsupported', async () => {

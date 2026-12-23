@@ -2996,7 +2996,7 @@ export interface AgentSetting {
   /**
    * Pick where the agent sends your prompts. Command Code requires a GOAT, Pro or Max plan (the $1 Go plan has no Provider API access).
    */
-  provider: 'opencode-go' | 'command-code' | 'custom';
+  provider: 'opencode-go' | 'command-code';
   /**
    * Paste your own provider API key. It is encrypted at rest. Leave it untouched to keep the saved key.
    */
@@ -3010,11 +3010,7 @@ export interface AgentSetting {
    */
   clearTinyfishApiKey?: boolean | null;
   /**
-   * Used only for “Other OpenAI-compatible endpoint”, e.g. https://api.openai.com/v1 or a local Ollama URL (http://localhost:11434/v1).
-   */
-  customBaseUrl?: string | null;
-  /**
-   * Optional model ID override. Leave blank for the provider default (OpenCode Go plan: deepseek-v4.1-flash · Command Code (GOAT / Pro / Max): deepseek/deepseek-v4.1-flash). Custom endpoints fall back to AGENT_LLM_MODEL.
+   * Optional model ID override. Leave blank for the provider default (OpenCode Go plan: deepseek-v4.1-flash · Command Code (GOAT / Pro / Max): deepseek/deepseek-v4.1-flash).
    */
   model?: string | null;
   /**
@@ -3291,7 +3287,6 @@ export interface AgentSettingsSelect<T extends boolean = true> {
   apiKey?: T;
   tinyfishApiKey?: T;
   clearTinyfishApiKey?: T;
-  customBaseUrl?: T;
   model?: T;
   clearApiKey?: T;
   updatedAt?: T;

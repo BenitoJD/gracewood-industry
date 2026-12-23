@@ -28,15 +28,9 @@ function extractContent(payload: ChatCompletionResponse): string {
   const content = payload.choices?.[0]?.message?.content
   if (typeof content === 'string') return content
   if (Array.isArray(content)) {
-    return content
-      .map((part) => (typeof part === 'string' ? part : part?.text || ''))
-      .join('')
+    return content.map((part) => (typeof part === 'string' ? part : part?.text || '')).join('')
   }
   return ''
-}
-
-function isLocalEndpoint(url: string): boolean {
-  return /^https?:\/\/(localhost|127\.0\.0\.1|host\.docker\.internal)(:|\/|$)/i.test(url)
 }
 
 function sessionId(): string {
@@ -47,12 +41,12 @@ function sessionId(): string {
 
 function missingKeyError(detail?: string): AgentConfigError {
   return new AgentConfigError(
-    `${detail ? `${detail} ` : ''}No LLM API key configured. Add your own key in Admin → Settings → AI Agent Settings (OpenCode Go or Command Code), or set AGENT_LLM_API_KEY (or OPENAI_API_KEY) in the environment. You can also point AGENT_LLM_BASE_URL at a local OpenAI-compatible endpoint, or set AGENT_MOCK=1 for a dry run.`,
+    `${detail ? `${detail} ` : ''}No LLM API key configured. Add your own key in Admin → Settings → AI Agent Settings (OpenCode Go or Command Code), or set AGENT_LLM_API_KEY (or OPENAI_API_KEY) in the environment. You can also set AGENT_MOCK=1 for a dry run.`,
   )
 }
 
 export type ResolvedLlmConfig = {
-  provider: AgentProviderId
+  provider: AgentProviderId | 'env'
   providerLabel: string
   baseUrl: string
   apiKey: string
@@ -68,9 +62,9 @@ export type ResolvedLlmConfig = {
 export function resolveLlmFromEnv(env: AgentEnv = process.env): ResolvedLlmConfig {
   const apiKey = env.AGENT_LLM_API_KEY || env.OPENAI_API_KEY || ''
   const baseUrl = (env.AGENT_LLM_BASE_URL || DEFAULT_OPENAI_BASE_URL).replace(/\/+$/, '')
-  if (!apiKey && !isLocalEndpoint(baseUrl)) throw missingKeyError()
+  if (!apiKey) throw missingKeyError()
   return {
-    provider: 'custom',
+    provider: 'env',
     providerLabel: 'Environment',
     baseUrl,
     apiKey,
@@ -82,8 +76,8 @@ export function resolveLlmFromEnv(env: AgentEnv = process.env): ResolvedLlmConfi
 }
 
 /**
- * Resolve the LLM connection. Admin settings win when they contain a saved API key
- * (or a custom base URL for local/custom endpoints); otherwise fall back to env vars.
+ * Resolve the LLM connection. Admin settings win when they contain a saved API key;
+ * otherwise fall back to env vars.
  */
 export function resolveLlmConfig(
   settings: StoredAgentSettings | null | undefined,
@@ -107,32 +101,13 @@ export function resolveLlmConfig(
     }
   }
 
-  const customBaseUrl = typeof settings?.customBaseUrl === 'string' ? settings.customBaseUrl.trim().replace(/\/+$/, '') : ''
-  const adminActive = provider.id === 'custom' ? Boolean(apiKey || customBaseUrl) : Boolean(apiKey)
-  if (!adminActive) return resolveLlmFromEnv(env)
-
-  if (provider.id === 'custom') {
-    const baseUrl = (customBaseUrl || env.AGENT_LLM_BASE_URL || DEFAULT_OPENAI_BASE_URL).replace(/\/+$/, '')
-    if (!apiKey && !isLocalEndpoint(baseUrl)) {
-      throw missingKeyError('The selected custom endpoint requires an API key.')
-    }
-    return {
-      provider: 'custom',
-      providerLabel: provider.label,
-      baseUrl,
-      apiKey,
-      model: (settings?.model || env.AGENT_LLM_MODEL || DEFAULT_ENV_MODEL).trim(),
-      sessionHeader: null,
-      siteUrl: env.AGENT_LLM_SITE_URL,
-      appName: env.AGENT_LLM_APP_NAME,
-    }
-  }
+  if (!apiKey) return resolveLlmFromEnv(env)
 
   // Built-in presets always have baseUrl + defaultModel.
   return {
     provider: provider.id,
     providerLabel: provider.label,
-    baseUrl: (provider.baseUrl as string).replace(/\/+$/, ''),
+    baseUrl: provider.baseUrl.replace(/\/+$/, ''),
     apiKey,
     model: (settings?.model || provider.defaultModel || llmModelFromEnv(env)).trim(),
     sessionHeader: provider.sessionHeader,
@@ -142,12 +117,12 @@ export function resolveLlmConfig(
 }
 
 /**
- * OpenAI-compatible chat-completions client. Works with OpenCode Go, Command Code,
- * OpenAI, OpenRouter, DeepSeek, Groq, Together, local Ollama, etc.
+ * OpenAI-compatible chat-completions client for OpenCode Go, Command Code and
+ * env-configured OpenAI-compatible providers.
  */
 export function createLlmClient(config: ResolvedLlmConfig): LlmClient {
   const baseUrl = config.baseUrl.replace(/\/+$/, '')
-  if (!config.apiKey && !isLocalEndpoint(baseUrl)) throw missingKeyError()
+  if (!config.apiKey) throw missingKeyError()
 
   return {
     async generate(request: LlmRequest): Promise<string> {
@@ -192,7 +167,9 @@ export function createLlmClient(config: ResolvedLlmConfig): LlmClient {
           try {
             const result = await call(payload)
             if (result.res.ok || !retryableStatus.has(result.res.status)) return result
-            lastError = new Error(`LLM request failed (${result.res.status}): ${result.text.slice(0, 500)}`)
+            lastError = new Error(
+              `LLM request failed (${result.res.status}): ${result.text.slice(0, 500)}`,
+            )
           } catch (error) {
             lastError = error
           }
@@ -226,7 +203,9 @@ export function createLlmClient(config: ResolvedLlmConfig): LlmClient {
       if (!content) {
         const finishReason = parsed.choices?.[0]?.finish_reason
         if (finishReason === 'length') {
-          throw new Error('LLM ran out of output tokens before returning an answer (finish_reason: length). Increase the token budget or pick a faster non-reasoning model in AI Agent Settings.')
+          throw new Error(
+            'LLM ran out of output tokens before returning an answer (finish_reason: length). Increase the token budget or pick a faster non-reasoning model in AI Agent Settings.',
+          )
         }
         throw new Error('LLM returned an empty response')
       }
@@ -241,6 +220,9 @@ export function createLlmFromEnv(env: AgentEnv = process.env): LlmClient {
 }
 
 /** Convenience wrapper that resolves admin settings first, then env fallback. */
-export function createLlmFromSettings(settings: StoredAgentSettings | null | undefined, env: AgentEnv = process.env): LlmClient {
+export function createLlmFromSettings(
+  settings: StoredAgentSettings | null | undefined,
+  env: AgentEnv = process.env,
+): LlmClient {
   return createLlmClient(resolveLlmConfig(settings, env))
 }

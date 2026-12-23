@@ -56,7 +56,10 @@ async function getPayloadClient(): Promise<LoosePayload | null> {
     const payload = await payloadPromise
     return payload as unknown as LoosePayload
   } catch (error) {
-    console.error('[translate] Payload unavailable:', error instanceof Error ? error.message : error)
+    console.error(
+      '[translate] Payload unavailable:',
+      error instanceof Error ? error.message : error,
+    )
     return null
   }
 }
@@ -97,14 +100,19 @@ async function loadDictionary(locale: TranslateLocale): Promise<Record<string, s
   } catch (error) {
     const code = (error as NodeJS.ErrnoException | undefined)?.code
     if (code !== 'ENOENT') {
-      console.warn('[translate] Could not read bundled dictionary:', error instanceof Error ? error.message : error)
+      console.warn(
+        '[translate] Could not read bundled dictionary:',
+        error instanceof Error ? error.message : error,
+      )
     }
   }
   dictionaryCache.set(locale, dictionary)
   return dictionary
 }
 
-async function resolveTranslationLlm(payload: LoosePayload | null): Promise<ResolvedLlmConfig | null> {
+async function resolveTranslationLlm(
+  payload: LoosePayload | null,
+): Promise<ResolvedLlmConfig | null> {
   let settings: StoredAgentSettings | null = null
   if (payload) {
     try {
@@ -113,7 +121,6 @@ async function resolveTranslationLlm(payload: LoosePayload | null): Promise<Reso
         settings = {
           provider: (doc.provider as string | null | undefined) ?? null,
           apiKey: (doc.apiKey as string | null | undefined) ?? null,
-          customBaseUrl: (doc.customBaseUrl as string | null | undefined) ?? null,
           model: (doc.model as string | null | undefined) ?? null,
         }
       }
@@ -137,7 +144,10 @@ function splitIntoBatches(texts: string[]): string[][] {
   let chars = 0
 
   for (const text of texts) {
-    if (current.length > 0 && (current.length >= BATCH_MAX_ITEMS || chars + text.length > BATCH_MAX_CHARS)) {
+    if (
+      current.length > 0 &&
+      (current.length >= BATCH_MAX_ITEMS || chars + text.length > BATCH_MAX_CHARS)
+    ) {
       batches.push(current)
       current = []
       chars = 0
@@ -152,7 +162,10 @@ function splitIntoBatches(texts: string[]): string[][] {
 function parseTranslationsResponse(content: string, expectedLength: number): string[] | null {
   let text = content.trim()
   if (text.startsWith('```')) {
-    text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
+    text = text
+      .replace(/^```(?:json)?\s*/i, '')
+      .replace(/\s*```$/i, '')
+      .trim()
   }
 
   let parsed: unknown
@@ -293,7 +306,10 @@ async function upsertTranslations(
           })
         }
       } catch (error) {
-        console.error('[translate] Failed to store translation:', error instanceof Error ? error.message : error)
+        console.error(
+          '[translate] Failed to store translation:',
+          error instanceof Error ? error.message : error,
+        )
       }
     }
   }
@@ -376,7 +392,10 @@ export async function translateTexts(
       }
       remaining = nextMissing
     } catch (error) {
-      console.error('[translate] Translation cache lookup failed:', error instanceof Error ? error.message : error)
+      console.error(
+        '[translate] Translation cache lookup failed:',
+        error instanceof Error ? error.message : error,
+      )
     }
   }
 
@@ -401,7 +420,8 @@ export async function translateTexts(
     for (let index = 0; index < batch.length; index++) {
       const source = batch[index]
       const candidate = translations[index]
-      const translated = typeof candidate === 'string' && candidate.trim().length > 0 ? candidate : source
+      const translated =
+        typeof candidate === 'string' && candidate.trim().length > 0 ? candidate : source
       result[source] = translated
       remember(locale, source, translated)
       entries.push({ text: source, translated })
@@ -411,7 +431,10 @@ export async function translateTexts(
       try {
         await upsertTranslations(payload, locale, entries)
       } catch (error) {
-        console.error('[translate] Failed to persist translations:', error instanceof Error ? error.message : error)
+        console.error(
+          '[translate] Failed to persist translations:',
+          error instanceof Error ? error.message : error,
+        )
       }
     }
   }
@@ -492,10 +515,7 @@ export async function prewarmBlogPostTranslations(postId: number | string): Prom
 
     const list = [...strings]
     if (list.length === 0) return
-    await Promise.all([
-      translateTexts(list, 'ta'),
-      translateTexts(list, 'hi'),
-    ])
+    await Promise.all([translateTexts(list, 'ta'), translateTexts(list, 'hi')])
   } catch (error) {
     console.error(
       '[translate] Failed to prewarm blog post translations:',
@@ -558,7 +578,10 @@ export async function lookupCachedTranslations(
       }
     }
   } catch (error) {
-    console.error('[translate] Cached metadata lookup failed:', error instanceof Error ? error.message : error)
+    console.error(
+      '[translate] Cached metadata lookup failed:',
+      error instanceof Error ? error.message : error,
+    )
   }
   return result
 }

@@ -31,7 +31,7 @@ describe('agent settings secrets', () => {
 
 describe('agent provider registry', () => {
   it('ships OpenCode Go and Command Code presets and is extensible', () => {
-    expect(agentProviderOptions().map((o) => o.value)).toEqual(['opencode-go', 'command-code', 'custom'])
+    expect(agentProviderOptions().map((o) => o.value)).toEqual(['opencode-go', 'command-code'])
     expect(getAgentProvider('opencode-go')).toMatchObject({
       baseUrl: 'https://opencode.ai/inference/go/openai/v1',
       defaultModel: 'deepseek-v4.1-flash',
@@ -61,7 +61,10 @@ describe('resolveLlmConfig', () => {
       sessionHeader: null,
     })
     // Selecting a provider without a saved key still falls back to env
-    const partial = resolveLlmConfig({ provider: 'command-code', apiKey: '' }, { AGENT_LLM_API_KEY: 'env-key' })
+    const partial = resolveLlmConfig(
+      { provider: 'command-code', apiKey: '' },
+      { AGENT_LLM_API_KEY: 'env-key' },
+    )
     expect(partial.baseUrl).toBe('https://api.openai.com/v1')
     expect(partial.apiKey).toBe('env-key')
   })
@@ -70,14 +73,16 @@ describe('resolveLlmConfig', () => {
     vi.stubEnv('PAYLOAD_SECRET', TEST_SECRET)
     expect(() => resolveLlmConfig(null, {})).toThrow(AgentConfigError)
     expect(() => resolveLlmConfig(null, {})).toThrow(/AGENT_LLM_API_KEY/)
-    // Remote custom endpoint without a key is rejected
-    expect(() => resolveLlmConfig({ provider: 'custom', customBaseUrl: 'https://api.example.com/v1' }, {})).toThrow(
-      /AGENT_LLM_API_KEY/,
-    )
-    // Local custom endpoints are allowed without a key
-    expect(
-      resolveLlmConfig({ provider: 'custom', customBaseUrl: 'http://localhost:11434/v1/' }, {}).baseUrl,
-    ).toBe('http://localhost:11434/v1')
+    // Local/self-hosted endpoints are not exempt from requiring an API key.
+    expect(() =>
+      resolveLlmConfig(null, { AGENT_LLM_BASE_URL: 'http://localhost:11434/v1' }),
+    ).toThrow(AgentConfigError)
+    expect(() =>
+      resolveLlmConfig(
+        { provider: 'command-code', apiKey: '' },
+        { AGENT_LLM_BASE_URL: 'http://127.0.0.1:11434/v1' },
+      ),
+    ).toThrow(/AGENT_LLM_API_KEY/)
   })
 
   it('resolves the OpenCode Go preset with its default model, custom model override and session header', () => {
@@ -95,7 +100,9 @@ describe('resolveLlmConfig', () => {
       model: 'deepseek-v4.1-flash',
       sessionHeader: 'x-opencode-session',
     })
-    expect(resolveLlmConfig({ ...settings, model: 'glm-5.3-flash' }, {}).model).toBe('glm-5.3-flash')
+    expect(resolveLlmConfig({ ...settings, model: 'glm-5.3-flash' }, {}).model).toBe(
+      'glm-5.3-flash',
+    )
   })
 
   it('resolves the Command Code preset with its default model and session header', () => {
@@ -116,26 +123,30 @@ describe('resolveLlmConfig', () => {
       sessionHeader: 'CommandCode-Session-Id',
     })
     expect(
-      resolveLlmConfig({ provider: 'command-code', apiKey: encryptSecret('cmd-key-456', TEST_SECRET) }, {}).model,
+      resolveLlmConfig(
+        { provider: 'command-code', apiKey: encryptSecret('cmd-key-456', TEST_SECRET) },
+        {},
+      ).model,
     ).toBe('deepseek/deepseek-v4.1-flash')
   })
 
   it('reports a clear error when the saved key cannot be decrypted', () => {
     vi.stubEnv('PAYLOAD_SECRET', 'new-secret-that-differs')
     const encryptedWithOld = encryptSecret('cmd-key-456', 'old-secret')
-    expect(() => resolveLlmConfig({ provider: 'command-code', apiKey: encryptedWithOld }, {})).toThrow(
-      /AI Agent Settings/,
-    )
+    expect(() =>
+      resolveLlmConfig({ provider: 'command-code', apiKey: encryptedWithOld }, {}),
+    ).toThrow(/AI Agent Settings/)
   })
 })
 
 describe('provider HTTP client headers', () => {
   const mockFetch = () => {
-    const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
-      new Response(JSON.stringify({ choices: [{ message: { content: '{"ok":true}' } }] }), {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-      }),
+    const fetchMock = vi.fn(
+      async (_input: RequestInfo | URL, _init?: RequestInit) =>
+        new Response(JSON.stringify({ choices: [{ message: { content: '{"ok":true}' } }] }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }),
     )
     vi.stubGlobal('fetch', fetchMock)
     return fetchMock
@@ -145,7 +156,10 @@ describe('provider HTTP client headers', () => {
     vi.stubEnv('PAYLOAD_SECRET', TEST_SECRET)
     const fetchMock = mockFetch()
     const client = createLlmClient(
-      resolveLlmConfig({ provider: 'opencode-go', apiKey: encryptSecret('oc-key', TEST_SECRET) }, {}),
+      resolveLlmConfig(
+        { provider: 'opencode-go', apiKey: encryptSecret('oc-key', TEST_SECRET) },
+        {},
+      ),
     )
     await client.generate({ step: 'plan', system: 'system', user: 'user' })
     await client.generate({ step: 'write', system: 'system', user: 'user' })
@@ -156,7 +170,10 @@ describe('provider HTTP client headers', () => {
     expect(headers.authorization).toBe('Bearer oc-key')
     expect(headers['user-agent']).toContain('GracewoodContentAgent')
     expect(headers['x-opencode-session']).toBeTruthy()
-    const secondHeaders = (fetchMock.mock.calls[1]?.[1] as RequestInit).headers as Record<string, string>
+    const secondHeaders = (fetchMock.mock.calls[1]?.[1] as RequestInit).headers as Record<
+      string,
+      string
+    >
     expect(secondHeaders['x-opencode-session']).toBeTruthy()
     expect(secondHeaders['x-opencode-session']).not.toBe(headers['x-opencode-session'])
     const body = JSON.parse(String(first.body)) as Record<string, unknown>
@@ -167,7 +184,10 @@ describe('provider HTTP client headers', () => {
     vi.stubEnv('PAYLOAD_SECRET', TEST_SECRET)
     const fetchMock = mockFetch()
     const client = createLlmClient(
-      resolveLlmConfig({ provider: 'command-code', apiKey: encryptSecret('cmd-key', TEST_SECRET) }, {}),
+      resolveLlmConfig(
+        { provider: 'command-code', apiKey: encryptSecret('cmd-key', TEST_SECRET) },
+        {},
+      ),
     )
     await client.generate({ step: 'write', system: 'system', user: 'user' })
     const url = String(fetchMock.mock.calls[0]?.[0])
@@ -175,7 +195,10 @@ describe('provider HTTP client headers', () => {
     const headers = (fetchMock.mock.calls[0]?.[1] as RequestInit).headers as Record<string, string>
     expect(headers.authorization).toBe('Bearer cmd-key')
     expect(headers['CommandCode-Session-Id']).toBeTruthy()
-    const body = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)) as Record<string, unknown>
+    const body = JSON.parse(String((fetchMock.mock.calls[0]?.[1] as RequestInit).body)) as Record<
+      string,
+      unknown
+    >
     expect(body.model).toBe('deepseek/deepseek-v4.1-flash')
   })
 })
