@@ -24,7 +24,7 @@ jobs:
   trigger:
     name: Trigger /api/agent/daily
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - name: Call daily content agent endpoint
         env:
@@ -51,7 +51,7 @@ jobs:
           RESPONSE="$(mktemp)"
           trap 'rm -f "$RESPONSE"' EXIT
           CURL_EXIT=0
-          HTTP_CODE="$(curl -sS --retry 3 --retry-delay 20 --max-time 600 \
+          HTTP_CODE="$(curl -sS --retry 2 --retry-delay 20 --max-time 360 \
             -o "$RESPONSE" -w '%{http_code}' \
             -X POST \
             -H "Authorization: Bearer $AGENT_CRON_SECRET" \

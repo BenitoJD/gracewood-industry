@@ -12,6 +12,7 @@ import {
   slugifyTitle,
 } from '@/agent/schema'
 import {
+  dueSlotsForCatchUpInTimeZone,
   formatLocalDate,
   latestDueSlotInTimeZone,
   startOfDayInTimeZone,
@@ -83,6 +84,29 @@ describe('agent time helpers', () => {
     )
     expect(delayedEvening).toMatchObject({ slot: 'evening', key: '2026-12-22:evening' })
     expect(delayedEvening.since.toISOString()).toBe('2026-12-22T06:30:00.000Z')
+
+    // Default (no explicit slot) aligns with the scheduler's latest due occurrence.
+    const defaultMidAfternoon = startOfSlotInTimeZone(
+      new Date('2026-12-23T09:30:00.000Z'), // 15:00 IST
+      'Asia/Kolkata',
+    )
+    expect(defaultMidAfternoon).toMatchObject({ slot: 'morning', key: '2026-12-23:morning' })
+
+    // At 19:30 IST both of today's due slots are catch-up candidates, oldest first.
+    const afterEvening = dueSlotsForCatchUpInTimeZone(
+      new Date('2026-12-23T14:00:00.000Z'),
+      'Asia/Kolkata',
+    )
+    expect(afterEvening.map((slot) => slot.key)).toEqual([
+      '2026-12-23:morning',
+      '2026-12-23:evening',
+    ])
+    // Before 06:00 IST only yesterday's evening slot is due.
+    const beforeDawn = dueSlotsForCatchUpInTimeZone(
+      new Date('2026-12-22T20:30:00.000Z'),
+      'Asia/Kolkata',
+    )
+    expect(beforeDawn.map((slot) => slot.key)).toEqual(['2026-12-22:evening'])
   })
 })
 

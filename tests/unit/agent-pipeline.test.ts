@@ -4,7 +4,7 @@ import { createMockServices } from '@/agent/mock'
 import { formatImageCaption, runDailyAgent } from '@/agent/pipeline'
 import type { AgentDraftRecord, AgentRunRecord, AgentStore, SourcedImage } from '@/agent/types'
 
-const NOW = new Date('2026-12-20T10:00:00.000Z')
+const NOW = new Date('2026-12-20T13:00:00.000Z')
 const ENV = { AGENT_TIMEZONE: 'Asia/Kolkata', NEXT_PUBLIC_SITE_URL: 'https://gracewood.test/' }
 
 const makeImage = (name: string): SourcedImage => ({
@@ -298,10 +298,23 @@ describe('runDailyAgent', () => {
       store: evening.store,
       services: createMockServices(),
       env: ENV,
-      now: new Date('2026-12-20T06:30:00.000Z'), // 12:00 IST
+      now: new Date('2026-12-20T12:30:00.000Z'), // 18:00 IST — evening slot is due
     })
     expect(eveningResult).toMatchObject({ status: 'created', slot: 'evening' })
     expect(evening.state.findSinceArguments[0].toISOString()).toBe('2026-12-20T06:30:00.000Z')
+
+    // Before 18:00 IST the latest due slot is still the morning slot, even though the old
+    // half-day heuristic used noon. This keeps manual/API runs aligned with the scheduler.
+    const afternoon = makeStore()
+    const afternoonResult = await runDailyAgent({
+      store: afternoon.store,
+      services: createMockServices(),
+      env: ENV,
+      now: new Date('2026-12-20T09:30:00.000Z'), // 15:00 IST
+    })
+    expect(afternoonResult).toMatchObject({ status: 'created', slot: 'morning' })
+    expect(afternoon.state.findSinceArguments[0].toISOString()).toBe('2026-12-19T18:30:00.000Z')
+    expect(afternoon.state.drafts[0].slotKey).toBe('2026-12-20:morning')
 
     // Explicit slot from the scheduled workflow stays deterministic even if GitHub cron is delayed.
     const delayed = makeStore()

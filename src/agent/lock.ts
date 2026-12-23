@@ -25,25 +25,29 @@ export async function tryAcquireAgentSlotLock(
 ): Promise<AgentSlotLock> {
   const pool = (payload.db as unknown as { pool?: PoolLike }).pool
   // Non-Postgres / mock stores have no shared pool; callers still benefit from their in-process guard.
-  if (!pool) return { acquired: true, release: async () => {} }
+  if (!pool) {
+    if (process.env.NODE_ENV === 'production') {
+      console.warn('[agent:daily] database pool unavailable; cross-process slot lock disabled')
+    }
+    return { acquired: true, release: async () => {} }
+  }
 
   const client = await pool.connect()
   let released = false
   const release = async () => {
     if (released) return
     released = true
+    let unlockError: Error | undefined
     try {
       await client.query('SELECT pg_advisory_unlock(hashtext($1), hashtext($2))', [
         LOCK_NAMESPACE,
         slotKey,
       ])
     } catch (error) {
-      console.warn(
-        '[agent:daily] failed to release slot lock:',
-        error instanceof Error ? error.message : error,
-      )
+      unlockError = error instanceof Error ? error : new Error(String(error))
+      console.warn('[agent:daily] failed to release slot lock:', unlockError.message)
     } finally {
-      client.release()
+      client.release(unlockError)
     }
   }
 

@@ -250,8 +250,9 @@ The optional Nagercoil-focused blog agent (`src/agent/`, full guide: [CONTENT-AG
    - optional `TAVILY_API_KEY` or `BRAVE_SEARCH_API_KEY` (web search API; without one the agent uses Google News + Google Trends RSS)
    - optional `AGENT_IMAGE_PROVIDER=internet` (default; free and keyless — Openverse, then Wikimedia Commons, then Gracewood photo library fallback), `AGENT_IMAGE_LICENSES=cc0,pdm` — no image API keys required; public posts show no credit captions. Optional free `TINYFISH_API_KEY` (Hobby plan, agent.tinyfish.ai/api-keys — or save it in Admin → Settings → AI Agent Settings) adds TinyFish TinySearch research + Pexels/Pixabay/Unsplash image search.
    - `AGENT_AUTO_PUBLISH=true` (default: publish immediately; set `false` to save drafts for review)
+   - optional `AGENT_SCHEDULER_ENABLED=true` (default; set `false`/`0`/`off` to disable the in-app scheduler) and `AGENT_SCHEDULER_INTERVAL_MINUTES=10` (default)
 2. Rebuild/redeploy the image so the new `Blog Posts` / `Media` fields, `agent-runs` collection, `agent-settings` global and migrations `20261220_220000_add_content_agent`, `20261221_060000_add_agent_settings`, `20261223_010000_add_tinyfish_agent_key` and `20261223_030000_add_agent_slot_keys` are live (migrations run automatically at boot).
-3. **Primary schedule:** the production app starts a self-healing in-app scheduler on boot (`src/instrumentation.ts` → `src/agent/scheduler.ts`). It checks every 10 minutes for the latest due 06:00 / 18:00 IST slot, catches up a missed slot immediately on boot or next tick, and retries failures with exponential backoff. Runs are deduplicated across processes by a Postgres advisory slot lock + persisted `agentSlotKey`; logs appear as `[agent:scheduler] ...` in the active app slot and in **Content → Agent Runs** (with `slotKey`).
+3. **Primary schedule:** the production app starts a self-healing in-app scheduler on boot (`src/instrumentation.ts` → `src/agent/scheduler.ts`). It checks every 10 minutes for today's due 06:00 / 18:00 IST slots, catches up missed due slots oldest-first (one run per tick), and retries failures with exponential backoff. Runs are deduplicated across processes by a Postgres advisory slot lock + persisted `agentSlotKey`; logs appear as `[agent:scheduler] ...` in the active app slot and in **Content → Agent Runs** (with `slotKey`).
 4. **Backup trigger:** GitHub Actions workflow **Daily blog agent** calls `POST https://gracewoodindustry.in/api/agent/daily` at 00:47 UTC (06:17 IST) and 12:47 UTC (18:17 IST) — 17 minutes after the in-app scheduler — with retries; HTTP 409 (already running) is treated as success. GitHub schedules are best-effort, so treat this only as a safety net. Add repository secret `AGENT_CRON_SECRET`; optionally `AGENT_SITE_URL` if not using `https://gracewoodindustry.in`.
 5. Manual trigger: **Actions → Daily blog agent → Run workflow** (tick `force` to create another post if the current slot already ran), or from the VPS:
 
@@ -260,7 +261,7 @@ The optional Nagercoil-focused blog agent (`src/agent/`, full guide: [CONTENT-AG
    docker compose --profile tools run --rm tools npm run agent:daily
    # or: curl -fsS -X POST -H "Authorization: Bearer $AGENT_CRON_SECRET" https://gracewoodindustry.in/api/agent/daily
    ```
-6. Verify: after a run, **Content → Blog Posts** shows the new post (live by default, or a `Draft` when `AGENT_AUTO_PUBLISH=false`) and **Content → Agent Runs** shows a `success` row with the expected `slotKey`. Review sources/images/SEO and edit or unpublish if needed. A repeat run for the same slot occurrence skips with reason `already-created-this-slot`; failed runs log their error in Agent Runs and are retried automatically by the scheduler. Check the scheduler is alive with `docker compose logs --since 1h app_blue app_green | grep '\\[agent:scheduler\\]'` (use the active slot from `.deploy-state`).
+6. Verify: after a run, **Content → Blog Posts** shows the new post (live by default, or a `Draft` when `AGENT_AUTO_PUBLISH=false`) and **Content → Agent Runs** shows a `success` row with the expected `slotKey`. Review sources/images/SEO and edit or unpublish if needed. A repeat run for the same slot occurrence skips with reason `already-created-this-slot`; failed runs log their error in Agent Runs and are retried automatically by the scheduler. Check the scheduler is alive with `docker compose logs --since 1h app_blue app_green | grep '\[agent:scheduler\]'` (use the active slot from `.deploy-state`).
 7. Local dry run without keys/network: `npm run agent:daily -- --mock`.
 
 ---
@@ -270,7 +271,7 @@ The optional Nagercoil-focused blog agent (`src/agent/`, full guide: [CONTENT-AG
 **Monitoring**
 - External uptime: Better Stack Free / Uptime Kuma → `https://gracewoodindustry.in/api/health`
 - Logs: `docker compose logs -f caddy app_blue app_green postgres minio` (use the active slot from `.deploy-state`)
-- Daily agent: grep active app logs for `[agent:scheduler]`; check **Content → Agent Runs** for the latest `slotKey` (`YYYY-MM-DD:morning|evening`) and `status`. Missed slots are caught up automatically on the next tick/boot, and failures back off and retry.
+- Daily agent: grep active app logs for `[agent:scheduler]`; check **Content → Agent Runs** for the latest `slotKey` (`YYYY-MM-DD:morning|evening`) and `status`. Today's missed due slots are caught up oldest-first automatically on the next tick/boot, and failures back off and retry.
 - Deploy history: `cat /opt/gracewood/.deploy-state`; GitHub Actions run logs
 - Google Search Console + Bing Webmaster → submit `https://gracewoodindustry.in/sitemap.xml`
 - GA4 / GTM / Meta Pixel IDs → Admin → Site Settings → Analytics & marketing
@@ -288,7 +289,7 @@ The optional Nagercoil-focused blog agent (`src/agent/`, full guide: [CONTENT-AG
 - [ ] Sitemap submitted; `robots.txt` correct
 - [ ] Resend domain verified (SPF/DKIM/DMARC), `LEADS_FROM_EMAIL` on your domain
 - [ ] Backup cron installed; backup.sh succeeded; restore tested
-- [ ] Daily content agent configured (`AGENT_CRON_SECRET` + LLM key in `.env`; GitHub secret `AGENT_CRON_SECRET`; auto-publish or `AGENT_AUTO_PUBLISH=false` preferred); in-app scheduler logs `[agent:scheduler] enabled` in the active slot; test run produced an AI post (live or draft per setting) with a `slotKey`; failed-run log visible in Agent Runs; a simulated missed slot is caught up on the next tick/restart
+- [ ] Daily content agent configured (`AGENT_CRON_SECRET` + LLM key in `.env`; GitHub secret `AGENT_CRON_SECRET`; auto-publish or `AGENT_AUTO_PUBLISH=false` preferred); in-app scheduler logs `[agent:scheduler] enabled` in the active slot; test run produced an AI post (live or draft per setting) with a `slotKey`; failed-run log visible in Agent Runs; a simulated missed due slot is caught up on the next tick/restart
 - [ ] Zero-downtime redeploy verified (continuous requests during a deploy: zero failures)
 - [ ] Old Firebase site (`grace-wood-industry-d2899.web.app`) links/redirects point to the new domain; Firestore leads exported
 - [ ] Mobile Lighthouse ≥ 90 on Home, Offers, Estimate, Contact

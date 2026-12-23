@@ -114,16 +114,31 @@ export function createPayloadAgentStore(
       // agentSlotKey. Match them only inside this slot's window so we do not duplicate a
       // post published while the old image was still serving.
       if (fallbackLegacySince) {
+        const fallbackWindowEnd = new Date(fallbackLegacySince.getTime() + 12 * 60 * 60 * 1000)
         const legacy = await findOne({
           and: [
             { aiGenerated: { equals: true } },
             { agentSlotKey: { exists: false } },
             { createdAt: { greater_than_equal: fallbackLegacySince.toISOString() } },
+            { createdAt: { less_than: fallbackWindowEnd.toISOString() } },
           ],
         })
         if (legacy) return { id: legacy.id, title: legacy.title }
       }
       return null
+    },
+
+    async hasCompletedSlotRun(slotKey) {
+      const p = await db()
+      const res = await p.find({
+        collection: 'agent-runs',
+        where: {
+          and: [{ slotKey: { equals: slotKey } }, { status: { equals: 'success' } }],
+        } as never,
+        limit: 1,
+        depth: 0,
+      })
+      return res.totalDocs > 0
     },
 
     async slugExists(slug) {

@@ -17,7 +17,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "blog_posts_agent_slot_key_idx"
       ON "blog_posts" USING btree ("agent_slot_key");
-    CREATE INDEX IF NOT EXISTS "_blog_posts_v_version_agent_slot_key_idx"
+    CREATE INDEX IF NOT EXISTS "_blog_posts_v_version_version_agent_slot_key_idx"
       ON "_blog_posts_v" USING btree ("version_agent_slot_key");
     CREATE INDEX IF NOT EXISTS "agent_runs_slot_key_idx"
       ON "agent_runs" USING btree ("slot_key");
@@ -27,7 +27,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
 export async function down({ db }: MigrateDownArgs): Promise<void> {
   await db.execute(sql`
     DROP INDEX IF EXISTS "blog_posts_agent_slot_key_idx";
-    DROP INDEX IF EXISTS "_blog_posts_v_version_agent_slot_key_idx";
+    DROP INDEX IF EXISTS "_blog_posts_v_version_version_agent_slot_key_idx";
     DROP INDEX IF EXISTS "agent_runs_slot_key_idx";
     ALTER TABLE "blog_posts" DROP COLUMN IF EXISTS "agent_slot_key";
     ALTER TABLE "_blog_posts_v" DROP COLUMN IF EXISTS "version_agent_slot_key";

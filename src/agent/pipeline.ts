@@ -213,23 +213,27 @@ export async function runDailyAgent(options: RunDailyAgentOptions = {}): Promise
         const existing = store.findAiPostBySlotKey
           ? await store.findAiPostBySlotKey(slotKey, since)
           : await store.findAiDraftSince(since)
-        if (existing) {
+        const completed =
+          !existing && store.hasCompletedSlotRun ? await store.hasCompletedSlotRun(slotKey) : false
+        if (existing || completed) {
           await logRunSafe(store, {
             status: 'skipped',
             startedAt,
             finishedAt: new Date(),
             topic: `Skipped: AI content already created this ${slot}`,
             model: 'skipped',
-            postId: existing.id,
+            postId: existing?.id,
             slotKey,
-            summary: `An AI post created this ${slot} already exists (#${existing.id}${existing.title ? `: ${existing.title}` : ''}).`,
+            summary: existing
+              ? `An AI post created this ${slot} already exists (#${existing.id}${existing.title ? `: ${existing.title}` : ''}).`
+              : `A completed run already exists for this ${slot} (its post was removed).`,
           })
           return {
             status: 'skipped',
             reason: 'already-created-this-slot',
             slot,
-            postId: existing.id,
-            title: existing.title ?? undefined,
+            postId: existing?.id,
+            title: existing?.title ?? undefined,
           }
         }
       }

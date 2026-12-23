@@ -105,6 +105,62 @@ describe('runDailyAgentSchedulerTick', () => {
     expect(result).toMatchObject({ status: 'created', due: { key: '2026-12-22:evening' } })
   })
 
+  it('catches up both of today\x27s due slots oldest-first when both are missing', async () => {
+    const { store, state } = makeStore()
+    const now = new Date('2026-12-23T14:00:00.000Z') // 19:30 IST
+    const run = vi.fn(async (options: { slot?: string }) => ({
+      ...createdResult(),
+      slot: options.slot === 'evening' ? ('evening' as const) : ('morning' as const),
+    }))
+    const backoff: SchedulerBackoff = new Map()
+
+    const first = await runDailyAgentSchedulerTick({
+      now,
+      env: ENV,
+      store,
+      run: run as never,
+      backoff,
+      skipGateCheck: true,
+      logger: silentLogger,
+    })
+    expect(first).toMatchObject({ status: 'created', due: { key: '2026-12-23:morning' } })
+    expect(run.mock.calls[0]?.[0]).toMatchObject({ slot: 'morning' })
+
+    // Once the morning post exists, the next tick catches up the evening slot.
+    state.bySlot['2026-12-23:morning'] = { id: 55, title: 'Morning post' }
+    const second = await runDailyAgentSchedulerTick({
+      now: new Date('2026-12-23T14:10:00.000Z'),
+      env: ENV,
+      store,
+      run: run as never,
+      backoff,
+      skipGateCheck: true,
+      logger: silentLogger,
+    })
+    expect(second).toMatchObject({ status: 'created', due: { key: '2026-12-23:evening' } })
+    expect(run).toHaveBeenCalledTimes(2)
+    expect(run.mock.calls[1]?.[0]).toMatchObject({ slot: 'evening' })
+  })
+
+  it('does not regenerate a slot whose post was deliberately deleted after a successful run', async () => {
+    const { store } = makeStore()
+    store.hasCompletedSlotRun = async (slotKey) => slotKey === '2026-12-23:morning'
+    const run = vi.fn(async () => createdResult())
+
+    const result = await runDailyAgentSchedulerTick({
+      now: new Date('2026-12-23T04:10:00.000Z'),
+      env: ENV,
+      store,
+      run: run as never,
+      backoff: new Map(),
+      skipGateCheck: true,
+      logger: silentLogger,
+    })
+
+    expect(result).toMatchObject({ status: 'already-created', due: { key: '2026-12-23:morning' } })
+    expect(run).not.toHaveBeenCalled()
+  })
+
   it('does nothing when the due slot already has an AI post', async () => {
     const { store } = makeStore({ '2026-12-23:morning': { id: 42, title: 'Already live' } })
     const run = vi.fn(async () => createdResult())

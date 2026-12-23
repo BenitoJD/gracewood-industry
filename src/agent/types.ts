@@ -130,6 +130,11 @@ export interface AgentStore {
     slotKey: string,
     fallbackLegacySince?: Date,
   ): Promise<{ id: number; title?: string | null } | null>
+  /**
+   * Whether a prior successful run already fulfilled this slot occurrence. Prevents a post
+   * deleted by an admin from being automatically regenerated on the next scheduler tick.
+   */
+  hasCompletedSlotRun?(slotKey: string): Promise<boolean>
   slugExists(slug: string): Promise<boolean>
   listCategories(): Promise<AgentCategory[]>
   findOrCreateAuthor(): Promise<number | null>
