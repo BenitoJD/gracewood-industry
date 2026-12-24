@@ -19,6 +19,7 @@ import * as migration_20261223_020000_fix_translations_locked_rels from './20261
 import * as migration_20261223_030000_add_agent_slot_keys from './20261223_030000_add_agent_slot_keys'
 import * as migration_20261223_040000_remove_custom_llm_endpoint from './20261223_040000_remove_custom_llm_endpoint'
 import * as migration_20261223_050000_add_media_content_hash from './20261223_050000_add_media_content_hash'
+import * as migration_20261224_010000_default_command_code_provider from './20261224_010000_default_command_code_provider'
 
 export const migrations = [
   {
@@ -125,5 +126,10 @@ export const migrations = [
     up: migration_20261223_050000_add_media_content_hash.up,
     down: migration_20261223_050000_add_media_content_hash.down,
     name: '20261223_050000_add_media_content_hash',
+  },
+  {
+    up: migration_20261224_010000_default_command_code_provider.up,
+    down: migration_20261224_010000_default_command_code_provider.down,
+    name: '20261224_010000_default_command_code_provider',
   },
 ]

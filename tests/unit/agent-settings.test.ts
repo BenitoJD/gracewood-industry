@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { AGENT_PROVIDERS, agentProviderOptions, getAgentProvider } from '@/agent/providers'
+import {
+  AGENT_PROVIDERS,
+  DEFAULT_AGENT_PROVIDER,
+  agentProviderOptions,
+  getAgentProvider,
+} from '@/agent/providers'
 import { decryptSecret, encryptSecret, isEncryptedSecret } from '@/agent/secrets'
 import { AgentConfigError, createLlmClient, resolveLlmConfig } from '@/agent/llm'
 import type { StoredAgentSettings } from '@/agent/types'
@@ -30,8 +35,9 @@ describe('agent settings secrets', () => {
 })
 
 describe('agent provider registry', () => {
-  it('ships OpenCode Go and Command Code presets and is extensible', () => {
-    expect(agentProviderOptions().map((o) => o.value)).toEqual(['opencode-go', 'command-code'])
+  it('ships Command Code (default) and OpenCode Go presets and is extensible', () => {
+    expect(DEFAULT_AGENT_PROVIDER).toBe('command-code')
+    expect(agentProviderOptions().map((o) => o.value)).toEqual(['command-code', 'opencode-go'])
     expect(getAgentProvider('opencode-go')).toMatchObject({
       baseUrl: 'https://opencode.ai/inference/go/openai/v1',
       defaultModel: 'deepseek-v4.1-flash',
@@ -42,8 +48,9 @@ describe('agent provider registry', () => {
       defaultModel: 'deepseek/deepseek-v4.1-flash',
       sessionHeader: 'CommandCode-Session-Id',
     })
-    // Unknown values fall back safely to the first preset
-    expect(getAgentProvider('unknown').id).toBe(AGENT_PROVIDERS[0].id)
+    // Unknown values fall back safely to the default preset
+    expect(getAgentProvider('unknown').id).toBe('command-code')
+    expect(AGENT_PROVIDERS[0].id).toBe(DEFAULT_AGENT_PROVIDER)
   })
 })
 

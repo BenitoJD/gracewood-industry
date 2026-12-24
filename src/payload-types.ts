@@ -2991,7 +2991,7 @@ export interface EstimatorSetting {
   createdAt?: string | null;
 }
 /**
- * Choose the LLM provider for the Nagercoil-focused twice-daily content agent and paste your own API key. Posts auto-publish by default (set AGENT_AUTO_PUBLISH=false in the environment to save drafts instead). Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. OpenCode Go keys: opencode.ai/console · Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys
+ * Choose the LLM provider for the Nagercoil-focused twice-daily content agent and paste your own API key. Posts auto-publish by default (set AGENT_AUTO_PUBLISH=false in the environment to save drafts instead). Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys · OpenCode Go keys: opencode.ai/console
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "agent-settings".
@@ -2999,9 +2999,9 @@ export interface EstimatorSetting {
 export interface AgentSetting {
   id: number;
   /**
-   * Pick where the agent sends your prompts. Command Code requires a GOAT, Pro or Max plan (the $1 Go plan has no Provider API access).
+   * Pick where the agent sends your prompts. Command Code is the default and requires a GOAT, Pro or Max plan (the $1 Go plan has no Provider API access).
    */
-  provider: 'opencode-go' | 'command-code';
+  provider: 'command-code' | 'opencode-go';
   /**
    * Paste your own provider API key. It is encrypted at rest. Leave it untouched to keep the saved key.
    */
@@ -3015,7 +3015,7 @@ export interface AgentSetting {
    */
   clearTinyfishApiKey?: boolean | null;
   /**
-   * Optional model ID override. Leave blank for the provider default (OpenCode Go plan: deepseek-v4.1-flash · Command Code (GOAT / Pro / Max): deepseek/deepseek-v4.1-flash).
+   * Optional model ID override. Leave blank for the provider default (Command Code (GOAT / Pro / Max): deepseek/deepseek-v4.1-flash · OpenCode Go plan: deepseek-v4.1-flash).
    */
   model?: string | null;
   /**

@@ -22,15 +22,6 @@ export type AgentProviderPreset = {
 
 export const AGENT_PROVIDERS: readonly AgentProviderPreset[] = [
   {
-    id: 'opencode-go',
-    label: 'OpenCode Go plan',
-    baseUrl: 'https://opencode.ai/inference/go/openai/v1',
-    defaultModel: 'deepseek-v4.1-flash',
-    sessionHeader: 'x-opencode-session',
-    docsUrl: 'https://opencode.ai/docs/go/',
-    keyUrl: 'https://opencode.ai/console',
-  },
-  {
     id: 'command-code',
     label: 'Command Code (GOAT / Pro / Max)',
     baseUrl: 'https://api.commandcode.ai/provider/v1',
@@ -39,9 +30,18 @@ export const AGENT_PROVIDERS: readonly AgentProviderPreset[] = [
     docsUrl: 'https://commandcode.ai/docs/provider',
     keyUrl: 'https://commandcode.ai/settings/keys',
   },
+  {
+    id: 'opencode-go',
+    label: 'OpenCode Go plan',
+    baseUrl: 'https://opencode.ai/inference/go/openai/v1',
+    defaultModel: 'deepseek-v4.1-flash',
+    sessionHeader: 'x-opencode-session',
+    docsUrl: 'https://opencode.ai/docs/go/',
+    keyUrl: 'https://opencode.ai/console',
+  },
 ]
 
-export const DEFAULT_AGENT_PROVIDER: AgentProviderId = 'opencode-go'
+export const DEFAULT_AGENT_PROVIDER: AgentProviderId = 'command-code'
 
 export function isAgentProviderId(value: unknown): value is AgentProviderId {
   return typeof value === 'string' && AGENT_PROVIDERS.some((provider) => provider.id === value)
@@ -49,7 +49,11 @@ export function isAgentProviderId(value: unknown): value is AgentProviderId {
 
 export function getAgentProvider(id: unknown): AgentProviderPreset {
   const match = AGENT_PROVIDERS.find((provider) => provider.id === id)
-  return match ?? AGENT_PROVIDERS[0]
+  return (
+    match ??
+    AGENT_PROVIDERS.find((provider) => provider.id === DEFAULT_AGENT_PROVIDER) ??
+    AGENT_PROVIDERS[0]
+  )
 }
 
 export function agentProviderOptions(): { label: string; value: AgentProviderId }[] {

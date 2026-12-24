@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { isAdminOrEditor } from '../access'
-import { AGENT_PROVIDERS, agentProviderOptions } from '../agent/providers'
+import { AGENT_PROVIDERS, DEFAULT_AGENT_PROVIDER, agentProviderOptions } from '../agent/providers'
 import { encryptSecret, isEncryptedSecret } from '../agent/secrets'
 
 const providerDefaults = AGENT_PROVIDERS.filter((provider) => provider.defaultModel)
@@ -18,7 +18,7 @@ export const AgentSettings: GlobalConfig = {
   admin: {
     group: 'Settings',
     description:
-      'Choose the LLM provider for the Nagercoil-focused twice-daily content agent and paste your own API key. Posts auto-publish by default (set AGENT_AUTO_PUBLISH=false in the environment to save drafts instead). Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. OpenCode Go keys: opencode.ai/console · Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys',
+      'Choose the LLM provider for the Nagercoil-focused twice-daily content agent and paste your own API key. Posts auto-publish by default (set AGENT_AUTO_PUBLISH=false in the environment to save drafts instead). Keys are encrypted at rest and never shown again. Leave the key blank to keep using the AGENT_LLM_* environment variables. Command Code GOAT/Pro/Max keys: commandcode.ai/settings/keys · OpenCode Go keys: opencode.ai/console',
   },
   access: {
     read: isAdminOrEditor,
@@ -63,11 +63,11 @@ export const AgentSettings: GlobalConfig = {
       type: 'select',
       label: 'LLM provider',
       required: true,
-      defaultValue: 'opencode-go',
+      defaultValue: DEFAULT_AGENT_PROVIDER,
       options: agentProviderOptions(),
       admin: {
         description:
-          'Pick where the agent sends your prompts. Command Code requires a GOAT, Pro or Max plan (the $1 Go plan has no Provider API access).',
+          'Pick where the agent sends your prompts. Command Code is the default and requires a GOAT, Pro or Max plan (the $1 Go plan has no Provider API access).',
       },
     },
     {

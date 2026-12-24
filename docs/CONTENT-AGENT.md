@@ -23,7 +23,7 @@ Photo credit/license/source metadata stays on the Media record in admin; public 
 
 ## Admin workflow
 
-1. **Settings → AI Agent Settings** - pick the LLM provider and paste your own API key (OpenCode Go or Command Code). Saved keys are encrypted at rest; the agent reads these settings on its next run. See [Choosing an LLM provider](#choosing-an-llm-provider-in-admin).
+1. **Settings → AI Agent Settings** - pick the LLM provider (Command Code is the default; OpenCode Go is optional) and paste your own API key. Saved keys are encrypted at rest; the agent reads these settings on its next run. See [Choosing an LLM provider](#choosing-an-llm-provider-in-admin).
 2. **Content → Blog Posts** - with auto-publish on (default) the new post is live after the run and revalidated through the normal hook; with `AGENT_AUTO_PUBLISH=false` it appears as a `Draft`. Either way it has an **AI generated** checkbox in the sidebar, plus an **Agent research sources** array (title, URL, publisher). These sources are visible/editable to admin & editor roles only and are **not exposed by the public API**.
 3. Editor reviews facts/sources, edits text, swaps images or blocks, checks SEO fields, then saves/publishes (or unpublishes to take a post offline). Drafts only go live after **Publish changes**; published posts update through the normal hook.
 4. **Content → Agent Runs** - read-only log of each run (`success` / `failed` / `skipped`), its topic, model, linked post, summary/warnings and error message. Useful for debugging failures.
@@ -37,7 +37,7 @@ Open **Settings → AI Agent Settings** in the Payload admin (admin and editor r
 
 | Field | What it does |
 |---|---|
-| **LLM provider** | `OpenCode Go plan` or `Command Code (GOAT / Pro / Max)`. Adding more presets later is a one-row change in `src/agent/providers.ts`. |
+| **LLM provider** | `Command Code (GOAT / Pro / Max)` (default) or `OpenCode Go plan`. Adding more presets later is a one-row change in `src/agent/providers.ts`. |
 | **API key** | Password-style input. Saved keys are encrypted with AES-256-GCM using a key derived from `PAYLOAD_SECRET` and are never shown in plaintext again. Leave it untouched to keep the saved key; type a new key to replace it. |
 | **Model** | Optional override. Leave blank for the provider default. |
 | **Remove saved API key on save** | Deletes the encrypted key and reverts to the `AGENT_LLM_*` environment variables. |
@@ -46,10 +46,10 @@ Provider presets:
 
 | Provider | Base URL (OpenAI Chat Completions) | Default model | Auth / session headers |
 |---|---|---|---|
+| **Command Code (GOAT / Pro / Max)** (default) | `https://api.commandcode.ai/provider/v1` | `deepseek/deepseek-v4.1-flash` | `Authorization: Bearer <key>` + `CommandCode-Session-Id` (required for GOAT/Pro/Max API calls) |
 | **OpenCode Go plan** | `https://opencode.ai/inference/go/openai/v1` | `deepseek-v4.1-flash` | `Authorization: Bearer <key>` + `x-opencode-session` (new UUID per LLM call) + custom `User-Agent` |
-| **Command Code (GOAT / Pro / Max)** | `https://api.commandcode.ai/provider/v1` | `deepseek/deepseek-v4.1-flash` | `Authorization: Bearer <key>` + `CommandCode-Session-Id` (required for GOAT/Pro/Max API calls) |
 
-- Keys: create an OpenCode API key in the [OpenCode Console](https://opencode.ai/console); Command Code keys live in [Command Code Studio → API keys](https://commandcode.ai/settings/keys). Command Code requires a **GOAT, Pro, Max or Team** plan for Provider API access (the `$1` Go plan is CLI-only).
+- Keys: Command Code is the default provider; keys live in [Command Code Studio → API keys](https://commandcode.ai/settings/keys). Command Code requires a **GOAT, Pro, Max or Team** plan for Provider API access (the `$1` Go plan is CLI-only). An OpenCode API key can be created in the [OpenCode Console](https://opencode.ai/console) if you prefer that provider.
 - **Fallback order:** if the global has a saved API key, admin settings win. Otherwise the agent uses `AGENT_LLM_API_KEY` / `AGENT_LLM_BASE_URL` / `AGENT_LLM_MODEL` exactly as before. The CLI (`npm run agent:daily`) and HTTP endpoint both resolve the same admin settings.
 - **Security:** the global is readable/editable only by admin and editor sessions (`isAdminOrEditor`). The encrypted blob is never decrypted client-side. Changing `PAYLOAD_SECRET` invalidates previously saved keys - the agent returns a config error asking you to re-enter the key in Settings → AI Agent Settings.
 
@@ -92,7 +92,7 @@ AGENT_RESEARCH_QUERIES=CNC job work Nagercoil,CNC panel cutting Nagercoil,edge b
 AGENT_RSS_FEEDS=https://example.com/feed.xml
 ```
 
-- **LLM:** works with OpenCode Go and Command Code presets from the admin settings, with an environment fallback for an external OpenAI-compatible `/chat/completions` provider; `response_format` is retried automatically without it if a provider rejects JSON mode. For OpenRouter you can add optional `AGENT_LLM_SITE_URL` / `AGENT_LLM_APP_NAME` headers.
+- **LLM:** defaults to the Command Code preset (OpenCode Go is also available) from the admin settings, with an environment fallback for an external OpenAI-compatible `/chat/completions` provider; `response_format` is retried automatically without it if a provider rejects JSON mode. For OpenRouter you can add optional `AGENT_LLM_SITE_URL` / `AGENT_LLM_APP_NAME` headers.
 - **Images (unique forever):** free and keyless internet search — Openverse first (default licenses `cc0,pdm`), then Wikimedia Commons (CC0 / Public Domain only), then TinyFish stock-photo search, then the real Gracewood CNC/workshop photo library (`public/cnc/real-photos`). Every stored Media image has a SHA-256 `contentHash`; before creating a post the agent loads all existing Media source URLs + hashes and excludes them from every search, rejecting any duplicate candidate bytes or source URL. The hero and inline image are unique within the post as well as across all posts, so the same image is never repeated. Credit/license/source metadata is stored on the Media record in admin only; public posts do not display credit captions.
 - **Pi.dev note:** Pi (`pi.dev`) is an open-source *coding-agent harness* (CLI/SDK), not a hosted search/writing API - it still needs a model provider and web-search extension. This pipeline implements the same research → write → publish workflow directly inside the app, so it can run unattended on your VPS/cron without a terminal agent. If you specifically want Pi later, it can be run from the `tools` container or as a separate worker calling the same Payload API.
 

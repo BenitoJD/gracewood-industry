@@ -245,7 +245,7 @@ The optional Nagercoil-focused blog agent (`src/agent/`, full guide: [CONTENT-AG
 
 1. Add to `/opt/gracewood/.env` (see `.env.example`):
    - `AGENT_CRON_SECRET=<long random string>` - also add the same value as a GitHub repository secret named `AGENT_CRON_SECRET`
-   - Preferred: after deploy, open **Settings → AI Agent Settings** in admin, pick **OpenCode Go** or **Command Code (GOAT / Pro / Max)** and paste your own API key (encrypted at rest with `PAYLOAD_SECRET`, so changing that secret invalidates saved keys)
+   - Preferred: after deploy, open **Settings → AI Agent Settings** in admin, pick **Command Code (GOAT / Pro / Max)** (the default) or **OpenCode Go**, and paste your own API key (encrypted at rest with `PAYLOAD_SECRET`, so changing that secret invalidates saved keys)
    - Fallback only when no admin key is saved: `AGENT_LLM_API_KEY`, `AGENT_LLM_BASE_URL`, `AGENT_LLM_MODEL` - external OpenAI-compatible LLM provider (API key required)
    - optional `TAVILY_API_KEY` or `BRAVE_SEARCH_API_KEY` (web search API; without one the agent uses Google News + Google Trends RSS)
    - optional `AGENT_IMAGE_PROVIDER=internet` (default; free and keyless — Openverse, then Wikimedia Commons, then Gracewood photo library fallback), `AGENT_IMAGE_LICENSES=cc0,pdm` — no image API keys required; public posts show no credit captions. Optional free `TINYFISH_API_KEY` (Hobby plan, agent.tinyfish.ai/api-keys — or save it in Admin → Settings → AI Agent Settings) adds TinyFish TinySearch research + Pexels/Pixabay/Unsplash image search.
