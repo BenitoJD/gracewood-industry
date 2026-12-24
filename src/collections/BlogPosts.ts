@@ -13,6 +13,11 @@ export const BlogPosts: CollectionConfig = {
     group: 'Content',
     description:
       'CNC job-work guides, rates notes and shop-floor explainers. Generated and auto-published by the daily content agent by default; set AGENT_AUTO_PUBLISH=false to save drafts instead.',
+    components: {
+      edit: {
+        beforeDocumentControls: ['@/components/admin/RunBlogAgentButton#RunBlogAgentButton'],
+      },
+    },
   },
   access: {
     read: staffOrPublished,

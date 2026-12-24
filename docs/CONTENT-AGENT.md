@@ -123,6 +123,15 @@ cd /opt/gracewood
 docker compose --profile tools run --rm tools npm run agent:daily
 ```
 
+### Trigger from the admin UI (manual)
+
+Open any **Content → Blog Posts** document in `/admin` and click **Generate blog post now** in the top document controls (visible to admin and editor roles). The button asks for confirmation, shows a running notice while the pipeline writes and publishes a new post (2–5 minutes), then displays links to edit the new post in admin or view it live.
+
+- Calls `POST /api/agent/manual` with the normal admin session (cookie/JWT) — no cron secret in the browser.
+- Always forces a fresh post for the current slot, even if today's scheduled post already ran; the same Postgres slot lock still prevents overlapping runs.
+- The page also uses the normal `AGENT_AUTO_PUBLISH` setting (`true` publishes; `false` saves a draft).
+- The endpoint returns `401` without an admin session, `403` for non admin/editor roles, `409` if a run is already in progress, `503` on missing LLM configuration, and `201` on a created post.
+
 ### HTTP trigger
 
 `POST /api/agent/daily` - requires `Authorization: Bearer <AGENT_CRON_SECRET>` (or `x-agent-secret`):

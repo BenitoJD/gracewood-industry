@@ -158,6 +158,11 @@ test.describe('Daily agent drafts: admin review, publish & public rendering', ()
     const bodyText = await page.locator('body').innerText()
     expect(bodyText).toContain('Created by the daily content agent')
     expect(bodyText).toContain('Agent research sources')
+
+    // Editors can trigger the content agent directly from the document controls.
+    const triggerButton = page.locator('#gw-run-agent-button')
+    await expect(triggerButton).toBeVisible()
+    await expect(triggerButton).toContainText('Generate blog post')
     // Source rows are visible/editable in the form
     const inputValues = await page
       .locator('input')
