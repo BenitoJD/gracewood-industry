@@ -186,7 +186,7 @@ export default async function JobDetailPage({ params }: Props) {
                 </Link>
                 <a
                   href="#apply"
-                  className="btn-sweep inline-flex h-[44px] items-center justify-center rounded-lg border border-[#5a3522] bg-[#5a3522] px-4 text-[15px] font-normal text-white min-[576px]:text-[16px]"
+                  className="btn-sweep inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#5a3522] bg-[#5a3522] px-4 py-2 text-center text-[15px] font-normal text-white min-[576px]:text-[16px]"
                 >
                   Apply Now
                 </a>

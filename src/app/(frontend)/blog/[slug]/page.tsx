@@ -1,5 +1,6 @@
 import { ArrowLeft, Check, MessageCircle } from 'lucide-react'
 import type { Metadata } from 'next'
+import { LocalizedDate } from '@/components/i18n/LocalizedDate'
 import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { BlogSidebar } from '@/components/blog/BlogSidebar'
@@ -10,9 +11,9 @@ import { RichText } from '@/components/seo/RichText'
 import { Accordion } from '@/components/ui/Accordion'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { getBlogCategories, getBlogPosts, getPostBySlug, getSiteSettings, many, one } from '@/lib/data'
-import { formatDate, initials } from '@/lib/format'
+import { initials } from '@/lib/format'
 import { articleSchema, breadcrumbSchema, faqSchema } from '@/lib/seo'
-import { buildLocalizedMetadata } from '@/i18n/server'
+import { buildLocalizedMetadata, getRequestLocale } from '@/i18n/server'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -45,11 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params
-  const [post, site, latest, categories] = await Promise.all([
+  const [post, site, latest, categories, locale] = await Promise.all([
     getPostBySlug(slug),
     getSiteSettings(),
     getBlogPosts({ limit: 12, page: 1, mode: 'card' }),
     getBlogCategories(),
+    getRequestLocale(),
   ])
   if (!post) notFound()
 
@@ -82,7 +84,7 @@ export default async function BlogPostPage({ params }: Props) {
       <JsonLd
         id="article-schema"
         data={[
-          articleSchema(post, `${process.env.NEXT_PUBLIC_SITE_URL || ''}${path}`, site),
+          articleSchema(post, `${process.env.NEXT_PUBLIC_SITE_URL || ''}${path}`, site, locale),
           breadcrumbSchema([{ name: 'Home', path: '/' }, ...crumbs]),
           ...(linkedFaqs.length ? [faqSchema(linkedFaqs)] : []),
         ]}
@@ -111,9 +113,10 @@ export default async function BlogPostPage({ params }: Props) {
                   {post.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <time dateTime={post.publishedAt} className="text-[18px] font-normal leading-[normal] text-[#5a3522]">
-                    {formatDate(post.publishedAt)}
-                  </time>
+                  <LocalizedDate
+                    value={post.publishedAt}
+                    className="text-[18px] font-normal leading-[normal] text-[#5a3522]"
+                  />
                   <span className="flex flex-wrap items-center gap-x-2 text-[12px] leading-5 text-muted">
                     {author ? (
                       <span className="inline-flex items-center gap-1.5" title={author.role || undefined}>
@@ -124,7 +127,11 @@ export default async function BlogPostPage({ params }: Props) {
                       </span>
                     ) : null}
                     {post.readTimeMinutes ? <span>· {post.readTimeMinutes} min read</span> : null}
-                    {updated ? <span>· Updated {formatDate(updated)}</span> : null}
+                    {updated ? (
+                      <span>
+                        · Updated <LocalizedDate value={updated} />
+                      </span>
+                    ) : null}
                   </span>
                 </div>
               </div>

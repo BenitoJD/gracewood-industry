@@ -76,7 +76,7 @@ test.describe('Visual alignment contract', () => {
       await page.goto(`${BASE}/about`, { waitUntil: 'load' })
       await page.waitForTimeout(120)
       const res = await page.evaluate(() => {
-        const card = document.querySelector('#FactoryDiscount .overflow-hidden.bg-white') as HTMLElement | null
+        const card = document.querySelector('#FactoryDiscount .gw-poster') as HTMLElement | null
         if (!card) return null
         const cr = card.getBoundingClientRect()
         const lines = [...card.querySelectorAll('p, span')].filter((el) => el.children.length === 0 && (el.textContent || '').trim().length > 1)

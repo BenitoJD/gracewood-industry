@@ -103,7 +103,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [site, locale] = await Promise.all([getSiteSettings(), getRequestLocale()])
-  const graph = [organizationSchema(site), websiteSchema(site)]
+  const graph = [organizationSchema(site), websiteSchema(site, locale)]
 
   return (
     <html

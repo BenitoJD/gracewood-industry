@@ -59,21 +59,21 @@ export function FixedRail({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col items-center"
+              className="group flex max-w-full flex-col items-center"
               aria-label="Chat with Gracewood on WhatsApp"
             >
               <span className="grid size-9 place-items-center text-[#25d366] transition-transform group-hover:scale-105 min-[1441px]:size-10">
                 <WhatsAppGlyph className="size-9 min-[1441px]:size-10" />
               </span>
-              <span className="mt-2.5 block whitespace-nowrap text-[10px] leading-[normal] text-white min-[1441px]:text-[11px]">
+              <span className="gw-rail-label mt-2.5 block max-w-full whitespace-nowrap text-[10px] leading-[normal] text-white min-[1441px]:text-[11px]">
                 WhatsApp
               </span>
             </a>
-            <a href={`mailto:${email}`} className="group flex flex-col items-center" aria-label={`Send an email to ${email}`}>
+            <a href={`mailto:${email}`} className="group flex max-w-full flex-col items-center" aria-label={`Send an email to ${email}`}>
               <span className="grid size-9 place-items-center rounded-full bg-white text-[#5a3522] transition-transform group-hover:scale-105 min-[1441px]:size-10">
                 <Mail className="size-[19px]" aria-hidden="true" />
               </span>
-              <span className="mt-2.5 block whitespace-nowrap text-[10px] leading-[normal] text-white min-[1441px]:text-[11px]">
+              <span className="gw-rail-label mt-2.5 block max-w-full whitespace-nowrap text-[10px] leading-[normal] text-white min-[1441px]:text-[11px]">
                 Send Mail
               </span>
             </a>
@@ -81,7 +81,7 @@ export function FixedRail({
           {/* Compact vertical tab: stays inside the right gutter so it never overlaps page content. */}
           <Link
             href="/estimate"
-            className="pointer-events-auto mt-[18px] flex h-[132px] w-[57px] items-center justify-center rounded-[8px] bg-[#5a3522] px-2 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[1441px]:mt-[21px] min-[1441px]:h-[142px] min-[1441px]:w-[69px] min-[1441px]:text-[15px]"
+            className="gw-rail-tab pointer-events-auto mt-[18px] flex h-[132px] w-[57px] items-center justify-center rounded-[8px] bg-[#5a3522] px-2 text-[13px] font-semibold leading-normal tracking-[1px] text-white [transform:rotate(180deg)] [writing-mode:vertical-lr] min-[1441px]:mt-[21px] min-[1441px]:h-[142px] min-[1441px]:w-[69px] min-[1441px]:text-[15px]"
           >
             Send Cut List
           </Link>

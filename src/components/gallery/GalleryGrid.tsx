@@ -250,7 +250,7 @@ function FilterRow({
   if (!options.length) return null
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="w-14 shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">{label}</span>
+      <span className="min-w-14 shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e665c]">{label}</span>
       <button
         type="button"
         onClick={() => onChange('')}

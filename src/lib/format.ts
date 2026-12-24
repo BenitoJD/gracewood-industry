@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import type { Locale } from '@/i18n/config'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -38,11 +39,22 @@ export function calcEmi(principal: number, annualRatePercent: number, tenureMont
   return Math.round(emi)
 }
 
-export function formatDate(value?: string | Date | null): string {
+const DATE_LOCALES: Record<Locale, string> = {
+  en: 'en-IN',
+  ta: 'ta-IN',
+  hi: 'hi-IN',
+}
+
+export function formatDate(value?: string | Date | null, locale: Locale = 'en'): string {
   if (!value) return ''
   const d = typeof value === 'string' ? new Date(value) : value
   if (Number.isNaN(d.getTime())) return ''
-  return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }).format(d)
+  return new Intl.DateTimeFormat(DATE_LOCALES[locale], {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  }).format(d)
 }
 
 export function telHref(phone: string): string {

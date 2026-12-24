@@ -17,9 +17,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 }
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-1.5 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
-  md: 'h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-2 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
-  lg: 'h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-2 min-[468px]:h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
+  sm: 'min-h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-1.5 min-[468px]:min-h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:min-h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
+  md: 'min-h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-2 min-[468px]:min-h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:min-h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
+  lg: 'min-h-[44px] rounded-[5px] px-[15px] py-[9px] text-[12px] gap-2 min-[468px]:min-h-[45px] min-[468px]:rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5 min-[1681px]:min-h-[50px] min-[1681px]:px-5 min-[1681px]:text-[18px]',
 }
 
 export function buttonClasses(opts?: { variant?: ButtonVariant; size?: ButtonSize; className?: string }) {

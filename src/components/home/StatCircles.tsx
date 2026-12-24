@@ -47,13 +47,13 @@ export function StatCircles({ stats }: { stats: Stat[] }) {
           >
             <div
               className={cn(
-                'flex size-[74px] shrink-0 flex-col items-center justify-center rounded-full border border-[#e4d9cb] p-1.5 text-center transition-colors duration-300 min-[320px]:size-[86px] min-[360px]:size-[96px] min-[390px]:size-[106px] min-[576px]:size-[124px] min-[768px]:size-[116px] min-[992px]:size-[134px] min-[1390px]:size-[138px]',
+                'gw-stat-circle flex w-[74px] min-h-[74px] shrink-0 flex-col items-center justify-center rounded-full border border-[#e4d9cb] px-1.5 py-2 text-center transition-colors duration-300 min-[320px]:w-[86px] min-[320px]:min-h-[86px] min-[360px]:w-[96px] min-[360px]:min-h-[96px] min-[390px]:w-[106px] min-[390px]:min-h-[106px] min-[576px]:w-[124px] min-[576px]:min-h-[124px] min-[768px]:w-[116px] min-[768px]:min-h-[116px] min-[992px]:w-[134px] min-[992px]:min-h-[134px] min-[1390px]:w-[138px] min-[1390px]:min-h-[138px]',
                 isActive ? 'bg-[#5a3522]' : 'bg-white',
               )}
             >
               <span
                 className={cn(
-                  'mb-[4px] text-[12px] font-medium leading-[normal] transition-colors duration-300 min-[320px]:text-[13px] min-[360px]:text-[14px] min-[390px]:text-[15px] min-[576px]:text-[17px] min-[1390px]:text-[18px]',
+                  'gw-stat-value mb-[4px] max-w-full text-[12px] font-medium leading-[normal] transition-colors duration-300 min-[320px]:text-[13px] min-[360px]:text-[14px] min-[390px]:text-[15px] min-[576px]:text-[17px] min-[1390px]:text-[18px]',
                   isActive ? 'text-white' : 'text-[#5a3522]',
                 )}
               >
@@ -61,7 +61,7 @@ export function StatCircles({ stats }: { stats: Stat[] }) {
               </span>
               <span
                 className={cn(
-                  'text-[10.5px] leading-[normal] transition-colors duration-300 min-[320px]:text-[11px] min-[360px]:text-[12px] min-[390px]:text-[13px] min-[1390px]:text-[14px]',
+                  'gw-stat-label max-w-full text-[10.5px] leading-[normal] transition-colors duration-300 min-[320px]:text-[11px] min-[360px]:text-[12px] min-[390px]:text-[13px] min-[1390px]:text-[14px]',
                   isActive ? 'text-white' : 'text-black',
                 )}
               >

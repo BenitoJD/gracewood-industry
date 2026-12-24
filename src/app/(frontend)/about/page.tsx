@@ -296,19 +296,19 @@ export default async function AboutPage() {
         <Container>
           <div className="mx-auto flex max-w-[1320px] flex-col items-center min-[992px]:flex-row">
             <Reveal className="mx-auto mb-[35px] w-full max-w-[360px] min-[768px]:max-w-[400px] min-[992px]:mb-0 min-[992px]:w-[395px] min-[992px]:max-w-none min-[1441px]:w-[410px]">
-              <div className="flex h-[506px] w-full flex-col overflow-hidden bg-white px-[28px] py-[32px] shadow-[0_3px_30px_rgba(0,0,0,0.08)] min-[576px]:px-[45px] min-[576px]:py-[40px] min-[992px]:px-[55px] min-[992px]:py-[55px] min-[1441px]:px-[60px] min-[1441px]:py-[60px]">
-                <div className="flex h-full flex-col" style={POSTER_FONT}>
-                  <p className="text-[24px] uppercase leading-[0.98] text-black min-[576px]:text-[28px] min-[992px]:text-[30px]">
+              <div className="gw-poster flex min-h-[506px] w-full flex-col bg-white px-[28px] py-[32px] shadow-[0_3px_30px_rgba(0,0,0,0.08)] min-[576px]:px-[45px] min-[576px]:py-[40px] min-[992px]:px-[55px] min-[992px]:py-[55px] min-[1441px]:px-[60px] min-[1441px]:py-[60px]">
+                <div className="flex flex-1 flex-col" style={POSTER_FONT}>
+                  <p className="gw-poster-line text-[24px] uppercase leading-[0.98] text-black min-[576px]:text-[28px] min-[992px]:text-[30px]">
                     Get It
                     <br />
                     Machined
                   </p>
-                  <p className="mt-1 text-[clamp(1.5rem,8.9vw,2.35rem)] uppercase leading-[0.9] text-black min-[576px]:text-[38px] min-[768px]:text-[42px] min-[992px]:text-[40px] min-[1441px]:text-[41px]">Gracewood</p>
-                  <p className="text-[clamp(1.45rem,8.2vw,2.3rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[62px] min-[992px]:text-[58px] min-[1441px]:text-[60px]">Factory</p>
-                  <div className="mt-3 w-fit bg-[#5a3522] px-3 py-2">
-                    <span className="block text-[clamp(1.4rem,7.8vw,2.2rem)] uppercase leading-[0.9] text-white min-[576px]:text-[38px] min-[992px]:text-[40px] min-[1441px]:text-[42px]">Trade Only</span>
+                  <p className="gw-poster-line mt-1 text-[clamp(1.5rem,8.9vw,2.35rem)] uppercase leading-[0.9] text-black min-[576px]:text-[38px] min-[768px]:text-[42px] min-[992px]:text-[40px] min-[1441px]:text-[41px]">Gracewood</p>
+                  <p className="gw-poster-line text-[clamp(1.45rem,8.2vw,2.3rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[62px] min-[992px]:text-[58px] min-[1441px]:text-[60px]">Factory</p>
+                  <div className="mt-3 w-fit max-w-full bg-[#5a3522] px-3 py-2">
+                    <span className="gw-poster-line block text-[clamp(1.4rem,7.8vw,2.2rem)] uppercase leading-[0.9] text-white min-[576px]:text-[38px] min-[992px]:text-[40px] min-[1441px]:text-[42px]">Trade Only</span>
                   </div>
-                  <p className="mt-1 text-[clamp(1.4rem,8vw,2.25rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[60px] min-[992px]:text-[56px] min-[1441px]:text-[60px]">Partner</p>
+                  <p className="gw-poster-line mt-1 text-[clamp(1.4rem,8vw,2.25rem)] uppercase leading-[0.9] text-black min-[576px]:text-[56px] min-[768px]:text-[60px] min-[992px]:text-[56px] min-[1441px]:text-[60px]">Partner</p>
                   <div className="mt-4 border-t border-[#e9e0d3] pt-3" style={{ fontFamily: 'var(--font-roboto), Roboto, sans-serif' }}>
                     <p className="text-[10px] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-[#6e665c]">
                       Four machines, one roof

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { localizePath, type Locale } from '@/i18n/config'
+import { LOCALE_META, localizePath, type Locale } from '@/i18n/config'
 import { mediaAlt, mediaOgUrl, mediaUrl, one } from './relations'
 import type { SiteSettingsView } from './data'
 import type { Faq, GalleryAlbum, Location, Media, Post, Product, Project, Service, Showroom } from './types'
@@ -316,7 +316,7 @@ export function itemListSchema(items: { name: string; url: string; description?:
   }
 }
 
-export function websiteSchema(site: SiteSettingsView) {
+export function websiteSchema(site: SiteSettingsView, locale: Locale = 'en') {
   return {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
@@ -325,7 +325,7 @@ export function websiteSchema(site: SiteSettingsView) {
     description: site.description,
     publisher: { '@id': `${SITE_URL}/#organization` },
     copyrightHolder: { '@id': `${SITE_URL}/#organization` },
-    inLanguage: 'en-IN',
+    inLanguage: LOCALE_META[locale].htmlLang,
   }
 }
 
@@ -479,7 +479,7 @@ export function productSchema(product: Product, url: string) {
   }
 }
 
-export function articleSchema(post: Post, url: string, site: SiteSettingsView) {
+export function articleSchema(post: Post, url: string, site: SiteSettingsView, locale: Locale = 'en') {
   const author = one(post.author)
   const category = one(post.category)
   const canonical = absoluteUrl(url)
@@ -506,7 +506,7 @@ export function articleSchema(post: Post, url: string, site: SiteSettingsView) {
     url: canonical,
     ...(category?.name ? { articleSection: category.name } : {}),
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    inLanguage: 'en-IN',
+    inLanguage: LOCALE_META[locale].htmlLang,
     isAccessibleForFree: true,
   }
 }

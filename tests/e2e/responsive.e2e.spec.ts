@@ -201,6 +201,89 @@ test.describe('Responsive: header & sticky controls adapt to breakpoints', () =>
   })
 })
 
+test.describe('Responsive: laptop widths (992–1760px)', () => {
+  const LAPTOP_BASE = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000'
+  const LAPTOP_WIDTHS = [992, 1024, 1200, 1280, 1309, 1332, 1340, 1366, 1440, 1441, 1551, 1681, 1760]
+
+  test('ticker stays on one line, nav fits, and header offset matches the real header height for EN / TA / HI', async ({ browser }) => {
+    test.setTimeout(300000)
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+    const page = await ctx.newPage()
+    for (const prefix of ['', '/ta', '/hi']) {
+      for (const w of LAPTOP_WIDTHS) {
+        await page.setViewportSize({ width: w, height: 800 })
+        await page.goto(`${LAPTOP_BASE}${prefix}/`, { waitUntil: 'load', timeout: 60000 })
+        const res = await page.evaluate(() => {
+          const header = document.querySelector('header')!
+          const main = document.querySelector('main')!
+          const ticker = document.querySelector<HTMLElement>('.gw-header-ticker')!
+          const nav = document.querySelector('header nav[aria-label="Primary"]')!
+          const tickerRect = ticker.getBoundingClientRect()
+          const tickerStyle = getComputedStyle(ticker)
+          const navRect = nav.getBoundingClientRect()
+          const kids = Array.from(nav.children).map((el) => el.getBoundingClientRect())
+          return {
+            headerH: Math.round(header.getBoundingClientRect().height),
+            mainPad: Math.round(parseFloat(getComputedStyle(main).paddingTop)),
+            tickerH: Math.round(tickerRect.height),
+            tickerLineH: parseFloat(tickerStyle.lineHeight),
+            tickerWhiteSpace: tickerStyle.whiteSpace,
+            tickerOverflowX: tickerStyle.overflowX,
+            tickerClipped: ticker.scrollWidth > ticker.clientWidth + 1,
+            navRight: Math.round(navRect.right),
+            navLastRight: Math.round(Math.max(...kids.map((r) => r.right))),
+            navFirstLeft: Math.round(Math.min(...kids.map((r) => r.left))),
+            scrollW: document.documentElement.scrollWidth,
+            vw: innerWidth,
+          }
+        })
+        const label = `${prefix || '/en'} @ ${w}px`
+        expect(Math.abs(res.headerH - res.mainPad), `${label}: --header-h (${res.mainPad}) should match header height (${res.headerH})`).toBeLessThanOrEqual(1)
+        expect(res.tickerH, `${label}: ticker must stay one line`).toBeLessThanOrEqual(Math.round(res.tickerLineH) + 1)
+        expect(res.tickerWhiteSpace, `${label}: ticker white-space`).toBe('nowrap')
+        expect(res.tickerOverflowX, `${label}: ticker overflow`).toBe('hidden')
+        // The full ticker copy should fit at common 1280+ laptop widths instead of clipping mid-phrase.
+        if (w >= 1280) expect(res.tickerClipped, `${label}: ticker text clipped at laptop width`).toBe(false)
+        expect(res.navLastRight, `${label}: nav spills past its row`).toBeLessThanOrEqual(res.navRight + 1)
+        expect(res.navFirstLeft, `${label}: nav spills left`).toBeGreaterThanOrEqual(0)
+        expect(res.scrollW, `${label}: horizontal scroll`).toBeLessThanOrEqual(res.vw + 1)
+      }
+    }
+    await ctx.close()
+  })
+
+  test('product category rows keep a readable copy column and aligned image tiles at 1024–1366px', async ({ browser }) => {
+    test.setTimeout(120000)
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+    const page = await ctx.newPage()
+    for (const w of [1024, 1200, 1280, 1366]) {
+      await page.setViewportSize({ width: w, height: 800 })
+      await page.goto(`${LAPTOP_BASE}/products/kitchen-components`, { waitUntil: 'load', timeout: 60000 })
+      const res = await page.evaluate(() => {
+        const desktopRow = Array.from(document.querySelectorAll('main div')).find(
+          (el) => String(el.className).includes('grid-cols-12') && getComputedStyle(el).display === 'grid' && el.getBoundingClientRect().width > 0,
+        )!
+        const [copy, images] = Array.from(desktopRow.children).map((el) => el.getBoundingClientRect())
+        const intro = desktopRow.querySelector('p')!
+        const tile = desktopRow.querySelector<HTMLElement>('a[aria-label]')!
+        return {
+          copyWidth: Math.round(copy.width),
+          imageColWidth: Math.round(images.width),
+          textAlign: getComputedStyle(intro).textAlign,
+          tileHeight: Math.round(tile.getBoundingClientRect().height),
+          copyRight: Math.round(copy.right),
+          imagesLeft: Math.round(images.left),
+        }
+      })
+      expect(res.copyWidth, `copy column width at ${w}px`).toBeGreaterThanOrEqual(370)
+      expect(res.copyRight, `copy clears images at ${w}px`).toBeLessThanOrEqual(res.imagesLeft + 1)
+      expect(res.textAlign, `intro stays left-aligned on laptop at ${w}px`).toBe('left')
+      expect(res.tileHeight, `image tile height at ${w}px`).toBeLessThanOrEqual(300)
+    }
+    await ctx.close()
+  })
+})
+
 const A11Y_ROUTES = [
   '/',
   '/offers',

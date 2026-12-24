@@ -103,6 +103,10 @@ describe('misc helpers', () => {
     expect(formatDate('2026-12-18T00:00:00.000Z')).toBe('18 December 2026')
     expect(formatDate(null)).toBe('')
   })
+  it('formats dates with native month names for Tamil and Hindi', () => {
+    expect(formatDate('2026-12-18T00:00:00.000Z', 'ta')).toBe('18 டிசம்பர், 2026')
+    expect(formatDate('2026-12-18T00:00:00.000Z', 'hi')).toBe('18 दिसंबर 2026')
+  })
   it('derives initials for avatars', () => {
     expect(initials('Gracewood Design Team')).toBe('GD')
     expect(initials(undefined)).toBe('G')

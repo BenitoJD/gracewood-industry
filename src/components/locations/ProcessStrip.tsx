@@ -42,7 +42,7 @@ const ICON_CLASS =
   'h-auto w-auto object-contain transition-[filter] duration-300 max-w-[36px] min-[468px]:max-w-[40px] min-[577px]:max-w-[50px] min-[1441px]:max-w-[75px]'
 
 const LABEL_CLASS =
-  'text-center font-light leading-[18px] text-black text-[12px] min-[428px]:text-[14px] min-[428px]:leading-[20px] min-[768px]:text-[19px] min-[768px]:leading-[26px] min-[1200px]:text-[15px] min-[1200px]:leading-[22px] min-[1441px]:text-[21px] min-[1441px]:leading-[28px]'
+  'gw-step-label max-w-full text-center font-light leading-[18px] text-black text-[12px] min-[428px]:text-[14px] min-[428px]:leading-[20px] min-[768px]:text-[19px] min-[768px]:leading-[26px] min-[1200px]:text-[15px] min-[1200px]:leading-[22px] min-[1441px]:text-[21px] min-[1441px]:leading-[28px]'
 
 const CONNECTOR_CLASS =
   'pointer-events-none absolute left-[calc(50%_+_42px)] top-[42px] z-0 h-px w-[calc(100%_-_86px)] -translate-y-1/2 bg-black min-[468px]:left-[calc(50%_+_47px)] min-[468px]:top-[47px] min-[468px]:w-[calc(100%_-_96px)] min-[992px]:left-[calc(50%_+_75px)] min-[992px]:top-[75px] min-[992px]:w-[calc(100%_-_168px)] min-[1200px]:left-[calc(50%_+_50px)] min-[1200px]:top-[50px] min-[1200px]:w-[calc(100%_-_119px)] min-[1441px]:left-[calc(50%_+_82.5px)] min-[1441px]:top-[82.5px] min-[1441px]:w-[calc(100%_-_183px)]'

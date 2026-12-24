@@ -181,7 +181,7 @@ export default async function GalleryPage({ searchParams }: Props) {
                     ) : null}
                   </div>
                   <div className="flex flex-1 flex-col px-[30px] pb-[40px] pt-[30px] text-center min-[992px]:pb-[42px] min-[992px]:pt-[35px]">
-                    <h2 className="mb-[22px] text-[24px] font-normal uppercase leading-[29px] text-black min-[576px]:text-[26px] min-[576px]:leading-[31px] min-[992px]:text-[29px] min-[992px]:leading-[34px] min-[1200px]:text-[32px] min-[1200px]:leading-[38px] min-[1441px]:text-[35px] min-[1441px]:leading-[42px]">
+                    <h2 className="gw-gallery-card-title mb-[22px] text-[24px] font-normal uppercase leading-[29px] text-black min-[576px]:text-[26px] min-[576px]:leading-[31px] min-[992px]:text-[29px] min-[992px]:leading-[34px] min-[1200px]:text-[32px] min-[1200px]:leading-[38px] min-[1441px]:text-[35px] min-[1441px]:leading-[42px]">
                       {card.titleTop}
                       <br className="hidden min-[992px]:block" />{' '}
                       <span className="font-black">{card.titleBottom}</span>

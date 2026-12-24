@@ -77,50 +77,44 @@
 
 @media (min-width: 992px) {
   :root {
-    --header-h: 118px;
+    --header-h: 93px;
   }
 }
 
 @media (min-width: 1200px) {
   :root {
-    --header-h: 125px;
-  }
-}
-
-@media (min-width: 1309px) {
-  :root {
-    --header-h: 99px;
+    --header-h: 100px;
   }
 }
 
 @media (min-width: 1340px) {
   :root {
-    --header-h: 101px;
+    --header-h: 103px;
   }
 }
 
 @media (min-width: 1441px) {
   :root {
-    --header-h: 100px;
+    --header-h: 102px;
     --page-gutter: 6.25rem;
   }
 }
 
 @media (min-width: 1551px) {
   :root {
-    --header-h: 102px;
+    --header-h: 104px;
   }
 }
 
 @media (min-width: 1681px) {
   :root {
-    --header-h: 104px;
+    --header-h: 105px;
   }
 }
 
 @media (min-width: 1760px) {
   :root {
-    --header-h: 109px;
+    --header-h: 110px;
   }
 }
 
@@ -421,8 +415,9 @@
     align-items: center;
     justify-content: center;
     min-width: 128px;
-    height: 42px;
-    padding: 0 1.25rem;
+    height: auto;
+    min-height: 42px;
+    padding: 0.5rem 1.25rem;
     border: 2px solid #bbbbbb;
     color: #000;
     background: transparent;
@@ -443,14 +438,16 @@
   @media (min-width: 992px) {
     .dl-outline-btn {
       min-width: 148px;
-      height: 45px;
+      min-height: 45px;
       font-size: 16px;
     }
   }
 
-  /* Fixed right rail glass card: D'LIFE: translucent glass with 30px blur */
+  /* Fixed right rail glass card: D'LIFE: translucent glass with 30px blur.
+     Keep a dark espresso tint at rest so the white labels stay readable when a short
+     laptop banner leaves the rail sitting over a light section at the top of the page. */
   .dl-rail-glass {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(42, 30, 22, 0.66);
     backdrop-filter: blur(30px);
     -webkit-backdrop-filter: blur(30px);
     border: 0;
@@ -459,7 +456,7 @@
   }
 
   .dl-rail-glass.is-scrolled {
-    background: rgba(90, 53, 34, 0.8);
+    background: rgba(90, 53, 34, 0.84);
   }
 
   /* D'LIFE .hoveranim: background sweeps in from left over 0.6s ease */
@@ -776,7 +773,8 @@
     justify-content: center;
     gap: 0.5rem;
     margin-inline: auto;
-    height: 44px;
+    height: auto;
+    min-height: 44px;
     padding: 9px 15px;
     border: 1px solid #5a3522;
     border-radius: 5px;
@@ -798,7 +796,7 @@
 
   @media (min-width: 468px) {
     .dl-btn-main {
-      height: 45px;
+      min-height: 45px;
       padding: 9px 10px;
       border-radius: 8px;
       font-size: 13px;
@@ -813,7 +811,7 @@
 
   @media (min-width: 1681px) {
     .dl-btn-main {
-      height: 50px;
+      min-height: 50px;
       font-size: 18px;
     }
   }
@@ -825,8 +823,9 @@
     justify-content: center;
     gap: 0;
     min-width: 142px;
-    height: 44px;
-    padding: 0 14px;
+    height: auto;
+    min-height: 44px;
+    padding: 8px 14px;
     border: 0;
     border-radius: 3px;
     background-color: #efe6d8;
@@ -845,7 +844,7 @@
   @media (min-width: 992px) {
     .dl-load-btn {
       min-width: 144px;
-      height: 42px;
+      min-height: 42px;
       border-radius: 0;
       font-size: 16px;
     }
@@ -854,7 +853,7 @@
   @media (min-width: 1200px) {
     .dl-load-btn {
       min-width: 165px;
-      height: 43px;
+      min-height: 43px;
       font-size: 18px;
     }
 
@@ -866,7 +865,7 @@
   @media (min-width: 1441px) {
     .dl-load-btn {
       min-width: 185px;
-      height: 45px;
+      min-height: 45px;
       font-size: 20px;
     }
   }
@@ -1316,45 +1315,318 @@ html[lang='hi-IN'] .font-sans {
   font-family: var(--font-noto-devanagari), 'Noto Sans Devanagari', sans-serif;
 }
 
-/* Tamil/Hindi labels are longer than English: keep the desktop primary nav on one row. */
-html[lang='ta-IN'] .gw-primary-nav,
+/* Header utility ticker: keep the long location/hours line on one line instead of pushing the nav
+   down on laptop widths. Below 1372px the type scales down slightly so the line still fits. */
+.gw-header-ticker {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 992px) and (max-width: 1550px) {
+  .gw-header-ticker {
+    font-size: clamp(11px, 1.02vw, 14px);
+  }
+}
+
+/* Longer Tamil/Hindi hero copy: keep it clear of the logo and give tablet banners room. */
+@media (max-width: 467px) {
+  html[lang='ta-IN'] .gw-hero-content {
+    top: calc(var(--header-h) + 12px);
+    bottom: auto;
+  }
+}
+@media (min-width: 468px) and (max-width: 991px) {
+  html[lang='ta-IN'] #MainSlider,
+  html[lang='hi-IN'] #MainSlider {
+    min-height: 360px;
+  }
+}
+
+/* Match the header offset to the single-line ticker header height at desktop widths. */
+@media (min-width: 992px) and (max-width: 1199px) {
+  html[lang='ta-IN'] {
+    --header-h: 90px;
+  }
+  html[lang='hi-IN'] {
+    --header-h: 94px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1339px) {
+  html[lang='ta-IN'] {
+    --header-h: 95px;
+  }
+  html[lang='hi-IN'] {
+    --header-h: 98px;
+  }
+}
+@media (min-width: 1340px) and (max-width: 1550px) {
+  html[lang='ta-IN'] {
+    --header-h: 97px;
+  }
+  html[lang='hi-IN'] {
+    --header-h: 98px;
+  }
+}
+@media (min-width: 1551px) and (max-width: 1759px) {
+  html[lang='ta-IN'] {
+    --header-h: 98px;
+  }
+  html[lang='hi-IN'] {
+    --header-h: 100px;
+  }
+}
+@media (min-width: 1760px) {
+  html[lang='ta-IN'],
+  html[lang='hi-IN'] {
+    --header-h: 106px;
+  }
+}
+
+/* Justified copy in narrow cards opens huge gaps in Indic scripts; keep it flush left. */
+html[lang='ta-IN'] .text-justify,
+html[lang='ta-IN'] [class*='text-justify'] p,
+html[lang='hi-IN'] .text-justify,
+html[lang='hi-IN'] [class*='text-justify'] p {
+  text-align: left !important;
+}
+
+/* Keep the desktop primary nav on one row without spilling off the right edge of the header. */
+html[lang='ta-IN'] .gw-primary-nav {
+  font-size: 10.5px;
+}
 html[lang='hi-IN'] .gw-primary-nav {
   font-size: 13px;
 }
 html[lang='ta-IN'] .gw-primary-nav > a,
-html[lang='ta-IN'] .gw-primary-nav > div > button,
+html[lang='ta-IN'] .gw-primary-nav > div > button {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+html[lang='ta-IN'] .gw-primary-nav > div > button > svg {
+  margin-left: 4px;
+}
 html[lang='hi-IN'] .gw-primary-nav > a,
 html[lang='hi-IN'] .gw-primary-nav > div > button {
-  padding-left: 7px;
-  padding-right: 7px;
+  padding-left: 6px;
+  padding-right: 6px;
 }
 @media (min-width: 1200px) {
+  html[lang='ta-IN'] .gw-primary-nav {
+    font-size: 12px;
+  }
   html[lang='ta-IN'] .gw-primary-nav > a,
-  html[lang='ta-IN'] .gw-primary-nav > div > button,
+  html[lang='ta-IN'] .gw-primary-nav > div > button {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  html[lang='ta-IN'] .gw-primary-nav > div > button > svg {
+    margin-left: 6px;
+  }
   html[lang='hi-IN'] .gw-primary-nav > a,
   html[lang='hi-IN'] .gw-primary-nav > div > button {
-    padding-left: 9px;
-    padding-right: 9px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+@media (min-width: 1340px) {
+  html[lang='ta-IN'] .gw-primary-nav {
+    font-size: 13px;
+  }
+  html[lang='ta-IN'] .gw-primary-nav > a,
+  html[lang='ta-IN'] .gw-primary-nav > div > button {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  html[lang='ta-IN'] .gw-primary-nav > div > button > svg {
+    margin-left: 8px;
   }
 }
 @media (min-width: 1551px) {
-  html[lang='ta-IN'] .gw-primary-nav,
+  html[lang='ta-IN'] .gw-primary-nav {
+    font-size: 14px;
+  }
   html[lang='hi-IN'] .gw-primary-nav {
-    font-size: 15px;
+    font-size: 14px;
   }
   html[lang='ta-IN'] .gw-primary-nav > a,
-  html[lang='ta-IN'] .gw-primary-nav > div > button,
+  html[lang='ta-IN'] .gw-primary-nav > div > button {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
   html[lang='hi-IN'] .gw-primary-nav > a,
   html[lang='hi-IN'] .gw-primary-nav > div > button {
-    padding-left: 12px;
-    padding-right: 12px;
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 @media (min-width: 1760px) {
-  html[lang='ta-IN'] .gw-primary-nav,
-  html[lang='hi-IN'] .gw-primary-nav {
+  html[lang='ta-IN'] .gw-primary-nav {
     font-size: 17px;
   }
+  html[lang='ta-IN'] .gw-primary-nav > a,
+  html[lang='ta-IN'] .gw-primary-nav > div > button {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  html[lang='hi-IN'] .gw-primary-nav {
+    font-size: 16px;
+  }
+}
+
+/* Fixed rail: localized labels wrap inside the narrow glass column and the tab grows to fit. */
+html[lang='ta-IN'] .gw-rail-label,
+html[lang='hi-IN'] .gw-rail-label {
+  white-space: normal;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: break-word;
+  font-size: 8.5px;
+}
+@media (min-width: 992px) and (max-width: 1440px) {
+  html[lang='ta-IN'] .dl-rail-glass,
+  html[lang='hi-IN'] .dl-rail-glass {
+    width: 60px;
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  html[lang='ta-IN'] .gw-rail-tab,
+  html[lang='hi-IN'] .gw-rail-tab {
+    width: 60px;
+  }
+}
+@media (min-width: 1441px) {
+  html[lang='ta-IN'] .gw-rail-label,
+  html[lang='hi-IN'] .gw-rail-label {
+    font-size: 9.5px;
+  }
+  html[lang='ta-IN'] .dl-rail-glass,
+  html[lang='hi-IN'] .dl-rail-glass {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+}
+html[lang='ta-IN'] .gw-rail-tab,
+html[lang='hi-IN'] .gw-rail-tab {
+  height: auto;
+  min-height: 132px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+@media (min-width: 1441px) {
+  html[lang='ta-IN'] .gw-rail-tab,
+  html[lang='hi-IN'] .gw-rail-tab {
+    min-height: 142px;
+  }
+}
+
+/* Trust-stat circles: translated stat values/labels can be long phrases in Indian
+   languages. Scale them down and let long words wrap so they stay inside the circle. */
+html[lang='ta-IN'] .gw-stat-circle,
+html[lang='hi-IN'] .gw-stat-circle {
+  padding: 6px 5px;
+  overflow-wrap: anywhere;
+}
+html[lang='ta-IN'] .gw-stat-label,
+html[lang='hi-IN'] .gw-stat-label {
+  font-size: 10px;
+  line-height: 1.2;
+}
+html[lang='ta-IN'] .gw-stat-value,
+html[lang='hi-IN'] .gw-stat-value {
+  font-size: 11px;
+  line-height: 1.2;
+}
+@media (min-width: 468px) {
+  html[lang='ta-IN'] .gw-stat-label,
+  html[lang='hi-IN'] .gw-stat-label {
+    font-size: 10.5px;
+  }
+}
+@media (min-width: 768px) {
+  html[lang='ta-IN'] .gw-stat-label,
+  html[lang='hi-IN'] .gw-stat-label {
+    font-size: 11px;
+  }
+}
+
+/* Step captions under the process circles. */
+html[lang='ta-IN'] .gw-step-label,
+html[lang='hi-IN'] .gw-step-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* About-page factory poster: keep translated display words inside the card. */
+html[lang='ta-IN'] .gw-poster-line,
+html[lang='hi-IN'] .gw-poster-line {
+  font-size: 26px !important;
+  line-height: 1.15 !important;
+  overflow-wrap: anywhere;
+}
+html[lang='ta-IN'] .gw-poster-line {
+  font-size: 20px !important;
+}
+@media (min-width: 576px) {
+  html[lang='ta-IN'] .gw-poster-line {
+    font-size: 22px !important;
+  }
+  html[lang='hi-IN'] .gw-poster-line {
+    font-size: 30px !important;
+  }
+}
+
+/* Careers cards: give the longer Tamil apply button enough column width to stay on whole words. */
+@media (min-width: 1200px) {
+  html[lang='ta-IN'] .gw-job-copy {
+    width: calc(100% - 210px) !important;
+  }
+  html[lang='ta-IN'] .gw-job-action {
+    width: 210px !important;
+  }
+}
+
+/* Gallery hub cards: long single Tamil words must stay inside the card. */
+html[lang='ta-IN'] .gw-gallery-card-title {
+  font-size: 21px !important;
+  line-height: 1.25 !important;
+}
+
+/* Fixed-height text buttons and pills may grow to fit wrapped Tamil/Hindi labels. */
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[30px]'],
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[36px]'],
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[40px]'],
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[42px]'],
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[43px]'],
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[44px]'],
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[45px]'],
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[50px]'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[30px]'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[36px]'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[40px]'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[42px]'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[43px]'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[44px]'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[45px]'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn):not(.dl-btn-main):not(.dl-outline-btn)[class*='h-[50px]'] {
+  height: auto;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+html[lang='ta-IN'] :is(a, button):not(.dl-load-btn)[class~='h-10'],
+html[lang='hi-IN'] :is(a, button):not(.dl-load-btn)[class~='h-10'] {
+  height: auto;
+  min-height: 40px;
+}
+html[lang='ta-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn)[class~='h-11'],
+html[lang='hi-IN'] :is(a, button, span.btn-sweep):not(.dl-load-btn)[class~='h-11'] {
+  height: auto;
+  min-height: 44px;
+}
+html[lang='ta-IN'] :is(a, button):not(.dl-load-btn)[class~='h-12'],
+html[lang='hi-IN'] :is(a, button):not(.dl-load-btn)[class~='h-12'] {
+  height: auto;
+  min-height: 48px;
 }
 
 /* Language switcher labels use the OS script fonts so English pages never download the

@@ -1,5 +1,7 @@
 import { ArrowRight, Calendar, Check, MapPin, Quote, Wallet } from 'lucide-react'
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
+import { LocalizedDate } from '@/components/i18n/LocalizedDate'
 import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { ProjectCard, Stars } from '@/components/cards/Cards'
@@ -11,7 +13,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Container, Section, SectionHeading } from '@/components/ui/Section'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { getProjectBySlug, getProjects, mediaUrl, one } from '@/lib/data'
-import { cn, formatDate } from '@/lib/format'
+import { cn } from '@/lib/format'
 import { BUDGET_LABELS, PROPERTY_LABELS } from '@/lib/labels'
 import { breadcrumbSchema, projectSchema } from '@/lib/seo'
 import { youtubeEmbed, youtubeId } from '@/lib/video'
@@ -65,11 +67,14 @@ export default async function ProjectDetailPage({ params }: Props) {
   }))
   const ytId = youtubeId(project.videoUrl)
 
-  const facts = [
+  const factRows: ({ icon: typeof MapPin; label: string; value: ReactNode } | null)[] = [
     project.propertyType ? { icon: MapPin, label: 'Batch type', value: PROPERTY_LABELS[project.propertyType] || project.propertyType } : null,
     project.budgetBand ? { icon: Wallet, label: 'Job value band', value: BUDGET_LABELS[project.budgetBand] || project.budgetBand } : null,
-    project.handoverDate ? { icon: Calendar, label: 'Batch completed', value: formatDate(project.handoverDate) } : null,
-  ].filter((f): f is { icon: typeof MapPin; label: string; value: string } => Boolean(f))
+    project.handoverDate
+      ? { icon: Calendar, label: 'Batch completed', value: <LocalizedDate value={project.handoverDate} /> }
+      : null,
+  ]
+  const facts = factRows.filter((f): f is NonNullable<typeof f> => Boolean(f))
 
   return (
     <>
@@ -201,8 +206,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <div className="flex justify-between gap-3"><dt className="text-muted">Location</dt><dd className="text-right font-medium text-ink">{project.city}</dd></div>
                 {project.bhk ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch size</dt><dd className="text-right font-medium text-ink">{project.bhk}</dd></div> : null}
                 {project.style ? <div className="flex justify-between gap-3"><dt className="text-muted">Finish / workflow</dt><dd className="text-right font-medium text-ink">{project.style}</dd></div> : null}
-                {project.startDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch started</dt><dd className="text-right font-medium text-ink">{formatDate(project.startDate)}</dd></div> : null}
-                {project.handoverDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch completed</dt><dd className="text-right font-medium text-ink">{formatDate(project.handoverDate)}</dd></div> : null}
+                {project.startDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch started</dt><dd className="text-right font-medium text-ink"><LocalizedDate value={project.startDate} /></dd></div> : null}
+                {project.handoverDate ? <div className="flex justify-between gap-3"><dt className="text-muted">Batch completed</dt><dd className="text-right font-medium text-ink"><LocalizedDate value={project.handoverDate} /></dd></div> : null}
                 {pkg ? (
                   <div className="flex justify-between gap-3">
                     <dt className="text-muted">Price list</dt>

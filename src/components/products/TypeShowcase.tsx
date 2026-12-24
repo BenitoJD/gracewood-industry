@@ -79,7 +79,7 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
 
                   <Link
                     href={href}
-                    className="btn-sweep relative mx-auto flex h-[44px] w-[120px] items-center justify-center overflow-hidden rounded-[5px] bg-[#7a5235] text-[17px] font-normal leading-none text-white [--sweep-color:#7a5235] hover:text-white"
+                    className="btn-sweep relative mx-auto flex min-h-[44px] min-w-[120px] max-w-full items-center justify-center overflow-hidden rounded-[5px] bg-[#7a5235] px-4 py-2 text-center text-[17px] font-normal leading-tight text-white [--sweep-color:#7a5235] hover:text-white"
                   >
                     <span className="relative z-[1]">View More</span>
                   </Link>
@@ -87,18 +87,20 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
 
                 {/* Desktop alternating row */}
                 <div className="hidden min-[992px]:-mx-2 min-[992px]:grid min-[992px]:grid-cols-12 min-[992px]:pb-[50px] min-[992px]:pt-[70px]">
-                  <div className="col-span-4 min-w-0 pl-2 pr-7 min-[1441px]:pr-12">
-                    <h3 className="mb-[30px] text-[30px] font-bold leading-[33.6px] text-black">{type.name}</h3>
-                    <p className="mb-[30px] text-justify text-[16px] leading-[26px] text-[#4a4038]">{intro}</p>
+                  {/* Laptop screens (<1441px) give the copy 5 of 12 columns so long intros don't
+                      get squeezed into a narrow justified strip; 4/8 matches D'LIFE from 1441px up. */}
+                  <div className="col-span-5 min-w-0 pl-2 pr-5 min-[1200px]:pr-7 min-[1441px]:col-span-4 min-[1441px]:pr-12">
+                    <h3 className="mb-[30px] text-[26px] font-bold leading-[30px] text-black min-[1200px]:text-[30px] min-[1200px]:leading-[33.6px]">{type.name}</h3>
+                    <p className="mb-[30px] text-left text-[16px] leading-[26px] text-[#4a4038] min-[1441px]:text-justify">{intro}</p>
                     <Link
                       href={href}
-                      className="btn-sweep relative inline-flex h-[44px] w-[120px] items-center justify-center overflow-hidden rounded-none bg-evergreen text-[17px] font-normal leading-none text-white [--sweep-color:#7a5235] hover:text-white"
+                      className="btn-sweep relative inline-flex min-h-[44px] min-w-[120px] max-w-full items-center justify-center overflow-hidden rounded-none bg-evergreen px-4 py-2 text-center text-[17px] font-normal leading-tight text-white [--sweep-color:#7a5235] hover:text-white"
                     >
                       <span className="relative z-[1]">View More</span>
                     </Link>
                   </div>
 
-                  <div className="col-span-8 min-w-0 pl-2 pr-2 min-[1200px]:pl-[30px] min-[1441px]:pl-[50px]">
+                  <div className="col-span-7 min-w-0 pl-2 pr-2 min-[1200px]:pl-[30px] min-[1441px]:col-span-8 min-[1441px]:pl-[50px]">
                     {products.length ? (
                       <div className="-m-1 flex flex-wrap">
                         {products.slice(0, 2).map((p) => {
@@ -113,7 +115,7 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
                               <Link
                                 href={`${href}/${p.slug}`}
                                 aria-label={p.name}
-                                className="group relative block h-[230px] w-full overflow-hidden bg-[#f0e9de] min-[1200px]:h-[290px] min-[1441px]:h-[340px] min-[1551px]:h-[396px]"
+                                className="group relative block h-[230px] w-full overflow-hidden bg-[#f0e9de] min-[1200px]:h-[260px] min-[1340px]:h-[290px] min-[1441px]:h-[340px] min-[1551px]:h-[396px]"
                               >
                                 <SmartImage
                                   media={cover}
@@ -133,7 +135,7 @@ export function TypeShowcase({ room, rows }: { room: ProductCategory; rows: Type
                         })}
                       </div>
                     ) : (
-                      <div className="relative block h-[230px] w-full overflow-hidden bg-[#f0e9de] min-[1200px]:h-[290px] min-[1441px]:h-[340px] min-[1551px]:h-[396px]">
+                      <div className="relative block h-[230px] w-full overflow-hidden bg-[#f0e9de] min-[1200px]:h-[260px] min-[1340px]:h-[290px] min-[1441px]:h-[340px] min-[1551px]:h-[396px]">
                         <SmartImage
                           media={room.heroImage}
                           alt={`${room.name} by Gracewood Industry`}

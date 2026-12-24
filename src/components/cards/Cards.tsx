@@ -1,9 +1,10 @@
 import { ArrowUpRight, MapPin, Quote, ShieldCheck, Star } from 'lucide-react'
+import { LocalizedDate } from '@/components/i18n/LocalizedDate'
 import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { Badge } from '@/components/ui/Badge'
 import { SmartImage } from '@/components/ui/SmartImage'
 import { one, many } from '@/lib/data'
-import { cn, formatDate, formatINR, initials } from '@/lib/format'
+import { cn, formatINR, initials } from '@/lib/format'
 import { BUDGET_LABELS, PROPERTY_LABELS } from '@/lib/labels'
 import type { Location, Post, Product, ProductCategory, Project, Service, Testimonial } from '@/lib/types'
 
@@ -115,8 +116,10 @@ export function PostCard({ post, featured = false }: { post: Post; featured?: bo
         {cat ? <span className="absolute left-3 top-3 rounded-full bg-card/95 px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-evergreen">{cat.name}</span> : null}
       </div>
       <div className={cn('flex flex-1 flex-col p-5', featured && 'md:justify-center md:p-8')}>
-        <div className="flex items-center gap-2 text-xs text-muted">
-          <span>{formatDate(post.publishedAt)}</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted">
+          <span>
+            <LocalizedDate value={post.publishedAt} />
+          </span>
           {post.readTimeMinutes ? <span>· {post.readTimeMinutes} min read</span> : null}
         </div>
         <h3 className={cn('mt-2 font-display text-xl leading-snug text-ink transition-colors group-hover:text-evergreen', featured && 'md:text-3xl')}>{post.title}</h3>

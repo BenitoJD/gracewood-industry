@@ -47,7 +47,7 @@ export const dynamic = 'force-dynamic'
  * 45px/13px/r8/p9x10 at ≥468, p9x20 at ≥992. Implemented as caller classes on the shared Button.
  */
 const HOME_CTA_CLASS =
-  'h-[44px] !rounded-[5px] border border-evergreen px-[15px] py-[9px] text-[12px] tracking-normal min-[468px]:h-[45px] min-[468px]:!rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5'
+  'min-h-[44px] !rounded-[5px] border border-evergreen px-[15px] py-[9px] text-[12px] tracking-normal min-[468px]:min-h-[45px] min-[468px]:!rounded-[8px] min-[468px]:px-[10px] min-[468px]:text-[13px] min-[992px]:px-5'
 
 function paragraphs(body?: string | null): string[] {
   if (!body) return []
@@ -726,7 +726,7 @@ export default async function HomePage() {
                   <Reveal direction="up" distance={40} duration={0.65}>
                     <Link
                       href={block.buttonHref || '/blog'}
-                      className="btn-sweep inline-flex h-[30px] min-w-[104px] items-center justify-center border-2 border-[#bbb] bg-transparent px-3 text-[12px] leading-none text-black transition-colors duration-300 [--sweep-color:#f3e7f3] hover:border-[#5a3522] hover:text-[#5a3522] min-[575px]:h-[44px] min-[575px]:min-w-[128px] min-[575px]:px-4 min-[575px]:text-[14px] min-[992px]:h-[45px] min-[992px]:min-w-[148px] min-[992px]:px-5 min-[992px]:text-[16px]"
+                      className="btn-sweep inline-flex min-h-[30px] min-w-[104px] items-center justify-center border-2 border-[#bbb] bg-transparent px-3 py-1.5 text-center text-[12px] leading-tight text-black transition-colors duration-300 [--sweep-color:#f3e7f3] hover:border-[#5a3522] hover:text-[#5a3522] min-[575px]:min-h-[44px] min-[575px]:min-w-[128px] min-[575px]:px-4 min-[575px]:text-[14px] min-[992px]:min-h-[45px] min-[992px]:min-w-[148px] min-[992px]:px-5 min-[992px]:text-[16px]"
                     >
                       {block.buttonLabel}
                     </Link>

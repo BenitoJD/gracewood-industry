@@ -8,7 +8,8 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { Container } from '@/components/ui/Section'
 import { getBlogCategories, getBlogPosts, getGalleryAlbums, one } from '@/lib/data'
 import { absoluteUrl, breadcrumbSchema, SITE_URL } from '@/lib/seo'
-import { buildLocalizedMetadata } from '@/i18n/server'
+import { LOCALE_META } from '@/i18n/config'
+import { buildLocalizedMetadata, getRequestLocale } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
   const posts = await getBlogPosts({ limit: 1, page: 1, mode: 'card' })
@@ -22,10 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogIndexPage() {
-  const [posts, categories, albums] = await Promise.all([
+  const [posts, categories, albums, locale] = await Promise.all([
     getBlogPosts({ limit: 200, page: 1, mode: 'card' }),
     getBlogCategories(),
     getGalleryAlbums(),
+    getRequestLocale(),
   ])
   if (posts.totalDocs === 0) notFound()
 
@@ -48,7 +50,7 @@ export default async function BlogIndexPage() {
             '@id': `${absoluteUrl('/blog')}#blog`,
             name: 'Gracewood Industry Trade Guides',
             url: absoluteUrl('/blog'),
-            inLanguage: 'en-IN',
+            inLanguage: LOCALE_META[locale].htmlLang,
             publisher: { '@id': `${SITE_URL}/#organization` },
           },
         ]}

@@ -1,8 +1,9 @@
 import { Search } from 'lucide-react'
+import { LocalizedDate } from '@/components/i18n/LocalizedDate'
 import { LocalizedLink as Link } from '@/components/i18n/LocalizedLink'
 import { RatePromoCard } from '@/components/rates/RateTable'
 import { SmartImage } from '@/components/ui/SmartImage'
-import { cn, formatDate } from '@/lib/format'
+import { cn } from '@/lib/format'
 import type { BlogCategory, Post } from '@/lib/types'
 
 /**
@@ -120,7 +121,7 @@ export function BlogSidebar({
                       {post.title}
                     </span>
                     <span className="mb-[15px] text-[14px] leading-[normal] text-[#4a4038] min-[1200px]:mb-5 min-[1551px]:mb-[26px]">
-                      {formatDate(post.publishedAt)}
+                      <LocalizedDate value={post.publishedAt} />
                     </span>
                     <span className="btn-sweep mt-auto inline-flex h-7 min-w-[86px] items-center justify-center bg-[#5a3522] px-2 text-[12px] leading-none text-white [--sweep-color:#7a5235]">
                       Read Guide

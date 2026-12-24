@@ -450,10 +450,10 @@ export function HeaderClient(props: HeaderProps) {
   const triggerItemCls =
     'relative inline-flex items-center whitespace-nowrap uppercase leading-[normal] transition-colors duration-300 px-[7px] py-[18px] min-[1200px]:px-[10px] min-[1200px]:py-[20px] min-[1340px]:px-[12px] min-[1441px]:px-4 min-[1551px]:px-4 min-[1681px]:px-5 min-[1760px]:px-[25px] min-[1760px]:py-[22px]'
   const panelCls =
-    'invisible pointer-events-none absolute top-full z-50 translate-y-[13px] bg-white normal-case tracking-normal text-[#241c16] opacity-0 transition-all duration-300'
+    'invisible pointer-events-none absolute top-full z-50 translate-y-[13px] whitespace-normal bg-white normal-case tracking-normal text-[#241c16] opacity-0 transition-all duration-300'
   const panelOpenCls = 'visible pointer-events-auto translate-y-0 opacity-100'
   const dropLinkCls =
-    'block border-b border-[#e3e3e3] px-5 py-[15px] text-[14px] font-medium uppercase leading-[normal] text-black transition-colors duration-300 last:border-b-0 hover:bg-[#5a3522] hover:text-white'
+    'block whitespace-normal border-b border-[#e3e3e3] px-5 py-[15px] text-[14px] font-medium uppercase leading-[normal] text-black transition-colors duration-300 last:border-b-0 hover:bg-[#5a3522] hover:text-white'
 
   return (
     <>
@@ -544,20 +544,22 @@ export function HeaderClient(props: HeaderProps) {
               </div>
             )}
 
-            {/* Top utility strip (.TopMenu): 41px single line, 67px when the ticker wraps at 992–1339 */}
+            {/* Top utility strip (.TopMenu): 41px single line; the ticker ellipsizes on laptop widths. */}
             {!scrolled ? (
               <div
                 className={cn(
-                  'hidden min-h-[41px] items-center justify-end border-b px-0 py-[7px] text-[14px] min-[992px]:flex min-[1551px]:text-[15px]',
+                  'hidden min-h-[41px] shrink-0 items-center justify-end border-b px-0 py-[7px] text-[14px] min-[992px]:flex min-[1551px]:text-[15px]',
                   lightText ? 'border-white/20 text-white' : 'border-[#e9e0d3] text-[#4a4038]',
                 )}
               >
-                <p className="m-0 min-w-0 uppercase leading-[26px]">{citiesText}</p>
-                <LanguageSwitcher variant="header" className="ml-[25px] shrink-0" />
+                <p className="gw-header-ticker m-0 min-w-0 uppercase leading-[26px]" title={citiesText}>
+                  {citiesText}
+                </p>
+                <LanguageSwitcher variant="header" className="ml-[18px] shrink-0 min-[1551px]:ml-[25px]" />
                 <div
                   data-gw-menu-root
                   data-open={callVisible}
-                  className={cn('relative ml-[25px] shrink-0', callVisible && 'group')}
+                  className={cn('relative ml-[18px] shrink-0 min-[1551px]:ml-[25px]', callVisible && 'group')}
                   onMouseEnter={enterCall}
                   onMouseLeave={leaveCall}
                   onBlur={(e) => {
@@ -775,7 +777,7 @@ export function HeaderClient(props: HeaderProps) {
                 <div
                   id="desk-utility-panel"
                   className={cn(
-                    'invisible pointer-events-none absolute right-0 top-full z-50 w-[225px] translate-y-[13px] rounded-b-[6px] bg-white normal-case tracking-normal text-black opacity-0 transition-all duration-300',
+                    'invisible pointer-events-none absolute right-0 top-full z-50 w-[225px] translate-y-[13px] whitespace-normal rounded-b-[6px] bg-white normal-case tracking-normal text-black opacity-0 transition-all duration-300',
                     utilityVisible && panelOpenCls,
                   )}
                 >
